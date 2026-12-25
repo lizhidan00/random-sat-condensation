@@ -1,0 +1,190 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Preliminaries}\label{sec:preliminary}
+
+\subsection{Notation and the random formula}
+
+For an integer $n\ge1$, let $[n]=\{1,\ldots,n\}$.
+All logarithms are natural unless a base is specified.
+Let $H_2(u)=-u\log u-(1-u)\log(1-u)$, with $0\log0=0$, and let $(n)_j=n(n-1)\cdots(n-j+1)$.
+First fix $k$ and then let $n$ tend to infinity.
+An event holds with high probability if its probability is $1-o_n(1)$, and with exponentially high probability if its failure probability is at most $e^{-cn}$ for a constant $c>0$.
+The constants in these statements may depend on the fixed parameters.
+The notation $o_k(1)$ denotes a quantity tending to zero as $k$ tends to infinity.
+
+A clause $f$ consists of its variable set $\partial f$ and its falsifying vector $s_f\in\{-1,+1\}^{\partial f}$.
+The clauses of $F_m=(f_1,\ldots,f_m)$ are indexed, so two clauses with identical contents can occur at different indices.
+Whenever an ordering of the variables in a random clause is needed, choose it uniformly and independently.
+The incidence graph is the bipartite graph on the variables and the clause indices, with an edge $(v,f)$ whenever $v\in\partial f$.
+Two variables are adjacent if they occur together in a clause.
+Variable distance is the graph distance under this adjacency relation.
+
+For a formula $G$ on a variable set $V$, let ${\rm Sol}(G)$ be its set of satisfying assignments, including all possible choices on isolated variables.
+For $Z(G)>0$, write $\mu_G$ for the uniform distribution on ${\rm Sol}(G)$.
+For any $S\subseteq V$, set
+\[
+    \chi_S(\sigma)=\prod_{v\in S}\sigma_v,\qquad m_G(S)=\bbE_{\sigma\sim\mu_G}\chi_S(\sigma).
+\]
+In particular, $m_G(\varnothing)=1$.
+Write $G\del v$ for $G\del\{v\}$.
+For a pair of solutions of $G$, define
+\[
+    R(\sigma,\tau)=\frac1{|V|}\sum_{v\in V}\sigma_v\tau_v =1-\frac{2d_H(\sigma,\tau)}{|V|},\qquad K_G(\sigma)=\#\{\tau\in{\rm Sol}(G):d_H(\sigma,\tau)\le\theta|V|\}.
+\]
+Thus $\cE_b(G)$ counts pairs with $|R(\sigma,\tau)|>b$.
+Without arguments, $R$ also denotes the set of variables in a moment table.
+
+\subsection{Belief propagation on a Poisson tree}\label{sec:bethe}
+
+Consider a rooted random tree in which each variable has independently $\Poi(kx)$ child clauses and each clause has $k-1$ child variables.
+The root is a variable.
+All incidence signs are independent and uniform.
+Suppose that the probability of spin $+1$ at a child variable in the absence of its parent clause has law $\mu$, symmetric about $1/2$.
+By symmetry the probability of falsifying the incoming literal also has law $\mu$.
+For independent $Q_1,\ldots,Q_k\sim\mu$, write
+\[
+    S=\prod_{j=1}^{k-1}Q_j,\qquad P=\prod_{j=1}^{k}Q_j,\qquad \ell(\mu)=\bbE\log(1-P).
+\]
+For each child clause $f$ take an independent copy $S_f$ of $S$.
+Index the root spins $-1,+1$ by $b=0,1$, respectively, and define
+\[
+    W_b=\prod_{f:\,s_{fo}=2b-1}(1-S_f),\qquad \mathsf{BP}_x(\mu)=\Law\left(\frac{W_1}{W_0+W_1}\right).
+\]
+Here $o$ is the root.
+Indeed, a child clause whose root literal is false is satisfied with probability $1-S_f$, while a clause whose root literal is true contributes a factor of one.
+
+\begin{definition}[Free-boundary Bethe prediction]\label{def:bethe}
+    Let $\mu_{x,0}=\delta_{1/2}$ and $\mu_{x,t+1}=\mathsf{BP}_x(\mu_{x,t})$.
+    Define
+    \[
+        B(x,\mu)=\bbE\log(W_0+W_1)-(k-1)x\ell(\mu),\qquad B(x)=\liminf_{t\to\infty}B(x,\mu_{x,t}).
+    \]
+\end{definition}
+
+The clause normalization is $1-P$.
+The normalization at an incidence is $1-QS$, where $Q\sim\mu$ is independent of $S$.
+These have the same distribution, so the clause and incidence terms in the Bethe functional sum to $(x-kx)\ell(\mu)$.
+All three terms use the same input law.
+For a related analysis of BP at positive temperature, see~\cite{CMR}.
+The following lemma gives the tree estimates directly for hard constraints.
+
+\begin{lemma}\label{lem:tree-input}
+    For sufficiently large $k$ and $0\le x\le 1/p$, the sequence $\mu_{x,t}$ converges to a fixed point $\mu_x$ of $\mathsf{BP}_x$.
+    The liminf in \Cref{def:bethe} is a limit.
+    Let $Q\sim\mu_x$, $\ell_x=\ell(\mu_x)$, and $A_x=\bbE\log(W_0+W_1)$ at this fixed point.
+    Uniformly in $x$,
+    \begin{align}
+        &0<Q<1\ \text{a.s.},\qquad \bbE(1-Q)^{-1}\le3,\qquad \bbE Q^2\le 1/4+k^2p,\nonumber\\
+        &B(x)=A_x-(k-1)x\ell_x,\qquad B'(x)=\ell_x\le\log(1-p)\le-p,\label{eq:tree}\\
+        &0\le f_{\rm ann}(x)-B(x)\le Ck^3p^2,\qquad f_{\rm ann}(x)=\log2+x\log(1-p).\nonumber
+    \end{align}
+    The derivatives at the endpoints are one-sided.
+    The first line also holds at each finite depth and for densities up to $2/p$.
+\end{lemma}
+
+\begin{proof}
+    The proof first establishes the moment bounds and convergence of the BP iterates.
+    Stationarity of the Bethe functional then permits differentiation along the family of fixed points.
+
+    \paragraph{Moment bounds.}
+    Write $d=kx\le2k/p$.
+    Assume that the two moment bounds in \eqref{eq:tree} hold for the input law.
+    Separating one of the $k-1$ factors in $S$ gives
+    \[
+        \bbE\frac{S^2}{1-S} \le \bbE\frac{1}{1-Q_1}\prod_{j=2}^{k-1}\bbE Q_j^2 \le 3(1/4+k^2p)^{k-2}=O(p^2).
+    \]
+    Let $Q'=W_1/(W_0+W_1)$.
+    By Poisson thinning, $W_0,W_1$ are independent.
+    The generating function of the Poisson distribution gives
+    \[
+        \bbE(1-Q')^{-1}=1+\bbE W_1\,\bbE W_0^{-1} =1+\exp\left(\frac d2\bbE\frac{S^2}{1-S}\right)=2+O(kp).
+    \]
+    By symmetry, $4+16\operatorname{Var}(Q')\le\bbE[1/(Q'(1-Q'))] =2\bbE(1-Q')^{-1}$.
+    This proves the induction starting from $Q=1/2$.
+
+    \paragraph{Contraction in the log odds.}
+    Let $q(w)=(1+e^{-w})^{-1}$.
+    The output log odds are a sum of independent fair signs times $-\log(1-S)$, where each child probability is $q(w)$ or $q(-w)$ according to its literal.
+    Couple two updates by using the same offspring and signs, and independent copies of a coupling $(X,Y)$ of child log odds.
+    For $u\in\{3/2,2\}$, the coupled outputs satisfy
+    \begin{equation}\label{eq:tree-contract}
+        \bbE|X'-Y'|^u \le d(k-1)^u(1/4+k^2p)^{u(k-2)/2}\bbE|X-Y|^u.
+    \end{equation}
+    Indeed, conditional on all the clause contributions except for their root signs, the $u$-th moment of their signed sum is at most the $u/2$-th power of the sum of their squares, and hence at most the sum of their $u$-th powers.
+    Within each clause, change one input at a time.
+    Writing $S=q(w)A$, the absolute derivative with respect to $w$ is $Aq(w)(1-q(w))/(1-Aq(w))\le A$.
+    Now use independence of the other $k-2$ inputs, the moment bounds, and $|\sum_{j=1}^{k-1}a_j|^u\le(k-1)^{u-1}\sum_j|a_j|^u$.
+    This proves \eqref{eq:tree-contract}.
+
+    The coefficient is at most $1/2$ for both values of $u$ and at most $e^{-k/2}$ for $u=2$, for sufficiently large $k$.
+    On the same tree, the $L^2$ norms of the successive differences are summable.
+    The log odds therefore converge almost surely and in $L^2$ to a finite random variable.
+    Its image under $q$ has a fixed point law $\mu_x$ satisfying the claimed bounds by Fatou's lemma.
+    The log normalizations converge in mean since the individual log costs are bounded by $-\log(1-Q_1)$, whose second moment is bounded by the inverse moment estimate, and the offspring count has finite second moment.
+
+    Here and below, Wasserstein distances refer to the laws of the log odds.
+    For $x<y$, couple the updates by adding an independent $\Poi(k(y-x))$ number of clauses.
+    At $u=3/2$, the $u$-th absolute moment of the additional signed sum is at most $k(y-x)\bbE|{\log(1-S)}|^u$.
+    Applying \eqref{eq:tree-contract} to the common clauses and using the triangle inequality gives
+    \begin{equation}\label{eq:bp-continuity}
+        \mathsf W_1(\mu_x,\mu_y)\le\mathsf W_{3/2}(\mu_x,\mu_y) \le C_k|x-y|^{2/3}.
+    \end{equation}
+
+    \paragraph{Stationarity.}
+    For two symmetric input laws $\mu,\nu$ satisfying the above moment bounds, let $\Delta=\nu-\mu$, $\rho_t=\mu+t\Delta$, and $w=\mathsf W_1(\mu,\nu)$.
+    Conditional on the degree and the signs, each log normalization is the logarithm of a sum of exponential weights over allowed assignments minus the sum of the one-variable log normalizations.
+    Its first derivatives in the input log odds have absolute value at most one.
+    Mixed derivatives in distinct coordinates are covariances of indicators and have absolute value at most $1/4$.
+    Thus integrating one coordinate against $\Delta$ costs at most $w$.
+    For two coordinates, independent couplings and the mixed derivative bound give an upper bound $w^2/4$ on the absolute rectangular difference in expectation.
+    With $b$ inputs, the first and second derivatives of the expectation under $\rho_t^{\otimes b}$ are consequently bounded by $bw$ and $b(b-1)w^2/4$, respectively.
+    These bounds are integrable over the Poisson degree.
+
+    Take $\mu=\mu_x$.
+    To compute the derivative of the variable contribution at $t=0$, mark one input and remove its clause.
+    The old log normalization integrates to zero against $\Delta$.
+    Restoring this clause adds
+    \[
+        \log\left(1-rq_0\prod_{j=1}^{k-2}Q_j\right),
+    \]
+    where $q_0$ is integrated against $\Delta$ and $r$ is the old root probability of falsifying the restored literal.
+    Summation over the choice of the marked clause leaves an ordinary Poisson star by the identity $\bbE[D f(D-1)]=kx\bbE f(D)$ for $D\sim\Poi(kx)$.
+    Hence $r$ has law $\mu_x$ and is independent of the restored inputs.
+    The coefficient $kx(k-1)$ is precisely the one obtained by differentiating $(k-1)x\ell(\rho_t)$.
+    The two derivatives cancel, so
+    \[
+        |B(x,\nu)-B(x,\mu_x)|\le C_k w^2.
+    \]
+
+    \paragraph{Differentiation in the density.}
+    At a fixed input law, the derivative of the variable term inserts a fresh clause at rate $k$.
+    Its expected log increment belongs to $[-3,0]$ for every old degree by the inverse moment bound.
+    A second Poisson difference gives a bound of $3k^2$ on the absolute second derivative.
+    At the fixed point the partial derivative of $B$ in the density is $k\ell_x-(k-1)\ell_x=\ell_x$.
+    Expanding at $y$ with input $\mu_y$, and then applying stationarity at $x$ and \eqref{eq:bp-continuity}, yields
+    \[
+        B(y)-B(x)=(y-x)\ell_y+O_k(|y-x|^2+|y-x|^{4/3}).
+    \]
+    The first derivative bound in the input coordinates gives $|\ell_x-\ell_y|\le k\mathsf W_1(\mu_x,\mu_y)$.
+    This proves $B'(x)=\ell_x$.
+
+    Finally, $\bbE P=p$ and $\bbE P^2=p^2(1+O(k^3p))$.
+    Symmetry gives $\bbE Q^3=1/8+O(k^2p)$, so separating one inverse factor yields $\bbE[P^3/(1-P)]=O(p^3)$.
+    Taylor expansion and Jensen's inequality imply $0\le\log(1-p)-\ell_x\le Ck^3p^3$.
+    Integrating from $B(0)=\log 2$ proves \eqref{eq:tree}.
+\end{proof}
+
+\subsection{Marked neighborhoods}\label{sec:marked}
+
+A marked neighborhood of radius $R$ records all clauses incident to variables at variable distance less than $R$ from the root, together with all their variables, literal signs, and spins.
+On the Poisson tree, give the variables at distance $R$ independent exterior probabilities of spin $+1$ with law $\mu_x$.
+Give all interior variables counting measure.
+Conditional on the tree, signs, and exterior probabilities, draw a spin configuration from the resulting normalized satisfying weight.
+Denote the law of the marked neighborhood by $\cT_x$ and the expectation of a bounded rooted observable $\phi$ by $\cT_x\phi$.
+Observables are invariant under relabeling the variables and clauses.
+
+To see that the laws for different radii are consistent, sum out the last generation.
+Each frontier variable of the smaller ball receives the BP message from its own descendant tree.
+These messages are independent with law $\mu_x$ by the fixed point identity.
+Their normalizations cancel in the conditional spin distribution.
+In particular, in this construction the exterior probabilities are drawn before normalizing the spin distribution.
+Reweighting the exterior trees by their numbers of solutions would give a different experiment.

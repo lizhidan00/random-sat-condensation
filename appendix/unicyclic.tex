@@ -1,0 +1,176 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Belief Propagation on Unicyclic Components}\label{sec:unicycle}
+
+The estimate in \cref{pr:finiteBP} requires that the queried variables be chosen independently of the formula.
+The following example shows why this assumption is necessary even for a single queried variable selected using only the incidence graph.
+The same example illustrates a difficulty with applying the complex interpolation approach of~\cite{CWZ} to the ordinary Bethe quotient for random $k$-SAT.
+Throughout this appendix, give a violated clause weight $1-z$ and a satisfied clause weight $1$.
+
+\subsection{An isolated component with one cycle}\label{sec:unicycle-family}
+Fix $k\ge3$ and $t\ge1$.
+Two all-positive clauses share precisely variables $x,y$, and $t$ all-positive clauses meet the rest just at $x$.
+All private sites are distinct.
+There are $e=t+2$ clauses and $v=(k-1)e$ variables.
+The bipartite incidence graph has exactly one independent cycle.
+Index spins by bits $0,1$ and put
+\[
+    w=z/2^{k-2},\quad u=1-w/2,\quad h=u^t,\qquad A=\begin{pmatrix}
+        1-w&1\\
+        1&1
+    \end{pmatrix},\qquad M=\operatorname{diag}(h,1)A^2 .
+\]
+Here $h$ denotes a local field only in this appendix.
+Summing out the private variables gives $Z(z)=2^{v-2}T$, with
+\[
+    T=\operatorname{tr}M=2+h(2-2w+w^2),\qquad D=\det M=hw^2.
+\]
+The ordinary BP Bethe value near zero is $2^{v-2}\Lambda$, where $\Lambda$ is the eigenvalue of $M$ equal to four at zero.
+To see this, first contract the branches with unnormalized messages.
+Eliminate a leaf by summing its two weights against the adjacent factor.
+In the Bethe product its local normalization cancels its edge normalization in the unnormalized gauge.
+Repeat with the induced weights on the boundary.
+On the remaining cycle write $B_j$ for the two-by-two transfers including the field at their left endpoint.
+Choose right and left BP vectors with $B_j r_{j+1}=\lambda_j r_j$ and $l_j^\top r_j=1$ cyclically.
+Then $l_j^\top B_j r_{j+1}=\lambda_j$.
+The Bethe product on the cycle is $\prod_j (l_j^\top B_j r_{j+1})/(l_j^\top r_j)=\prod_j\lambda_j$, the eigenvalue of the transfer product.
+The eigenvalue at zero is simple.
+These identities hold as analytic germs, regardless of the gauge of the messages.
+The BP site probabilities are the diagonal entries of the associated spectral projector at that site.
+
+\begin{lemma}\label{lem:cycles-poisson}
+    For fixed $k,t$ and fixed density $\alpha>0$, the number of isolated copies of this signed component converges in distribution to a Poisson random variable with positive finite mean.
+\end{lemma}
+\begin{proof}
+    At fixed density $\alpha>0$, let $C$ count copies of this signed isolated component.
+    Write $a=2((k-2)!)^2t!((k-1)!)^t$ for its automorphism count.
+    For any fixed integer $j\ge1$, distinct components are disjoint.
+    Assigning variables and clause indices to ordered copies gives exactly
+    \[
+        \bbE(C)_j=\frac{(n)_{jv}(m)_{je}}{a^j(2^k\binom nk)^{je}} \left(\frac{\binom{n-jv}{k}}{\binom nk}\right)^{m-je} \ \longrightarrow\ \left(\frac{(\alpha k!/2^k)^e \exp(-\alpha kv)}{a}\right)^j .
+    \]
+    Thus $C$ tends to a Poisson law of positive finite mean.
+    For unsigned copies omit $2^k$ in the formula.
+    A prescribed label belongs to such a component with probability $O_{k,t,\alpha}(1/n)$.
+
+\end{proof}
+
+\begin{proposition}\label{pr:selected-center}
+    Fix a sufficiently large $k$ and $0<\alpha<x_\dagger$.
+    There exists a variable $v=v(F)$ determined by the unsigned incidence graph such that, for any $L=L(n)\to\infty$,
+    \[
+        \liminf_{n\to\infty} \bbE\left[\ii_{\{Z(F)>0\}} \big(m_F(\{v\})-b_{F,L}(v)\big)^2\right]>0 .
+    \]
+\end{proposition}
+\begin{proof}
+    At $z=1$ the transfer is strictly positive.
+    Set $a_0=M_{00}$, so that $M_{11}=2>a_0$ and both eigenvalues $\lambda_+>\lambda_->0$.
+    The true probability of bit zero is $a_0/T$.
+    Free BP at the center converges to $(a_0-\lambda_-)/(\lambda_+-\lambda_-)$, by the positive transfer iteration in each direction and its spectral projector.
+    The difference is
+    \[
+        \frac{(2-a_0)\lambda_-}{T(\lambda_+-\lambda_-)}>0.
+    \]
+    For $k=3,t=1$ the two probabilities are $15/47$ and $(1-17/\sqrt{2017})/2$.
+    The discrepancy persists for every fixed large $k$.
+    If an unsigned copy exists, pick its center by a rule using only supports, breaking ties by labels.
+    With probability bounded away from zero the copy exists and its signs are all positive.
+    At any positive density covered by \Cref{pr:bootstrap}, the entire formula is satisfiable with high probability.
+    The marginal on the component is then unchanged by the remainder.
+    Thus \eqref{eq:finiteBP} fails for this graph-dependent singleton, when $h,L$ tend to infinity in the permitted range, even though the selector never reads a sign.
+    If there is no copy, take label one.
+    This also rules out taking the maximum over labels inside the expectation.
+    The query coming from the next independent clause in \Cref{sec:thermo-sum} has no such bias.
+
+\end{proof}
+
+\subsection{The ordinary Bethe quotient near zero}\label{sec:unicycle-poles}
+
+For an isolated component the ratio of its partition function to its BP Bethe value is $R=T/\Lambda$ near the origin.
+Eliminating $\Lambda$ from its characteristic equation gives
+\begin{equation}\label{eq:unicycleR}
+    DR^2-T^2R+T^2=0,\qquad (2DR-T^2)^2=T^2(T^2-4D).
+\end{equation}
+Set $s=tz/2^{k-1}$, so $u=1-s/t$.
+On compact sets in $s$, $T\to2(1+e^{-s})$ locally uniformly as $t\to\infty$.
+In a sufficiently small fixed disk about $i\pi$, the limit has just one simple zero.
+By Rouch\'e's theorem $T$ has a zero with $s=i\pi+o(1)$, where $D\ne0$.
+Any holomorphic continuation of the quotient there would vanish.
+
+In fact, no fixed disk about the origin admits a meromorphic continuation for every member of this family.
+Take $t$ even.
+The two factors $T\pm 2wu^{t/2}$ of the discriminant converge to the same limit, so each has exactly one simple zero near $i\pi$.
+They cannot coincide, since $wu^{t/2}\ne0$ there.
+At either zero $T\ne0$, and the second identity in \eqref{eq:unicycleR} precludes even a meromorphic continuation on a disk from the origin containing that point.
+A meromorphic square cannot have a simple zero.
+
+\paragraph{A sign comparison for the full quotient.}
+For the same unsigned component reverse the center signs of exactly half of the $t$ pendant clauses.
+Its transfer becomes $u^{t/2}A^2$.
+The scalar cancels from the quotient, leaving the same analytic, nonvanishing germ on a fixed small disk for all even $t$.
+Fix any disk of positive radius at zero and then choose a sufficiently large even $t$ so that a simple discriminant zero above lies inside both disks.
+Condition on the unsigned formula containing a copy chosen by labels and on all signs outside it.
+Both prescribed signings have conditional probability $2^{-ke}$.
+For the ordinary multiplicative Bethe normalization the outside germ is the same and nonzero at the origin.
+If both full quotients had meromorphic continuations to the disk, their quotient would give a meromorphic continuation of the ratio of the two component germs, a contradiction.
+Therefore failure has limiting lower probability at least $2^{-ke}(1-\exp(-\mu_{\rm uns}))>0$, where $\mu_{\rm uns}$ is the limiting unsigned mean.
+This argument applies also after removing only trees.
+It does not rule out a normalization that treats the two signings differently from ordinary Bethe, or an algorithm on the remaining core.
+
+\subsection{Exact elimination and the giant component}\label{sec:unicycle-core}
+Classify each connected incidence component by its number of edges minus vertices plus one.
+Rank zero includes free variables.
+On a branch use a two-entry vector $u_v$ for a variable, multiplying incoming weights separately for each bit.
+For a clause with already eliminated neighbors $v$ and their falsifying bits $f_v$, form
+\[
+    A_c=\prod_v(u_v(0)+u_v(1)),\qquad B_c=\prod_v u_v(f_v).
+\]
+Its remaining table equals $A_c-zB_c$ if all remaining literals are false, and $A_c$ otherwise.
+For a tree sum at the last variable.
+At rank one, strip leaves up to the cycle and take the trace of the product of the remaining two-by-two clause tables with the diagonal site weights inserted once each.
+At higher rank the same elimination to the incidence two-core retains all remaining tables, including their scales.
+No division is required.
+All these steps together take linear arithmetic time for one evaluation of $z$.
+At $z=1$ the partial counts have polynomial bit length.
+
+Thus all components of rank at most one can be evaluated exactly.
+The following modification of \cref{alg:count} incorporates this observation while preserving the random input guarantee.
+Select those components on the final input, evaluate them exactly at one, and in the telescoping product keep only the increments whose new clause belongs to an unextracted component.
+Replace $2^n$ by $2^{n_{\rm rem}}$ times the extracted count, where $n_{\rm rem}$ counts the unextracted variables.
+Use the original prefixes, reservoirs, depth and budgets for the retained queries.
+The identity follows by component factorization at every prefix.
+The uniform event of \Cref{sec:bits} already controls every increment before selection, so the same bound on the sum of absolute log errors applies.
+Applying the random-input theorem directly to the selected residual formula would require a new distributional argument.
+
+\begin{proposition}\label{pr:message-poles}
+    Fix $k\ge3$, $\alpha\ge1$ and $\delta>0$.
+    With high probability, after all components of rank at most one are removed, some normalized BP message has a pole in $\{z:|z|<\delta\}$.
+\end{proposition}
+\begin{proof}
+    Expose $\lfloor0.9n\rfloor$ clauses.
+    The probability of a cut without a crossing clause with each side of size at least $n/4$ is at most $2^n(7/16)^{\lfloor0.9n\rfloor}=o(1)$, since $(3/4)^k+(1/4)^k\le7/16$.
+    Otherwise there is a component on more than $3n/4$ variables, by grouping smaller components if necessary.
+    Also there are $(e^{-0.9k}+o(1))n$ still isolated variables with high probability, by the first two moments of their indicators.
+    Denote these sets by $G,I$.
+
+    In the remaining list require $t$ positive star clauses on $1+t(k-1)$ distinct sites of $I$, plus one positive clause on their center and $k-1$ sites of $G$.
+    No other later clause may touch the star sites in $I$.
+    Conditionally the expected count is $\Theta_{k,t,\alpha}(n)$.
+    The star labels and clause indices give order $n^{1+t(k-1)+t+1}$ choices, each star clause costs order $n^{-k}$, the attaching clause costs order $n^{-1}$, and avoidance has probability bounded below.
+    Count each pattern once modulo the fixed symmetries.
+    Different patterns meeting in $I$ are incompatible, and disjoint patterns there have joint cost equal to the product times $1+O(1/n)$.
+    Indeed the attaching sites in $G$ are unrestricted between copies, the index choice changes by a falling-factorial ratio, and avoiding twice the star size has the same product ratio.
+    The conditional variance is $O(n)$.
+    The attachment raises the rank by $k-2$, and with high probability the resulting giant has rank at least two, since there are linearly many patterns.
+
+    The center-to-attachment probability of bit zero is forced by the tree to be $u^t/(1+u^t)$.
+    It has a pole of modulus $2^{k-1}|1-e^{i\pi/t}|$.
+    Given any radius, first take a large fixed $t$ and then send $n$ to infinity.
+    This proves the message obstruction with high probability.
+\end{proof}
+
+In contrast, eliminating the star without normalization yields an attaching factor proportional to
+\[
+    (1+u^t)-zu^t\one_{\{\text{all remaining literals are false}\}} .
+\]
+This factor is polynomial even at the pole of the individual message.
+The argument leaves open whether the quotient on the remaining core admits a common disk of analyticity.

@@ -1,0 +1,335 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Mass of Small Hamming Clusters}\label{sec:mass}
+At densities exceeding $x_*$ by a fixed additive constant in the range specified below, a bounded number of clusters carries all but an arbitrarily small fraction of the uniform measure with arbitrarily high probability.
+The first formulation uses Hamming balls, which are defined for every formula.
+Let $F$ have $n$ variables and $M=\lfloor xn\rfloor$ independent clauses on uniform $k$-subsets with independent fair signs.
+Write
+\[
+    p=2^{-k},\quad x=2^k\log 2-\tfrac32\log 2+\delta,\qquad 0<\delta<\log 2-\tfrac12,\qquad \theta=k^{-3},\quad q=10\sqrt p .
+\]
+Fix $\delta$ first, then take $k$ sufficiently large and fixed.
+Let $\mu_F$ be uniform on solutions and set it equal to the zero measure when the formula has no solution.
+Write
+\[
+    W_F(\sigma)=\mu_F\{\tau:\dist(\sigma,\tau)\le\theta n\},\qquad B_F(u)=\mu_F\{\sigma:W_F(\sigma)\le u\} .
+\]
+Here $\dist$ denotes Hamming distance.
+These definitions make sense even when closeness does not define a partition.
+
+\begin{theorem}[Mass on small clusters]\label{mass:th:mass}
+    There are $C=C_{k,\delta}<\infty$, $c=c_\delta>0$ and $\lambda_0=\lambda_0(k,\delta)>0$ such that for all large $n$ and all integers $1\le t\le\lambda_0 n$,
+    \begin{equation}\label{mass:eq:goal}
+        \bbE B_F(e^{-5kt})\le C e^{-cpt}.
+    \end{equation}
+    In particular for some $\beta=\beta(k,\delta)>0$,
+    \begin{equation}\label{mass:eq:neg}
+        \sup_n \bbE\int W_F(\sigma)^{-\beta}\,\mu_F(\satdiff\sigma)<\infty .
+    \end{equation}
+    An integral on an unsatisfiable formula is defined as zero.
+\end{theorem}
+
+By \cref{mass:le:pairs} below, with high probability the balls in the solution space are either identical or disjoint.
+On this event, the integral in \eqref{mass:eq:neg} is precisely $\sum_Gw_G^{1-\beta}$, where $w_G$ denotes the mass of a cluster.
+The bound on the number of clusters needed to cover most of the mass will follow by Markov's inequality.
+
+\paragraph{Overview of the proof.}
+A variable is \emph{free} in a solution if flipping that variable alone preserves satisfiability.
+For a random formula followed by a uniformly chosen solution, the number of free variables is smaller than $pn$ by a constant factor except with exponentially small probability.
+Now append $t$ variables, each with its own set of incident clauses, to a given formula.
+If the added clauses are sampled proportionally to the number of extensions of a fixed old solution, about $pt$ of the new variables are free.
+
+The comparison of the two distributions uses a second moment in which only the first solution is restricted to a cluster of small mass.
+Pairs from the same cluster have small total weight by this restriction.
+For pairs in different clusters, the leading correlation cancels after averaging over the two spins of each new variable.
+A calculation of the likelihood ratio for the locations of the new clauses completes the comparison.
+
+\subsection{Free variables and the overlap of two solutions}
+Write $U(\sigma)$ for the number of free variables in $\sigma$.
+Equivalently, $U(\sigma)$ counts the variables having no supporting clause.
+The following estimate holds uniformly over a neighborhood of $x$.
+
+\begin{lemma}\label{mass:le:free}
+    There exist $a_0<1$ and $c_0>0$ depending only on $\delta$ such that, for a formula $H$ on $N$ variables with exactly $m$ clauses and $|m/N-x|\le\delta/4$,
+    \begin{equation}\label{mass:eq:free}
+        \bbE\mu_H\{U\ge a_0 pN\}\le e^{-c_0pN}
+    \end{equation}
+    for all sufficiently large $k$ and then sufficiently large $N$, uniformly over these $m$.
+\end{lemma}
+\begin{proof}
+    Write $f=\log 2-3\delta/4$.
+    Expanding $\log(1-p)$ gives $\bbE Z(H)\le\exp[(f+O(p))pN]$.
+    Let $\Prb_{\rm pl}$ be the law obtained by first choosing a uniform assignment $\sigma$ and then sampling $H$ with $m$ clauses conditioned on $\sigma\models H$.
+    For any event $\mathcal A$ concerning $(H,\sigma)$, the change of measure gives
+    \begin{equation}\label{mass:eq:planted}
+        \bbE\mu_H(\mathcal A) =\bbE Z(H)\cdot\bbE_{\rm pl}\left[\frac{\one_{\mathcal A}}{Z(H)}\right].
+    \end{equation}
+    Indeed, the planted probability of each satisfying pair $(H,\sigma)$ is $\Prb(H)/\bbE Z(H)$.
+    Apply \eqref{mass:eq:planted} to the event $U\ge a_0pN$.
+    The denominator will be important for $U$ close to $pN$.
+
+    The true positions in each clause are uniform on the nonempty subsets, independently across clauses, with the original support law on variable sets.
+    Temporarily replace the number of clauses in this planted experiment by a Poisson variable with mean $m$.
+    Conditioning back costs at most $O_k(\sqrt N)$ for any nonnegative expectation.
+    In the Poisson experiment the support counts at different variables are independent Poisson variables, of mean $mkp/[N(1-p)]$.
+    Thus $U$ is binomial with parameter $r=p(1+O(kp))$.
+    Define
+    \[
+        I(a)=1-a+a\log a,\qquad g(a)=I(a)+a\log2 .
+    \]
+    The binomial probability at $U=apN$ is at most $\exp[-pN(I(a)+o_k(1))]$ uniformly over $a\in[0,4]$ on the integer grid, by expanding binary relative entropy.
+    The tail above $4pN$ satisfies the same bound with $a=4$.
+    Here $I(4)>f$.
+
+    Let $S$ be the set of variables with zero supports.
+    The Poisson process of clauses with at least two true literals is independent of $S$.
+    When $|S|\le4pN$, the number of these clauses whose true positions are all in $S$ has conditional Poisson mean at most
+    \[
+        \frac{mp}{1-p}\sum_{j=2}^k\binom{k}{j}(|S|/N)^j =O(k^2p^2N).
+    \]
+    Here $(|S|/N)^j$ bounds the probability of including $j$ designated positions without replacement.
+    For any fixed $\eta>0$ the tail at $\eta pN$ is at most $e^{-3pN}$ for sufficiently large $k$.
+    Except on these two exceptional events, reserve one variable with a true literal for each such clause, ignoring repetitions.
+    Every clause has a true variable outside the remaining free set.
+    Consequently $Z(H)\ge 2^{U(\sigma)-\eta pN}$.
+
+    In \eqref{mass:eq:planted}, use $1/Z(H)\le 1$ when $U>4pN$ or when the number of clauses just considered exceeds $\eta pN$.
+    The contribution of these two events is exponentially small since $I(4)>f$ and $3>f$.
+    On the complementary event, summing over the possible values of $a\in[a_0,4]$ gives an upper bound of a polynomial factor times
+    \[
+        \exp\{pN[f-\inf_{a\in[a_0,4]}g(a)+\eta\log2+o_k(1)]\}.
+    \]
+    The polynomial factor accounts for the number of possible values of $U$ and for conditioning on exactly $m$ clauses.
+    Choose $1/2<a_0<1$ with $g(a_0)>f$, possible since $g(1)=\log2$ and $g$ is increasing above $1/2$.
+    Then take $\eta$ small enough.
+    All three terms are exponentially small at the required scale.
+\end{proof}
+
+\begin{lemma}\label{mass:le:pairs}
+    With failure probability at most $e^{-c_1pn}$ for some $c_1>0$, every pair of solutions either has distance at most $bn$ with $b=p^{3/4}$, or has absolute spin overlap at most $q$.
+    In particular distance at most $\theta n$ is an equivalence relation on solutions on this event.
+\end{lemma}
+\begin{proof}
+    By \cref{le:far}, it remains to exclude pairs whose distance lies between $bn$ and $\theta n$, with an exponentially small failure probability.
+    Recall the function $\Psi$ in the proof of \cref{le:far}.
+    For $b\le y\le\theta$, this function satisfies
+    \begin{align*}
+        \Psi(1-y) &\le 2p+y\log(e/y)-xp[1-(1-y)^k]\\
+        &\le 2p+y(1+0.75k\log 2)-0.65ky\le -2p ,
+    \end{align*}
+    where $1-(1-y)^k\ge ky-\binom k2 y^2$, $xp=\log 2-O(p)$ and $y\ge p^{3/4}$.
+    Summing over the possible distances proves the probability bound.
+    Any two solutions at distance at most $\theta n$ are therefore at distance at most $bn$ since $(1-q)/2>\theta$.
+    Transitivity follows from the triangle inequality and $2b<\theta$.
+\end{proof}
+
+\subsection{Appending a block of stars}\label{mass:se:stars}
+Set $\lambda=kx$ and fix a satisfiable formula $F$ on $n$ variables satisfying the conclusion of \cref{mass:le:pairs}.
+For an integer $t$, append $t$ new variables.
+For each new variable $i$ add $d_i$ independent clauses, each on that variable and a uniform $(k-1)$-subset of the original $n$ variables, with fair signs.
+All added clauses are independent conditional on $d=(d_1,\ldots,d_t)$.
+The stars can share old variables.
+No new clause contains two new variables.
+Let $F^+$ denote the augmented formula and use $\bbE_+$ for the new clauses given $F,d$.
+
+For an old solution $\sigma$ let $L_i(\sigma)\in\{0,1,2\}$ count the allowed spins at variable $i$.
+The number of extensions is $\prod_i L_i(\sigma)$.
+On extensions the new variable is free exactly when $L_i(\sigma)=2$.
+Put $D=\sum_i d_i$ and
+\[
+    m_i=\bbE_+ L_i(\sigma)=2(1-p)^{d_i},\quad X_\sigma=\prod_{i=1}^t\frac{L_i(\sigma)}{m_i},\quad X=\int X_\sigma\,\mu_F(\satdiff\sigma).
+\]
+Then $\bbE_+X_\sigma=1$, and $X=Z(F^+)/[Z(F)\prod_i m_i]$.
+The normalization by $m_i$ is performed for each fixed degree sequence.
+Throughout this construction $D$ denotes the number of added clauses, independently of the support cutoff in \cref{sec:geometry}.
+Fix constants $a_0<a_1<a_2<1$.
+Let $A$ be the event that at least $a_1pt$ new variables are free in the chosen solution of $F^+$.
+
+\begin{lemma}\label{mass:le:stars}
+    Suppose $0\le d_i\le2\lambda$ and $D/t\le\lambda+1$.
+    There exist a constant $c_2>0$ depending only on $\delta$ and a sequence $\xi_k\to0$ such that
+    \begin{equation}\label{mass:eq:starlower}
+        \bbE_+\mu_{F^+}(A)\ \ge\ \frac{(1-e^{-c_2pt})^2 B_F(e^{-5kt})} {e^{\xi_kpt}+e^{-kt}} .
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    For an old solution $\sigma$, consider the probability measure with density $X_\sigma$ with respect to the distribution of the new clauses.
+    Under this measure the stars are independent, since $\sigma$ is fixed and the density is a product over stars.
+    The indicators $L_i=2$ have means
+    \[
+        \frac{2(1-2p)^{d_i}}{2(1-p)^{d_i}} =\left(\frac{1-2p}{1-p}\right)^{d_i}.
+    \]
+    Indeed a clause forbids one of the two new spins with probability $2p$.
+    By convexity and the bound on the mean degree the sum of these means is at least
+    \[
+        t\left(\frac{1-2p}{1-p}\right)^{\lambda+1} =tp(1+O(kp))\ge a_2pt .
+    \]
+    Thus $\bbE_+[X_\sigma\one_A(\sigma)]\ge1-e^{-c_2pt}$ by the independent Bernoulli lower tail.
+    Here $\one_A(\sigma)$ is defined using the $L_i$'s even if some $L_i=0$, in which case $X_\sigma=0$.
+
+    Next consider the mixed second moment $\bbE_+[X_\sigma X_\tau]$.
+    For two old solutions with agreement fraction $u$, put $v=\binom{un}{k-1}/\binom{n}{k-1}\le u^{k-1}$.
+    A single star gives
+    \begin{equation}\label{mass:eq:pair}
+        \frac{\bbE_+[L_i(\sigma)L_i(\tau)]}{m_i^2} =\frac12\left(\frac{1-2p+pv}{(1-p)^2}\right)^{d_i} +\frac12\left(\frac{1-2p}{(1-p)^2}\right)^{d_i}.
+    \end{equation}
+    The two new spins agree in two of the four ordered choices, and in that case the probability of a joint violation is $pv$.
+    With different spins the joint violation probability is zero.
+    The two spins at a given new variable are shared by all $d_i$ clauses.
+    Thus the $d_i$-th power must be taken for each choice of the two spins before averaging over these choices.
+
+    For a distant pair $v\le2p(1+q)^{k-1}\le2p(1+O(k\sqrt p))$.
+    The bases in \eqref{mass:eq:pair} are $1+z_+$ and $1+z_-$ with $|z_\pm|=O(p^2)$ and $z_++z_-=(pv-2p^2)/(1-p)^2\le O(kp^{5/2})$.
+    As $d_i=O(k/p)$, expanding both powers with remainder bounded by $O(d_i^2p^4)$ bounds \eqref{mass:eq:pair} by $1+O(k^2p^{3/2}+k^2p^2)\le e^{\xi_k p}$.
+    For any pair, $L_i\le2$ gives the bound $2/m_i=(1-p)^{-d_i}\le e^{4k}$.
+    Multiply these bounds over stars.
+
+    Write $b_F=B_F(e^{-5kt})$ and
+    \[
+        Y=\int_{\{W_F(\sigma)\le e^{-5kt}\}} X_\sigma\one_A(\sigma)\,\mu_F(\satdiff\sigma).
+    \]
+    It follows that $\bbE_+Y\ge b_F(1-e^{-c_2pt})$.
+    To bound $\bbE_+[YX]$, fix the first solution in the domain of integration defining $Y$.
+    A second solution sampled from $\mu_F$ lies within distance $\theta n$ of the first one with probability at most $e^{-5kt}$.
+    Splitting the integral according to this distance and using the two estimates for $\bbE_+[X_\sigma X_\tau]$ gives
+    \[
+        \bbE_+[YX]\le b_F(e^{\xi_kpt}+e^{-5kt}e^{4kt}).
+    \]
+    On $X>0$, $Y/X\le\mu_{F^+}(A)$ by counting all extensions.
+    Set $Y/X=0$ when $X=0$.
+    Cauchy--Schwarz gives $(\bbE_+Y)^2\le\bbE_+[Y/X]\,\bbE_+[YX]$, which proves \eqref{mass:eq:starlower} including the trivial case $b_F=0$.
+\end{proof}
+
+\subsection{Comparison with the random formula distribution}
+Now take $F$ random with exactly $M$ clauses.
+Independently choose $d_i$ i.i.d.\ Poisson of mean $\lambda=kx$ and sample the star extensions as above.
+Call this experiment $\mathcal P$.
+Define
+\[
+    \mathcal D=\{\max_i d_i\le2\lambda,\ D\le(\lambda+1)t\}.
+\]
+For some $\zeta_k\to0$, and $t\ge t_0(k,\delta)$,
+\begin{equation}\label{mass:eq:degree}
+    \Prb_{\mathcal P}(\mathcal D)\ge \tfrac12 e^{-\zeta_k pt}.
+\end{equation}
+Indeed the Poisson upper tail above $2\lambda$ is $e^{-\Omega(\lambda)}=o_k(p)$.
+Conditional on the coordinatewise truncation the degrees are independent, have mean at most $\lambda$ and bounded variance for fixed $k$.
+Chebyshev gives the claim.
+
+For an integer $D\ge0$ let $\mathcal Q_D$ denote the original model on $N=n+t$ variables with exactly $M+D$ clauses, and mark the last $t$ variables.
+Use the same event $A$ about free variables among these labels, defined by individual flips in a solution, even if clauses contain multiple marked variables.
+The comparison concerns expectations of the nonnegative, clause-order invariant statistic $\mu_{F^+}(A)$.
+
+\begin{lemma}\label{mass:le:law}
+    For $1\le t\le n$ and all sufficiently large $n$,
+    \begin{equation}\label{mass:eq:law}
+        \bbE_{\mathcal P}\left[\one_{\mathcal D}\mu_{F^+}(A)\right] \le e^{C_k(t^2+t)/n} \sum_{D=0}^{\lfloor 2\lambda t\rfloor} \bbE_{\mathcal Q_D}\mu_H(A).
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    In $\mathcal Q_D$ the probabilities for one clause to avoid the marked set, or to touch just one specified marked variable, are
+    \[
+        P_0=\frac{\binom nk}{\binom{n+t}k},\qquad P_1=\frac{\binom n{k-1}}{\binom{n+t}k} =P_0\frac{k}{n-k+1}.
+    \]
+    For any vector $d$ summing to $D$, let $E_d$ require $M$ unmarked clauses and $d_i$ clauses of the second kind for variable $i$.
+    There are no other clauses on this event.
+    Conditional on $E_d$, after forgetting clause order, the formula law agrees exactly with $\mathcal P$ conditional on the vector $d$.
+    Compare the probabilities
+    \[
+        \frac{\Prb_{\mathcal P}(d)} {\Prb_{\mathcal Q_D}(E_d)} =\frac{e^{-\lambda t}\lambda^D}{\prod_i d_i!} \frac{M!\prod_i d_i!}{(M+D)!\,P_0^M P_1^D} \le e^{-\lambda t-M\log P_0} \left(\frac{\lambda}{M P_1}\right)^D .
+    \]
+    Since $-\log P_0=\sum_{j=0}^{k-1}\log(1+t/(n-j))\le kt/(n-k+1)$, the first factor is at most $e^{O_k(t/n)}$.
+    Also $\lambda/(MP_1)=x(n-k+1)/(MP_0)\le(1+O_k(1/n))/P_0$.
+    For $D\le2\lambda t$ this gives the stated cost.
+    For each fixed $D$ the events $E_d$ are disjoint.
+    Sum over the eligible vectors and then over $D$.
+    The resulting factor $e^{C_k(t^2+t)/n}$ accounts for the cost of excluding clauses containing more than one marked variable, which can be exponential for $t$ linear in $n$.
+\end{proof}
+
+\begin{lemma}\label{mass:le:upper}
+    There are $c_3>0$ depending only on $\delta$ and $\lambda_1>0$ depending on $k,\delta$ such that, for all $1\le t\le\lambda_1 n$ and $0\le D\le2\lambda t$,
+    \begin{equation}\label{mass:eq:upper}
+        \bbE_{\mathcal Q_D}\mu_H(A)\le 2e^{-c_3pt}.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Choose $\lambda_1\le1$ sufficiently small to ensure $|(M+D)/(n+t)-x|\le\delta/4$ uniformly in this range, since the difference is at most $[1+(2\lambda+x)t]/n$.
+    By \cref{mass:le:free}, the contribution is at most $e^{-c_0pN}$ for $U\ge a_0pN$.
+    On the complementary event, first average over an independent uniform set of $t$ marked variables instead of the last $t$ labels.
+    This preserves the expectation by permutation invariance of the ordinary law and uniform solution.
+    Given $H,\sigma$ with $U<a_0pN$ this is a hypergeometric sample.
+    For $z\ge1$ the generating function of the number $J$ of marked free variables is at most $(1+a_0p(z-1))^t$.
+    Expand a product of $1+(z-1)\one_{\{\text{free}\}}$ and bound joint inclusions by $(U/N)^j$ for $j$ designated positions.
+    Taking $z=a_1/a_0$ yields
+    \[
+        \Prb(J\ge a_1pt)\le \exp[-pt(a_1\log(a_1/a_0)-a_1+a_0)] .
+    \]
+    Both exponents have a strictly positive coefficient.
+    This averaging is done after the change of law in \cref{mass:le:law}.
+    It would be invalid to assume exchangeability of the marked and unmarked variables directly in $\mathcal P$.
+\end{proof}
+
+\subsection{Proof of the mass bound and its consequences}\label{mass:se:imp}
+\begin{proof}[Proof of \cref{mass:th:mass}]
+    Choose $k$ sufficiently large that $\xi_k+\zeta_k<c_3/8$.
+    Take $\lambda_0\le\lambda_1$ positive and small enough that $2C_k\lambda_0\le c_3p/8$ in \eqref{mass:eq:law}, decreasing it further if necessary to be at most one.
+    Average \eqref{mass:eq:starlower} on $\mathcal D$.
+    Independence of $\mathcal D$ and $F$ gives, for $t\ge t_0(k,\delta)$ large enough that $1-e^{-c_2pt}\ge1/2$,
+    \begin{align*}
+        \frac1{16}e^{-(\xi_k+\zeta_k)pt} \bbE[\one_{\rm pairs}B_F(e^{-5kt})] &\le \bbE_{\mathcal P}[\one_{\mathcal D}\mu_{F^+}(A)]\\
+        &\le 2(2\lambda t+1)\exp[-c_3pt+C_k(t^2+t)/n].
+    \end{align*}
+    Here $\one_{\rm pairs}$ denotes the indicator of the event of \cref{mass:le:pairs}.
+    The first line remains valid on unsatisfiable formulas by the zero-mass convention.
+    The second line uses \eqref{mass:eq:law} and \eqref{mass:eq:upper}.
+    For fixed $k$ the linear prefactor is absorbed by $C_{k,\delta}\exp(c_3pt/4)$.
+    Since $B_F\le1$, the contribution from the failure of \cref{mass:le:pairs} is at most $e^{-c_1pn}$.
+    This gives the claimed bound for $t\ge t_0$ with any sufficiently small $c\le\min\{c_1,c_3/2\}$.
+    Increasing $C_{k,\delta}$ covers $t<t_0$.
+    This proves \eqref{mass:eq:goal}.
+
+    For \eqref{mass:eq:neg} put $T=\lfloor\lambda_0n\rfloor$.
+    For every solution, $2^{-n}\le W_F(\sigma)\le1$.
+    Split its negative moment according to the intervals with endpoints $e^{-5kt}$ and keep the last tail separately.
+    For large $n$ the upper bound is
+    \[
+        e^{5k\beta} + C\sum_{t=1}^{T-1}e^{5k\beta(t+1)-cpt} + C e^{\beta n\log2-cpT}.
+    \]
+    Choose $0<\beta<\min\{1/2,cp/(10k),cp\lambda_0/(2\log2)\}$.
+    The expression is bounded uniformly, and finitely many small sizes are harmless.
+\end{proof}
+
+\paragraph{Concentration of mass.}
+On the event of \cref{mass:le:pairs}, let $G$ run over distinct nonempty Hamming clusters.
+If $s=1-\beta$, then
+\[
+    D_s=\sum_G w_G^s=\int W_F^{-\beta}\,\satdiff\mu_F,\qquad \sum_{G:w_G\le u} w_G\le u^\beta D_s .
+\]
+In particular $\bbE[\one_{\rm pairs}D_s]\le C'$ and $D_s$ is tight on this event.
+Every cluster of mass more than $u$ is among the largest $\lceil1/u\rceil$.
+The following formulation makes the dependence on the error parameter explicit.
+
+\begin{corollary}\label{mass:cor:cover}
+    For every $0<\epsilon<1$ there is a constant $K=K(k,\delta,\epsilon)$ such that, for all sufficiently large $n$, with probability at least $1-\epsilon$, the formula is satisfiable and there exists a collection of at most $K$ Hamming clusters of combined mass at least $1-\epsilon$.
+\end{corollary}
+\begin{proof}
+    Choose $u>0$ with $C' u^\beta\le \epsilon^2/2$ and let $K=\lceil1/u\rceil$.
+    By Markov's inequality and \cref{mass:le:pairs}, the probability that the $K$ largest clusters miss more than an $\epsilon$ fraction of the mass is at most $\epsilon/2+o(1)$.
+
+    For completeness, the density $x$ is smaller than $2^k\log2-(1+\log2)/2$ by a fixed positive constant.
+    Thus satisfiability follows from \cite[Theorem 1 and (1.3)]{DSS}.
+    To transfer their result, sample the Poisson formula with replacement at a slightly larger density still below the threshold.
+    Discard the clauses containing repeated variables and take the first $M$ remaining clauses.
+    With high probability there are at least $M$ such clauses, their law is the desired one, and deletion preserves satisfiability.
+\end{proof}
+
+\paragraph{Consequences for counting.}
+On the event of \cref{th:core}, Hamming balls around solutions coincide with the fibers of their signed cores.
+Hence $D_s=\sum_G w_G^s$ with $s=1-\beta$ is tight in probability also for these fibers.
+This gives tightness of $1/\max_G w_G$ by $D_s\ge(\max_G w_G)^{-\beta}$, the tail condition \eqref{eq:tight} and $D_s\le n$ with high probability.
+Only the probability statements transfer.
+The expectation estimate above concerns Hamming balls on the pair event.
+
+Counting still requires locating the clusters and computing the numbers of solutions extending their cores.
+These two tasks are the subject of \cref{sec:residual,sec:recover,sec:conditional}.
+The mass bound does not determine a limiting distribution of cluster weights or the exact fixed-$k$ location of the geometric transition.
+For results on the limiting weights in the random regular NAE-SAT model, see \cite{NSS2}.

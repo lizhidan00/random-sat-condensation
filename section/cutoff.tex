@@ -1,0 +1,259 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Choosing the Cutoff Without Knowing the Density Bound}\label{sec:uniform}
+
+\Cref{pr:fixed-count} gives a deterministic algorithm for any suitable value of $\beta$.
+This section shows how to choose $\beta$ from $k,n,m$ alone, without estimating the distance between $m/n$ and $x_\dagger$.
+
+The key observation is that the proof of \eqref{eq:goal} uses strict inequalities on a compact interval.
+Exploiting this fact requires computable lower bounds on two quantities in the local estimate, namely the loss in the exponent of the number of exceptional assignments and the exponent of the failure probability.
+The latter determines how many clauses can be omitted in the proof of \eqref{eq:goal}.
+Together, these bounds yield a finite test certifying \eqref{eq:goal} on a prescribed interval.
+The test requires no rate of convergence in \cref{pr:bootstrap}.
+
+\subsection{Effective bounds for the local statistics}
+
+\begin{lemma}\label{lem:effective}
+    For any rational $0<d<1$ and any integer $R\ge1$, there is an algorithm which, given $k,R,d$, computes positive rational lower bounds for $b,c$ in \cref{pr:local} with $\eps=d$, uniformly over the observables $|\phi|\le1$.
+    A positive rational failure exponent for \eqref{eq:upper} can also be computed uniformly over $[0,x_+]$.
+\end{lemma}
+\begin{proof}
+    The proof makes the parameter choices in \cref{pr:local} explicit.
+
+    \paragraph{Concentration with a random number of clauses.}
+    Set $C=1/p$.
+    Suppose $Y$ is a function of a Poisson list of mean at most $Cn$ and at most $n$ independent probe bits.
+    Assume that inserting or deleting a clause, or changing one bit, changes $Y$ by at most $L\ge1$.
+    For $0<s\le1$ and sufficiently large $n$,
+    \[
+        \Prb\{|Y-\bbE Y|>sn\}\le \exp[-n\kappa(s,L)],\qquad \kappa(s,L)=\frac{s^2}{1000(C+2)L^2}.
+    \]
+    Indeed restrict the count to within $sn/(4L)$ of its mean.
+    The two Poisson tails cost at most $2\exp[-s^2 n/(48(C+1)L^2)]$ by Chernoff.
+    Conditional means differ from the unconditional one by at most $sn/4+L\sqrt{Cn}$, by coupling two lists as prefixes.
+    The count is at most $(C+1)n$.
+    Use bounded differences at scale $sn/2$ with replacement cost $2L$ per independent input.
+    This also applies conditionally to a fresh Poisson list with the given mean bound.
+
+    \paragraph{The exploration history.}
+    For the history of \cref{sec:probe} let $H=1+3kC$, $U=(10k^2C)^{4R+6}$ and, at degree cutoff $D$, let
+    \[
+        C_D=(2+kD)^{2R+3},\quad M_D=(H+4)C_D,\quad L_D=10k C_D M_D .
+    \]
+    The inverse moment bound gives $|A_x|\le H$ and $|\ell_x|\le3$.
+    The number of sites in a depth-$2R+1$ Poisson tree has second moment at most $U$.
+    Indeed if $V_j$ is its truncated size then $V_{j+1}=1+\sum_{a=1}^{D'}\sum_{l=1}^{k-1}V_{j,al}$ with $D'\sim\Poi(kx)$.
+    Conditioning on $D'$ and using the square of a sum bounds the next second moment by $(10k^2C)^2\bbE V_j^2$.
+    For any tree $T$, $|a(T)|\le 3|T|$ by the single-assignment lower bound and the inverse moment at each frontier site.
+    Here $|T|$ counts variables.
+    A retained tree has at most $C_D$ sites, so each of $a(T)-i(T)A_x$, $f(T)$ is bounded in modulus by $M_D$.
+    Every exploration tests at most $C_D$ sites even when stopped.
+
+    Choose rational $\lambda_0=d/128$, $0<\eta<\lambda_0 d/[256(H+4)]$.
+    Given that the root is a probe, the limiting probability of failing cleanliness is at most
+    \[
+        q_D=U[(3kC/D)^D+t]\qquad (D>3kC)
+    \]
+    by the Poisson tail at $D$ for the offspring count (allowing one parent incidence) and a union bound for other probes.
+    Choose integer $D$ large, then rational probe rate $t>0$ small enough that
+    \[
+        M_D q_D<\eta/50,\qquad (H+4)\sqrt{Uq_D}<\eta/50,\qquad C_D t<1/8 .
+    \]
+    Such a choice is possible since $(3kC/D)^D$ decays faster than every inverse polynomial in $D$.
+
+    Apply the concentration bound separately to the total probe count, the number of nonclean probes and the two sums in \eqref{eq:history} restricted to clean probes.
+    The uncentered summands in the two sums are the weights just bounded by $M_D$.
+    Each statistic has change at most $L_D$.
+    In the graph on the clean side the common paths to the changed endpoint have length at most $2R$ and bounded degrees including the endpoint.
+    Exploring backwards gives at most $k C_D$ centers per side.
+    A changed probe bit obeys the same bound.
+    The means divided by $n$ approach the corresponding tree means uniformly by the fixed-cutoff exploration in \cref{sec:probe}.
+    An error $o_n(1)$ here only affects how large $n$ must be.
+    Relative to all tree probes the two lost expectations per probe are at most $(H+4)\sqrt{U q_D}$ by Cauchy--Schwarz.
+    Use scale $s_1=t\eta/(10M_D)$.
+    For large $n$ the nonclean count is at most $\eta tn/(4M_D)$, and each clean sum is within $\eta tn/4$ of its target, outside a set of probability at most $4e^{-n\kappa(s_1,L_D)}$.
+    Passing from clean to retained probes now gives \eqref{eq:history}.
+    As in \cref{sec:probe}, the concentration estimate below is conditional on the recorded history.
+
+    \paragraph{The tilted partition function.}
+    To bound the remaining errors in \eqref{eq:probe} explicitly, put $C_*=1000 C^2 k^4 C_D^2$.
+    For $v=I_0/n\le2C_D t$, $z=x\prod_{j=1}^{k-1}(1-I_0/(n-j))$ satisfies
+    \[
+        |z-x|\le2Ckv,\qquad |(1-v)(z-x)+(k-1)xv|\le C k^2(v^2+2/n).
+    \]
+    For the second inequality compare the product with $(1-v)^{k-1}$ by telescoping and expand $(1-v)^k$ to first order.
+    In \eqref{eq:account} the error per original site is thus at most $20 C^2 k^4(v^2+1/n)$ by $|A_1''|\le3k^2$.
+    Softening the bulk comparison costs at most $6kC(1-u)$ per site.
+    For each tree frontier site the added or softened fields in \eqref{eq:tilt} cost at most $3k|z-x|+3kC(1-u)$ in expected log weight.
+    Since at most $2tn$ trees are retained, the excess in the conditional mean per original site over $B(x)+\lambda_0 t\cT_x\phi$ is at most
+    \[
+        (H+4)\eta t+\lambda_0^2t+C_*[t^2+(1-u)]+o_n(1).
+    \]
+    Here the $O_{k,u}(1)$ distinct-site interpolation error is divided by $n$.
+    Shrink $t$, then choose rational $u<1$ close enough to one so $C_*[t^2+1-u]<\lambda_0td/32$.
+    The display is below $s_2=\lambda_0td/8$ for large $n$.
+    Apply conditional concentration at $s_2$ with $L=(1-u)^{-1}$.
+
+    For a fixed formula, with probability at least $3/4$ the probes select at least half the deviating assignments in the test in the proof of \cref{pr:local}.
+    By Markov's inequality, except on a set of formulas of probability at most
+    \[
+        4\big(4e^{-n\kappa(s_1,L_D)}+e^{-n\kappa(s_2,L)}\big),
+    \]
+    both the history bound and the upper bound on the tilted logarithm hold with conditional probability at least $3/4$ over the probe bits.
+    Intersecting these events, deleting the contributions of discarded probes, and applying the argument also to $-\phi$ gives \eqref{eq:rigid}.
+    Conditioning on the total clause count introduces a factor $O_k(\sqrt n+1)$.
+    Thus it suffices to take
+    \[
+        b=\lambda_0td/16,\qquad c=\tfrac14\min\{\kappa(s_1,L_D),\kappa(s_2,L)\}
+    \]
+    for \eqref{eq:rigid}.
+    For \eqref{eq:upper}, take $I_0=0$ and $\lambda=0$, choose a rational $u$ with $6kC(1-u)<d/4$, and use the failure exponent $\kappa(d/2,(1-u)^{-1})/4$.
+    Taking the smaller of the two exponents and dividing by two gives a common failure exponent.
+\end{proof}
+
+\subsection{Certifying the exceptional-pair bound}
+
+\begin{proposition}\label{pr:certificate}
+    For sufficiently large $k$, there is a deterministic enumeration of positive rational triples $(b_1,g,\rho)$ with the following properties.
+    \begin{enumerate}
+        \item Every enumerated triple satisfies \eqref{eq:goal} with $a=b_1$ for all sufficiently large $n$, for some $c>0$.
+        \item For every rational $b_1\in(x_-,x_\dagger)$, the enumeration outputs some triple with first coordinate $b_1$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    The proof specifies the data certifying a triple, shows how to check a certificate using rational arithmetic, and verifies the exceptional-pair bound for every accepted triple.
+
+    \paragraph{The finite test.}
+    Enumerate rational $b_1$ with $x_-<b_1<x_+$.
+    Cover $[x_-,b_1]$ by finitely many closed subintervals with rational internal division points.
+    On each cell choose integers $t,M\ge1$ and rationals $0<d<1$, $0<\tau<\theta$, $0<\gamma<1$.
+    Use the radius $R=t+M+2$ observable
+    \[
+        \phi=h_o^{(M)}(W_t)+(\log2)\ii_{\{o\in W_t,\ |C_o|>M\}} .
+    \]
+    Here $C_o$ is its residual component in $W_t$, and the indicator is zero outside $W_t$.
+    This is in $[0,\log 2]$.
+    Extend by zero on inconsistent marked neighborhoods.
+    It is evaluated on solutions and on the satisfying tree experiment only.
+    Require the strict tests
+    \begin{align}
+        2^{-t}\theta&<\tau,\qquad H_2(\tau)+M\gamma<d,\nonumber\\
+        H_2(\tau)+\gamma\log(2 e k\tau/(p\gamma))&<0,\nonumber\\
+        \cT_x\phi+4d&<B(x)\qquad\text{throughout the cell}.\label{eq:cell}
+    \end{align}
+    Here the tests use $\log 2<1$.
+    The upper bound in \eqref{eq:sand} requires no restriction on $|W_t|$.
+    Once the flips outside $W_t$ are fixed, dropping the distance constraint on the remaining variables can only increase the number of choices.
+
+    Every rational $b_1\in(x_-,x_\dagger)$ admits such data.
+    At each density choose $d$ sufficiently small using $B>\su$.
+    By \eqref{eq:localapprox} and the uniform $2b_0/M$ bound, choose $M$ large, then $\gamma$ small, then $\tau$ small, then $t$ large so the tests hold at that point.
+    They hold on a neighborhood by continuity.
+    A sufficiently fine finite partition subordinate to these neighborhoods proves the assertion.
+    This existence argument does not require an effective rate for the infinite residual component.
+
+    \paragraph{Checking the tree inequality.}
+    The strict inequalities can be certified with finite rational intervals.
+    The last inequality requires some care, since the fields are unbounded in log odds.
+    Replace every exterior field by its depth-$L$ free version on the same tree.
+    The expected absolute log-odds error is at most
+    \[
+        \delta_L=2\sqrt{6k/p}\,2^{-L}.
+    \]
+    Indeed the first update has second moment at most $6k/p$ by sign symmetry and $\log^2(1-S)\le(1-S)^{-1}$, and the square-root contraction factor in \cref{sec:bethe} is at most $1/2$.
+    The expected error in $B$ is at most $(2k^2/p)\delta_L$ by the slot derivative bounds.
+    For the marked test, differentiating its normalized expectation in one exterior log odds gives a covariance with a spin indicator, of modulus at most one.
+    The expected number of frontier sites is at most $(1+k^2/p)^R$.
+    Thus the error in $\cT_x\phi$ is at most $(1+k^2/p)^R\delta_L$.
+
+    \paragraph{Computing the finite-depth expectations.}
+    At the resulting finite depths enumerate ordered trees and signs with a cutoff on total size.
+    For a concrete tail bound, all experiments for the two terms of $B$ and the marked test have expected variable count bounded by $V=(k+1)(1+k^2/p)^{L+R+2}$, including every attached field tree.
+    Outside size $D_*$ the probability is at most $V/D_*$.
+    The marked observable is bounded.
+    Each log normalizer has second moment at most $20(1+k/p)^2$.
+    For the node, combine the bound $\log2+\sum_{a=1}^{D'}-\log(1-S_a)$ on the absolute value with the inverse moment and the Poisson second moment.
+    For the clause, use $-\log(1-Q_1)$.
+    The same estimates hold for the finite-depth inputs.
+    Cauchy--Schwarz thus bounds the omitted contribution to $B$ by $5(1+k/p)^2\sqrt{V/D_*}$.
+    All remaining sums are finite products and sums of Poisson probabilities, spin weights and logarithms of positive computable numbers.
+    On a fixed finite tree, the free messages are rational and the spin sums can be evaluated by enumeration.
+    The endpoint $x_-=(\log2-k^{-2})/p$ is computable.
+    Rational enclosures for exponentials and logarithms can be obtained by Taylor expansion with range reduction.
+    Subdivide cells and refine the intervals until the strict inequality is certified on each subcell.
+    Whenever the strict inequality holds, the margin on the compact cell is positive.
+    First make the uniform truncation errors smaller than a quarter of this margin.
+    For each fixed finite expression, the widths of the interval enclosures then tend uniformly to zero as the subdivision and arithmetic precision are refined.
+    Interleave the tests over all candidate parameters, cutoffs, and refinements, giving each test arbitrarily many steps.
+    Thus a candidate whose strict inequality cannot be verified never delays verification of a valid certificate indefinitely.
+
+    \paragraph{Turning a certificate into explicit pair losses.}
+    On a cell take the two rational losses $b_L,c_L$ of \Cref{lem:effective} at tolerance $d$.
+    Let
+    \[
+        c_H=-[H_2(\tau)+\gamma\log(2 e k\tau/(p\gamma))]/2>0 .
+    \]
+    By the incidence union bound in \cref{sec:graph} the probability of a violation for sets of size at most $\tau n$ is at most $e^{-c_H n}$ for large $n$.
+    The two support estimates in that section permit the following coarse losses for all sufficiently large $k$, independently of the cell.
+    In the unsigned small-set range the base is below $1/2$, so the failure rate is at least $\tau/4$.
+    In the planted range the base is also below $1/2$.
+    The expected failing root count is at most $(n+1)\exp(n[f_{\rm ann}-(\log 2)p^{3/2}])$.
+    As $f_{\rm ann}-B=O(k^3p^2)=o_k(p^{3/2})$, Markov gives count loss $p^2$ and failure rate $p^2$ for large $k$.
+
+    Choose a rational $0<b_2<\min(b_L,p^2)/2$.
+    The following bound then holds for all but at most $e^{n(B-b_2)}$ roots.
+    \[
+        n^{-1}\log K_F(\sigma)\le\cT_x\phi+d+H_2(\tau)+M\gamma < B(x)-2d .
+    \]
+    The failure rate can be taken to be any positive rational below $\min(c_H,\tau/4,p^2,c_L)/2$.
+    Apply the total-count bound with a new rational tolerance $\eta<\min(d,b_2/2)$ and its computed failure rate.
+    The two terms for close pairs are bounded by $e^{2nB}(e^{-nd}+e^{-nb_2/2})$.
+    On the far range of \Cref{sec:conclude}, including the full range at $x\le x_-$, both the count loss and failure rate can be taken as $p^2$, since $k^{-6}$ dominates $k^3p^2$ and $p^2$.
+    These choices are valid for one absolute lower bound on $k$.
+    Taking positive rational lower bounds below a quarter of the respective minima over the finite partition gives $\lambda_1,c_1$ in \eqref{eq:basic} through $b_1$, with $\lambda_1$ as the count loss.
+    These bounds hold uniformly for the density of a single formula.
+    At each $n$, the union bound ranges only over the finitely many choices of prefixes and omitted indices.
+
+    Choose a rational omission fraction $\gamma_1>0$ so small that $6\gamma_1<\lambda_1/4$ and $\gamma_1\log(e/(p\gamma_1))<c_1/4$.
+    Choose rational $0<\rho<\theta/8$ with $H_2(\rho)+\gamma_1\log(2 e k\rho/(p\gamma_1))<0$ and take $0<g<\lambda_1/16$ rational.
+    The omission and extension argument of \cref{sec:conclude} now gives \eqref{eq:goal}, since $|B'|\le3$.
+    These choices are effective using strict inequalities.
+    Thus the search outputs only triples with the required pair guarantee.
+    Conversely, every rational $b_1\in(x_-,x_\dagger)$ admits a finite partition with strict inequalities as shown above.
+    The enumeration eventually verifies such a partition and hence outputs a triple for $b_1$.
+\end{proof}
+
+\subsection{Proof of the main counting theorem}
+
+\begin{proof}[Proof of \cref{th:counter}]
+    If $m=0$, return $2^n$.
+    Otherwise use the enumeration of \Cref{pr:certificate}.
+    For each triple $(b_1,g,\rho)$, compute positive rational constants satisfying \eqref{eq:choices}, and output the record $(b_1,g,\rho,\beta)$.
+    Such constants can be found by enumerating rationals and certifying the strict inequalities with rational interval bounds.
+    Fix a deterministic order for this computation, including the order in which the tests are interleaved.
+
+    On an input with $n$ variables, simulate the first $n$ bit steps of this computation, including the time spent checking all inequalities.
+    Choose the first complete record with $b_1\ge m/n$.
+    If no such record is found, return failure.
+    Otherwise return $\mathsf{Count}(F_m,\eps,\beta)$ for the selected $\beta$.
+    Comparing the complete records with $m/n$ takes polynomial time for $m\le n/p$.
+
+    Fix $a<x_\dagger$.
+    Since $x_-<x_\dagger$, there exists a rational $b_1$ strictly between $\max\{a,x_-\}$ and $x_\dagger$.
+    By \cref{pr:certificate}, the first record with first coordinate strictly larger than $a$ is completed after a finite number of steps depending only on $k,a$.
+    Let $\mathcal R$ be the finite initial segment ending at this record.
+    For all sufficiently large $n$ and all $m\le an$, the algorithm selects a record in $\mathcal R$.
+
+    For each record in $\mathcal R$, apply \cref{pr:fixed-count} up to the prefix of length $\lfloor\min(a,b_1)n\rfloor$ using its own $g,\rho,\beta$.
+    The lower bound \eqref{eq:reslack} applies with this $g$ at density $a$.
+    A union bound over $\mathcal R$ gives the desired simultaneous guarantee with probability $1-O_{k,a}(1/n)$.
+    Finally, the smallest $\beta$ in $\mathcal R$ is positive.
+    Even for smaller $n$ the algorithm either reports failure or uses a record from $\mathcal R$.
+    Hence the worst-case running time is $(n/\eps)^{O_{k,a}(1)}$ by \Cref{sec:implementation}.
+\end{proof}
+
+\begin{remark}
+    The lower bound on $k$ in \cref{th:counter} is absolute.
+    The tree estimates, the comparison of exponents, the bound on rare literals, and the contraction of the moment recursion all hold for sufficiently large $k$ independently of the final choice of $g,\rho$.
+    The length of the finite initial segment $\mathcal R$ and the minimum value of $\beta$ may depend on both $k$ and $a$.
+    In particular, this argument gives no uniform bound on the degree of the polynomial as $a\uparrow\alpha_{\rm B}$.
+\end{remark}

@@ -1,0 +1,163 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Conditional Reductions for Counting above the Bethe Threshold}\label{sec:conditional}
+On the event in \cref{th:core}, suppose $Z>0$.
+This appendix gives two reductions from relative counting to estimating probabilities under modified solution distributions.
+The first counts one cluster exactly and estimates its mass using a weak external field.
+The second identifies all clusters carrying sufficiently large mass under a power tilt.
+Both reductions require additional hypotheses.
+In particular, the algorithms for estimating the specified probabilities in deterministic polynomial time remain to be found.
+
+\subsection{One cluster and its response to a weak field}\label{sec:weakfield}
+Suppose that a deterministic polynomial-time algorithm produces a list containing the exact core $G$ of at least one cluster with $w_G\ge u$ and $L_G\le L$.
+Assume that bounds $u^{-1}\le\operatorname{poly}(n/\eps)$ and $L=O(\log(n/\eps))$ are known.
+Apply the verification procedure following \cref{th:core} to each candidate.
+Discard candidates with a residual component larger than $L$ or with residual count zero.
+For each remaining candidate, record the exact count and recompute the signed core from a witness.
+For a retained core with prescribed spins $g_i$, put
+\[
+    d_G(\sigma)=|G|^{-1}\sum_{i\in G}\one_{\{\sigma_i\ne g_i\}}, \quad R_G(t)=\bbE_\mu e^{-t d_G},\quad m_G(t)=\frac{\bbE_\mu[d_G e^{-t d_G}]}{R_G(t)} .
+\]
+The field in the exponent is $t/|G|$ per disagreeing variable.
+The distance vanishes on the target cluster.
+On any other cluster it is at least $(1-q)/2-b\ge 1/3$ by comparison with the witness.
+Thus
+\begin{equation}\label{eq:field}
+    w_G\le R_G(t)\le w_G+e^{-t/3},\quad -\log R_G(T)=\int_0^T m_G(t)\,\satdiff t,\quad m_G'(t)=-\operatorname{Var}_t(d_G)\in[-1/4,0].
+\end{equation}
+The first inequality follows by separating the target cluster from the other clusters.
+The remaining identities follow by differentiating the finite sums and using $0\le d_G\le1$.
+Here $\operatorname{Var}_t$ denotes the variance under the measure proportional to $e^{-t d_G(\sigma)}\mu(\sigma)$.
+
+\begin{proposition}\label{pr:field}
+    Take $0<\eps\le1/2$, $T=\lceil3\log(8/(u\eps))\rceil$.
+    If $m_G(t)$ can be estimated in deterministic polynomial time for every retained core at the left endpoints of a uniform partition of $[0,T]$ into $\lceil32 T/\eps\rceil$ intervals, with additive error $\eps/(32T)$, the total count admits a deterministic relative $\eps$ approximation in polynomial time.
+\end{proposition}
+\begin{proof}
+    For each retained core, let $J_G$ be the left Riemann sum computed using the approximate values of $m_G$.
+    By \eqref{eq:field}, $m_G$ is nonincreasing with range contained in $[0,1]$.
+    Thus the difference between the exact left and right sums is at most $\eps/32$, and the total error from the estimates is at most $T\cdot\eps/(32T)=\eps/32$.
+    In particular,
+    \[
+        |J_G+\log R_G(T)|\le \eps/16.
+    \]
+    Set $U_G=\exp(-J_G+\eps/16)$, so $R_G(T)\le U_G\le e^{\eps/8}R_G(T)$.
+    Output the maximum of $z_G/U_G$ over retained cores.
+    By \eqref{eq:field}, each quotient is at most $Z$.
+    For the promised core, $e^{-T/3}\le u\eps/8\le w_G\eps/8$, and hence
+    \[
+        \frac{z_G}{U_G}\ge\frac{z_G e^{-\eps/8}}{w_G+e^{-T/3}} \ge \frac{Z e^{-\eps/8}}{1+\eps/8}.
+    \]
+    This leaves room for polynomial-precision rounding, for example rounding each quotient down with relative loss at most $\eps/8$.
+    In particular the argument needs no assumed accuracy of a free-energy density at zero field.
+\end{proof}
+
+If $1/\max_G w_G$ is tight, \cref{pr:net} yields the required list with high probability for $\nu=\mu$ and operator error $o_{\Prb}(1)$.
+Indeed, with arbitrarily high probability the largest mass is bounded below by a constant, so taking $u=1/n$ suffices for the numerical integration.
+This still requires the residual bound for the promised cluster.
+The response must be evaluated for the particular formula at fields of strength $t/|G|$.
+
+\subsection{Joint probabilities under a power tilt}
+Fix a constant $0<s<1$ and use $\nu_s=\sum_G r_G\mu_G$ with $r_G=w_G^s/D_s$.
+Assume $D_s\le n^B$ and take
+\begin{equation}\label{eq:tau}
+    \tau=\left(\frac{(\eps/2)^s}{n^B}\right)^{1/(1-s)} .
+\end{equation}
+It suffices to recover every cluster with $r_G\ge\tau$, since
+\[
+    \sum_{r_G<\tau} w_G =D_s^{1/s}\sum_{r_G<\tau} r_G^{1/s} \le n^{B/s}\tau^{(1-s)/s}\le\eps/2 .
+\]
+Any required cluster has $w_G\ge\tau^{1/s}$ since $D_s\ge1$.
+\Cref{th:tail}, when applicable, therefore supplies a common cutoff $L=O(\log(n/\eps))$ on its residual.
+One may instead assume this cutoff and the power-sum bound directly.
+
+\begin{theorem}[Counting from tilted joint probabilities]\label{th:survey}
+    Under these two bounds, a deterministic polynomial-time relative counter follows if joint probabilities under $\nu_s$ can be estimated in deterministic polynomial time to additive error $\tau/32$ on the explicit polynomial family below.
+    Each query fixes $O(\log(n/\eps))$ spins.
+    No estimate of the unnormalized $Y_s$ is required.
+\end{theorem}
+\begin{proof}
+    First construct a family of small sets of variables.
+    Each large cluster admits a partial assignment on one of these sets such that almost all the mass of its extensions comes from this cluster.
+    Estimating joint probabilities involving one additional variable at a time then recovers the cluster.
+
+    \paragraph{A family of walks.}
+    Take $N=\lceil\sqrt n\rceil^2$ vertices with dummy labels beyond $n$.
+    Use the degree-eight Margulis--Gabber--Galil graph on the square torus \cite[Theorem 8.2]{HLW}.
+    For its normalized walk $Q$ the second largest eigenvalue is at most $5\sqrt2/8$.
+    Use $P=((I+Q)/2)^{50}$.
+    This symmetric stochastic matrix is positive semidefinite with nonconstant eigenvalues at most $0.1$ and has bounded branching independent of $n$.
+    Start at stationarity.
+    For a set of density $a$ on the $N$ labels, the probability that all $t$ positions lie in the set is between
+    \begin{equation}\label{eq:walk}
+        a^t\quad\text{and}\quad a(a+0.1)^{t-1}.
+    \end{equation}
+    Indeed, with diagonal projection $J$ onto the set and unit vector $v$ proportional to its indicator, this probability is $a\langle v,(JPJ)^{t-1}v\rangle$ for $a>0$.
+    The Rayleigh quotient at $v$ is at least $a$ by positivity on the orthogonal complement of constants.
+    Jensen proves the lower bound for $t\ge2$, and $t=1$ is immediate.
+    For the normalized constant vector $\mathbf u$, the identity $\|J\mathbf u\|^2=a$ holds.
+    Hence
+    \[
+        \|JPJ\|_{\op}\le \|J\mathbf u\mathbf u^{\mathsf T}J\|_{\op} +\|P-\mathbf u\mathbf u^{\mathsf T}\|_{\op} \le a+0.1,
+    \]
+    which proves the upper bound.
+
+    \paragraph{The queries.}
+    Choose the least $t\ge2$ with $0.65^{t-1}\le(\tau/8)\,0.95^t$.
+    Enumerate every walk of that length avoiding dummy labels and every consistent assignment to its variables.
+    Repetitions are permitted.
+    Let $A$ denote each resulting pin event.
+    Request
+    \[
+        \nu_s(A),\qquad \nu_s(A,\sigma_i=+1)\quad(i\in[n]).
+    \]
+    There are at most $N(16^{50})^{t-1}2^t(n+1)$ queries, polynomial for fixed $s,B$.
+
+    \paragraph{Recovery of a given cluster.}
+    Fix a target with $r_G\ge\tau$.
+    A random walk lies wholly in $G$ with probability at least $0.95^t$ since $|G|/N\ge0.95$ eventually.
+    For any solution in any other cluster, the variables of $G$ matching its spins have density at most $(1+q)/2$ among all $N$ labels.
+    The probability the walk stays in this agreement set is at most $0.65^{t-1}$ by \eqref{eq:walk}.
+    For a walk $W$ contained in $G$, let $A_W$ pin its variables to their prescribed values in $G$, and let $\ell_W=\sum_{G'\ne G} r_{G'}\mu_{G'}(A_W)$.
+    Averaging the preceding estimate over the other clusters gives
+    \[
+        \bbE[\ell_W\mid W\subseteq G]\le \frac{0.65^{t-1}}{0.95^t}\le\tau/8.
+    \]
+    Consequently, some enumerated walk with the prescribed signs gives an event $A$ with outside mass at most $\tau/8$.
+    For every $i\in G$ the sign of
+    \[
+        2\nu_s(A,\sigma_i=+1)-\nu_s(A)
+    \]
+    is its prescribed spin with margin at least $r_G-\tau/8$.
+    The errors total at most $3\tau/32$.
+    Coordinatewise signs therefore give at most $bn$ errors against a member of the target, and \cref{th:core} recovers its core.
+
+    \paragraph{Computing the count.}
+    Verify all trials with the residual cutoff, canonicalize the positive ones and sum their counts once per distinct signed core.
+    Every term is valid, and the omitted mass is at most $\eps/2$.
+    No independence of the answers to the joint queries is needed.
+\end{proof}
+
+\paragraph{Running time and precision.}
+The walk argument is deterministic by exhaustive enumeration of a bounded-branching family.
+The constants are large.
+For a simultaneous guarantee over $\eps$, the stated accuracy of the oracle must hold on the corresponding common event.
+For implementable cutoffs one can use rational constants with slack, round $\tau$ down by at most a factor two and enlarge the residual cutoff accordingly.
+Taking $s\uparrow1$ with $n$ would require a fresh complexity analysis.
+
+\subsection{Joint probabilities under the uniform solution distribution}
+The same family of walks can be used without a tilt.
+Assume at least one cluster has $w_G\ge u$ and $L_G\le L$, with the polynomial bounds of \cref{sec:weakfield}.
+Set $\tau=u\eps$ in the walk construction and request the same additive accuracy $\tau/32$ under $\mu$ itself.
+Require the verified canonical core for a trial to contain all the queried pins with their specified signs.
+Then for every verified trial associated with a cluster $G$,
+\[
+    U_A=\wh\mu(A)+\tau/32\ge\mu(A)\ge w_G
+\]
+since all solutions in the verified cluster satisfy the pins.
+For the walk constructed for the promised cluster, the outside mass is at most $\tau/8$.
+The signs still decode correctly, and $U_A\le w_G+\tau/8+\tau/16$.
+It follows that
+\[
+    \frac{Z}{1+3\eps/16}\le \max_{(A,G)\ \mathrm{verified}}\frac{z_G}{U_A}\le Z.
+\]
+Thus the same enumeration gives a relative $\eps$-approximation using joint probabilities under the original solution distribution, without a power-sum bound or a separate field response estimate.

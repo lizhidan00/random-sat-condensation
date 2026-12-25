@@ -1,0 +1,120 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Counting Solutions of Residual Formulas}\label{sec:residual}
+Consider again the density range $0\le c\le 2$ in \cref{sec:geometry}.
+Component enumeration counts the solutions of a given cluster efficiently whenever the connected components of the residual formula are small.
+The following theorem gives a sufficient condition for this property to hold simultaneously for all clusters of sufficiently large mass.
+
+For any formula, even outside the event of \cref{th:core}, let $z_G(F)$ count solutions whose \emph{exact} signed core is $G$.
+Put
+\[
+    Y_s(F)=\sum_G z_G(F)^s,\qquad w_G=z_G/Z,\qquad D_s=Y_s/Z^s=\sum_G w_G^s,\qquad 0<s\le 1.
+\]
+The normalized quantities are defined for $Z>0$, and the sums run over positive terms only.
+In the one-step replica symmetry breaking (1RSB) interpretation, $s$ is the Parisi parameter.
+These finite sums are defined independently of that interpretation.
+
+For any signed $G$, set $W=[n]\setminus G$.
+Define $L_G$ to be the maximum component size in the graph on $W$ joining variables in a common residual clause after assigning $G$, with $L_G=0$ for $W=\varnothing$.
+Keep this definition even if an empty clause occurs.
+An exact count and a witness, if any, cost $\operatorname{poly}(n+|F|)2^{L_G}$ by component enumeration.
+The bound $|W|\le bn$ alone still allows exponential cost.
+
+\paragraph{A sufficient moment condition.}
+Fix $s\in(0,1]$ and $A\ge1$.
+Let $H_*(F)>0$ be a possibly noncomputable normalizer.
+Define a capped weight
+\[
+    U_G(F)=\min\{1,(z_G(F)/H_*(F))^s\}.
+\]
+Assume that the following bounds hold for every added clause $a$ and every $F$, with a common $\ell\ge0$.
+\begin{align}
+    H_*(F+a)&\ge e^{-\ell}H_*(F),\qquad \rho=128 k^2 b e^{s\ell}<1, \label{eq:lip}\\
+    \bbE_{\mathrm{Poi}}\sum_{G:\,|G|\ge(1-b)n} U_G(F)&\le n^A , \qquad \Prb_{M}\{0<H_*(F)\le n^A Z(F)\}=1-o(1). \label{eq:moment}
+\end{align}
+Here $\bbE_{\mathrm{Poi}}$ refers to a Poisson number of clauses with mean $M$, whereas $\Prb_M$ refers to exactly $M$ clauses.
+The cap ensures that the contribution of each core to the first quantity in \eqref{eq:moment} is at most one, even for an exceptionally large cluster.
+All parameters can depend on $k,x,s$.
+For instance, $\ell\le k/4$ suffices for the second inequality in \eqref{eq:lip} when $k$ is sufficiently large.
+The existence of such a normalizer above the Bethe threshold remains open.
+
+\begin{theorem}[Residual size under a moment condition]\label{th:tail}
+    Under \eqref{eq:lip}--\eqref{eq:moment}, with high probability at fixed $M$, simultaneously for all integers $j\ge1$,
+    \[
+        D_s\le n^B,\qquad \sum_{G:L_G\ge j} w_G^s\le n^B \rho^{(j-1)/2},\qquad B=2A+4 .
+    \]
+    In particular, every cluster of weight at least $u$ has an exactly solvable residual in time polynomial in $n/u$.
+    This statement holds for every $0<u\le1$ on the same event.
+\end{theorem}
+\begin{proof}
+    Throughout the proof fix a signed set $G$ with $|W|\le bn$.
+    Call a clause \emph{eligible} if it has no true literal in $G$ and contains at least two variables of $W$.
+    The first step is to bound the change in the weight $U_G$ when inserting such clauses.
+
+    Adding an eligible clause cannot increase $z_G$.
+    Indeed remove the new clause from any solution with exact core $G$ in the augmented formula.
+    Internal supports of $G$ survive, and deletion cannot enlarge the greatest supported set for that assignment.
+    Thus its old core was exactly $G$.
+    Combining this observation with \eqref{eq:lip} gives, for any eligible clauses $a_1,\ldots,a_t$,
+    \begin{equation}\label{eq:core-insertion}
+        U_G(F+a_1+\cdots+a_t)\le e^{s\ell t}U_G(F).
+    \end{equation}
+
+    \paragraph{A tree witnessing a large component.}
+    If a component has at least $j\ge2$ variables, explore it from a root.
+    Each useful clause takes one previously seen parent variable to $r\ge1$ new children.
+    Keep each used clause once, and, on the last step, keep only enough new variables to reach exactly $j$.
+    This gives a plane tree with $j$ variable vertices and $t\le j-1$ distinct clause occurrences alternating by level.
+    Each clause vertex has at least one child.
+    Extra incidences can be ignored.
+    There are at most $16^j$ shapes altogether, by summing the plane-tree bound $4^{h-1}$ over $h\le 2j-1$.
+    There are at most $n(bn)^{j-1}$ choices of variable labels.
+
+    \paragraph{Probability of a fixed tree.}
+    For specified distinct parent and child variables in $W$, the intensity of eligible clauses in the Poisson model is at most
+    \begin{equation}\label{eq:residual-intersection}
+        M(k/n)^{r+1}\left(\frac{1+b}{2}\right)^{k-r-1} \le 2(2k)^{r+1}n^{-r}.
+    \end{equation}
+    The inclusion probability uses sampling without replacement.
+    After including the required variables, the remaining fraction in $W$ is at most $b$.
+    The probability of having no true literal in $G$ on the remaining positions is the expectation of $2^{-h}\prod_{i=1}^h(1+\one_{\{v_i\in W\}})$ for $h=k-r-1$.
+    Expanding and bounding every joint inclusion by $b^a$ for $a$ designated positions proves \eqref{eq:residual-intersection}.
+
+    Fix a labeled tree and order its $t$ clause vertices in any deterministic way.
+    Sum over ordered tuples of distinct clause indices.
+    To this end let $F$ have a Poisson number of clauses of mean $M$, and let $a_1,\ldots,a_t$ be independent fresh clauses.
+    For any nonnegative function $\varphi$ depending on the formula only through its multiset of clauses and the ordered tuple of marked clauses, the Poisson distribution gives
+    \begin{align*}
+        &\bbE_{\mathrm{Poi}}\sum_{i_1,\ldots,i_t\ \mathrm{distinct}} \varphi(F;C_{i_1},\ldots,C_{i_t})\\
+        &\qquad=M^t\,\bbE_{\mathrm{Poi},a_1,\ldots,a_t} \varphi(F+a_1+\cdots+a_t;a_1,\ldots,a_t),
+    \end{align*}
+    where $C_i$ denotes the clause at position $i$.
+    Indeed, multiplying the Poisson probability of $m$ by the falling factorial $(m)_t$ gives $M^t$ times the Poisson probability of $m-t$.
+    The identity allows repeated clause values.
+    Apply this identity to the product of $U_G$ and the indicators that the selected clauses are eligible and contain all their prescribed variables.
+    Then use \eqref{eq:core-insertion} before averaging over $a_1,\ldots,a_t$.
+    For a clause vertex with $r$ children, the factor in \eqref{eq:residual-intersection} is at most $(8k^2/n)^r$ since $r\ge1$.
+    Since $\sum r=j-1$ and $t\le j-1$, summing over labeled trees gives
+    \[
+        \bbE_{\mathrm{Poi}}\!\left[U_G\one_{\{L_G\ge j\}}\right] \le 16^j n(bn)^{j-1}\left(\frac{8 k^2 e^{s\ell}}{n}\right)^{j-1} \bbE_{\mathrm{Poi}}U_G =16n\rho^{j-1}\bbE_{\mathrm{Poi}}U_G .
+    \]
+    The bound holds trivially for $j=1$.
+    This step uses no conditional independence of residual clauses given a solution core.
+
+    \paragraph{Simultaneous control over the cores.}
+    Sum over the large signed sets and condition on exactly $M$, at cost $O_k(\sqrt n)$.
+    Markov's inequality with thresholds $n^{A+4}\rho^{(j-1)/2}$ has summable failure probability $O_k(n^{-5/2})\sum_{j\ge1}\rho^{(j-1)/2}=o(1)$.
+    Apply Markov also to the total with threshold $n^{A+4}$ to include empty residuals.
+    Intersect with \cref{th:core} and the fixed-size event in \eqref{eq:moment}, using $w_G^s\le n^{As}U_G$ both below and above the cap.
+    If $w_G\ge u$ and $L_G>0$, then
+    \[
+        L_G\le 1+\frac{2(B\log n+s\log(1/u))}{\log(1/\rho)} .
+    \]
+    This proves the claim.
+\end{proof}
+
+\paragraph{Choice of the normalizer.}
+For $s=1$ and $H_*(F)=2^n(1-p)^{|F|}$ the expectation of the uncapped sum over all signed cores is exactly one.
+However, if $Z$ is exponentially smaller than this annealed estimate with high probability, the second condition in \eqref{eq:moment} fails.
+The choice $H_*=Z$ can vanish and need not satisfy \eqref{eq:lip}.
+This explains why estimating the limiting free entropy alone is insufficient for \cref{th:tail}.
+The comparison in \eqref{eq:moment} requires an instance-dependent estimate up to a polynomial factor.

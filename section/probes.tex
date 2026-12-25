@@ -1,0 +1,251 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Local Statistics of Satisfying Assignments}\label{sec:probe}
+
+This section bounds the number of satisfying assignments whose local statistics deviate from the prediction of the marked tree.
+For a function $\phi$ of a rooted marked neighborhood, let $\phi_v(F,\sigma)$ be its value at the variable $v$ of $F$ with the assignment $\sigma$.
+Recall the convention for the boundary of a neighborhood in \cref{sec:marked}.
+
+\begin{proposition}\label{pr:local}
+    Fix a sufficiently large $k$, an integer $R\ge 1$ and a constant $\eps>0$.
+    Let $\phi$ be a function of the signed and marked neighborhood of radius $R$, invariant under relabeling, with $|\phi|\le 1$.
+    There exist constants $b,c>0$ depending only on $k,R,\eps$ such that, uniformly for $x=m/n\in I$, with probability at least $1-e^{-cn}$, it holds that
+    \begin{align}
+        Z(F_m)&\le e^{n(B(x)+\eps)},\label{eq:upper}\\
+        \#\bigg\{\sigma\in{\rm Sol}(F_m): \bigg|\frac1n\sum_v\phi_v(F_m,\sigma)-\cT_x\phi\bigg|>\eps\bigg\} &\le e^{n(B(x)-b)}.\label{eq:rigid}
+    \end{align}
+    The estimate in \eqref{eq:upper} holds for all $0\le x\le x_+$.
+\end{proposition}
+
+The main difficulty in proving \eqref{eq:rigid} is the lack of a lower bound on $Z(F_m)$ at this stage.
+Independently mark each variable with a small probability and expose the neighborhoods of the marked variables, called \emph{probes}.
+Among the exposed neighborhoods, retain a collection of disjoint trees and assign an additional weight to each tree according to $\phi$.
+An interpolation argument gives an upper bound on the resulting partition function.
+The first-order term in the additional weight will be precisely the tree prediction in \eqref{eq:rigid}.
+
+\subsection{An interpolation inequality}
+
+The following inequality is a form of the diluted spin interpolation of Franz and Leone~\cite{FL} and Panchenko and Talagrand~\cite{PT}.
+Consider $N$ bulk variables together with an arbitrary set of additional variables.
+Let $H$ be a fixed nonnegative function of all variables with positive total mass.
+In both models below, $H$ contributes a factor to the weight of each assignment.
+Fix $0<u<1$ and a reference distribution $\mu_x$ as in \cref{sec:bethe}.
+Consider the following two random models.
+\begin{itemize}
+    \item In the first model, sample $\Poi(Nz)$ independent random clauses on the bulk variables.
+        Each clause $a$ contributes a factor $1-u\ii_{\{a\text{ is violated}\}}$.
+    \item In the second model, sample independently $\Poi(kz)$ unary constraints at each bulk variable.
+        A constraint chooses a uniformly random spin and gives it weight $1-uS$, and gives the other spin weight one.
+        Here $S$ is the product of $k-1$ independent samples from $\mu_x$, drawn afresh for every constraint.
+\end{itemize}
+Let $Z_H^{\rm bulk}$ and $Z_H^{\rm fields}$ be the respective partition functions, and let $L_u=\bbE\log(1-uP)$, where $P$ is the product of $k$ independent samples from $\mu_x$.
+
+\begin{lemma}\label{lem:probe-interpolation}
+    For $N\ge k$ and $z\ge 0$,
+    \begin{equation}\label{eq:int}
+        \bbE\log Z_H^{\rm bulk} \le \bbE\log Z_H^{\rm fields}-(k-1)Nz L_u+O_{k,z,u}(1).
+    \end{equation}
+    Moreover, for bounded $z$ and any fixed $\delta>0$, the probability that $\log Z_H^{\rm bulk}$ deviates from its expectation by more than $\delta N$ is exponentially small in $N$, uniformly over $H$.
+\end{lemma}
+\begin{proof}
+    The case $z=0$ is immediate.
+    For $s\in[0,1]$, take independent Poisson numbers of clauses and unary constraints with means $sNz$ and $(1-s)kNz$, respectively, assigning each unary constraint to a uniformly random bulk variable.
+    Write $\Phi(s)$ for the expected log partition function.
+    Given the instance, draw $l$ independent assignments from the normalized measure and let
+    \[
+        r_l=\frac1{2N}\sum_{v=1}^N \ii_{\{\sigma^1_v=\cdots=\sigma^l_v\}}, \qquad m_l=\bbE Q^l,\quad Q\sim\mu_x.
+    \]
+    Let $\langle\cdot\rangle$ denote expectation over the assignments.
+    Conditional on these assignments, a fresh uniform literal is false in all of them with probability $r_l$.
+    Thus the probability that a fresh clause is violated in all $l$ assignments is $r_l^k+O(k^2/N)$.
+    Indeed, sampling with replacement gives $r_l^k$, and the probability of choosing a repeated variable is at most $\binom{k}{2}/N$.
+
+    Adding a clause changes the log partition function by $\log(1-u\langle\ii_{\{a\text{ is violated}\}}\rangle)$.
+    Expanding this logarithm and the analogous term for a unary constraint, the Poisson differentiation formula gives
+    \begin{align*}
+        \frac{\Phi'(s)}{Nz} &=-\sum_{l\ge1}\frac{u^l}{l} \bbE\langle r_l^k-k r_l m_l^{k-1}\rangle +O_k\bigg(\frac{|\log(1-u)|}{N}\bigg)\\
+        &\le (k-1)\sum_{l\ge1}\frac{u^l}{l}m_l^k +O_k\bigg(\frac{|\log(1-u)|}{N}\bigg) =-(k-1)L_u+O_k\bigg(\frac{|\log(1-u)|}{N}\bigg).
+    \end{align*}
+    The inequality follows from the convexity of $r\mapsto r^k$ on $[0,\infty)$.
+    All series converge absolutely since $u<1$.
+    Integrating over $s$ proves \eqref{eq:int}.
+
+    For concentration, observe that adding, deleting or replacing one clause changes the log partition function by at most $|\log(1-u)|$.
+    Conditional on the number of clauses, the bounded differences inequality therefore applies.
+    By coupling two lists of distinct lengths as prefixes of the same list, the conditional expectation is Lipschitz in the length with the same constant.
+    Its value at $\lfloor Nz\rfloor$ differs from the unconditional expectation by $O_{k,u}(\sqrt N+1)$ for $z$ bounded in terms of $k$.
+    It remains to restrict the number of clauses to a sufficiently small linear neighborhood of $Nz$, which follows from the Poisson tail bound.
+\end{proof}
+
+\paragraph{The contribution of the unexposed variables.}
+First consider a Poisson number of clauses of mean $xn$.
+A test of a variable reveals all its incident clauses.
+Suppose that the exploration tests $I_0$ distinct variables, choosing which variable to test next and when to stop using only the revealed information and independent randomness.
+Conditional on this history, the unexposed clauses form a Poisson formula on the remaining $N=n-I_0$ variables, with
+\[
+    Nz=xn\frac{(N)_k}{(n)_k}.
+\]
+Indeed, the multiplicities of distinct signed clauses are independent Poisson random variables.
+Each test reveals the multiplicities of the remaining clauses containing the tested variable and leaves all others independent.
+In particular, the history reveals neither the total number of clauses nor any ordering of the unexposed clauses.
+
+Let $A_u(z)$ be the expected log normalizer at a single variable in the second model, with reference law $\mu_x$ fixed.
+At $u=1$,
+\[
+    A_1(x)=A_x,\qquad A_1'(x)=k\ell_x,\qquad |A_1''(z)|\le 3k^2.
+\]
+To see this, adding one unary constraint changes the log normalizer by $\log(1-rS)$, where $r$ is the current marginal of the penalized spin.
+At $z=x$ the fixed point equation implies that $r$ has law $\mu_x$ and is independent of $S$.
+For any fixed number of old constraints the expected change lies in $[-3,0]$ by \eqref{eq:tree}.
+Taking the difference between two consecutive expected changes gives the bound on the second derivative.
+
+Write $v=I_0/n\le 1/2$.
+Substituting $z=x-(k-1)xv+O_k(v^2+1/n)$ into the first-order Taylor expansion gives
+\begin{equation}\label{eq:account}
+    N[A_1(z)-(k-1)z\ell_x] =nB(x)-I_0 A_x+O_k(nv^2+1).
+\end{equation}
+Here the coefficient of $I_0$ is $-B(x)-(k-1)x\ell_x=-A_x$.
+Replacing $A_1(z),\ell_x$ by $A_u(z),L_u$ incurs an additional error $O_k((1-u)n)$.
+Indeed, the change in a log weight is at most $(1-u)S/(1-S)$ for a unary constraint, and the same bound with $P$ in place of $S$ applies to the clause term.
+Both expectations are bounded by \eqref{eq:tree}.
+
+Taking $I_0=0$ and $H=1$ in \cref{lem:probe-interpolation} already proves \eqref{eq:upper} in the Poisson model.
+Since the softened partition function bounds the original count from above, it suffices to choose $u$ sufficiently close to one before applying concentration.
+
+\subsection{Exposing the neighborhoods of the probes}
+
+Independently select each variable as a probe with probability $t$.
+For every probe, explore its neighborhood in breadth-first order to variable distance $R$, testing the variables at distance strictly less than $R$.
+Stop the exploration as soon as the degree of a tested variable exceeds $D$ or a collision occurs.
+Revisiting the parent clause in the incident list of a child is allowed.
+Record all the variables in the exposed lists, including the entire last list even when the degree exceeds $D$.
+Explore each probe as if it were the only one, reusing previously revealed lists whenever necessary.
+
+Retain a probe if its exploration finishes successfully and its recorded set is disjoint from that of every other probe, including the stopped ones.
+Let $\mathcal J$ be the set of retained probes, $T_j$ the signed tree at $j\in\mathcal J$, and $i(T)$ the number of interior variables of a tree $T$.
+All the boundary variables of the retained trees are distinct and untested.
+Each exploration tests at most $C_D=(2+kD)^{2R+3}$ variables.
+It follows that
+\[
+    0\le I_0-\sum_{j\in\mathcal J}i(T_j) \le C_D\cdot\#\{\text{discarded probes}\}.
+\]
+The retention decisions are determined by the exploration history.
+
+For a fixed signed tree $T$, assign independent probability weights of law $\mu_x$ at its boundary and counting measure in its interior.
+Let $a(T)$ be the expected log partition function of this tree and $f(T)$ the expected value of $\phi$ for an assignment drawn according to the normalized satisfying weight.
+For a random signed Poisson tree of depth $R$, it holds that
+\begin{equation}\label{eq:balance}
+    \bbE[a(T)-i(T)A_x]=0,\qquad \bbE f(T)=\cT_x\phi.
+\end{equation}
+For the first equality, eliminate the variables from the boundary towards the root.
+The log partition function is the sum of the log normalizers over the interior variables.
+Conditional on reaching any one of these variables, its descendant tree has the original offspring law, and the mean of its log normalizer is $A_x$.
+The sum is integrable since the expected tree size is finite.
+In fact $|a(T)|\le 3|T|$, where $|T|$ denotes the number of variables.
+The upper bound follows by dropping all clauses.
+For the lower bound, keep a single satisfying assignment and apply \eqref{eq:tree} to each boundary weight.
+
+\begin{lemma}\label{lem:probe-history}
+    For every $\eta>0$, if $D$ is sufficiently large and then $t>0$ is sufficiently small, the following inequalities hold with exponentially high probability over the formula and the probes.
+    \begin{align}
+        \#\{\text{probes}\}&\le 2tn,\qquad C_D\cdot\#\{\text{discarded probes}\}\le\eta tn,\nonumber\\
+        \bigg|\sum_{j\in\mathcal J}(a(T_j)-i(T_j)A_x)\bigg|&\le\eta tn,\qquad \bigg|\sum_{j\in\mathcal J}f(T_j)-tn\,\cT_x\phi\bigg|\le\eta tn. \label{eq:history}
+    \end{align}
+\end{lemma}
+\begin{proof}
+    Call a probe clean if its neighborhood of radius $2R+1$ is a tree, every variable at distance at most $2R$ has degree at most $D$, and there is no other probe at distance at most $2R$.
+    Every clean probe is retained, since all recorded variables are within distance $R$ of their respective probes.
+
+    First consider the limiting tree conditional on the root being a probe.
+    By summing over the first $2R+1$ generations, the probability of exceeding the degree cutoff is smaller than any inverse polynomial in $D$ for sufficiently large $D$.
+    The probability of finding another probe is $O_{k,R}(t)$.
+    Thus the probability $q_D$ of failing the cleanliness condition can be made arbitrarily small compared with any fixed inverse polynomial in $D$ by first choosing $D$ large and then $t$ small.
+    Also the second moment of the tree size is bounded uniformly in $x\in I$.
+    By Cauchy--Schwarz, restricting the expectations in \eqref{eq:balance} to clean probes incurs an error $O_{k,R}(\sqrt{q_D})$.
+
+    The number of clean probes of each signed type concentrates on every fixed linear scale.
+    An insertion or deletion of a clause can change a clean type only if some endpoint of the clause lies within distance $2R$ of the probe in the instance where it is clean.
+    Indeed, follow the exploration up to the first changed incidence.
+    All variables on the common path to this endpoint, including the endpoint, have degree at most $D$ in the clean instance.
+    Exploring such paths backwards from the endpoints bounds the number of affected probes by $O_{k,R,D}(1)$.
+    The same argument applies to a change of one probe bit.
+    Conditional on the clause count, the bounded differences inequality therefore applies, since a replacement is a deletion followed by an insertion.
+
+    For completeness, the expectation of each type count divided by $n$ converges to its tree probability.
+    Up to the cutoff, the number of tested variables is bounded.
+    Among the as yet unexposed clauses avoiding previously tested variables, the number meeting the next variable is binomial with mean tending to $kx$ at density tending to $x$.
+    The probability of a collision before the cutoff is $O_{k,R,D}(1/n)$.
+    These estimates are uniform on the compact density interval.
+    For a Poisson clause count, restrict the density to a sufficiently small fixed neighborhood of its mean and use continuity of the finitely many type probabilities and the Poisson tail bound.
+
+    Finally, the total number of probes concentrates by the Chernoff bound.
+    The number of nonclean probes is the difference between this count and the sum of the clean type counts.
+    On retained trees all summands in \eqref{eq:history} are polynomially bounded in $D$.
+    Thus, by choosing $D$ large and then $t$ small, replacing the clean probes by all retained probes incurs an error at most $\eta tn/2$ in either sum.
+    The preceding estimates and \eqref{eq:balance} give the desired inequalities.
+\end{proof}
+
+Only the proof of \cref{lem:probe-history} uses cleanliness.
+Apply \cref{lem:probe-interpolation} conditional solely on the recorded history.
+Conditioning on cleanliness would also restrict the degrees of untested boundary variables and could change the distribution of the remaining clauses.
+
+\subsection{The weighted count on the retained trees}
+
+\begin{proof}[Proof of \cref{pr:local}]
+    It remains to establish \eqref{eq:rigid}.
+    Fix a history satisfying \eqref{eq:history}.
+    Drop all exposed clauses except those in the retained trees, and set
+    \[
+        H(\sigma)= \bigg(\prod_{j\in\mathcal J}\ii_{\{\sigma\text{ satisfies }T_j\}}\bigg) \exp\bigg(\lambda\sum_{j\in\mathcal J}\phi_j(F,\sigma)\bigg), \qquad 0<\lambda\le 1.
+    \]
+    The functions $\phi_j$ are determined by the revealed trees and their spins.
+    Every original solution contributes to this weighted count with its original values of $\phi_j$.
+    Since the retained trees are disjoint, $H$ has positive total mass.
+
+    On the field side of \eqref{eq:int}, first factor out the $N$ individual field normalizers.
+    The tested variables outside the retained trees contribute a factor two each.
+    The remaining partition function factors over the trees with normalized boundary fields.
+    For each tree $T$, its expected log contribution is at most
+    \begin{equation}\label{eq:tilt}
+        a(T)+\lambda f(T)+\lambda^2/2+O_{k,R,D}(|z-x|)+o_u(1).
+    \end{equation}
+    Indeed, at $z=x$ and $u=1$ the boundary fields are independent with law $\mu_x$.
+    The first derivative at $\lambda=0$ is the mean of $\phi$, and the second derivative is its variance under the tilted measure, which is at most one.
+    To compare two field rates, couple them by adding independent fields.
+    Each added field changes the log of either normalized spin weight by at most $-\log(1-S)$ in absolute value.
+    For the change in $u$ the corresponding bound is $\log(1-uS)-\log(1-S)$.
+    Taking expectations gives \eqref{eq:tilt} uniformly over the retained trees.
+
+    Combining \eqref{eq:int}, \eqref{eq:account}, \eqref{eq:history} and \eqref{eq:tilt} gives
+    \begin{align}
+        \bbE[\log Z_H^{\rm bulk}\mid\text{history}] &\le nB(x)+\lambda tn\,\cT_x\phi\nonumber\\
+        &\quad+[C_k\eta+\lambda^2+O_{k,R,D}(t)]tn +o_u(1)n+O_{k,u}(1).\label{eq:probe}
+    \end{align}
+    To see the cancellation, the sum of the $a(T_j)$ differs from $I_0A_x$ by at most $(1+|A_x|)\eta tn$.
+    This cancels the linear correction in \eqref{eq:account}.
+    The remaining tested variables contribute at most $\eta tn\log 2$, and $I_0\le 2C_Dtn$.
+
+    Choose $\lambda<\eps/64$, then $\eta<\eps/4$ sufficiently small, $D$ sufficiently large, $t>0$ sufficiently small, and finally $u$ sufficiently close to one.
+    With these choices the error terms in \eqref{eq:probe} sum to at most $\lambda\eps tn/8$ for large $n$.
+    By the conditional concentration bound of \cref{lem:probe-interpolation} with deviation $\lambda\eps tn/8$ and \cref{lem:probe-history}, \eqref{eq:history} and
+    \[
+        \log Z_H^{\rm bulk}\le nB(x)+\lambda tn(\cT_x\phi+\eps/4)
+    \]
+    hold jointly with exponentially high probability.
+
+    To remove the randomness of the probes, fix a formula $F$ and let $\mathcal A$ be the set of its solutions for which $n^{-1}\sum_v\phi_v(F,\sigma)\ge\cT_x\phi+\eps$.
+    For each $\sigma\in\mathcal A$, by independence of the probe bits,
+    \[
+        \Prb\bigg\{\sum_{v\text{ a probe}}\phi_v(F,\sigma) <tn(\cT_x\phi+3\eps/4)\bigg\}\le e^{-\Omega(n)}.
+    \]
+    By linearity of expectation and Markov's inequality, with probability at least $3/4$ at least half of $\mathcal A$ pass this test.
+    On the other hand, except for an exponentially small probability over $F$, the two preceding bounds on the history and the log partition function hold with conditional probability at least $3/4$ over the probes.
+    Fix a choice of probes satisfying both requirements.
+    Removing the discarded probes decreases the sum for any assignment by at most $\eta tn$.
+    Consequently,
+    \[
+        \frac{|\mathcal A|}{2} \exp\big(\lambda tn(\cT_x\phi+\eps/2)\big) \le Z_H^{\rm bulk} \le \exp\big(nB(x)+\lambda tn(\cT_x\phi+\eps/4)\big).
+    \]
+    Applying the same argument to $-\phi$ proves \eqref{eq:rigid} in the Poisson model.
+    Conditioning on the clause count being $m=xn$ costs a factor $O_k(\sqrt n+1)$ in the failure probabilities for both \eqref{eq:upper} and \eqref{eq:rigid}.
+    This completes the proof.
+\end{proof}

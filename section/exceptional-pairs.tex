@@ -1,0 +1,136 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{An Exponential Bound on the Number of Exceptional Pairs}\label{sec:conclude}
+
+This section proves the overlap estimate \eqref{eq:goal} in \cref{th:structure}.
+Recall that two assignments agreeing on a fraction $u$ of the variables have overlap $2u-1$.
+For $|2u-1|>\theta/2$, a first moment argument bounds the number of solution pairs unless $u>1-\theta$ and the density is in $I$.
+The remaining case requires the Hamming ball estimate of \cref{sec:graph}.
+The following lemma gives a consequence of the same estimate above the crossing.
+
+\subsection{Free entropy above the crossing}
+
+\begin{lemma}\label{lem:loss-above-crossing}
+    For every fixed $y\in(x_\dagger,x_+]$, there exists $c>0$ such that, with exponentially high probability,
+    \[
+        Z(F_{\lfloor yn\rfloor})\le \exp(n(B(y)-c)).
+    \]
+    In particular, $(x_\dagger,x_+]\subseteq\mathcal D_k$ and $\alpha_{\rm B}(k)\le x_\dagger$.
+\end{lemma}
+\begin{proof}
+    By \cref{lem:cross}, $\su(y)>B(y)$.
+    Choose $0<\eps<(\su(y)-B(y))/3$.
+    For $x=\lfloor yn\rfloor/n$ and sufficiently large $n$, continuity gives $\su(x)-\eps>B(x)+\eps$.
+    On the event in \eqref{eq:upper}, every solution $\sigma$ satisfies
+    \[
+        K_{F_{\lfloor yn\rfloor}}(\sigma) \le Z(F_{\lfloor yn\rfloor}) \le e^{n(B(x)+\eps)}<e^{n(\su(x)-\eps)}.
+    \]
+    Thus every solution belongs to the exceptional set in \eqref{eq:ball}.
+    The size of this set is at most $e^{n(B(x)-b)}$ with exponentially high probability for some $b>0$.
+    Since $B(x)\to B(y)$, taking $c=b/2$ proves the lemma.
+\end{proof}
+
+\subsection{Pairs at a fixed density below the crossing}
+
+\begin{lemma}\label{lem:fixed-pair-bound}
+    Fix $0\le a<x_\dagger$.
+    There exist constants $\lambda,c_1>0$ depending only on $k,a$ such that, for all sufficiently large $n$,
+    \begin{equation}\label{eq:basic}
+        \Prb\{\cE_{\theta/2}(F_j)>e^{2nB(j/n)-\lambda n}\} \le e^{-c_1 n}\qquad(0\le j\le an).
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Write $x=j/n$ and $F=F_j$.
+    Consider an agreement fraction $u\in\{0,1/n,\ldots,1\}$ with $|2u-1|>\theta/2$.
+
+    \paragraph{The first moment estimate.}
+    There are $2^n\binom{n}{un}$ ordered pairs of assignments with agreement $u$.
+    For a fixed pair, a clause is violated by both assignments only if all its variables lie in the agreement set.
+    Thus the probability that both assignments satisfy the clause is
+    \[
+        1-2p+p\frac{(un)_k}{(n)_k}\le 1-2p+pu^k.
+    \]
+    By independence, the expected number of such solution pairs is at most $\exp(n[2 f_{\rm ann}(x)+f_x(u)])$, where
+    \[
+        f_x(u)=H_2(u)-\log2+x\log\frac{1-2p+pu^k}{(1-p)^2} \le H_2(u)-\log2+\frac{xp}{(1-p)^2}u^k.
+    \]
+    The key estimate is $f_x(u)\le -c_0k^{-6}$ for an absolute $c_0>0$ whenever $1-u\ge\theta$ or $x\le x_-$.
+    To see this, let $y=1-u$.
+    \begin{itemize}
+        \item If $y\ge k^{-1/2}$, then $u^k\le e^{-\sqrt k}$ and $\log2-H_2(u)\ge2(u-1/2)^2\ge k^{-6}/8$.
+        \item If $\theta\le y\le k^{-1/2}$, then
+            \[
+                H_2(y)\le y(1+3\log k),\qquad 1-(1-y)^k\ge(1-e^{-1})\min\{ky,1\}.
+            \]
+            Since $xp/(1-p)^2\le\log2+O(p)$, the negative term from $1-(1-y)^k$ dominates both $H_2(y)$ and $O(p)$.
+            Indeed, $y(1+3\log k)=o_k(1)\min\{ky,1\}$ in this range and $\min\{ky,1\}\ge k^{-2}$.
+        \item If $y<\theta$ and $x\le x_-$, then
+            \[
+                f_x(u)\le H_2(\theta)-k^{-2}+O(p)\le -k^{-2}/2.
+            \]
+    \end{itemize}
+    This proves the estimate.
+    By \eqref{eq:tree}, $2(f_{\rm ann}(x)-B(x))=O(k^3p^2)=o_k(k^{-6})$.
+    Summing over at most $n+1$ possible agreement fractions and applying Markov's inequality gives the desired exponential bound for these pairs.
+
+    \paragraph{Pairs at distance at most $\theta n$.}
+    It remains to consider $x\in[x_-,a]$, which is possible only if $a\ge x_-$.
+    Set $d=p(x_\dagger-a)/2>0$.
+    By \cref{lem:cross}, $\su(x)\le B(x)-d$.
+    Apply \eqref{eq:ball} with tolerance $d/4$ and let $b>0$ be the resulting constant.
+    Then apply \eqref{eq:upper} with $\eta<\min\{b/2,d/4\}$ in place of $\eps$.
+    For a solution outside the exceptional set of \eqref{eq:ball}, use the resulting bound on $K_F(\sigma)$.
+    For a solution in that set, use the trivial bound $K_F(\sigma)\le Z(F)$.
+    With exponentially high probability,
+    \begin{align}
+        \sum_{\sigma\in{\rm Sol}(F)} K_F(\sigma) &\le Z(F)e^{n(\su(x)+d/4)}+e^{n(B(x)-b)}Z(F)\nonumber\\
+        &\le e^{2nB(x)}\big(e^{-nd/2}+e^{-nb/2}\big).\label{eq:near}
+    \end{align}
+    Since the two estimates are uniform in the respective ranges of $x$, combining them and decreasing the positive constants gives \eqref{eq:basic}.
+\end{proof}
+
+\subsection{A simultaneous estimate for all deletions}
+
+\begin{proof}[Proof of \eqref{eq:goal}]
+    Fix $a<x_\dagger$ and take $\lambda,c_1$ as in \cref{lem:fixed-pair-bound}.
+    Let $\omega>0$ be sufficiently small so that $2\|B'\|_\infty\omega<\lambda/4$ and
+    \[
+        \sum_{i=0}^{\lfloor an\rfloor} \sum_{h=0}^{\min\{i,\lfloor\omega n\rfloor\}} \binom{i}{h}\le e^{c_1n/2}.
+    \]
+    Such a choice is possible by the standard entropy bound on binomial coefficients.
+    For each fixed prefix $i$ and each fixed choice of at most $\omega n$ indices to omit, the retained $j$ clauses have the same distribution as $F_j$ on the original $n$ variables.
+    Hence by \eqref{eq:basic} and a union bound, with probability at least $1-e^{-c_1n/2}$ the estimate holds for all these choices.
+    In particular, the omitted indices may now depend on the formula.
+
+    By \cref{lem:few-touched}, for sufficiently small $\rho<\theta/8$, with exponentially high probability, every set $U$ of at most $\rho n$ variables meets at most $\omega n$ clauses of the entire list.
+    Fix such a $U$ and any prefix $i$.
+    Omit the clauses of this prefix meeting $U$, and extend both assignments of each exceptional pair of $F_i\del U$ by the same fixed assignment on $U$.
+    The extension is injective and both extended assignments satisfy all $j$ retained clauses.
+    By the reverse triangle inequality, their absolute overlap on the original variables exceeds
+    \[
+        (1-\rho)\theta-\rho\ge\theta/2.
+    \]
+    Therefore, simultaneously for all $i,U$ under consideration,
+    \[
+        \cE_\theta(F_i\del U)\le e^{2nB(j/n)-\lambda n} \le e^{2nB(i/n)-\lambda n/2},
+    \]
+    where the last inequality follows from $|i-j|\le\omega n$ and the choice of $\omega$.
+    This proves \eqref{eq:goal} with $8g\le\lambda/2$.
+\end{proof}
+
+\paragraph{The hereditary event.}
+For the following sections, fix a reference prefix $i$ and write
+\[
+    \cB_i=e^{nB(i/n)},\qquad L_i=\cB_i e^{-gn}.
+\]
+For a formula $G$ on a set $V(G)$ of $n-j$ variables, with $0\le j\le\lfloor\rho n\rfloor$, define $\mathcal P_j(G)$ to be the event that
+\[
+    \cE_\theta(G\del U)\le\cB_i^2 e^{-8gn} \qquad\text{for every }U\subseteq V(G),\ |U|\le\lfloor\rho n\rfloor-j.
+\]
+The reference quantities $n,i$ are kept fixed in this definition.
+In particular, $\mathcal P_j(G)$ implies $\mathcal P_{j+1}(G\del\{v\})$ for every variable $v$ whenever $j<\lfloor\rho n\rfloor$.
+Moreover, on $\mathcal P_j(G)$, for \emph{any} subset of at least $L_i$ solutions of $G$, two independent uniform samples from this subset have absolute overlap greater than $\theta$ with probability at most
+\[
+    \frac{\cB_i^2e^{-8gn}}{L_i^2}=e^{-6gn}.
+\]
+This bound holds regardless of how the subset is chosen.
+In particular, it applies when restoring clauses to a smaller formula.

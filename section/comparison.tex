@@ -1,0 +1,148 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{The Number of Solutions in a Hamming Ball}\label{sec:graph}
+
+Recall that $K_F(\sigma)$ counts the satisfying assignments of $F$ at Hamming distance at most $\theta n$ from $\sigma$, where $\theta=k^{-3}$.
+The main difficulty in proving \eqref{eq:ball} is that the variables on which a nearby solution differs from $\sigma$ need not belong to $W_t$.
+The first step is to show that, for all but a small number of assignments $\sigma$, few such variables can lie outside $W_t$.
+The second step bounds the effect of these variables on the number of solutions of the residual formula.
+
+\subsection{Sparsity of supports}
+
+For $Y\subseteq[n]$, let $N_\sigma(Y)$ be the number of clauses supporting a variable in $Y$ and containing at least one other variable in $Y$.
+The application below requires the following estimate for every fixed $\tau>0$, including arbitrarily small $\tau$ at a given $k$.
+
+\begin{lemma}\label{lem:internal-support}
+    Fix $0<\tau<\theta$.
+    There exist $b,c>0$ depending on $k,\tau$ such that, uniformly for $x=m/n\in I$, with probability at least $1-e^{-cn}$ all but at most $e^{n(B(x)-b)}$ satisfying assignments $\sigma$ of $F_m$ satisfy
+    \begin{equation}\label{eq:sparse}
+        N_\sigma(Y)\le 12|Y| \qquad\text{for every }Y\subseteq[n]\text{ with } \tau n\le |Y|\le\theta n.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Fix $|Y|=yn$.
+    Consider two cases according to the size of $Y$.
+
+    \paragraph{Case 1. $\tau\le y\le p^{3/2}$.}
+    Ignore the literal signs.
+    A random clause contains at least two variables of a fixed $Y$ with probability at most $Ck^2y^2$.
+    By the union bound over $Y$ and $12yn$ clause indices, the probability of finding such a set with at least $12yn$ of these clauses is at most
+    \[
+        \binom{n}{yn}\binom{m}{12yn}(Ck^2y^2)^{12yn} \le \left[\frac{e}{y}\left(\frac{C'k^2y}{p}\right)^{12}\right]^{yn}.
+    \]
+    The expression inside the brackets is at most $C''k^{24}p^{9/2}<1/2$.
+    Since $y\ge\tau$, summing over the possible sizes gives an exponentially small probability.
+    This bound holds simultaneously for all assignments.
+
+    \paragraph{Case 2. $p^{3/2}\le y\le k^{-3}$.}
+    Fix an assignment $\sigma$ and condition on $\sigma$ satisfying $F_m$.
+    The clauses remain independent, and the probability of a specified truth pattern with exactly one true literal is $p/(1-p)$.
+    A union bound over the positions of this literal and another variable in $Y$ shows that a clause contributes to $N_\sigma(Y)$ with probability at most $Ck^2py^2$.
+    The same union bound now gives
+    \[
+        \binom{n}{yn}\binom{m}{12yn}(Ck^2py^2)^{12yn} \le \left[\frac{e}{y}(C'k^2y)^{12}\right]^{yn} \le (C''k^{-9})^{yn}.
+    \]
+    Summing over the possible sizes and then over $\sigma$, the expected number of solutions violating \eqref{eq:sparse} in this range is at most
+    \[
+        2^n(1-p)^m\exp(-c_0np^{3/2}\log k) =\exp\big(n(f_{\rm ann}(x)-c_0p^{3/2}\log k)\big)
+    \]
+    for some absolute $c_0>0$.
+    By \eqref{eq:tree}, $f_{\rm ann}(x)-B(x)=O(k^3p^2)=o_k(p^{3/2}\log k)$.
+    Markov's inequality completes the proof.
+\end{proof}
+
+The following bound on the number of clauses incident to a small set of variables also applies in \cref{sec:conclude}.
+
+\begin{lemma}\label{lem:few-touched}
+    For every fixed $\omega>0$ and sufficiently small fixed $\tau>0$, with exponentially high probability, every set of at most $\tau n$ variables meets at most $\omega n$ clauses of $F_m$, uniformly for $m/n\le x_+$.
+\end{lemma}
+\begin{proof}
+    Enlarge the set of variables to size $\lceil\tau n\rceil$.
+    A fresh clause meets this set with probability at most $2k\tau$ for large $n$.
+    Thus the failure probability is bounded by
+    \[
+        \binom{n}{\lceil\tau n\rceil} \binom{m}{\lceil\omega n\rceil}(2k\tau)^{\lceil\omega n\rceil} \le \exp\bigg(n\bigg[H_2(\tau)+ \omega\log\frac{2ek\tau}{p\omega}+o_n(1)\bigg]\bigg),
+    \]
+    where $H_2$ is the binary entropy.
+    The exponent is negative for sufficiently small $\tau$.
+    If $m<\lceil\omega n\rceil$, the event is empty.
+\end{proof}
+
+\subsection{Comparison with the residual formula}
+
+Fix $\sigma\in{\rm Sol}(F)$ and form $W_t$ according to \eqref{eq:peel}.
+For an integer $M\ge1$, let
+\[
+    H_t=\sum_{v=1}^n h_v^{(M)}(W_t),\qquad B_t^{\rm big}=\#\{v\in W_t:\text{the component of }v\text{ has size }>M\}.
+\]
+
+\begin{lemma}\label{lem:ball-comparison}
+    Suppose that $\sigma$ satisfies \eqref{eq:sparse} and that every set of at most $\tau n$ variables meets at most $\omega n$ clauses.
+    If $2^{-t}\theta\le\tau<1/2$ and $|W_t|\le\theta n$, then
+    \begin{equation}\label{eq:sand}
+        H_t\le\log K_F(\sigma) \le H_t+n H_2(\tau)+(\log2)(B_t^{\rm big}+M\omega n).
+    \end{equation}
+    The upper bound holds without the assumption $|W_t|\le\theta n$.
+\end{lemma}
+\begin{proof}
+    For the lower bound, choose a satisfying assignment independently on each residual component of size at most $M$, keeping every other variable at its value in $\sigma$.
+    This gives $e^{H_t}$ solutions, each differing from $\sigma$ on at most $|W_t|\le\theta n$ variables.
+
+    For the upper bound, let $U$ be the set of variables on which an arbitrary solution in the ball differs from $\sigma$.
+    Write $Y_j=U\setminus W_j$.
+    Each $v\in Y_{j+1}$ has at least $D_0+1=25$ supports whose other variables lie outside $W_j$.
+    Each such clause must contain another variable in $U$, since otherwise it would become unsatisfied after flipping $U$.
+    This other variable belongs to $Y_j$.
+    Each clause supports at most one variable.
+    Hence
+    \[
+        25|Y_{j+1}|\le N_\sigma(Y_j)\le 12|Y_j| \qquad\text{whenever }|Y_j|\ge\tau n.
+    \]
+    Here $|Y_j|\le|U|\le\theta n$ and the last inequality follows from \eqref{eq:sparse}.
+    Since the sets $Y_j$ are decreasing, iteration gives
+    \begin{equation}\label{eq:outside}
+        |U\setminus W_t|\le n\max\{\tau,2^{-t}\theta\}.
+    \end{equation}
+
+    Hence there are at most $\sum_{j\le\tau n}\binom nj\le e^{nH_2(\tau)}$ choices of the exterior flips $Y=U\setminus W_t$.
+    Fix one such $Y$.
+    Drop every residual clause whose original clause meets $Y$ and ignore all new constraints caused by the exterior flips.
+    Each dropped clause belongs to a single original residual component.
+    Thus at most $\omega n$ components of size at most $M$ are affected, and allowing arbitrary assignments on each of them increases the count by a factor at most $2^M$ per component.
+    Allowing all assignments on the larger components contributes at most $2^{B_t^{\rm big}}$.
+    Multiplying these bounds proves the upper bound in \eqref{eq:sand}.
+\end{proof}
+
+\subsection{Proof of the Hamming ball estimate}
+
+\begin{proof}[Proof of \eqref{eq:ball}]
+    Fix $\eps>0$ and $x_0\in I$.
+    It suffices to prove the estimate uniformly in a neighborhood of $x_0$.
+    Choose $M$ sufficiently large so that $2b_0/M<\eps/16$, and then choose $\omega>0$ with $M\omega<\eps/8$.
+    Take $\tau\in(0,\theta)$ small enough for \cref{lem:few-touched} and $H_2(\tau)<\eps/8$.
+    Finally, choose $t$ so that
+    \[
+        2^{-t}\theta\le\tau,\qquad \big|\bbE_{\cT_{x_0}}h_o^{(M)}(W_t)-\su(x_0)\big|<\eps/8.
+    \]
+    The second condition follows from the stabilization in \eqref{eq:localapprox}, since the limiting truncation error at this fixed $M$ is at most $2b_0\log 2/M$.
+
+    Apply \cref{pr:local} to the three functions at the root given by
+    \[
+        \ii_{\{o\in W_t\}},\qquad \ii_{\{o\in W_t,\ |C_o|>M\}},\qquad h_o^{(M)}(W_t),
+    \]
+    where $C_o$ denotes the residual component of $o$.
+    All three functions have radius at most $t+M+2$.
+    Indeed, the component exploration can stop after finding $M+1$ variables, and one additional generation reveals all clauses incident to a small component.
+    The tree means are continuous in $x$ by \cref{sec:bethe}.
+    To see this, first truncate the number of variables in the fixed-depth tree.
+    On each remaining signed tree the conditional probabilities are continuous functions of the boundary probabilities in the open cube.
+    The truncation error goes to zero uniformly on $I$.
+
+    By \cref{lem:small-tree-component}, the first two means are bounded by $b_0<\theta/2$ and $2b_0/M$, respectively.
+    Together with the continuity of $\su$ from \cref{pr:slope}, these bounds imply that throughout a sufficiently small neighborhood of $x_0$, with exponentially high probability, all but at most $e^{n(B(x)-b)}$ solutions satisfy
+    \[
+        |W_t|\le\theta n,\qquad B_t^{\rm big}/n\le 2b_0/M+\eps/8,\qquad |H_t/n-\su(x)|\le\eps/3
+    \]
+    for some $b>0$.
+    Combining \cref{lem:internal-support,lem:few-touched} and \cref{lem:ball-comparison} proves the desired estimate on this neighborhood, decreasing $b$ to absorb the finite union of exceptional sets.
+    A finite subcover of $I$ gives the uniform statement.
+\end{proof}

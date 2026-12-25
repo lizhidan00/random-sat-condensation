@@ -1,0 +1,51 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{The Order of Conditioning in the Moment Estimates}\label{sec:conditioning}
+
+The following examples illustrate three distinctions used in the proof.
+The first concerns the spin law on a marked tree, the second the order of the averaging in the Walsh expansion, and the third the choice of the variables in the child query.
+
+\subsection{The marked tree law}
+\paragraph{An additional mark can change the mean weight.}
+Consider a single three-variable clause with the root literal false.
+Let the two children's unaligned probabilities of spin $+1$ be uniform on $\{1/4,3/4\}$ and $\{1/3,2/3\}$, independently.
+Draw their spins from these probabilities, and take fresh independent fair signs.
+Write $A$ for the event that each sampled spin is the more likely one in its own cavity.
+These marks serve only to test the conditional expectation in \eqref{eq:J}.
+The distribution of the two falsification probabilities is unchanged given $A$.
+Conditional on $A$, however, the clause fails precisely when the two falsification probabilities are $(3/4,2/3)$.
+Consequently
+\[
+    \bbE[J\mid A]=\tfrac14\left(\frac{12}{11} +\frac65+\frac43+0\right)=\frac{299}{330}, \qquad \bbE J=1.
+\]
+Thus \eqref{eq:J} does not justify cancellation after a selection on the marks.
+The proof of \eqref{eq:slot} instead bounds the entire marked clause weight pointwise.
+For the other clauses, the blocker event itself forces $J=1$, which determines its probability under the weighted law.
+
+\paragraph{A finite-round discrepancy.}
+To compare the two recursions, take $D_0=0$ in \eqref{eq:peel} and a single two-variable clause whose only true literal is at the child.
+In the full process the root first enters at round one and the child at round two.
+In the descendant-only process the child has no clauses and enters at round one.
+It would be invalid to replace all finite-round full tests simultaneously by the directed ones.
+The proof uses the limiting component for the directed recursion and the full process at finite rounds in \eqref{eq:sand}.
+
+\subsection{Conditioning on the number of solutions}
+Take two clauses sharing only the pivot and $2k-2$ private sites.
+The count is $2^{2k-1}-2^k$ plus one if the two pivot signs agree, by inclusion--exclusion.
+Conditioning on the larger count makes their product identically one.
+Thus even a lower test on the parent count alone can change which cross terms vanish.
+This illustrates the need for the zero extension and removal of tests before sign averaging in \Cref{lem:single}.
+
+\paragraph{Deletion changes the overlap threshold.}
+For example, at threshold $1/10$, a spin product sum of $-102$ on $1000$ sites is exceptional.
+Extending by ten identical spins in both copies gives absolute overlap $92/1010<1/10$ even though $10/1010<(1/10)/8$.
+The reduced threshold in \eqref{eq:basic} handles either sign of the original overlap.
+
+\subsection{Conditioning on the size of the child query}
+Suppose there is one pivot clause, $|R|=k$ and $T=R\setminus\{v\}$.
+For a numerator pattern selecting the pivot and one other slot, conditioning on $|R'|=k-1$ forces all the other sites into $T$.
+The odd set always shrinks, multiplying $\lambda^{|T|}$ by eight.
+Its unconditioned expected multiplier is at most $1/4$ for large $N$.
+This explains the order in \eqref{eq:masteralg}.
+Even without conditioning on $|R'|$, using sorted labels as if they were random slots can fail.
+For $N=10^8$, $k=32$ and $T$ the first 50 available labels, a uniformly chosen nonpivot slot hits $T$ with probability $50/(N-1)$.
+The smallest label hits with probability $1-\binom{N-51}{31}/\binom{N-1}{31}>5\xi$.

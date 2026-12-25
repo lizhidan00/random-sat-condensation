@@ -1,0 +1,205 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Residual Formulas on the Marked Tree}\label{sec:tree}
+
+This section constructs the local statistic needed to apply \cref{pr:local}.
+Fix a satisfying assignment $\sigma$.
+A clause with exactly one true literal \emph{supports} the variable of that literal.
+Flipping a variable $v$ while preserving satisfiability requires flipping at least one other variable in each clause supporting $v$.
+This observation motivates the following construction.
+
+\subsection{The residual formula and the local entropy}
+
+For a set of variables $W$, a support of $v$ is \emph{blocking} with respect to $W$ if all its variables other than $v$ are outside $W$.
+Set $D_0=24$ and define
+\begin{equation}\label{eq:peel}
+    \begin{aligned}
+        W_0&=\varnothing,\qquad W_\infty=\bigcup_{t\ge0} W_t,\\
+        W_{t+1}&=\{v:\text{at most }D_0\text{ supports of }v \text{ are blocking with respect to }W_t\}.
+    \end{aligned}
+\end{equation}
+The sequence is increasing since enlarging $W$ can only decrease the number of blocking supports.
+The variables in $W_t$ are \emph{eligible} at round $t$.
+
+To obtain the residual formula on $W$, fix the variables outside $W$ according to $\sigma$.
+Retain a clause if and only if all its true literals belong to $W$.
+In each retained clause, keep every literal on a variable in $W$, including the false literals.
+In particular, this rule retains unit clauses.
+Two variables are adjacent if they appear together in a residual clause.
+For a finite connected component $C$, let $Z_C$ denote the number of satisfying assignments of its residual formula.
+Define
+\[
+    h_v(W)= \begin{cases}
+        |C|^{-1}\log Z_C,&v\in C,\ |C|<\infty,\\
+        0,&v\notin W\text{ or its component is infinite}.
+    \end{cases}
+\]
+Observe that $0\le h_v(W)\le\log 2$.
+On a finite formula, summing $h_v(W)$ over the variables gives exactly the logarithm of the number of solutions agreeing with $\sigma$ outside $W$.
+
+\begin{definition}\label{def:local-entropy}
+    Let $o$ be the root of the marked tree with law $\cT_x$.
+    The \emph{local entropy} at density $x$ is
+    \[
+        \su(x)=\bbE_{\cT_x} h_o(W_\infty).
+    \]
+\end{definition}
+
+Applying \cref{pr:local} requires an approximation of this quantity by a function of a bounded neighborhood.
+The next two subsections give a recursion for the component containing the root and a bound on its expected size.
+
+\subsection{A recursion for the root component}
+
+At a variable other than the root, delete the parent clause and consider only the descendant tree.
+This is the \emph{cavity tree} of the variable.
+For the eligibility test at the root, it suffices to use the eligibility of each child in its cavity tree.
+Indeed, a clause supporting the root cannot support any of its children.
+Hence, in determining whether it is blocking, the eligibility test for each child can only use clauses farther away from the root.
+Induction on $t$ shows that this procedure gives the exact root eligibility at every round.
+
+Suppose that a variable is eligible in the limit.
+A child eligible in its own cavity tree is then eligible in the full tree as well.
+To see this, the only possible additional support of the child is the parent clause, which ceases to be blocking once the parent is eligible.
+The converse follows since deleting a clause cannot prevent eligibility.
+This gives a recursive construction of the limiting component of an eligible root.
+For every child clause, retain it if all children with true literals are eligible.
+Attach the components of \emph{all} eligible children in the retained clause.
+If there are no such children, the retained clause gives a unit constraint on the root.
+
+Encode the rooted component, its incidences and the truth values of its literals by a discrete type $\xi$, with $\xi=\perp$ if the root is ineligible.
+These data determine the count $Z_C$ since each spin can be represented by whether it differs from the sampled spin.
+Also record the log odds $X$ of the sampled root spin under its cavity marginal.
+Let $q(w)=(1+e^{-w})^{-1}$, and let $\nu_x$ be the symmetric law of the log odds of spin $+1$ induced by $\mu_x$.
+Since the root spin is sampled according to its marginal, the law $m_x$ of $X$ satisfies
+\begin{equation}\label{eq:align}
+    m_x(\satdiff X)=2q(X)\nu_x(\satdiff X).
+\end{equation}
+Indeed, the two possible root spins give equal contributions by reflection.
+
+The pair $(X,\xi)$ is a \emph{decorated message}.
+For a depth-$t$ truncation, use the exact field $X$ and set $\xi=\perp$ at depth zero.
+At each subsequent step, apply the preceding rule with the child decorations from the previous step.
+This truncation is used to analyze the limiting component.
+At finite $t$ the component obtained in this way may differ from the component of the full set $W_t$.
+
+\paragraph{The distribution of the decorated message.}
+Take $D\sim\Poi(kx)$ and draw independent child messages from their cavity laws for each of the $D$ clauses.
+Fix a candidate root spin.
+The signs in the new clauses, taken relative to this spin and the sampled child spins, are independent and uniform.
+In clause $a$, set $Q_{aj}=q(X_{aj})$ if the $j$th child literal is false and $Q_{aj}=1-q(X_{aj})$ otherwise.
+Write
+\[
+    S_a=\prod_{j=1}^{k-1}Q_{aj},\qquad \ell_a=-\log(1-S_a),\qquad X'=\sum_{a=1}^D \begin{cases}
+        \ell_a,&\text{the root literal is true},\\
+        -\ell_a,&\text{the root literal is false}.
+    \end{cases}
+\]
+Let $\xi'$ be given by the eligibility and attachment rules above.
+On outcomes violating a root clause, set $\xi'$ arbitrarily, since such outcomes have zero weight in the following lemma.
+
+\begin{lemma}\label{lem:decorated-law}
+    Let $\bbE_{\rm prod}$ denote expectation under the product experiment.
+    For each bounded function $f$, the output message $(X,\xi)$ under the marked tree law satisfies
+    \[
+        \bbE_{\cT_x} f(X,\xi)=\bbE_{\rm prod}[K f(X',\xi')],
+    \]
+    where
+    \begin{equation}\label{eq:weight}
+        K=2q(X')\prod_{a=1}^D J_a,\qquad J_a=\begin{cases}
+            1,&\text{the root literal is true},\\
+            \displaystyle\frac{\ii_{\{\text{some child literal is true}\}}}{1-S_a}, &\text{the root literal is false}.
+        \end{cases}
+    \end{equation}
+    Under the product law,
+    \begin{equation}\label{eq:J}
+        Q_{aj}\sim\mu_x,\quad \Prb(\text{child literal false}\mid Q_{aj})=Q_{aj},\quad \bbE[J_a\mid (Q_{aj})_j,\text{root sign}]=1.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Condition on the signed descendant trees and their exterior probabilities.
+    First draw the candidate root spin uniformly and sample the child assignments independently from their cavity measures.
+    The ratio of the normalized satisfying weight to this product weight is
+    \[
+        \frac{2}{W_0+W_1} \prod_{a:\,\text{root literal false}}\ii_{\{a\text{ is satisfied}\}} =2q(X')\prod_a J_a,
+    \]
+    where the equality follows because the weight of the candidate root spin is the product of $1-S_a$ over the clauses in which its literal is false.
+    The new signs are independent of the child messages, since they do not occur in the cavity trees.
+    Reflecting the root spin and all its incident signs preserves the output expressed relative to that spin.
+    Thus either candidate can be fixed in the product experiment.
+
+    To verify \eqref{eq:J}, consider one child and write $Q$ for its falsification probability.
+    For every bounded function $f$,
+    \[
+        \bbE[f(Q)\ii_{\{\text{literal false}\}}] =\frac12\int f(q(w))m_x(\satdiff w) =\int u f(u)\mu_x(\satdiff u).
+    \]
+    By reflection, the corresponding contribution of a true literal is $\int(1-u) f(u)\mu_x(\satdiff u)$.
+    The first two identities follow.
+    For a false root literal, independence across children now gives conditional satisfaction probability $1-S_a$, proving the last identity.
+\end{proof}
+
+The same calculation applies when the input densities differ across positions, using the corresponding law at each position.
+In particular, $\bbE[K\mid D]=1$ also for these inputs.
+First average the $J_a$ given the $Q_{aj}$ and the root signs, then reflect all root signs to obtain $\bbE[2q(X')\mid D]=1$.
+The last identity of \eqref{eq:J} does not in general hold after conditioning further on the child decorations.
+
+\subsection{Size of the root component}
+
+\begin{lemma}\label{lem:small-tree-component}
+    Let $b_0=p^{9/10}$.
+    For all $x\in I$, the probability that $o\in W_\infty$ is at most $b_0$.
+    The expected size of the residual component of $o$ in $W_\infty$ is at most $2b_0$, counting its size as zero if $o\notin W_\infty$.
+\end{lemma}
+\begin{proof}
+    The bound on the eligibility probability follows by induction on the truncation depth.
+    The claim holds at depth zero.
+    Suppose that each child is eligible with probability at most $b_0$.
+    Under the product measure reweighted by $\prod_a J_a$, the clauses remain independent conditional on $D$ and each weight has mean one.
+    A blocking support requires the root literal to be true and all child literals to be false with ineligible children.
+    On this event $J_a=1$.
+    Thus each clause is a blocking support with probability at least $p(1-b_0)^{k-1}$.
+    Since $2q(X')\le 2$, the eligibility probability is bounded by
+    \begin{equation}\label{eq:rare}
+        2\Prb\{\Poi(kxp(1-b_0)^{k-1})\le D_0\}\le b_0.
+    \end{equation}
+    The last inequality follows since the mean is $k\log 2+O(1/k+k^2b_0)$, and the lower tail is $O_{D_0}(k^{D_0}p)$.
+    This proves the induction.
+
+    Next fix one child position of a clause $a$.
+    Let $R$ be the product of the falsification probabilities of the other $k-2$ children, and let $V$ be the event that every true literal among these children belongs to an eligible variable.
+    Under the original product measure,
+    \begin{equation}\label{eq:side}
+        \Prb(V)\le \bigg(\frac{1+b_0}{2}\bigg)^{k-2}\le Cp,\quad \bbE(1-R)^{-4}\le 3^4,\quad \bbE\bigg[\frac{\ii_V}{1-R}\bigg]\le Cp^{3/4}.
+    \end{equation}
+    For the second estimate, choose four distinct positions among the other children and apply $1-R\ge 1-Q_{aj}$ at each of them together with \eqref{eq:tree}.
+    The third estimate follows from H\"older's inequality.
+    In particular, $J_a\le (1-R)^{-1}$ pointwise and this upper bound is independent of the distinguished child.
+
+    Let $M_t$ be the expected size of the depth-$t$ component.
+    The root contributes at most $b_0$ to $M_{t+1}$.
+    For the component of a particular child to be attached, $V$ must hold and there must be at most $D_0$ blocking supports among the other clauses.
+    Sum over the choice of the clause using $j\Prb(D=j)=kx\Prb(D=j-1)$.
+    The remaining clauses then have their original Poisson count and, under their product of $J$ weights, the latter event has probability at most $b_0/2$ by \eqref{eq:rare}.
+    Applying \eqref{eq:side} separately to the chosen clause and using $2q(X')\le 2$ gives
+    \begin{equation}\label{eq:comp}
+        M_{t+1}\le b_0+Ckx(k-1)b_0p^{3/4}M_t \le b_0+\tfrac12 M_t .
+    \end{equation}
+    The last inequality uses $x\le x_+$ and $k^2p^{13/20}=o_k(1)$.
+
+    Couple these truncations on the same infinite marked tree.
+    The exact fields at the cutoff give the message laws of \cref{lem:decorated-law}.
+    Once a child is attached, it remains attached at all subsequent depths, and every finite path in the limiting component is eventually included.
+    Thus the component sizes increase to the limiting size.
+    Since $M_0=0$, monotone convergence proves both assertions.
+    In particular, the limiting component is almost surely finite.
+    This remains true for each attached cavity component by absolute continuity in \eqref{eq:weight}.
+\end{proof}
+
+For the full process \eqref{eq:peel}, the root component in $W_t$ is contained in the limiting component, since enlarging $W$ can only add or enlarge residual clauses.
+Define $h_v^{(M)}(W)$ by setting $h_v(W)$ to zero also on components of size larger than $M$.
+By \cref{lem:small-tree-component}, the probability that the root belongs to such a component is at most $2b_0/M$, uniformly in $t$.
+Moreover, all variables and incident clauses of a finite limiting component eventually stabilize.
+By bounded convergence,
+\begin{equation}\label{eq:localapprox}
+    \lim_{M\to\infty}\lim_{t\to\infty} \bbE_{\cT_x} h_o^{(M)}(W_t)=\su(x).
+\end{equation}
+For fixed $M$ and $t$, both the truncated entropy and the indicator of a component of size larger than $M$ are bounded local functions.
+Indeed, the exploration can stop as soon as it finds $M+1$ variables, and each test of eligibility uses at most $t$ more generations.

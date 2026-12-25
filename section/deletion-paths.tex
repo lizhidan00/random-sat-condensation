@@ -1,0 +1,113 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Uniform Bounds for Deletion Paths}\label{sec:long}
+
+The argument in \cref{sec:bridge} takes $n$ to infinity before increasing the depth $h$.
+The counting algorithm requires a depth $h$ of order $\log(n/\eps)$.
+In particular, when $\eps$ is exponentially small in $n$, the depth may be linear in $n$.
+This section bounds both the product of the denominators along every deletion path and the number of distinct subproblems encountered by the algorithm.
+
+Throughout Sections~\ref{sec:long}--\ref{sec:bits}, fix $0\le a<x_\dagger$ and positive $g,\rho$ for which \eqref{eq:goal} holds up to the required prefix limit $m\le\lfloor an\rfloor$.
+They may be smaller than the constants obtained in \cref{sec:conclude}.
+Keep $\cB_i=e^{nB(i/n)}$, $L_i=\cB_i e^{-gn}$ fixed throughout each prefix calculation.
+In particular, changing the number of sites or clauses of a subproblem never changes $L_i$.
+
+\paragraph{A lower bound for every choice of $g$.}
+For \emph{every} fixed $g>0$,
+\begin{equation}\label{eq:reslack}
+    \Prb\{\forall i\le\lfloor an\rfloor:\ Z(F_i)\ge\cB_i e^{-gn/2}\} =1-O_{k,a,g}(1/n).
+\end{equation}
+Indeed take the original slack $g_*$ of \cref{pr:bootstrap} at $a$ and keep its original floored logarithms.
+Use the mean estimate there and \cref{lem:logmoment} on a grid with successive changes in $nB$ at most $n\min(g,g_*)/4$.
+At the finitely many grid points Chebyshev gives a deficit of at most $n\min(g,g_*)/4$ except with probability $O_{k,a,g}(1/n)$.
+This is strictly above the old floor.
+Pass to intermediate actual counts from the right.
+In particular the numerical value of $g_*$ is never needed below.
+
+\subsection{Choice of constants}
+Set $s=128$, $A=s+.001$, $b=\lfloor k/2\rfloor$, and
+\[
+    q=2^{-k^2},\quad K=k^2/p,\quad \lambda=1/8,\quad \xi=10^{-6},\quad \omega=p^2,\quad c_0=10^{-5}.
+\]
+First fix $J_0$, then $\tau_0,d_0$, then $\beta$, all positive rationals satisfying
+\begin{align}
+    J_0&<\min(q/16,\rho/4),\qquad \tau_0<\min(J_0/8,p),\qquad d_0=\tau_0/(16sp),\nonumber\\
+    \beta&<\min\left\{J_0/4,q/4,\rho/2,1/K,\tau_0/(sk), \xi/(2k^2),g/(8k),\omega\xi/(16k)\right\},\label{eq:choices}\\
+    H_2(\beta)&+d_0\log(2 e k\beta/(p d_0))<0.\nonumber
+\end{align}
+The last test holds for all sufficiently small $\beta>0$ with the preceding constants fixed.
+Use $J=\lfloor J_0n\rfloor$, $B_*=\exp(\tau_0 n)$ and $K_j=1+B_*e^{j-J}$.
+The analysis uses all integer depths $1\le h\le\beta n$.
+The program will use only $\beta$ from the density-dependent choices.
+
+\paragraph{A common event for all prefixes.}
+Set $q_n=\lfloor q n\rfloor$ in \eqref{eq:queue-expansion}.
+With $\mathcal L_i$ defined as in \cref{sec:shortpath} using this value of $q_n$, let
+\[
+    \mathcal A_i=\mathcal L_i\cap \big\{d_i(U)\le d_0n \text{ for all }U\subseteq[n],\ |U|\le\beta n\big\}.
+\]
+These events satisfy
+\begin{equation}\label{eq:common}
+    \Prb\{\exists i\le m:\mathcal A_i^c\}=O_{k,a,g,\rho,\beta}(1/n),
+\end{equation}
+where fixed constants in the input estimates are implicit.
+Indeed, the ratio of consecutive bounds in \eqref{eq:expansion-union} is at most $eC_k q<1/2$ up to size $q_n$, for sufficiently large $k$.
+Summing these bounds for the longest prefix and including the two-clause case gives a failure probability of $O_k(n^{-3})$.
+For the incidence bound, enlarge a violating set to $\lceil\beta n\rceil$ variables and choose $\lceil d_0n\rceil$ clauses meeting it.
+A union bound gives a failure probability of at most
+\[
+    \binom n{\lceil\beta n\rceil}\binom m{\lceil d_0n\rceil} (2k\beta)^{\lceil d_0n\rceil} \le\exp\!\left(n\left[H_2(\beta)+d_0\log\frac{2 e k\beta}{p d_0}+o(1)\right]\right).
+\]
+The exponent is negative by \eqref{eq:choices}.
+Both bounds apply to all shorter prefixes by monotonicity.
+The other two requirements follow from \eqref{eq:goal} and \eqref{eq:reslack}.
+
+\subsection{The denominator and the number of reachable sets}
+
+For the above choice of $J$ and $q_n$, the negative moment estimate applies with an exponential truncation.
+
+\begin{lemma}\label{lem:longqueue}
+    For the independent bulk and queue of \cref{lem:shortqueue}, with any deterministic bulk count up to $m$ and any finite list of lengths in $[b,k]$, for $0\le j\le J$,
+    \begin{equation}\label{eq:longcap}
+        \bbE\left[\ii_{\mathcal P_j(G)}\ii_{\mathcal H_j(G\cup\mathcal Q)} \min\left\{B_*,\left(\frac{Z(G)} {\max(Z(G\cup\mathcal Q),L_i)}\right)^s\right\}\right] \le K_j e^{A w(\mathcal Q)}.
+    \end{equation}
+    Here $K_j\le2$ for $j\le J/2$ and all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+    Take $M_*=B_*$ in \cref{lem:shortqueue}.
+    Indeed, $J<\min(\rho n,n/10)$ and $2J/(k-2-b)+1\le q_n$ for sufficiently large $n$ by \eqref{eq:choices}.
+    Also $\log B_*=\tau_0 n<Apn/4$.
+    For $j\le J/2$, the bound $B_*e^{j-J}\le e^{\tau_0 n-J/2}<1$ implies the claim.
+\end{proof}
+
+For fixed $i,h$ let $R_0$ be a prescribed set of $k^2h$ variables and $\mathcal U$ the reachable sets of size at most $h$, including the empty set, as in \cref{sec:shortpath}.
+Retain the definition of $D_i(U)$.
+\begin{lemma}\label{lem:longpaths}
+    For every such $i,h,R_0$,
+    \begin{align}
+        \Prb\{\mathcal A_i,\ \min_{U\in\mathcal U}D_i(U)<e^{-kh/16}\} &\le e^{-4kh},\label{eq:longpath}\\
+        \Prb\{|\mathcal U|>2^{5kh}\ \text{or}\ \max_{U\in\mathcal U} d_i(U)>3k2^k h\} &\le e^{-kh}+e^{-k2^kh}.\label{eq:workevent}
+    \end{align}
+    Also the probability that all $\mathcal A_i$ hold and some $r_i=Z(F_{i+1})/Z(F_i)<1/n$, $i<m$, is at most $2m e^{Ap}n^{-s}$.
+\end{lemma}
+\begin{proof}
+    Apply \cref{lem:deletion-set} with $d_*=d_0n$ and $M_*=B_*$.
+    By \eqref{eq:choices}, $h\le\min\{J/2,q_n-1,n/K\}$ and
+    \[
+        skh/16+2sp d_0n\le (sk\beta/16+2sp d_0)n<\tau_0n.
+    \]
+    On $\mathcal A_i$, all $U\in\mathcal U$ satisfy $d_i(U)\le d_0 n$.
+    Thus \eqref{eq:capped-path} gives \eqref{eq:longpath}.
+
+    For \eqref{eq:workevent}, apply \eqref{eq:allU} at $c=0$ and $c=1$.
+    Including the empty set gives
+    \[
+        \bbE|\mathcal U|\le e^{2kh},\qquad \bbE\sum_{U\in\mathcal U}e^{d_i(U)}\le e^{2k2^kh}
+    \]
+    for all sufficiently large $k$, since $e-1<2$.
+    Markov's inequality proves \eqref{eq:workevent}, using $5\log 2>3$ for the first bound.
+
+    Finally apply \eqref{eq:longcap} to one fresh clause at $j=0$.
+    On $\mathcal A_i\cap\mathcal A_{i+1}$ the tests hold and $Z(F_{i+1})/L_i\ge e^{gn/2-\|B'\|_\infty}\ge1$ eventually.
+    On $r_i<1/n$, the truncated random variable in \eqref{eq:longcap} therefore exceeds $n^s$ for all sufficiently large $n$.
+    Since $K_0\le2$, a union bound over $i<m$ proves the last assertion.
+\end{proof}

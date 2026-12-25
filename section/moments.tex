@@ -1,0 +1,280 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Estimating the Joint Moments}\label{sec:moments}
+
+This section gives a deterministic procedure for estimating $m_G(S)$ simultaneously for all subsets $S$ of a reservoir $R$.
+Recall the expansion at a pivot $v$ from \cref{sec:fixed}.
+One difficulty with using this expansion recursively is that the estimate of the denominator may be arbitrarily close to zero.
+The algorithm projects the quotient onto a Euclidean ball, with a separate radius for each cardinality of $S$.
+The choice of the radii follows from an overlap estimate for two independent solutions.
+
+\subsection{The recursive algorithm}
+
+First consider the recursion without any restriction on the running time.
+It defines a deterministic function on every signed formula, including unsatisfiable formulas.
+The implementation in \cref{sec:bits} imposes work limits after the error bound has been established.
+
+Let $h$ be the initial depth.
+Set $P=k^2h$ and $\Delta=2^{-P}$ throughout the recursion.
+A recursive call takes as input a formula $G$, a reservoir $R$ of variables of $G$, and the remaining depth $u$.
+It returns a table $(\widehat m(S))_{S\subseteq R}$.
+At positive depth, for every $v\in R$ make one child call with
+\[
+    G'=G\del v,\qquad R'=(R\setminus\{v\})\cup\bigcup_{f\ni v}(\partial f\setminus\{v\}), \qquad u'=u-1.
+\]
+Denote the returned table by $\widehat m'$.
+For each incident clause $f$ let $s_{fx}$ be the falsifying spin at $x$.
+The normalized satisfaction indicator of $f$ is
+\[
+    1-\frac{p}{1-p}\sum_{\varnothing\ne C\subseteq\partial f} \prod_{x\in C}s_{fx}\sigma_x .
+\]
+A pattern $I$ chooses one subset per incident clause.
+Let $c_I=(-p/(1-p))^{\#\text{nonempty choices}}$, $\chi_I$ be the product of selected signs, $\pi_I$ the pivot parity and $B_I$ the set of other labels of odd multiplicity.
+For $T\subseteq R\setminus\{v\}$ form
+\begin{equation}\label{eq:staralg}
+    \widehat D_v=\sum_{\pi_I=0}c_I\chi_I\widehat m'(B_I),\qquad \widehat N_v(T)=\sum_{\pi_I=1}c_I\chi_I \widehat m'(T\mathbin{\triangle}B_I).
+\end{equation}
+Using true child moments yields $D_v=Z(G)/(2Z(G')(1-p)^d)$ and $N_v(T)=D_v m_G(T\cup\{v\})$ on satisfiable parents, by integrating against the independent fair pivot and child law.
+
+In particular, each $v\in S$ gives an expression for the same moment $m_G(S)$.
+The algorithm treats all these expressions symmetrically.
+
+For $v\in R$ and $1\le t\le |R|$, write $\mathcal T_{v,t}=\{T\subseteq R\setminus\{v\}:|T|=t-1\}$.
+On vectors indexed by $\mathcal T_{v,t}$ use the norm
+\[
+    \|y\|^2=\frac1{|\mathcal T_{v,t}|}\sum_{T\in\mathcal T_{v,t}}y_T^2.
+\]
+Let $\Pi_t$ denote projection onto the ball of radius $R_*=\lambda^{(t-1)/2}$ in this norm, where $\lambda=1/8$.
+Let $[\,\cdot\,]_\Delta$ denote rounding toward zero to the nearest multiple of $\Delta$, applied entrywise to vectors.
+
+\begin{algorithm}[tbp]
+    \caption{$\mathsf{Moments}(G,R,u)$}\label{alg:moments}
+    \DontPrintSemicolon
+    Set $\widehat m(\varnothing)\gets1$ and $\widehat m(S)\gets0$ for every nonempty $S\subseteq R$\;
+    \If{$u=0$}{\KwRet $\widehat m$\;}
+    \ForEach{$v\in R$}{
+        $G'\gets G\del v$,\quad $R'\gets(R\setminus\{v\})\cup\bigcup_{f\ni v}(\partial f\setminus\{v\})$\;
+        $\widehat m'\gets\mathsf{Moments}(G',R',u-1)$\;
+        Compute $\widehat D_v$ and $\widehat N_v(T)$ for all $T\subseteq R\setminus\{v\}$ by \eqref{eq:staralg}\;
+        \For{$t=1,\ldots,|R|$}{
+            \eIf{$\widehat D_v>0$}{
+                $y\gets(\widehat N_v(T)/\widehat D_v)_{T\in\mathcal T_{v,t}}$\;
+            }{
+                $y\gets\mathbf 0$\;
+            }
+            $(z_v(T))_{T\in\mathcal T_{v,t}}\gets[\Pi_t(y)]_\Delta$\;
+        }
+    }
+    \ForEach{nonempty $S\subseteq R$}{
+        $\displaystyle\widehat m(S)\gets\left[\frac1{|S|} \sum_{v\in S}z_v(S\setminus\{v\})\right]_\Delta$\;
+    }
+    \KwRet $\widehat m$\;
+\end{algorithm}
+
+\Cref{alg:moments} first projects the vector for each pivot and then averages over the possible pivots.
+Both operations commute with every permutation of the variable labels.
+This symmetry allows the induction hypothesis to apply even when the child reservoir depends on the clauses incident to $v$.
+
+\subsection{Bounding the error introduced by projection}
+For any spin distribution, write $m(S)$ for its joint moments and let $\sigma,\tau$ be two independent samples.
+Put $z_x=\sigma_x\tau_x$.
+Then $m(S)^2=\bbE_{\sigma,\tau}\prod_{x\in S}z_x$.
+The following lemma bounds the amount by which the squared norm of the true moment vector exceeds the squared projection radius.
+
+\begin{lemma}\label{lem:layers}
+    Suppose $N\ge n/2$ and $\Prb(|\sum z_x|>\theta N)\le e^{-6gn}$.
+    For $v$ fixed and a uniform $r$-subset $V$ of the other sites, let $A_l(V)$ average $m(T\cup\{v\})^2$ over $l$-subsets $T$ of $V$.
+    For $0\le l\le r\le\xi n$,
+    \[
+        \bbE_V(A_l(V)-\lambda^l)_+\le 2e^{-r/10000}+e^{-6gn}.
+    \]
+    Also the average of $m(S)^2$ over uniform $t$-subsets of all sites is at most $\lambda^t+e^{-6gn}$ for $t\le\xi n$.
+\end{lemma}
+\begin{proof}
+    For a list of $r$ signs with mean $\bar z$, let $K_l$ denote the average of the products over all $l$-subsets.
+    Clearly $K_0=1$ and $K_1=\bar z$ for $r>0$.
+    Multiplying an $l$-fold product by the sum of the $r$ signs and separating indices inside and outside the $l$-subset gives
+    \[
+        (r-l)K_{l+1}=r\bar z K_l-lK_{l-1}\qquad(1\le l<r).
+    \]
+    If $|\bar z|\le1/32$, then $|K_l|\le16^{-l}$ for all $l\le 10^{-4}r$.
+    Indeed, the induction step follows from
+    \[
+        |K_{l+1}|\le16^{-l-1} \frac{16|\bar z|+256l/r}{1-l/r}\le16^{-l-1}.
+    \]
+
+    Condition on $\sigma,\tau$ with $|\sum_xz_x|\le\theta N$.
+    Omitting $v$ leaves a list whose absolute mean is at most $\theta+2/(N-1)\le1/64$.
+    Hoeffding's inequality for sampling without replacement implies that the absolute mean on $V$ exceeds $1/32$ with probability at most $2e^{-r/8192}$.
+    For $1\le l\le 10^{-4}r$, convexity of the positive part gives
+    \[
+        \bbE_V(A_l(V)-\lambda^l)_+ \le \bbE_{V,\sigma,\tau}\big(z_vK_l(V)-\lambda^l\big)_+ \le 2e^{-r/8192}+e^{-6gn}.
+    \]
+    For $l>10^{-4}r$, use $(A_l(V)-\lambda^l)_+\le A_l(V)$ and average over $V$ first.
+    The resulting $l$-subset is uniform among all $l$-subsets of the $N-1$ variables other than $v$.
+    Since $l\le \xi n\le10^{-4}(N-1)$, applying the recurrence to this whole list yields
+    \[
+        \bbE_V A_l(V)\le16^{-l}+e^{-6gn}\le e^{-r/10000}+e^{-6gn}.
+    \]
+    For $l=0$, the excess is zero.
+    Applying the same recurrence to all $N$ signs without the factor $z_v$ proves the second assertion.
+\end{proof}
+
+\subsection{Weighted error at every layer}
+At $u$ remaining steps let $j=h-u$, $N=n-j$ and take an ordinary bulk $G$ of any fixed count $m'\le m$ on the remaining $N$ sites.
+As in \cref{sec:fixed}, $\mathcal G_u(G)$ requires every deletion of at most $u$ sites, including none, to leave at least $L_i$ solutions and at most $\cB_i^2e^{-8gn}$ exceptional pairs.
+Then $\mathcal G_u(G)$ implies $\mathcal G_{u-1}(G')$ for any pivot.
+On $\mathcal A_i$ the root has $\mathcal G_h$, by $Z(F_i\del U)\ge2^{-|U|}Z(F_i)$, $h\log2\le gn/2$ and $h\le\rho n$.
+The pair probability on any state passing its test is at most $e^{-6gn}$.
+The children need no independent probability guarantee for their tests.
+
+Use the same path weight $\mathcal W_u$ as in \cref{sec:fixed}.
+It is one at satisfiable leaves, zero on unsatisfiable states, and
+\[
+    \mathcal W_u(G,R)=\min\big(\{1\}\cup \{D_v\mathcal W_{u-1}(G\del v,R'):v\in R\}\big)
+\]
+on satisfiable internal states.
+Every product down a stopping path at the root equals $D_i(U)$ by cancellation of the counts and charging each removed clause exactly once.
+The deleted set $U$ is reachable because every new reservoir site is adjacent to an earlier deletion.
+Thus \eqref{eq:longpath} bounds the loss on removing the weight.
+
+Take $R$ uniform of size $r$, independently of $G$, and take $S$ uniform of size $t$ in $R$.
+Write
+\[
+    E_u^{m'}(r,t)=\bbE\big[\ii_{\mathcal G_u}\mathcal W_u^2 (\widehat m(S)-m_G(S))^2\big],
+\]
+with integrand zero outside the event.
+For every fixed nested pair $S\subseteq R$ the expectation over $G$ alone has this same value.
+Indeed a permutation of the sites reindexes every layer and child, leaves the norms unchanged, and commutes with pivot averaging and exact rounding.
+No truncation by computation time occurs in this argument.
+
+The next proposition is the main estimate for \cref{alg:moments}.
+The first term below contracts with the depth.
+The three terms in $B_0(r)$ account for projection and rounding, exceptional pairs, and the growth of the reservoir, respectively.
+
+\begin{proposition}\label{pr:quant}
+    For all $1\le h\le\beta n$, $0\le u\le h$, $r\ge k^2h-(h-u)$ and $0\le t\le r\le N$, uniformly in $m'\le m$,
+    \begin{equation}\label{eq:quant}
+        E_u^{m'}(r,t)\le 2\lambda^t e^{-ku/3}+e^{4ku}B_0(r),\qquad B_0(r)=e^{-c_0k^2h}+e^{-5gn}+e^{\omega(r-\xi n)} .
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    The proof proceeds by induction on $u$.
+    For every fixed input and $1\le t\le r$, Jensen's inequality and the definition of $\Pi_t$ imply
+    \begin{equation}\label{eq:algorithm-layer}
+        \binom rt^{-1}\sum_{|S|=t,\ S\subseteq R}\widehat m(S)^2 \le \frac1r\sum_{v\in R}\frac1{|\mathcal T_{v,t}|} \sum_{T\in\mathcal T_{v,t}} z_v(T)^2 \le \lambda^{t-1}
+    \end{equation}
+    when $u>0$, and the same upper bound holds trivially at $u=0$.
+    Indeed, choosing a uniform $S$ and a uniform $v\in S$ is equivalent to choosing a uniform $v\in R$ followed by a uniform $T\in\mathcal T_{v,t}$.
+    Rounding toward zero can only decrease the absolute value.
+    Thus $E_u^{m'}(r,t)\le4$ even though an individual estimate may have absolute value larger than one.
+    If $r>\xi n$, then $B_0(r)>1$, and \eqref{eq:quant} follows from this bound at $u>0$ and the trivial bound one at $u=0$.
+    For $r\le\xi n$ and $u=0$, the assertion follows from \Cref{lem:layers} since $S$ is marginally uniform.
+    The empty coordinate is exact.
+    Hence it suffices to consider $u,t\ge1$ and $r\le\xi n$.
+
+    \paragraph{Removing the parent denominator.}
+    Use the root mean square norm on the pivot layer.
+    On $\mathcal G_u$ write $D=D_v>0$, $y_T=m_G(T\cup\{v\})$, $N_v=Dy$, $\delta N=\widehat N_v-N_v$, $\delta D=\widehat D_v-D$, $\mathcal W'=\mathcal W_{u-1}(G',R')$.
+    Denote the projection by $\Pi$ and the projected unrounded estimate by $z$.
+    For $c\ge0$, comparing the two truncated radii gives $\|\Pi(cy)-\Pi(y)\|\le R_*|c-1|$.
+    When $\widehat D_v\ge D/2$, nonexpansiveness gives
+    \[
+        \|z-\Pi(y)\|\le 2(\|\delta N\|+R_*|\delta D|)/D .
+    \]
+    Otherwise $\|z-\Pi(y)\|\le2R_*\le4R_*|\delta D|/D$, including the zero fallback.
+    Use $\mathcal W_u\le D\mathcal W'$ on this difference and $\mathcal W_u\le1$ on the projection excess to obtain
+    \begin{equation}\label{eq:radial}
+        \mathcal W_u^2\|z-y\|^2 \le32(\mathcal W')^2(\|\delta N\|^2+\lambda^{t-1}|\delta D|^2) +2(\|y\|^2-\lambda^{t-1})_+ .
+    \end{equation}
+    The last term uses $\|\Pi(y)-y\|^2=(\|y\|-R_*)_+^2 \le(\|y\|^2-R_*^2)_+$.
+    Averaging over the pivot and rounding twice introduces an additional error of at most $2\Delta$ per coordinate.
+    By $(a+b)^2\le2a^2+2b^2$, this costs a factor two on the right-hand side of \eqref{eq:radial} and an additive $8\Delta^2$.
+    Conditional on $G$ and $v$, the remaining $r-1$ variables of $R$ are uniform.
+    By \cref{lem:layers}, the contribution of the excess and rounding is therefore at most
+    \[
+        8e^{-(r-1)/10000}+4e^{-6gn}+8\Delta^2\le B_0(r),
+    \]
+    since $r-1\ge(k^2-1)h$ and $\Delta=2^{-k^2h}$.
+
+    \paragraph{Removing the parent test before sign averaging.}
+    Extend the child error $e'(A)$ by zero outside $\mathcal G_{u-1}(G')$.
+    For every signing of the removed star form
+    \[
+        U_N(T)=\sum_{\pi_I=1}c_I\chi_I e'(T\mathbin{\triangle}B_I),\qquad U_D=\sum_{\pi_I=0}c_I\chi_I e'(B_I).
+    \]
+    These equal the two differences on the parent event by inheritance.
+    Square the sums first and drop the parent indicator on the resulting nonnegative terms.
+    This gives
+    \[
+        E_u^{m'}(r,t)\le B_0(r)+64\bbE[(\mathcal W')^2 (U_N(T)^2+\lambda^{t-1}U_D^2)] .
+    \]
+    Now condition on $R,v,T$, the incident indices, their unsigned ordered sites and $G'$.
+    The child table, child test and child weight are fixed.
+    Every incidence sign of the removed clauses is independent and fair, even at a repeated variable label.
+    Distinct patterns leave at least one sign uncancelled, so their cross terms average to zero.
+    More precisely, averaging over the signs conditional on these data gives
+    \[
+        \bbE_{\rm signs} U_N(T)^2= \sum_{\pi_I=1}c_I^2e'(T\mathbin{\triangle}B_I)^2,\qquad \bbE_{\rm signs} U_D^2=\sum_{\pi_I=0}c_I^2e'(B_I)^2.
+    \]
+    This identity also holds when different patterns give the same query in the child table.
+
+    Next condition on the same data except $G'$.
+    Each missed clause is independent and uniform on the $N-1$ remaining sites, since only its miss status was exposed.
+    Here $R'$ and each query set $A_I$ are fixed.
+    Applying the fixed-pair identity to the child yields
+    \begin{align}
+        E_u^{m'}(r,t)&\le B_0(r)+64\,\bbE\! \sum_{I\ne\varnothing} b_I c_I^2 E_{u-1}^{m'-d}(r',|A_I|), \quad r'=|R'|,\label{eq:masteralg}\\
+        (b_I,A_I)&= \begin{cases}
+            (1,T\mathbin{\triangle}B_I),&\pi_I=1,\\
+            (\lambda^{t-1},B_I),&\pi_I=0 .
+        \end{cases}\nonumber
+    \end{align}
+    The empty pattern has zero child error.
+    The inequality $r'\ge r-1$ ensures that the induction hypothesis applies.
+    The outer expectation still averages the unrestricted incident data.
+    In particular no conditioning on $r'$ or on a successful work check remains.
+
+    \paragraph{Parity collisions at growing depth.}
+    At fixed depth, discarding collisions costs only $o_n(1)$.
+    At growing depth, however, the required accuracy may be exponentially small.
+    The following argument bounds the effect of each collision on the factor $\lambda^{|A_I|}$ in the induction hypothesis.
+
+    For analysis, order the nonpivot sites of each hit independently and uniformly at random.
+    The sums in \eqref{eq:staralg} are unchanged by the order, so no such randomness enters the algorithm.
+    For $kd\le\xi n$ fix the hit indices and a pattern in slot coordinates before the nonpivot labels are drawn.
+    Its $l$ selected nonpivot positions toggle the parity set starting at $T$ or $\varnothing$ according to $\pi_I$.
+    Reveal only these selected positions in a fixed order.
+    Within a clause each is uniform on the remaining allowed labels.
+    The current odd set has size at most $r+kd$, so the conditional chance of a hit is at most $(r+kd)/(N-k)\le5\xi$.
+    If its current size is $w$, the multiplier on $\lambda^w$ is $\lambda^{-1}$ on a hit and $\lambda$ otherwise.
+    Thus, given also $R,v,T$,
+    \[
+        \bbE[b_I\lambda^{|A_I|}]\le \lambda^{t-1}[\lambda+5\xi(\lambda^{-1}-\lambda)]^l \le\lambda^{t-1}4^{-l}.
+    \]
+    Writing $z_0=p/(1-p)$, the pattern sum at degree $d$ is
+    \[
+        \sum_{I\ne\varnothing}c_I^2 4^{-l(I)} =[1+z_0^2(2(5/4)^{k-1}-1)]^d-1 .
+    \]
+    The two choices at the pivot receive no parity penalty.
+    Since $d\sim\operatorname{Bin}(m',k/N)$ has mean at most $2k/p$, the expectation of this sum is at most $\exp(4k z_0^2(5/4)^{k-1}/p)-1\le e^{-.42k}$ for large $k$ by $\log(8/5)>.42$.
+    Hence the leading term from \eqref{eq:masteralg} costs at most
+    \[
+        128\lambda^{t-1} e^{-k(u-1)/3-.42k}\le 2\lambda^t e^{-ku/3}
+    \]
+    as soon as $(64/\lambda)e^{-(.42-1/3)k}\le1$.
+
+    \paragraph{Growing sets and large degrees.}
+    The size bound $r'\le r+kd$ implies $B_0(r')\le e^{\omega kd}B_0(r)$.
+    Also,
+    \[
+        \sum_I c_I^2=(1-p)^{-d},\qquad \bbE[(1-p)^{-d}e^{\omega kd}] \le\exp\{(2k/p)((1-p)^{-1}e^{\omega k}-1)\}\le e^{3k}
+    \]
+    since $\omega=p^2$.
+    For $kd>\xi n$ use the child expectation bound four after integrating the missed bulk, and majorize the degree indicator by $e^{\omega(kd-\xi n)}$.
+    Summing all additive costs gives
+    \[
+        B_0(r)+64e^{4k(u-1)+3k}B_0(r)+256e^{3k-\omega\xi n} \le e^{4ku}B_0(r),
+    \]
+    because $e^{-\omega\xi n}\le B_0(r)$ and $e^{-4ku}+320e^{-k}\le1$.
+    This proves \eqref{eq:quant} without a local tree approximation.
+\end{proof}

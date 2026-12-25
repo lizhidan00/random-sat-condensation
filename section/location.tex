@@ -1,0 +1,153 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{The Location of the Bethe Threshold}\label{sec:location}
+
+It remains to determine the location of the crossing up to an additive $o_k(1)$ term.
+By \eqref{eq:tree}, an error of order $p$ in the value of $B(x_\dagger)$ corresponds to a constant error in $x_\dagger$.
+The goal is therefore to establish $B(x_\dagger)=p\log 2+o_k(p)$.
+
+There are two ways of estimating $K_{F_j}(\sigma)$.
+For a fixed assignment $\sigma$, conditioning on $\sigma\in{\rm Sol}(F_j)$ makes the numbers of clauses supported by the different variables particularly easy to analyze after Poissonization.
+On the other hand, \eqref{eq:ball} estimates $K_{F_j}(\sigma)$ for all but a small number of solutions of the ordinary random formula.
+To compare the two estimates, it suffices to find one solution that satisfies both.
+Only this last step requires \cref{pr:bootstrap}.
+
+\subsection{The planted estimate}
+\begin{lemma}[The size of a planted Hamming ball]\label{lem:planted}
+    Fix $0<\zeta<1/100$.
+    For sufficiently large $k$ and then $n$, let $j/n\in I$ and fix an assignment $\sigma$.
+    Conditional on $\sigma\in{\rm Sol}(F_j)$, with probability at least $1-e^{-c_\zeta pn}$,
+    \[
+        (1-2\zeta)p\log2\le n^{-1}\log K_{F_j}(\sigma) \le p(\log2+4\zeta),
+    \]
+    where $c_\zeta>0$ is independent of sufficiently large $k$.
+\end{lemma}
+\begin{proof}
+    In the planted model, each clause has a uniform variable set as before.
+    Its set of true literals is chosen uniformly among the $2^k-1$ nonempty subsets.
+    These choices are independent across clauses.
+    First replace the number of clauses by a $\Poi(j)$ random variable.
+    A clause supports $v$ if its only true literal under $\sigma$ is at $v$.
+    The supports at different $v$ form independent Poisson processes with mean
+    \[
+        \ell=\frac{jkp}{n(1-p)}=k\log2+O(1/k).
+    \]
+    In each support the other $k-1$ sites are a uniform subset of the remaining sites.
+    Let $A$ be the set of variables with no support.
+    Its size is binomial with success probability $e^{-\ell}=(1+O(1/k))p$.
+    For large $k$, a Chernoff bound gives $(1-\zeta)pn\le |A|\le(1+\zeta)pn$ with failure probability at most $2\exp(-\zeta^2pn/20)$.
+
+    \paragraph{Lower bound.}
+    Conditional on this set, clauses with two or more true literals remain independent Poisson processes in the Poissonized model.
+    For each true set of $l$ slots the chance that their sites lie in $A$ is at most $(|A|/n)^l$, so the mean number of clauses with at least two true literals and \emph{all} their true sites in $A$ is at most
+    \[
+        \frac{jp}{1-p}\sum_{l=2}^k\binom kl (|A|/n)^l=O(k^2p^2 n).
+    \]
+    For large $k$ this mean is at most $\zeta pn/4$.
+    The Poisson upper tail at $\zeta pn$ is at most $(e/4)^{\zeta pn}$.
+    In each such clause choose one true literal and keep its variable fixed at the value given by $\sigma$.
+    All remaining sites of $A$ are then freely flippable together, since every other clause has a true site outside $A$.
+    These flips stay within distance $\theta n$ since $(1+\zeta)p<\theta$.
+    At least $(1-2\zeta)pn$ sites are free on the stated events.
+
+    \paragraph{Upper bound.}
+    Condition on $A$ in the stated range.
+    Outside $A$ the support processes are still independent, each conditioned to be nonempty.
+    For a solution $\tau$ in the ball, let $B=\{v\notin A:\tau_v\ne\sigma_v\}$ and write $|B|=yn$.
+    Every support of every $v\in B$ must hit $A\cup B$ at another position.
+    For fixed $B$ with $0<y\le k^{-3}$ the chance of such a hit per support is at most $q_y=2k(2p+y)$ by a union bound on its $k-1$ other positions.
+    Poisson thinning gives a probability of no misses and at least one hit of at most $e^{-\ell}(e^{\ell q_y}-1)$.
+    Dividing by the probability of a nonempty support process gives the conditional bound
+    \[
+        \frac{e^{-\ell}(e^{\ell q_y}-1)}{1-e^{-\ell}}\le C p k^2(p+y)
+    \]
+    since $\ell q_y=O(1/k)$.
+    Conditional on $A$, these events are independent over $v\in B$.
+    The test allows a support to meet any variable of $A$, irrespective of whether that variable is flipped.
+    Hence a union bound over $B$ suffices.
+    For $y\ge\zeta p/k$, the base below is at most $C e p k^2(1+k/\zeta)$, so the union bound over $B$ at that size is
+    \[
+        \left(\frac{e}{y}C p k^2(p+y)\right)^{yn}\le e^{-kyn/2}.
+    \]
+    Summing over the outside sizes costs at most $n e^{-\zeta pn/2}$ in failure probability for each such $A$.
+    On the complementary event, count the subsets of $A$ and the outside flips of size at most $\zeta pn/k$ to get
+    \[
+        2^{(1+\zeta)pn}\exp(nH_2(\zeta p/k))\le\exp((\log 2+4\zeta)pn),
+    \]
+    where $H_2$ is binary entropy in nats and $H_2(x)\le x\log(e/x)$.
+    Conditioning the Poisson total back to $j$ costs $O_k(\sqrt n)$ by Stirling's formula.
+    Reducing $c_\zeta$ absorbs this factor and the sum of the three tail bounds.
+\end{proof}
+
+\subsection{Comparison with the local entropy}
+\begin{proposition}\label{pr:location}
+    As $k\to\infty$,
+    \[
+        B(x_\dagger)=p\log2+o_k(p),\qquad x_\dagger=x_*+o_k(1),\qquad x_*=2^k\log2-\tfrac32\log2 .
+    \]
+\end{proposition}
+\begin{proof}
+    Fix $\zeta$ as above, take $k$ sufficiently large, and then fix $z\in(x_-,x_\dagger)$.
+    With $j=\lfloor zn\rfloor$ and $x=j/n$, let $X$ count the solutions for which the conclusion of \cref{lem:planted} fails.
+    Conditioning on each assignment being a solution and summing over the $2^n$ assignments gives
+    \[
+        \bbE X\le 2^n(1-p)^j e^{-c_\zeta pn} \le e^{n(B(x)-c_\zeta p/2)} .
+    \]
+    Here \eqref{eq:tree} is used only at precision $o_k(p)$.
+    By Markov's inequality, $X$ is at most $e^{n(B(x)-c_\zeta p/4)}$ with high probability.
+    For any fixed $\eps>0$, \eqref{eq:ball} bounds the number failing the tree prediction by $e^{n(B(x)-b)}$ with high probability, for some $b>0$.
+    Take $\eta<\min(b,c_\zeta p/4)$ positive.
+    By \Cref{pr:bootstrap} the total count exceeds $e^{n(B(x)-\eta)}$ with probability tending to one.
+    For all sufficiently large $n$ the sum of the two exceptional counts is strictly smaller than this last quantity.
+    Hence with high probability there exists a solution satisfying both estimates.
+    By continuity and then $\eps\downarrow0$, this implies the deterministic inequalities
+    \[
+        (1-2\zeta)p\log2\le\su(z)\le p(\log2+4\zeta).
+    \]
+    Now let $z\uparrow x_\dagger$ at this fixed $k$.
+    No estimate uniform in the count slack as $z$ approaches the crossing is needed.
+    \Cref{pr:slope} gives continuity there.
+    Since $\zeta$ was arbitrary, $B(x_\dagger)=\su(x_\dagger)=p\log2+o_k(p)$.
+    By \eqref{eq:tree},
+    \[
+        x_\dagger=\frac{\log2-p\log2+o_k(p)} {p+p^2/2+O(p^3)} =2^k\log2-\tfrac32\log2+o_k(1).
+    \]
+    Together with \cref{lem:cross,pr:bootstrap} and the pair estimate in \cref{sec:conclude}, this proves \cref{th:structure}.
+\end{proof}
+
+The leading location agrees with the cavity prediction in \cite[Eq.~(80)]{MRTS}.
+The following two calculations illustrate the distinction between a typical count in the ordinary model and an expectation under planting.
+
+\subsection{The contribution of close pairs to the second moment}
+Let $X_u$ count ordered pairs of solutions agreeing on $un$ coordinates, rounded to the nearest integer.
+Fix $C$, set $x=2^k\log2-C$, and take $u=1-p$.
+The first moment calculation in \cref{sec:conclude} gives
+\[
+    \begin{aligned}
+        \lim_{n\to\infty}\frac1n\log\frac{\bbE X_u}{(\bbE Z)^2} &=H_2(u)-\log2+x\log\frac{1-2p+pu^k}{(1-p)^2}\\
+        &=p(1+\tfrac12\log2-C)+O(k^2p^2).
+    \end{aligned}
+\]
+Indeed $H_2(p)=p(k\log2+1)+O(p^2)$ and the log ratio is $p+(\tfrac12-k)p^2+O(k^2p^3)$.
+Rounding the agreement fraction to the nearest attainable value has vanishing cost as $n\to\infty$ at fixed $k$, as does sampling each support without replacement.
+The exponent is positive for fixed $C<1+\tfrac12\log2$ and large $k$.
+In particular, take $\frac32\log2<C<1+\frac12\log2$.
+For all sufficiently large $k$, $x<x_\dagger$, yet $\bbE X_u$ is exponentially larger than $(\bbE Z)^2$.
+In contrast, \eqref{eq:goal} bounds $X_u$ by an exponentially small fraction of $\exp(2nB(x))$ on a typical formula.
+
+\paragraph{An upper bound from planting alone.}
+A direct argument also gives the strict loss in free entropy at a fixed positive offset from $x_*$.
+For any fixed $0<\delta<\log2-1/2$ set $x=x_*+\delta$, $j=\lfloor xn\rfloor$, $\zeta=\delta/100$, $M=2^n(1-p)^j$ and $K=2^{(1-2\zeta)pn}$.
+Then
+\[
+    n^{-1}\log M=(\log2-\delta)p+O(p^2)+O(1/n),\qquad n^{-1}\log(K/M)\ge\delta p/2
+\]
+for sufficiently large $k$ and then $n$.
+\Cref{lem:planted} bounds the expected number of solutions with ball size below $K$ by $Me^{-c_\zeta pn}$.
+If $Z<K$, every solution has this property.
+Writing $X_{<K}$ for this number, Markov's inequality gives
+\[
+    \Prb\{Z>Me^{-c_\zeta pn/2}\} \le \Prb\{Z\ge K\}+\Prb\{X_{<K}>Me^{-c_\zeta pn/2}\} \le M/K+e^{-c_\zeta pn/2}.
+\]
+By \eqref{eq:tree}, with high probability $n^{-1}\log Z\le B(x)-c_\zeta p/4$.
+This one-sided argument uses only planting and the tree calculation.
+It supplies an independent check on the upper bound for $\alpha_{\rm B}$ at fixed additive offsets.

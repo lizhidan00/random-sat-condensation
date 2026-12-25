@@ -1,0 +1,209 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Introduction}\label{sec:main}
+
+Let $F=F(k,n,m)$ be a random $k$-SAT formula on $n$ Boolean variables with $m=\lfloor\alpha n\rfloor$ clauses.
+Each clause independently chooses a uniformly random $k$-subset of variables and negates each of the chosen variables independently with probability $1/2$.
+Let $Z(F)$ denote the number of satisfying assignments of $F$.
+Given $F$ and an accuracy parameter $\eps>0$, the approximate counting problem asks for an estimate $\widehat Z$ such that
+\[
+    (1-\eps)Z(F)\le \widehat Z\le (1+\eps)Z(F).
+\]
+The goal is a deterministic algorithm that succeeds with high probability over the choice of $F$.
+
+A natural starting point is to compute the expectation of $Z(F)$.
+Every fixed assignment satisfies each clause with probability $1-2^{-k}$.
+Consequently,
+\[
+    \bbE Z(F)=2^n(1-2^{-k})^m.
+\]
+By Markov's inequality, this gives the upper bound $\log 2/(-\log(1-2^{-k}))$ on the satisfiability threshold.
+For sufficiently large $k$, Ding, Sly, and Sun~\cite{DSS} established the existence of the threshold and showed that
+\[
+    \alpha_{\rm SAT}(k)=2^k\log 2-\frac{1+\log 2}{2}+o_k(1).
+\]
+For approximate counting, even determining the typical value of $n^{-1}\log Z(F)$ up to $o_n(1)$ leaves a multiplicative uncertainty of $\exp(o(n))$ in the answer.
+In particular, one needs to account for the fluctuations of the number of solutions from instance to instance.
+
+One way to obtain such an estimate is to sample approximately uniform satisfying assignments and estimate the fraction of them satisfying an additional clause.
+The range of densities in which this approach can be applied is closely related to the algorithmic problem of finding a solution.
+For example, the algorithm of Coja-Oghlan~\cite{Coj10} finds a satisfying assignment up to density $(1-o_k(1))2^k\log k/k$.
+This is also the leading order of the reconstruction threshold~\cite{WYYZ}.
+Both densities are smaller than the satisfiability threshold by a factor of order $k/\log k$.
+
+Galanis, Goldberg, Guo, and Yang~\cite{GGGY21} gave a polynomial-time approximate counting algorithm at densities up to $2^{k/300}/k^3$ for sufficiently large $k$.
+He, Wu, and Yang~\cite{HWY23} improved the density range for sampling to $2^{k/3}/\poly{k}$.
+Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly{k}$.
+In this regime, He, Li, and Yang~\cite{HLY} improved the dependence of the sampling time on the width and density.
+More recently, Galanis, {\v S}tefankovi{\v c}, and Zhang~\cite{GSZ} gave a sampling algorithm up to the reconstruction threshold.
+These developments raise the following question.
+\begin{quote}
+    \itshape Is there a polynomial-time algorithm for approximately counting the satisfying assignments of a random $k$-SAT formula at densities of order $2^k$, even in regimes where no efficient algorithm is known for finding a single satisfying assignment?
+\end{quote}
+
+\subsection{Main results}
+
+The main theorem answers this question affirmatively.
+The density bound is expressed in terms of the free-boundary Bethe prediction $B_k(\alpha)$ for the normalized logarithm of the number of solutions.
+\Cref{sec:bethe} defines this quantity using belief propagation (BP) on a Poisson tree.
+Let $F_i$ denote the formula consisting of the first $i$ clauses, on the original $n$ variables.
+Write $B=B_k$ and define
+\begin{align*}
+    \mathcal D_k &\defeq \left\{x\ge0\,\middle|\, \exists c>0,\quad \lim_{n\to\infty}\Prb\left( \frac1n\log Z(F_{\lfloor xn\rfloor})\le B(x)-c \right)=1\right\},\\
+    \alpha_{\rm B}(k)&\defeq\inf\mathcal D_k,
+\end{align*}
+where $\log 0=-\infty$.
+Thus $\alpha_{\rm B}(k)$ is defined by a strict loss in free entropy.
+This definition does not require a choice of a partition of the solution space into clusters.
+
+\begin{theorem}[Deterministic approximate counting]\label{th:counter}
+    There exists a deterministic algorithm with the following guarantee.
+    Fix a sufficiently large integer $k$ and a real number $0\le a<\alpha_{\rm B}(k)$.
+    Let $F$ consist of $\lfloor an\rfloor$ independent random clauses.
+    With probability $1-O_{k,a}(1/n)$ over $F$, the following holds simultaneously for all $0\le m\le\lfloor an\rfloor$ and all $0<\eps\le1/2$.
+    On input $(F_m,\eps)$, the algorithm outputs $\widehat Z(F_m,\eps)$ satisfying
+    \[
+        (1-\eps)Z(F_m)\le\widehat Z(F_m,\eps)\le(1+\eps)Z(F_m).
+    \]
+    On every input with $m\le an$, the running time in bit operations is $(n/\eps)^{O_{k,a}(1)}$ under the precision convention of \Cref{sec:bits}.
+\end{theorem}
+
+The algorithm is given neither $a$ nor $\alpha_{\rm B}(k)$.
+It may report failure outside the event in \Cref{th:counter}.
+The polynomial degree depends on $k$ and $a$, and may grow as $a$ approaches the threshold.
+For a rational input tolerance, the running time also includes the time to read the input and determine $\lceil\log_2(1/\eps)\rceil$.
+
+The second result identifies the threshold and establishes the structural property needed to analyze the algorithm.
+Represent an assignment by a vector in $\{-1,+1\}^n$.
+For a formula $G$ on $N$ variables, let $\cE_b(G)$ be the number of ordered pairs of satisfying assignments $(\sigma,\tau)$ such that
+\[
+    \left|\frac1N\sum_{v=1}^N\sigma_v\tau_v\right|>b .
+\]
+For $U$ a set of variables, let $G\del U$ be the formula obtained by deleting the variables in $U$ and all clauses incident to them.
+Throughout the paper, let
+\[
+    p=2^{-k},\qquad \theta=k^{-3},\qquad x_-=\frac{\log 2-k^{-2}}p,\qquad x_+=\frac{\log 2}p,\qquad I=[x_-,x_+].
+\]
+For a solution $\sigma$, consider the number $K_F(\sigma)$ of solutions within Hamming distance $\theta n$ of $\sigma$.
+The quantity $\su(x)$ defined in \Cref{sec:tree} is the tree prediction for $n^{-1}\log K_F(\sigma)$ at density $x$.
+
+\begin{theorem}[The Bethe threshold and the overlap bound]\label{th:structure}
+    For every sufficiently large $k$, the equation $B(x)=\su(x)$ has a unique solution $x_\dagger$ in $I$.
+    Moreover,
+    \[
+        x_-<x_\dagger<x_+,\qquad \alpha_{\rm B}(k)=x_\dagger =2^k\log 2-\frac32\log 2+o_k(1),\qquad (x_\dagger,x_+]\subseteq\mathcal D_k.
+    \]
+    For every fixed $0\le a<x_\dagger$, $n^{-1}\log Z(F_{\lfloor an\rfloor})\xrightarrow{\Prb}B(a)$.
+    There exist constants $g,c,\rho>0$ depending only on $k,a$ such that, for all sufficiently large $n$,
+    \begin{equation}\label{eq:goal}
+        \Prb\left( \exists\, i\le\lfloor an\rfloor,\ U\subseteq[n],\ |U|\le\rho n \ \text{such that}\ \cE_\theta(F_i\del U)>\exp\{2nB(i/n)-8gn\} \right)\le e^{-cn}.
+    \end{equation}
+\end{theorem}
+
+The expression on the right of the comparison in \eqref{eq:goal} uses the original number of variables and the original prefix length.
+In particular, it is the same for all the subformulas that arise in a single recursive computation.
+
+\begin{corollary}\label{cor:explicit}
+    For every constant $\delta>0$ and all sufficiently large $k$ depending on $\delta$, the conclusion of \Cref{th:counter} holds up to density $2^k\log 2-\frac32\log 2-\delta$, with running time $(n/\eps)^{O_{k,\delta}(1)}$.
+\end{corollary}
+\begin{proof}
+    Choose $k$ large enough that the absolute value of the $o_k(1)$ term in \Cref{th:structure} is less than $\delta/2$.
+    Apply \Cref{th:counter} at the stated density and take prefixes.
+\end{proof}
+
+The location in \Cref{th:structure} agrees with the large-$k$ prediction for condensation in~\cite[Eq.~(80)]{MRTS}.
+In particular, the difference between the satisfiability threshold and the counting threshold tends to $\log 2-1/2$.
+The behavior at the endpoint $\alpha=\alpha_{\rm B}(k)$ and the equivalence of different geometric definitions of condensation for fixed $k$ remain open here.
+
+\subsection{Technique overview}\label{sec:overview}
+
+\subsubsection*{From counting to joint moments.}
+Consider a new clause $f$ and a uniform solution $\sigma$ of $F_i$.
+Let $s_{fv}$ be the spin that falsifies the literal of $v$ in $f$.
+With $m_{F_i}(S)=\bbE\prod_{v\in S}\sigma_v$, expanding the clause violation indicator gives
+\begin{equation}\label{eq:intro-ratio}
+    \frac{Z(F_i\cup\{f\})}{Z(F_i)} =1-\bbE\prod_{v\in\partial f}\frac{1+s_{fv}\sigma_v}{2} =1-p\sum_{S\subseteq\partial f} \left(\prod_{v\in S}s_{fv}\right)m_{F_i}(S).
+\end{equation}
+Thus it suffices to estimate $2^k$ moments for each prefix.
+The variables of $f$ are sampled independently of $F_i$.
+Below the crossing, a product of BP estimates approximates each of these moments with an $o_n(1)$ error in mean square.
+This suffices to identify the limiting free entropy.
+A relative approximation to $Z(F)$, however, requires control of the accumulated error in a product of $m$ ratios for arbitrarily small $\eps$.
+
+The recursion in \cref{alg:moments} maintains a table of joint moments indexed by subsets of a set $R$ of variables.
+To estimate a moment containing $v$, delete $v$ together with all its incident clauses.
+Expand the product of the satisfaction indicators of the deleted clauses in the Walsh basis.
+Each term is a product of signs times a moment in the smaller formula.
+Different terms may involve the very same moment.
+Nevertheless, two distinct choices of incidences give orthogonal functions of the deleted signs.
+Thus, after averaging over the deleted signs, the mean square error is a sum of squared coefficients.
+The order of the operations is important here.
+Conditioning on a lower bound on the number of solutions of the original formula may already destroy this orthogonality.
+
+\subsubsection*{Controlling the error of the recursion.}
+There are two difficulties with the preceding argument.
+First, the number of variables in a query can grow during the recursion.
+For independent uniform solutions $\sigma,\tau$, expanding the square gives
+\[
+    \frac{1}{\binom nt}\sum_{|S|=t}m_F(S)^2 =\bbE_{\sigma,\tau} \left[\frac{1}{\binom nt}\sum_{|S|=t} \prod_{v\in S}\sigma_v\tau_v\right].
+\]
+When the overlap is small, the expression inside the expectation decays exponentially in $t$ for $t$ up to a small linear fraction of $n$.
+This suggests projecting the computed vector at each order onto a ball in the corresponding mean square norm.
+The projection ensures that one inaccurate estimate of a denominator cannot produce an arbitrarily large vector.
+Applying \eqref{eq:goal} to the subformulas bounds the cost of projecting the true moments.
+
+Second, restoring the clauses incident to $v$ requires dividing by their joint satisfaction probability.
+A lower bound on each of these probabilities separately would incur a loss at every step.
+Instead, normalize each clause by $1-p$.
+The product of the true normalizing factors along a path deleting $U$ is exactly
+\[
+    \frac{Z(F_i)} {2^{|U|}Z(F_i\del U)(1-p)^{d_i(U)}},
+\]
+where $d_i(U)$ counts the clauses meeting $U$.
+In particular, this product depends only on the set of deleted variables.
+Restoring a collection of clauses and exposing one variable at a time yields a negative moment estimate that controls every path from the same initial set $R$.
+Since the order of deletion does not affect the resulting subproblem, the algorithm needs only one table for each $U$.
+
+\subsubsection*{An absolute bound on the number of exceptional pairs.}
+The overlap estimate used above seems to require a lower bound on $Z(F)$, which is itself obtained by analyzing the clause ratios.
+To avoid circularity, the proof first bounds the \emph{number} of exceptional pairs on the scale $\exp(2nB(x))$.
+The main difficulty comes from pairs close in Hamming distance.
+In fact, the expected number of such pairs can exceed this scale exponentially even below the threshold, as shown in \Cref{sec:location}.
+
+The key estimate is the following.
+For every fixed $\eps>0$, there exists $b>0$ such that, uniformly for $x=m/n\in I$, with exponentially high probability,
+\begin{equation}\label{eq:ball}
+    \#\left\{\sigma\in{\rm Sol}(F_m)\,\middle|\, \left|\frac1n\log K_{F_m}(\sigma)-\su(x)\right|>\eps \right\} \le \exp\{n(B(x)-b)\}.
+\end{equation}
+The proof first exposes a collection of disjoint neighborhoods and applies a diluted spin interpolation to the remaining formula.
+This gives an exponential bound on the number of solutions with atypical local statistics.
+Clauses with a unique true literal then identify a set of variables outside which a nearby solution can make only a small number of changes.
+The entropy of the residual formula on this set is approximated by a local function.
+Combining the two estimates gives \eqref{eq:ball}.
+For $B(x)>\su(x)$ the typical balls are exponentially smaller than the Bethe prediction for the total count.
+For $B(x)<\su(x)$ even one typical ball would violate the upper bound on the total count.
+
+\subsubsection*{Removing the lower cutoff.}
+The proof applies the absolute pair bound to the logarithm of the count with a lower cutoff at $nB(i/n)-gn$.
+As long as its expectation stays close to $nB(i/n)$, a variance estimate and the fixed-depth recursion identify the expected increment up to $o_n(1)$.
+This increment agrees with $B'(i/n)$.
+Summing up to the first index at which the expectations could differ by $gn/8$ rules out such an index.
+The cutoff can therefore be removed simultaneously for all prefixes, allowing the analysis of the recursion to extend to depth $O(\log(n/\eps))$.
+
+\subsubsection*{Above the threshold.}
+The projection has a further consequence.
+Even if the true moments violate the bounds used in the algorithm, the computed moments still satisfy them.
+Comparing just the first few levels of the recursion with free BP shows that the logarithm of every positive output, divided by $n$, continues to follow $B$ in probability in the sense of \Cref{bar:th:out}.
+Thus a strict loss from the Bethe prediction gives an exponential error for this procedure on satisfiable instances.
+At fixed positive offsets above $2^k\log 2-\frac32\log 2$ in the range of \cref{mass:cor:cover}, a bounded number of Hamming clusters carries all but an arbitrarily small fraction of the solution mass with arbitrarily high probability.
+
+\subsection{Organization}
+
+\Cref{sec:preliminary} introduces the notation and proves the estimates for BP on trees.
+\Cref{sec:probe,sec:tree,sec:stab,sec:graph,sec:conclude} establish \eqref{eq:ball} and the overlap bound.
+\Cref{sec:bridge,sec:location} complete the proof of \Cref{th:structure}.
+\Cref{sec:long,sec:moments,sec:bits,sec:uniform} analyze the deletion paths, give the algorithm, and prove \Cref{th:counter}.
+\Cref{sec:barrier} studies the same recursion above the threshold.
+
+\Cref{sec:rates,sec:conditioning,sec:unicycle} give finite-size estimates and examples illustrating the roles of independence and the choice of labels.
+\Cref{sec:geometry,sec:mass,mass:se:noise} establish the structure, mass, and sensitivity results for solution clusters.
+\Cref{sec:residual,sec:recover,sec:spectrum,sec:conditional,sec:discussion} study reductions between counting and recovering information about the clusters, including the additional hypotheses required by the algorithms.

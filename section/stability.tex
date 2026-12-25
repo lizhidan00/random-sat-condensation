@@ -1,0 +1,191 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Dependence of the Local Entropy on the Density}\label{sec:stab}
+
+By \eqref{eq:tree}, the Bethe free entropy decreases at rate at least $p$ as the density increases.
+Uniqueness of the crossing of $B$ and $\su$ will follow from a bound on the variation of $\su$ that applies even to arbitrarily close densities.
+The constant $C$ below is independent of $k$ for all sufficiently large $k$.
+
+\begin{proposition}\label{pr:slope}
+    For $x,y\in I$,
+    \[
+        |\su(y)-\su(x)|\le C k^3 p^{19/10}|y-x|\le \tfrac12p|y-x|.
+    \]
+\end{proposition}
+
+The proof compares the distributions of the decorated message in \cref{lem:decorated-law} at the two densities.
+The first step bounds the change in the numerical field.
+The second uses the small probability of eligibility to bound the effect of changing the component attached to this field.
+
+\subsection{A bound for the log odds}
+
+For centered laws on the real line with finite second moments, define
+\[
+    d_2(\nu,\nu')=\sup_{f\in C^2,\ \|f''\|_\infty\le1} \left|\int f\,\satdiff(\nu-\nu')\right|.
+\]
+Subtracting the affine part of $f$ at zero does not affect its integral against $\nu-\nu'$.
+Thus the supremum is finite.
+
+\begin{lemma}\label{lem:field-stability}
+    For every $x,y\in I$, $d_2(\nu_x,\nu_y)\le Ckp^2|x-y|$.
+\end{lemma}
+\begin{proof}
+    Compare the two fixed point equations for $\nu_x$ and $\nu_y$.
+    First keep the Poisson mean equal to $kx$ and change the input law from $\nu_x$ to $\nu_y$.
+    Switch positions one at a time.
+    Given the other clauses, their signed sum $z$ and the other inputs in the current clause, the average over its independent root sign tests the marked input $w$ through
+    \[
+        \tfrac12[f(z+\ell(w))+f(z-\ell(w))],\qquad \ell(w)=-\log(1-Rq(w)).
+    \]
+    Here $R$ is the product of the other $k-2$ child falsification probabilities of this clause.
+    By symmetry, reflecting $w$ according to the sign of the child literal leaves its law unchanged.
+    The bounds $0\le\ell'\le R$ and $|\ell''|\le R$ follow from $\ell''=\ell'(1-2q+\ell')$ and $\ell'\le q$.
+    The second derivative of the averaged test has modulus at most
+    \[
+        (\ell')^2+\ell|\ell''|\le R^2+R^2/(1-R).
+    \]
+    Its expectation is $O(p^2)$ by separating one inverse factor and using $\bbE Q^2\le1/4+k^2p$ on the other $k-3$ positions.
+    The number of input positions has expectation $kx(k-1)$.
+    Consequently, the total change in the expectation of $f$ is at most $Ck^2p\,d_2(\nu_x,\nu_y)$.
+
+    Next, with the input law fixed at $\nu_y$, couple the two Poisson counts by adding independent clauses to the smaller star.
+    The added signed sum $U$ is independent of the old field and has mean zero.
+    By \eqref{eq:tree},
+    \[
+        \bbE U^2=k|x-y|\bbE\ell^2 \le Ck|x-y|\bbE\frac{S^2}{1-S} \le Ckp^2|x-y|.
+    \]
+    The first inequality uses $\log^2(1-S)\le CS^2/(1-S)$, and the second follows by separating one factor in the product $S$ to bound the inverse moment.
+    Taylor's inequality gives $|\bbE[f(z+U)-f(z)]|\le \bbE U^2/2$ for every $z$.
+    Taking the supremum over $f$ and applying the fixed point identities gives
+    \begin{equation}\label{eq:d2}
+        d_2(\nu_x,\nu_y)\le C k^2p\,d_2(\nu_x,\nu_y)+Ckp^2|x-y| \quad \Longrightarrow\quad d_2(\nu_x,\nu_y)\le Ckp^2|x-y|.
+    \end{equation}
+\end{proof}
+
+By \eqref{eq:align}, if $\|f\|_{C^2}\le1$, then
+\[
+    \bigg|\int f\,\satdiff(m_x-m_y)\bigg| =\bigg|\int 2q f\,\satdiff(\nu_x-\nu_y)\bigg| \le C d_2(\nu_x,\nu_y),
+\]
+where $\|f\|_{C^2}=\max_{0\le j\le2}\|f^{(j)}\|_\infty$.
+Indeed, the second derivative of $2q f$ is uniformly bounded.
+
+\subsection{A bound for the decorated message}
+
+\begin{proof}[Proof of \cref{pr:slope}]
+    Let $\cM_x$ denote the law of $(X,\xi)$ at density $x$ with the limiting component.
+    By \cref{lem:small-tree-component}, the component is finite almost surely.
+    Define
+    \[
+        \Delta=\sup_f\bigg|\int f\,\satdiff(\cM_x-\cM_y)\bigg|,
+    \]
+    where $f(w,\perp)=0$ and $\sup_{\xi}\|f(\cdot,\xi)\|_{C^2}\le1$.
+    Subject to these bounds, each test function may depend arbitrarily on the discrete component.
+    Let $\Psi_z$ denote the update in \eqref{eq:weight} with Poisson mean $kz$.
+    By the descendant construction, $\cM_x=\Psi_x\cM_x$ and $\cM_y=\Psi_y\cM_y$.
+    For every admissible $f$,
+    \[
+        |(\cM_x-\cM_y)f| \le |(\Psi_x\cM_x-\Psi_x\cM_y)f| +|(\Psi_x\cM_y-\Psi_y\cM_y)f|.
+    \]
+
+    \paragraph{Changing the input distribution.}
+    First keep the rate $kx$ and switch input positions from $\cM_x$ to $\cM_y$ one at a time.
+    For a marked child, with all other data fixed including its relative sign, denote the weighted output test by $G(w,\xi)=K f(X',\xi')$.
+    Whenever the other clauses alone have more than $D_0$ blockers this is zero.
+    Let $H$ indicate at most $D_0$ such blockers, and $J_-=\prod_{b\ne a}J_b$.
+    With $R,V$ as in \eqref{eq:side},
+    \begin{align}
+        \|G(\cdot,\perp)\|_{C^2}&\le C H J_-/(1-R),\nonumber\\
+        \sup_\xi\|G(\cdot,\xi)-G(\cdot,\perp)\|_{C^2} &\le C H J_-\ii_V/(1-R).\label{eq:slot}
+    \end{align}
+    Indeed the decorations, truth tests and blocking decisions at fixed relative signs do not depend on the number $w$.
+    If $V$ fails, another true child is ineligible, so this clause cannot block the root or appear in the residual component.
+    Its numerical contribution is the same for both decorations.
+    For the derivative bounds use $|(\log(1-S_a))'|,|(\log(1-S_a))''|\le1$.
+    The first two derivatives of $J_a$ are bounded by $C J_a$, also when the pass indicator vanishes.
+    All bounds in \eqref{eq:slot} are independent of the marked input.
+
+    For a given marked position, decompose the integral as follows.
+    \begin{align*}
+        \int G\,\satdiff(\cM_x-\cM_y) &=\int G(w,\perp)\,\satdiff(m_x-m_y)(w)\\
+        &\quad+\int [G(w,\xi)-G(w,\perp)]\,\satdiff(\cM_x-\cM_y)(w,\xi).
+    \end{align*}
+    The first term is bounded by the first line of \eqref{eq:slot} times $C d_2(\nu_x,\nu_y)$, and the second by the second line times $\Delta$.
+    It remains to average these bounds and sum over all positions.
+
+    Conditional on the count $D=j$, the other clauses remain independent under their normalized $J$ weights, even when the intermediate inputs have different laws.
+    In each clause the blocking event forces its own weight to be one.
+    Its probability is at least $p(1-b_0)^{k-1}$.
+    The probability of at most $D_0$ blockers is therefore bounded above by the lower tail of $\operatorname{Bin}(j-1,p(1-b_0)^{k-1})$, even for nonidentical positions.
+    More explicitly, with $r=p(1-b_0)^{k-1}$,
+    \begin{align*}
+        \sum_{j\ge1} j\Prb(D=j)\bbE[HJ_-\mid D=j] &\le \sum_{j\ge1} j\Prb(D=j) \Prb\{\operatorname{Bin}(j-1,r)\le D_0\}\\
+        &=kx\Prb\{\Poi(kxr)\le D_0\}\le kxb_0/2,
+    \end{align*}
+    by \eqref{eq:rare}.
+    This calculation bounds the weighted expectation directly, without conditioning the identity \eqref{eq:J} on $H$.
+    The remaining positions of the marked clause are independent of these data.
+    Equations \eqref{eq:side} and \eqref{eq:slot} yield
+    \begin{equation}\label{eq:dec}
+        |(\Psi_x\cM_x-\Psi_x\cM_y)f| \le C kx(k-1)b_0\big(d_2(\nu_x,\nu_y)+p^{3/4}\Delta\big).
+    \end{equation}
+
+    \paragraph{Changing the density.}
+    Keep $\cM_y$ fixed and add one independent clause to a star at density $z\in I$.
+    If the old star has more than $D_0$ blockers then both tests vanish.
+    Thus the old product $J$ weights with the required indicator integrate to at most $b_0/2$.
+    For the new clause, write $J_+$ for its weight and set $V_*$ to be the event that every true child is eligible.
+    Its probability is $O(p)$.
+    Off $V_*$ the output decoration cannot change.
+    The field changes in absolute value by $\ell$, and
+    \[
+        \bbE|J_+-1|\le 2\bbE S=O(p),\qquad \bbE[J_+\ell]=\bbE\ell=O(p),\qquad \bbE[J_+\ii_{V_*}]\le\Prb(V_*)+\bbE|J_+-1|=O(p).
+    \]
+    For the first inequality, conditional on the falsification probabilities and a false root literal, the clause passes with probability $1-S$.
+    Therefore the conditional expectation of $|J_+-1|$ equals $2S$ in this case.
+    This calculation does not condition on any child's eligibility.
+    For the second bound use \eqref{eq:J} and $\bbE\ell\le\bbE S+\bbE[S^2/(1-S)]$.
+
+    Write $g(w,\xi)=2q(w)f(w,\xi)$.
+    This function is bounded and uniformly Lipschitz in $w$.
+    For the old and new outputs $(X',\xi')$ and $(X'',\xi'')$, respectively, it follows that
+    \[
+        |J_+g(X'',\xi'')-g(X',\xi')| \le C\big(|J_+-1|+J_+\ell+J_+\ii_{V_*}\big).
+    \]
+    Both terms on the left vanish if the old star has more than $D_0$ blocking supports.
+    Multiplying by the product of the old $J$ weights and averaging, the expected absolute change is at most $Cb_0p$.
+    Poisson differentiation now gives
+    \[
+        |(\Psi_y\cM_y-\Psi_x\cM_y)f|\le Ckb_0p|x-y|.
+    \]
+    The differentiation is justified since the conditional expectations are bounded at every count by $\bbE[K\mid D]=1$.
+
+    \paragraph{Combining the two estimates.}
+    Taking the supremum over $f$ and using \eqref{eq:d2} and \eqref{eq:dec} gives
+    \[
+        \Delta\le Ck^3pb_0|x-y|+Ck^2p^{13/20}\Delta.
+    \]
+    The coefficient of $\Delta$ is less than $1/2$ for sufficiently large $k$.
+    Hence $\Delta\le C'k^3pb_0|x-y|$.
+    The function assigning $|C|^{-1}\log Z_C$ to a component and zero to $\perp$ is independent of $w$ and bounded by $\log2$, so it is admissible.
+    This proves the proposition.
+\end{proof}
+
+\subsection{The intersection of the two entropies}
+
+\begin{lemma}\label{lem:cross}
+    There is a unique $x_\dagger\in(x_-,x_+)$ such that $B(x_\dagger)=\su(x_\dagger)$.
+    Moreover,
+    \begin{align*}
+        B(x)-\su(x)&\ge \tfrac12p(x_\dagger-x) &&\text{for }x\in[x_-,x_\dagger],\\
+        \su(x)-B(x)&\ge \tfrac12p(x-x_\dagger) &&\text{for }x\in[x_\dagger,x_+].
+    \end{align*}
+\end{lemma}
+\begin{proof}
+    By \eqref{eq:tree} and \cref{pr:slope}, for every $x<y$ in $I$,
+    \[
+        (B(x)-\su(x))-(B(y)-\su(y))\ge \tfrac12p(y-x).
+    \]
+    It remains to verify the signs at the two endpoints.
+    At $x_-$, $B(x_-)\ge k^{-2}-O(p+k^3p^2)>b_0\log2\ge\su(x_-)$.
+    At $x_+$, $B(x_+)\le f_{\rm ann}(x_+)<0\le\su(x_+)$.
+    The conclusion follows from continuity.
+\end{proof}

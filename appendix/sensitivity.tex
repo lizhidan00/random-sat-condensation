@@ -1,0 +1,129 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Sensitivity of Pair Correlations and Clause Increments}\label{mass:se:noise}
+Under the assumptions of \cref{sec:mass}, replacing a single random clause can change both a normalized matrix of pair correlations and the probability of satisfying a fresh clause by a constant in mean square.
+For this purpose define
+\[
+    T(F)=\frac1n\int\sigma\sigma^{\mathsf T}\,\satdiff\mu_F,\qquad r_F(a)=\frac{Z(F+a)}{Z(F)}
+\]
+for a fresh independent uniform clause $a$.
+On unsatisfiable inputs set both quantities to zero.
+Let $F^{(l)}$ denote replacement of $l$ uniformly chosen distinct clause positions by independent copies.
+All comparisons use the same probe $a$ on the two formulas.
+
+\begin{lemma}\label{mass:le:frozen}
+    With high probability every Hamming cluster has a common assignment on at least $(1-b)n$ variables, $b=p^{3/4}$.
+    This holds also at $M-o(n)$ clauses.
+\end{lemma}
+\begin{proof}
+    The assertion for $M$ clauses is immediate from \cref{th:core}.
+    For $M-o(n)$ clauses, the same proof applies since the corresponding value of $c$ stays in $[0,2]$.
+    The following direct argument uses only the pair bound.
+    The exponents in \cref{mass:le:pairs} remain strictly negative under $o(1)$ changes in the density at fixed $k$.
+
+    Fix a solution $\sigma$.
+    Call a set $Y$ closed if every supporting clause of a variable in $Y$ contains another variable of $Y$.
+    The set of disagreements of $\sigma$ with any other solution is closed, and a union of closed sets is closed.
+    With high probability, there is no solution having a closed set of size in $[bn,2bn]$.
+
+    Indeed, condition on $\sigma$ being a solution of the formula with $m$ clauses.
+    For a fixed $Y$ of size $yn$, a clause has exactly one true literal, the corresponding variable belongs to $Y$, and all the other variables lie outside $Y$, with probability at least $kpy(1-2ky)/(1-p)$.
+    Taking a union bound over $Y$ and $\sigma$, the failure probability is at most
+    \[
+        2e^{2pn}\sum_{s=\lceil bn\rceil}^{\lfloor2bn\rfloor} \binom ns\exp\left(-\frac{mkps(1-2ks/n)}{n(1-p)}\right)=o(1),
+    \]
+    where the last bound uses $\log(en/s)\le1+0.75k\log 2$ and $mkp(1-2ks/n)/(n(1-p))\ge0.65k$.
+
+    Now take the union of the sets of disagreements with $\sigma$ over all other solutions in its cluster, one at a time.
+    Each set has size at most $bn$ by \cref{mass:le:pairs}.
+    If the union ever reached size $bn$, the first such union would be closed and have size in $[bn,2bn]$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Sensitivity to clause replacement]\label{mass:th:noise}
+    For every $\eta>0$ there is $v=v(k,\delta,\eta)>0$ such that, for any $l\to\infty$ with $l=o(n)$,
+    \begin{equation}\label{mass:eq:noise}
+        \limsup_{n\to\infty} \Prb\{\|T(F)-T(F^{(l)})\|_{\op}\le v\}\le\eta .
+    \end{equation}
+    There is also a constant $c_*>0$ depending only on $k,\delta$ such that for all sufficiently large $n$,
+    \begin{equation}\label{mass:eq:oneswap}
+        \bbE\|T(F)-T(F^{(1)})\|_{\op}^2\ge c_*, \qquad \bbE |r_F(a)-r_{F^{(1)}}(a)|^2\ge p^2 c_* .
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    It suffices to consider $0<\eta<1$.
+    Let $H$ be the common subformula obtained by removing the $l$ positions selected for replacement.
+    First construct a list of assignments using $F$ alone.
+    Then bound the probability that a solution of $F^{(l)}$ is close to one of these assignments by exposing the $l$ fresh clauses.
+
+    \paragraph{Construction of the list.}
+    By \cref{mass:cor:cover,mass:le:pairs} there exists $u>0$ such that, with limiting failure probability at most $\eta/2$, the refreshed formula is satisfiable, satisfies the pair bound and has a cluster of mass at least $u$.
+    This assertion uses only the marginal law of $F^{(l)}$.
+    In particular, the exposure of the fresh clauses proceeds without conditioning on this event.
+
+    Set $v=u\theta/1024$.
+    Project onto eigenvectors of $T(F)$ with eigenvalues greater than $v$, writing $P$ for the projection.
+    Its rank is at most $1/v$ by the trace.
+    Take a deterministic $\sqrt\theta/16$-net of the unit ball in this space of size at most $L=(1+32/\sqrt\theta)^{\lceil1/v\rceil}$, using the usual disjoint small balls around a maximal separated set.
+    Round each net point to coordinatewise signs.
+    This entire finite list can be chosen from $F$ before any new clause is exposed.
+
+    If the two matrices are within $v$ and the refreshed formula has the properties above, consider the mean $a_G$ of $\sigma/\sqrt n$ inside a heavy refreshed cluster.
+    Since $T(F^{(l)})\succeq u a_G a_G^{\mathsf T}$, the quadratic form on the complement of $P$ gives $\|(I-P)a_G\|^2\le 2v/u$.
+    For any member $\sigma$ of this cluster, $\|\sigma/\sqrt n-a_G\|\le 2\sqrt b$ by its diameter.
+    Thus some net point is at distance at most $\sqrt{2v/u}+2\sqrt b+\sqrt\theta/16<\sqrt{\theta/8}$ from $\sigma/\sqrt n$.
+    Each incorrect sign contributes at least $1/n$ to the squared distance, so the list has a seed within $\theta n/8$ of a refreshed solution.
+
+    \paragraph{Probability that a candidate survives.}
+    On the events of \cref{mass:le:pairs,mass:le:frozen} for $H$, all its solutions within that distance of any one seed belong to at most one cluster of $H$.
+    Fixing $F$ and the replacement positions fixes that cluster, if any.
+    A new clause lies entirely among its common variables and is false there with probability at least $p(1-2b)^k$.
+    Consequently the conditional probability of any refreshed solution near the list is at most
+    \[
+        L\exp[-lp(1-2b)^k].
+    \]
+    Averaging over $F$ and the positions incurs a further error of $o(1)$ for failure of the geometric events for $H$.
+    This proves \eqref{mass:eq:noise}.
+
+    \paragraph{A single replacement.}
+    The preceding argument also gives an upper bound of $\eta/2+L\exp[-lp(1-2b)^k]+o(1)$ on the probability in \eqref{mass:eq:noise} for each \emph{fixed} $l$.
+    For example take $\eta=1/4$ and fix $l$ so that the preceding bound is below $1/4$.
+    Then the expected squared operator difference is bounded below by a positive constant.
+    Telescope through the $l$ replacements in random order.
+    Each single step has the joint law of $(F,F^{(1)})$, since conditional on the ordered positions the intermediate clauses are still i.i.d.
+    By the triangle inequality and Cauchy--Schwarz the $l$-step expectation is at most $l^2$ times the one-step expectation.
+    This proves the first part of \eqref{mass:eq:oneswap} with a constant that can be reduced by a factor of two.
+
+    It remains to relate the clause increments to the pair correlations.
+    For fixed satisfiable $F,F'$ use a random ordered $k$-tuple of distinct variables for the probe and a uniform forbidden pattern $z\in\{-1,+1\}^k$.
+    With first two labels $i,j$,
+    \[
+        \bbE_z[z_1z_2(r_F(a)-r_{F'}(a))] =-pn\, (T(F)-T(F'))_{ij}.
+    \]
+    This follows by summing the assignment probabilities over all forbidden patterns.
+    Jensen's inequality and averaging over ordered labels give
+    \[
+        \bbE_a |r_F(a)-r_{F'}(a)|^2 \ge p^2\frac n{n-1}\|T(F)-T(F')\|_{\rm F}^2.
+    \]
+    The diagonal difference vanishes on this event.
+    Unsatisfiability of either input has probability $o(1)$ and the matrix difference is bounded.
+    This proves the second part of \eqref{mass:eq:oneswap}.
+\end{proof}
+
+\paragraph{Consequences for predicting a clause increment.}
+A predictor of $r_F(a)$ with error tending to zero in probability cannot change by $o_{\Prb}(1)$ under one random clause replacement.
+Indeed the triangle inequality would imply the same stability for the true bounded ratio, contradicting \eqref{mass:eq:oneswap}.
+For instance, consider predictors with bounded second moment whose dependence on $F$ is a sum of functions each involving at most $d=o(n)$ clause coordinates, with arbitrary dependence on $a$.
+Conditional on $a$, expand in a tensor product of orthonormal bases on single clauses, each starting with the constant.
+Only terms with at most $d$ nonconstant factors occur.
+Resampling one random clause gives mean squared change at most $2d/M$ times the second moment, by orthogonality.
+Such predictors are excluded.
+The same applies to a procedure that inspects $o(n)$ clause positions in expectation from a raw independent clause list and has no other input-dependent information.
+Indeed, run it on both formulas with the same random bits.
+The two transcripts agree until the modified position is queried, which happens with probability at most $o(n)/M=o(1)$.
+This last argument does not cover a precomputed incidence index.
+
+These restrictions concern the prediction of a \emph{relative increment}.
+Given relative counters at both $M$ and $M+1$ clauses, one may estimate the increment by division.
+Such a predictor can itself be sensitive to a single clause.
+Moreover, a guarantee at $\lfloor xn\rfloor$ clauses alone does not imply a guarantee at $\lfloor xn\rfloor+1$.
+The reduction in \cref{th:reverse} preserves the density by using an additional isolated variable and summing over signs.
+These results leave open the possibility of general polynomial-time counting algorithms.

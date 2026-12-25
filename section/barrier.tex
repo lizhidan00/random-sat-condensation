@@ -1,0 +1,357 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{The Projected Recursion above the Bethe Threshold}\label{sec:barrier}
+
+How does the projected recursion behave at a density above $\alpha_{\rm B}(k)$?
+The proof of \cref{th:counter} uses the overlap bound twice, to control the true normalizing factors and to estimate the error introduced by projection.
+Neither application is justified above the crossing.
+The estimates returned by \cref{alg:moments}, however, satisfy the bounds imposed by the projection on \emph{every} input.
+This property alone forces the computed product to follow the free-boundary Bethe prediction on the exponential scale.
+
+\subsection{The logarithm of the computed product}
+Let $0<x\le1/p$ and $m=\lfloor xn\rfloor$.
+Use the projected recursion of Sections~\ref{sec:moments}--\ref{sec:bits} with a \emph{fixed} positive linear cutoff, bypassing the certificate search of \Cref{sec:uniform}.
+For any fixed $0<\eps\le1/2$, its depth $h$ lies in $[\log n,4\log n]$ eventually by \eqref{eq:depth}.
+Its reservoir has $r_0=k^2h$ sites, its layer parameter is $\lambda=1/8$ and its mesh is $\Delta=2^{-k^2h}$.
+Any fixed positive linear cutoff for exact enumeration is eventually above $h$.
+Let $\wh r_i$ be the ratio from the full recursion before any resource abort.
+It may be clipped to $[0,1]$ or left raw, consistently throughout.
+To include the case where a ratio vanishes, define the following quantities for the analysis.
+\[
+    d_n=p\Delta,\qquad Y_i=\log\max\{d_n,|\wh r_i|\},\qquad P_j=n\log2+\sum_{i<j}Y_i .
+\]
+Every nonzero ratio has modulus at least $d_n$, by the two dyadic roundings and the exact final Walsh sum.
+In particular, $\{\,\wh Z\text{ is returned and }\wh Z\ne0\,\}$ implies $P_m=\log|\wh Z|$.
+The statistic $P_m$ is defined even if an implementation would have stopped early.
+
+\begin{theorem}[Bethe limit of the projected recursion]\label{bar:th:out}
+    For all sufficiently large fixed $k$ and the above fixed $x,\eps$,
+    \begin{equation}\label{bar:eq:out}
+        \max_{j\le m}\left|P_j/n-B_k(j/n)\right| \ \xrightarrow{\Prb}\ 0 ,
+    \end{equation}
+    where $B_k$ is the free-boundary tree Bethe value.
+    The intermediate products use the common depth chosen for the run at $m$.
+\end{theorem}
+
+Suppose $Z(F_m)>0$ with high probability and $n^{-1}\log Z(F_m)\le B_k(x)-c$ with high probability for a constant $c>0$.
+Then with high probability the algorithm either fails, gives a nonpositive answer, or overestimates by a factor at least $e^{cn/2}$.
+This follows directly from \eqref{bar:eq:out}.
+The conclusion concerns the specified algorithm.
+No lower bound on the complexity of general approximate counting follows.
+
+\paragraph{Proof overview.}
+It suffices to compare the first $b$ levels of the computation with free BP.
+The vectors computed below these levels serve as boundary conditions and satisfy the projection bound at each order.
+The comparison uses BP normalizing factors in place of the true normalizing factors of \cref{sec:fixed}.
+On disjoint trees the product of the BP factors is itself a partition function.
+Summing over sets of variables that contain all their ancestors gives a negative moment bound for this product.
+In particular, the comparison does not require that the input formula be satisfiable.
+
+\subsection{Tree estimates and the comparison weight}
+Write $\mu_z$ for the free fixed point at density $z$ as before.
+By \cref{lem:tree-input},
+\begin{equation}\label{bar:eq:tree}
+    B_k(y)=\log2+\int_0^y \ell_z\,\satdiff z,\quad \ell_z\text{ continuous},\quad \bbE(1-Q)^{-1}\le3,\quad \bbE Q^2\le1/4+k^2p.
+\end{equation}
+Both moment bounds hold at every finite depth with free boundary conditions as well.
+On a common Poisson tree the log odds $X_L$ satisfy $\bbE|X_L-X_\infty|^2\le C_k e^{-kL/2}$.
+Indeed the squared contraction coefficient there is $O(k^3p)\le e^{-k/2}$ and one sums the successive $L^2$ norms.
+The moment and contraction estimates hold also at densities up to $2/p$ by the same inequalities.
+
+Let $b_{G,L}(v)$ be the free BP spin mean at site $v$ after $L$ rounds starting fair, and $y_G(S)=\prod_{v\in S} b_{G,L}(v)$.
+Use
+\begin{equation}\label{bar:eq:depth}
+    b=\left\lfloor\frac{\log n}{4000 k}\right\rfloor,\qquad L=32b,\qquad J_n=\lceil\log n\rceil .
+\end{equation}
+For a pivot $v$ let $G'=G\del v$ delete the whole star of degree $D$, and put $R'=(R\setminus\{v\})\cup\bigcup_{a\ni v}(\partial a\setminus\{v\})$.
+Use \eqref{eq:staralg} with input $y_{G'}$ to define $D_v^*,N_v^*(T)$.
+They are the normalized expectations of the star indicator and its product with $\sig_v\prod_{u\in T}\sig_u$, using a fair pivot and independent other spins with the indicated BP means.
+The normalization is $(1-p)^{-D}$.
+On arbitrary graphs the star may itself be contradictory, in which case $D_v^*=0$.
+Define
+\begin{equation}\label{bar:eq:path}
+    W_0=1,\qquad W_a(G,R)=\min\big(\{1\}\cup \{D_v^* W_{a-1}(G',R'):v\in R\}\big).
+\end{equation}
+Thus $W_a$ is the minimum product of the BP normalizing factors along a path of at most $a$ deletions, including the empty path.
+It is nonnegative for arbitrary formulas and positive on forests.
+
+The neighborhood coupling of \cref{sec:finiteBP} applies here.
+Only the coupling of the underlying graphs is needed here, so the density restriction in \cref{pr:finiteBP} is unnecessary.
+For $N=n-O(\log n)$ sites and $m'\le m$ ordinary clauses, any $O_k(\log^2 n)$ fixed roots can be coupled to independent Poisson trees of variable offspring mean $d=km'/N$ through $L+b+1$ variable generations with failure $O_k(n^{-1/6})$.
+Indeed $d(k-1)\le e^k$ and $L+b+1\le(\log n)/(100k)$ eventually.
+Stop at $n^{1/5}$ discovered nodes.
+The expected forest size to that depth is at most $C_k\log^2 n\,e^{k(L+b+1)}$.
+Before stopping, each new incident count is binomial on the unexposed indices avoiding the tested sites.
+Coupling its count to $\Poi(d)$ and avoiding label collisions costs $O_k(n^{1/5}/n)$ per count or new site.
+This proves the stated error.
+The tree law used in bounds is always unconditional.
+
+\subsection{Lower tail of the BP path weight}
+\begin{lemma}\label{bar:lem:weight}
+    For every deterministic prefix length $i\le m$ and every deterministic set $R_0$ of size $r_0$,
+    \[
+        \Prb\big(W_b(F_i,R_0)<e^{-kb/16}\big) \le e^{-4kb}+O_k(n^{-1/6}).
+    \]
+\end{lemma}
+\begin{proof}
+    \emph{A product identity on the forest.}
+    On the event that the coupling succeeds, each deletion removes a root of the current forest and adds its children to the set of available variables.
+    The argument first treats the independent trees and accounts for the coupling failure at the end.
+    A stopped set $U$ contains every ancestor of every selected vertex.
+    The order has no effect because the star factors used at a removed vertex only see its descendants.
+    Let $D_v^\infty$ be the corresponding star denominator on the tree with infinite-depth child messages, and let $d_v$ be its number of child clauses.
+    For each ancestor-closed $U$ one has
+    \begin{equation}\label{bar:eq:id}
+        \prod_{v\in U}D_v^\infty= 2^{-|U|}(1-p)^{-\sum_{v\in U}d_v} \sum_{\sig_U}\prod_{a:\,{\rm parent}(a)\in U} \left(1-I_{a,U}(\sig_U) \prod_{w\in{\rm children}(a)\setminus U}Q_{aw}\right).
+    \end{equation}
+    Here $Q_{aw}$ is the infinite cavity probability that $w$ falsifies its literal.
+    The indicator $I_{a,U}$ tests that all literals on $U$ in $a$ are false, including the parent literal.
+    To verify \eqref{bar:eq:id}, sum over the spins in reverse order of their distance from the roots.
+    At a selected vertex the summation gives its normalizing factor and passes the normalized distribution on its two possible spins to its parent clause.
+    Iterating this identity gives precisely the product on the left-hand side.
+
+    \paragraph{A bound on the inverse moment.}
+    Keep the term in this sum obtained by giving each selected forest root spin $+1$, and each selected nonroot the spin satisfying its incoming clause.
+    Every clause with at least one selected child is then satisfied.
+    Write $\partial_0 U$ for the other clauses with parent in $U$, and $I_a$ for the indicator that the chosen parent spin falsifies its literal.
+    For $s=160$ the inverse $s$th power of the left side is at most
+    \begin{equation}\label{bar:eq:charge}
+        C(U)=2^{s|U|}(1-p)^{s\sum_{v\in U} d_v} \prod_{a\in\partial_0 U}(1-S_a)^{-s I_a}, \qquad S_a=\prod_{w\in{\rm children}(a)}Q_{aw}.
+    \end{equation}
+    For a boundary clause the expected factor including $(1-p)^s$ is
+    \[
+        c_s=(1-p)^s\left(1+\bbE(1-S_a)^{-s}\right)/2 \le1+C_s p^2 .
+    \]
+    Indeed $\bbE S_a=2p$.
+    The remainder after $1+sS_a$ is bounded by $C_s S_a^2(1-S_a)^{-s}$.
+    Separate $s$ different child positions to charge one inverse factor to each, and use $\bbE Q^2\le1/4+k^2p$ on the other $k-1-s$ positions.
+    This gives $O_s(p^2)$ by \eqref{bar:eq:tree}.
+
+    \paragraph{Summation over the deleted sets.}
+    Let $\Psi_j$ denote the expected sum of $z^{|U|}C(U)$ over nonempty ancestor-closed sets in one tree restricted to the first $j$ variable levels including its root.
+    Set $\Psi_0=0$.
+    Conditional on the chosen root spin the answer is the same by symmetry of its fresh outgoing signs.
+    Independence across child clauses and the Poisson formula give
+    \begin{equation}\label{bar:eq:gen}
+        \Psi_{j+1}=2^s z\exp\{d[c_s-1+ (1-p)^s((1+\Psi_j)^{k-1}-1)]\}.
+    \end{equation}
+    For a nonempty child selection there is no boundary factor for this clause.
+    Each selected subtree uses the spin fixed by its incoming sign, independently of its own outgoing signs.
+    In particular, each child contributes either its subtree sum or a boundary probability.
+    The two contributions of the same child never occur in the same product.
+    Take $z=e^{-2k}$.
+    Induction gives $\Psi_j\le 2^{s+1}z$ since $d=O(k/p)$ and $d(p^2+k2^{s+1}z)=o_k(1)$.
+    Hence
+    \[
+        \bbE\sum_{U:\,|U|\le b} C(U) \le z^{-b}(1+2^{s+1}z)^{r_0}\le e^{3kb},
+    \]
+    where the sum is over the forest and $r_0/b=O(k^3)$.
+    By Markov, with failure at most $e^{-5kb}$ every such product of infinite denominators is at least $e^{-kb/20}$.
+
+    \paragraph{Truncating the trees.}
+    At any vertex, the log denominator from depth-$L$ child inputs differs from its infinite counterpart in mean square by at most $C_k e^{-kL/2}$.
+    The derivative of $-\log(1-S)$ in any child log odds has modulus at most one and log-sum-exp is Lipschitz in the maximum norm.
+    Sum the child errors using the Poisson second moment.
+    The expected number of vertices in the first $b$ levels is at most $C_k r_0 e^{kb}$, and existence at a level is decided above the vertex.
+    A union bound pays $C_k r_0 e^{kb-kL/2}$ to keep every log difference at most one.
+    On this event all products lose at most $e^b$, absorbed since $k/20+1\le k/16$.
+    Adding the probability of a failed neighborhood coupling proves the lemma.
+\end{proof}
+
+\subsection{Comparison of the computed vector with free BP}
+Recall that the full computation has depth $h$.
+In the following induction, $a$ ranges from $0$ to $b$ and the remaining depth of the algorithm is $h-b+a$.
+The mesh remains unchanged throughout.
+Write $\wh m$ for this full vector, including both roundings.
+The bulk has $N=n-b+a$ sites, any $m'\le m$ independent clauses, and $R$ is deterministic with
+\[
+    r_0-(b-a)\le r=|R|\le r_0+(b-a)kJ_n .
+\]
+For fixed $S\subseteq R$, $|S|=t$, define
+\[
+    E_a(r,t;m')=\bbE[W_a^2(\wh m(S)-y_G(S))^2].
+\]
+The expectation is the same for every fixed nested pair of the specified sizes by permutation equivariance of the full recursion and BP.
+The weight is common to all coordinates.
+At every remaining depth, on every graph, the mean square of the computed vector on layer $t\ge1$ is at most $\lambda^{t-1}$.
+Indeed the algorithm projects each pivot vector, indexed by $(t-1)$-sets of its other reservoir sites, to that mean square budget.
+Jensen's inequality for the pivot average and both roundings toward zero preserve the bound.
+In particular $E_a\le4$ even for sizes outside the displayed range, and $E_a(r,0;m')=0$.
+
+\begin{lemma}\label{bar:lem:compare}
+    Uniformly over the displayed ranges,
+    \begin{equation}\label{bar:eq:ind}
+        E_a(r,t;m')\le C\lambda^t e^{-ka/3} +C_k e^{4ka}\eta,\qquad \eta=n^{-1/12}+e^{-kL/4}+\Delta^2 .
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \emph{Boundary condition.}
+    The computation at $a=0$ still has depth $h-b$.
+    The argument requires only the bound on the mean square of each output layer.
+    On independent trees the product of squared BP means has expectation at most $(4k^2p)^t\le(\lambda/2)^t$.
+    Coupling and boundedness of the BP product thus give $E_0\le2\lambda^{t-1}+2(\lambda/2)^t+O_k(n^{-1/6})$ for $t\ge1$.
+    This use of the budget is unconditional, including on graphs where a particular computed coordinate may be large.
+
+    \paragraph{A single update.}
+    For $a,t\ge1$, average over a uniform $t$-set and a uniform pivot in it, equivalently a uniform $v\in R$ followed by a uniform $(t-1)$-set $T\subset R\setminus\{v\}$.
+    For this pivot use the mean square norm over $T$ and put $R_*=\lambda^{(t-1)/2}$.
+    Write $y_T=y_G(T\cup\{v\})$ and
+    \[
+        H_T=N_v^*(T)-D_v^*y_T,\qquad \delta N_T=\wh N_v(T)-N_v^*(T),\quad \delta D=\wh D_v-D_v^* .
+    \]
+    On the coupled forest the BP means at other roots are unchanged by removing $v$, and the new child means give the directed messages into the star.
+    Hence $H_T=D_v^*(b_{G,L+1}(v)-b_{G,L}(v))y_G(T)$ there.
+    On every graph $|H_T|\le2(1-p)^{-D}$.
+    By Cauchy--Schwarz, the bounded fourth exponential moment $\bbE(1-p)^{-4D}\le C_k$, tree contraction and the coupling error,
+    \begin{equation}\label{bar:eq:res}
+        \bbE\|H\|^2\le C_k(e^{-kL/4}+n^{-1/12}).
+    \end{equation}
+    In the coupled term use $|b_{L+1}-b_L|^4\le4|b_{L+1}-b_L|^2$.
+    These expectation bounds hold on the coupled space without conditioning on success.
+
+    Except with probability $e^{-(r-1)/128}+O_k(n^{-1/6})$, the mean of $b_{G,L}(u)^2$ over $R\setminus\{v\}$ is at most $\lambda$.
+    This follows by Hoeffding's inequality on the independent trees and coupling.
+    On that event $\|y\|\le R_*$ by the inequality of arithmetic and elementary symmetric means.
+    On its complement the projected vector and $y$ both have norm at most one, so the cost is $O_k(\eta)$, since $r-1\ge k^2h-b$.
+
+    Let $z$ be the pivot vector just after radial projection, taking zero for a nonpositive denominator.
+    On the good layer, with $W'=W_{a-1}(G',R')$,
+    \begin{equation}\label{bar:eq:quot}
+        W_a^2\|z-y\|^2\le 16(W')^2(\|\delta N\|^2+R_*^2|\delta D|^2)+16\|H\|^2.
+    \end{equation}
+    If $D_v^*=0$ the weight vanishes.
+    For $\wh D_v\ge D_v^*/2>0$ use nonexpansiveness at $y$ and $\wh N-\wh D_v y=\delta N-\delta D y+H$, with $W_a\le D_v^*W'$.
+    Otherwise use $\|z-y\|\le2R_*$ and $|\delta D|\ge D_v^*/2$.
+
+    \paragraph{Averaging over the deleted signs.}
+    Apply Jensen's inequality to the average over pivots, account for the two rounding errors, and use \eqref{bar:eq:res}.
+    The right-hand side of \eqref{bar:eq:quot} is nonnegative, so dropping the good-layer indicator preserves the upper bound.
+    For clarity, a pattern $I$ chooses a subset of the slots of each incident clause.
+    Let $l$ be the total number of selected nonpivot slots, $B_I$ the set of sites selected oddly among those slots, $\pi_I$ the parity of pivot selections, and $c_I=(-p/(1-p))^{\#\text{nonempty clause choices}}$.
+    For $\pi_I=1$ put $A_I=T\sym B_I$, $b_I=1$.
+    For $\pi_I=0$ put $A_I=B_I$, $b_I=\lambda^{t-1}$.
+    The Walsh sums for the differences have child errors $\wh m'(A_I)-y_{G'}(A_I)$ as coefficients times $c_I$.
+    Given the child graph and the unsigned outside data, every deleted incidence sign is independent and fair.
+    The child weight and errors are measurable under this conditioning.
+    Distinct patterns are therefore orthogonal.
+    Next integrate the child graph given just the unsigned star, tested indices and fixed query data.
+    Its $m'-D$ remaining clauses have the ordinary product law.
+    By the fixed-pair symmetry,
+    \begin{equation}\label{bar:eq:master}
+        E_a(r,t;m')\le C_k\eta+ 64\,\bbE\sum_{I\ne\varnothing} b_I c_I^2 E_{a-1}(|R'|,|A_I|;m'-D).
+    \end{equation}
+    The empty pattern has zero error.
+    No neighborhood success event or parent denominator remains under this expectation.
+
+    \paragraph{The contraction.}
+    The sum of $c_I^2$, including the empty pattern, is $(1-p)^{-D}$.
+    The part with $D>J_n$ costs $O_k(n^{-1})$ by the exponential moment of the binomial count.
+    For $D\le J_n$ the probability of a repeated new site or a hit on the old reservoir, given the indices, is $O_k(J_n(r+kJ_n)/N)$.
+    Using $E_{a-1}\le4$ and then integrating the degree, these collisions cost $O_k(\log^3 n/n)$.
+    Otherwise $|R'|=r-1+(k-1)D$ is in the child range, and $b_I\lambda^{|A_I|}\le\lambda^{t-1}4^{-l}$.
+    Insert the induction hypothesis, then extend the nonnegative coefficient bounds to all degrees.
+    With $z_0=p/(1-p)$,
+    \[
+        \bbE\sum_{I\ne\varnothing}c_I^2 4^{-l} =\bbE\big[1+z_0^2(2(5/4)^{k-1}-1)\big]^D-1\le e^{-0.42k},\qquad \bbE(1-p)^{-D}\le e^{3k}.
+    \]
+    Indeed $\bbE D\le2k/p$ and $\log(8/5)>0.42$.
+    The main term contracts since $64e^{-(0.42-1/3)k}\le\lambda$, and the additive term closes since $64e^{-k}+e^{-4k}\le1$ for large $k$, enlarging its constant as needed.
+\end{proof}
+
+\begin{proof}[Proof of \cref{bar:th:out}]
+    \emph{Removing the weight.}
+    For a prescribed $S\subset R_0$ the contribution to unweighted mean square on $\{W_b<e^{-kb/16}\}$ is at most four times the event probability.
+    Indeed the same event applies to every coordinate in a layer.
+    Average over that layer using symmetry and its deterministic bound.
+    No pointwise bound on the chosen coordinate is needed.
+    On the complementary event multiply \eqref{bar:eq:ind} by $e^{kb/8}$.
+    Lemmas~\ref{bar:lem:weight} and \ref{bar:lem:compare} therefore give
+    \begin{equation}\label{bar:eq:ms}
+        \bbE|\wh m(S)-y_{F_i}(S)|^2 \le C_k\left(e^{-5kb/24}+e^{33kb/8}\eta+e^{-4kb}+n^{-1/6}\right) \le C_k n^{-1/20000}.
+    \end{equation}
+    Here $b,L$ are given by \eqref{bar:eq:depth}.
+    This holds for each fixed nested pair and each deterministic $i<m$ under the original law, with no satisfiability condition.
+
+    \paragraph{Approximating a clause ratio.}
+    Condition on the independent next clause $c$ alone.
+    This fixes the reservoir and all $2^k$ query sets.
+    Let $s_{cv}$ denote the spin that falsifies a literal.
+    Replacing the computed entries in the Walsh ratio by $y$ gives
+    \[
+        U_i=1-\prod_{v\in\partial c}\frac{1+s_{cv}b_{F_i,L}(v)}2\in[0,1].
+    \]
+    The squared change is at most the average of the squared coordinate errors since $2^k p=1$.
+    Clipping can only reduce the difference to $U_i$.
+    Integrate out the clause.
+    Couple the queried neighborhoods with $k$ independent trees at density $i/n$, extending each beyond the coupling depth.
+    Symmetry absorbs the fixed signs.
+    Tree contraction and the coupling error give, with $\gamma=1/40000$,
+    \begin{equation}\label{bar:eq:ratio}
+        \bbE|\wh r_i-V_i|^2\le C_k n^{-2\gamma},\qquad V_i=1-\prod_{j=1}^k Q_j,\quad Q_j\ \text{independent with law }\mu_{i/n}.
+    \end{equation}
+    In fact this applies to two independent probes of the same prefix with independent tree targets.
+    Their queried sites intersect with probability $O_k(1/n)$.
+    On intersection use fresh independent trees for comparison with the bounded $U_i$'s.
+    Otherwise couple all $2k$ roots at once.
+    The two computed reservoirs may overlap arbitrarily.
+    Their two errors against their respective $U_i$'s are bounded separately by \eqref{bar:eq:ms}.
+
+    \paragraph{Approximating the log increments.}
+    It remains to show that $\bbE|Y_i-\log V_i|^2=o(1)$ uniformly in $i$.
+    First, $|Y_i|=O_k(\log n)$ on all inputs.
+    The lower cutoff gives one side.
+    For raw ratios each queried entry of order at most $k$ has modulus at most the square root of its layer size by the deterministic budget, giving the other side.
+    Also $\bbE V_i^{-1}\le3$, so $\bbE|\log V_i|^4\le C$.
+    Except with probability $O_k(n^{-\gamma}+n^{-\gamma/4})$ one has $|\wh r_i-V_i|\le n^{-\gamma/2}$ and $V_i\ge n^{-\gamma/4}$.
+    There the ratio is positive, the cutoff is inactive and the log difference is $O(n^{-\gamma/4})$.
+    On the complement use the deterministic log bound and Cauchy--Schwarz for the tree log.
+    This proves the claim.
+
+    \paragraph{Concentration of the product.}
+    Let $\mathcal F_i$ be the prefix filtration and $g_i=\bbE[Y_i\mid\mathcal F_i]$.
+    Draw two conditionally independent next clauses, keeping $m,h$ and the prefix fixed, and let $Y_i^{(1)},Y_i^{(2)}$ denote the results.
+    The preceding coupling and Cauchy--Schwarz give
+    \[
+        \bbE(g_i-\ell_{i/n})^2 =\bbE[(Y_i^{(1)}-\ell_{i/n})(Y_i^{(2)}-\ell_{i/n})]=o(1),
+    \]
+    since the two tree targets are independent of one another and their logs have mean $\ell_{i/n}$.
+    They need not be independent of the prefix.
+    One-probe convergence in law alone would not justify this step.
+    Thus $n^{-1}\sum_{i<m}|g_i-\ell_{i/n}|\to0$ in mean.
+    The differences $Y_i-g_i$ form a martingale difference sequence with uniformly bounded second moments.
+    Doob's inequality gives $n^{-1}\max_{j\le m}|\sum_{i<j}(Y_i-g_i)|\to0$ in probability.
+    Combining the two estimates and using the uniform convergence of the Riemann sums for the integral in \eqref{bar:eq:tree} gives \eqref{bar:eq:out}.
+\end{proof}
+
+\subsection{A satisfiable interval on which the recursion fails}
+
+\begin{corollary}\label{cor:failure}
+    Fix $0<\delta<\log 2-1/2$ and let $x_0=x_*+\delta$, with $x_*=2^k\log2-\frac32\log2$.
+    For every sufficiently large fixed $k$, every fixed $x\in(x_\dagger,x_0]$, and every fixed $0<\eps\le1/2$, with high probability $F_{\lfloor xn\rfloor}$ is satisfiable and the fixed-cutoff recursion fails to give a relative $\eps$-approximation.
+\end{corollary}
+\begin{proof}
+    At every fixed $x\in\mathcal D_k\cap(0,1/p]$ the probability of both satisfiability and a successful relative approximation at fixed $\eps\le1/2$ tends to zero.
+    This follows from \eqref{bar:eq:out} on any run returning a positive answer.
+    In particular, at a density in this set that is satisfiable with high probability, the success probability tends to zero.
+
+    To finish the proof, it suffices to verify satisfiability throughout the stated interval.
+    By \Cref{th:structure}, $x_\dagger<x_0<x_+$ and $(x_\dagger,x_+]\subseteq\mathcal D_k$.
+    At and above $x_+$ even the first moment tends to zero, since $f_{\rm ann}(x_+)<0$.
+    The established large-$k$ satisfiability bound \cite[Theorem 1 and (1.3)]{DSS} is $\alpha_{\rm SAT}\ge 2^k\log2-(1+\log2)/2-o_k(1)$.
+    The limiting difference between the two displayed threshold locations is $\log2-1/2$.
+    Hence there is a positive margin at $x_0$.
+    For a fixed density strictly below the satisfiability threshold in that model, take a slightly higher density still below it.
+    The Poisson formula with replacement there has with high probability at least the desired number of clauses with distinct variables, since the fraction discarded tends to zero.
+    Retaining the first required number of such clauses gives exactly the random formula law used here, and deleting clauses preserves satisfiability.
+    This proves high-probability satisfiability at $x_0$ and all smaller densities.
+
+    Consequently this fixed-cutoff procedure fails with high probability at every fixed $x\in(x_\dagger,x_0]$.
+\end{proof}
+
+For the algorithm of \cref{sec:uniform}, the certificate search itself eventually fails.
+Every completed certificate has $b_1<x_\dagger$, by its simultaneous pair guarantee and \Cref{pr:loss}.
+Thus at each fixed $x>x_\dagger$ there is eventually no record covering $m/n$.
+Neither statement decides success at the endpoint.
+
+More generally, multiplying a positive output by a factor whose logarithm is $o(n)$ cannot correct a strict linear discrepancy in the log count.
+This conclusion applies to the specified projection, depth, and precision.
+The complexity of relative approximation by other algorithms in this interval remains open.

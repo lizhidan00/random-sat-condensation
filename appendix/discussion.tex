@@ -1,0 +1,100 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Information Required for Counting by Clusters}\label{sec:discussion}
+
+The estimates of \cref{sec:mass,sec:spectrum} concern the distribution of the cluster sizes.
+The reductions in \cref{sec:conditional}, on the other hand, use information about the clusters of a given formula.
+This appendix identifies the estimates that follow from the mass bound and gives two obstructions to using only single-variable information.
+
+\subsection{The choice of the tilt}
+In the notation of \cref{sec:spectrum}, the prediction for the complexity in~\cite[Eqs.~(78)--(81)]{MRTS} is $p[f-g(a)]$ to leading order.
+The change of variables is $\zeta=\tfrac32\log2-\delta$ and $\sigma=a$.
+Substituting $a=2^{s-1}$ in their equation for the Parisi parameter gives the value $s_{\rm tan}$ discussed there.
+The first moment estimate gives the corresponding upper bound and identifies its maximum to leading order.
+A matching lower bound at the upper endpoint remains open.
+Results proving concentration on a bounded number of clusters up to arbitrarily small mass in random regular NAE-SAT \cite{NSS1,NSS2} concern a different input law and predicate.
+The corresponding mass bound for ordinary random $k$-SAT here is \Cref{mass:th:mass}.
+
+\paragraph{Consequences of the mass bound.}
+For the fixed offsets in \Cref{sec:spectrum}, \Cref{mass:th:mass} yields tightness of $D_s$ for some fixed $s<1$ close to one.
+This is sufficient for the weight hypothesis in \Cref{th:survey} and for \eqref{eq:tight}.
+In particular \Cref{th:reverse} would turn a relative counter into a list containing a largest core with high probability.
+The mass bound gives neither the stable normalizer in \eqref{eq:lip}--\eqref{eq:moment} nor a bound on $L_G$ by itself.
+The instability result in \Cref{mass:th:noise} imposes a further test on any proposed algorithm for the pair matrix or the incremental ratio.
+
+\subsection{Single-variable information and joint probabilities}
+The identity $Y_s^{1/s}/Z=D_s^{1/s}$ shows the effect of using a single fractional partition function as a surrogate count.
+Even if $D_s$ is polynomial, the factor can matter at relative precision.
+
+\paragraph{The mean of a survey.}
+For a factorized one-step replica symmetry breaking update, write the unnormalized output vector as $B(\eta_1,\ldots,\eta_d)$, separately linear in independent input messages, and $z=\|B\|_1$.
+The update samples $B/z$ reweighted by $z^s$.
+For $s=1$ and positive mean normalizer its mean is exactly
+\[
+    \frac{\bbE B(\eta_1,\ldots,\eta_d)}{\bbE z} =\frac{B(\bbE\eta_1,\ldots,\bbE\eta_d)} {\|B(\bbE\eta_1,\ldots,\bbE\eta_d)\|_1}.
+\]
+Zero normalizers carry zero weight.
+Thus the means obey the BP update.
+This is a local algebraic identity, with no claim of convergence to a particular fixed point on a graph.
+
+\paragraph{A four-point example.}
+Consider the uniform measure on the rows of a matrix with four rows, whose columns consist of all $16$ elements of $\{-1,+1\}^4$, each repeated the same number of times, at least $k$.
+Distinct rows are orthogonal.
+Choose $k$ designated columns all equal to $(+,+,-,-)$.
+Exchange one of them with an outside column of the opposite sign.
+Every one-site survey is unchanged, and rows remain orthogonal.
+The probability of all plus on the designated sites changes from $1/2$ to zero.
+Thus even the one-site surveys and the overlaps between all pairs of atoms need not determine a clause satisfaction probability.
+The example uses an abstract mixture of point masses.
+The next estimate concerns the clusters of the random formula itself.
+
+\subsection{A lower bound on the layer moments}
+
+\begin{proposition}\label{pr:heavy-layer}
+    Suppose that the solution clusters satisfy the diameter and separation bounds of \cref{sec:geometry}.
+    For any mixture $\nu=\sum_G r_G\mu_G$ and any fixed even $j$, let $S$ be a uniform $j$-subset of sites.
+    Then
+    \begin{equation}\label{eq:layer}
+        \bbE_S\left(\bbE_\nu\prod_{i\in S}\sigma_i\right)^2 =\bbE_{\nu^{\otimes2}} R^j+O(j^2/n) \ge (1-2b)^j\sum_G r_G^2-O(j^2/n).
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Sampling with replacement instead gives exactly the overlap moment.
+    Coupling to distinct sites costs at most twice the collision probability.
+    Pairs in one cluster have overlap at least $1-2b$, and the other contributions are nonnegative before the coupling error.
+\end{proof}
+
+Consequently, along inputs having some $r_G\ge u>0$ uniformly, no upper bound $C\lambda^j+o_n(1)$ with fixed $C$ and $\lambda<1-2b$ can hold for all fixed even $j$.
+Choose $j$ first and then let $n$ grow.
+
+For a genuine mixture with $0<r_G<1$, fix a representative $\tau$ of this cluster and put $V=\operatorname{Cov}_\nu(\sigma)$.
+Conditioning on membership in the cluster gives
+\[
+    \frac{\|V\|_{\rm F}}n\ge \frac{\tau^{\mathsf T}V\tau}{n^2} =\operatorname{Var}_\nu(R(\sigma,\tau)) \ge r_G(1-r_G)(1-2b-q)^2 .
+\]
+The first inequality is matrix Cauchy--Schwarz.
+Independent one-site predictions with the correct means still miss a macroscopic correlation matrix in this case.
+These tests concern the specified moments.
+They are not general running-time lower bounds.
+
+\subsection{Open problems}
+
+Two questions remain open in the interval $x=x_*+\delta$, where $0<\delta<\log2-1/2$ is fixed and $k$ is sufficiently large.
+
+\begin{question}\label{qu:residual}
+    Is there a choice of $s\in(0,1)$ and a positive normalizing function $H_*$ satisfying \eqref{eq:lip} and \eqref{eq:moment}?
+\end{question}
+
+By \cref{th:tail}, a positive answer would yield an algorithm that, given the signed core of any cluster of mass at least $u$, counts its solutions in time polynomial in $n/u$.
+Taking $H_*=Z$ on satisfiable formulas would relate the sum in \eqref{eq:moment} directly to $D_s$.
+However, the addition of one clause can eliminate all solutions of a formula.
+The difficulty is to control the capped sum while retaining the pointwise estimate on the change of $H_*$ under clause insertion.
+The estimates of \cref{sec:spectrum} suggest studying this question for $s$ close to $s_{\rm tan}$.
+
+\begin{question}\label{qu:joint}
+    Can the joint probabilities in \cref{th:survey} be estimated to the required accuracy in time polynomial in $n/\eps$?
+\end{question}
+
+An alternative is to recover the pair information of \cref{pr:weak} and estimate the response in \cref{pr:field}.
+Even an $o(1)$ average error per variable at a fixed external field would leave open the estimate at fields of order $t/|G|$ with $t=O(\log(n/\eps))$.
+In either approach the missing information concerns the relative weights of clusters of the given formula.
+An estimate of $\log Z$ up to $o(n)$ alone leaves these weights undetermined.

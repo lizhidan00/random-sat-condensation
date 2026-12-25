@@ -1,0 +1,163 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{The Counting Algorithm}\label{sec:bits}
+
+This section proves the counting guarantee for a fixed choice of $\beta$ satisfying \eqref{eq:choices}.
+After the description of the algorithm, the analysis establishes its accuracy simultaneously for all prefixes and all choices of $\eps$, and bounds its worst-case running time in the bit model.
+
+\subsection{From joint moments to the number of solutions}
+
+Let $F_m$ be the input formula.
+When $F_m$ is satisfiable,
+\[
+    Z(F_m)=2^n\prod_{i=0}^{m-1}r_i,\qquad r_i=\frac{Z(F_{i+1})}{Z(F_i)}.
+\]
+For $0\le i<m$, let $f$ be the $(i+1)$-st clause.
+To approximate $r_i$ at depth $h$, start with the $k$ variables in $\partial f$ and add the first $k^2h-k$ variables outside $\partial f$ in increasing label order.
+Denote this set by $R_0$.
+Given the table returned by $\mathsf{Moments}(F_i,R_0,h)$, compute
+\begin{equation}\label{eq:computed-ratio}
+    \widehat r_i=\operatorname{clip}_{[0,1]} \left(1-p\sum_{S\subseteq\partial f} \Big(\prod_{v\in S}s_{fv}\Big)\widehat m(S)\right).
+\end{equation}
+The corresponding identity for $r_i$ follows by expanding the indicator that $f$ is violated.
+Since clipping to $[0,1]$ is nonexpansive and $p2^k=1$, the absolute error in $\widehat r_i$ is at most the maximum absolute error among the $2^k$ entries used in \eqref{eq:computed-ratio}.
+The lower bound on $r_i$ in \cref{lem:longpaths} converts this estimate into a relative error bound.
+
+For $m\ge1$, choose the depth
+\begin{equation}\label{eq:depth}
+    j=\lceil\log_2(1/\eps)\rceil,\qquad h=j+\lceil\log_2(16n(m+1))\rceil .
+\end{equation}
+The work limits in \cref{alg:count} are enforced separately for each call to $\mathsf{Moments}$ at the root.
+See \cref{sec:implementation} for the implementation of these limits.
+
+\begin{algorithm}[tbp]
+    \caption{$\mathsf{Count}(F_m,\eps,\beta)$}\label{alg:count}
+    \DontPrintSemicolon
+    \If{$m=0$}{\KwRet $2^n$\;}
+    Compute $j,h$ by \eqref{eq:depth}\;
+    \If{$h>\beta n$}{\KwRet the exact count by enumerating all assignments\;}
+    $P\gets k^2h$, \quad $\Delta\gets 2^{-P}$, \quad $\widehat Z\gets 2^n$\;
+    \For{$i=0,\ldots,m-1$}{
+        Let $f$ be clause $i+1$ and extend $\partial f$ to $R_0$ as above\;
+        Run $\widehat m\gets\mathsf{Moments}(F_i,R_0,h)$ with a fresh cache, aborting before visiting more than $2^{5kh}$ distinct deletion sets or a set $U$ with $d_i(U)>3k2^kh$\;
+        \If{the call aborts}{\KwRet failure\;}
+        Compute $\widehat r_i$ by \eqref{eq:computed-ratio} and set $\widehat Z\gets\widehat Z\cdot\widehat r_i$\;
+    }
+    \KwRet $\widehat Z$\;
+\end{algorithm}
+
+\subsection{Simultaneous accuracy}
+
+\begin{proposition}\label{pr:fixed-count}
+    Fix $a<x_\dagger$, and let $g,\rho,\beta$ satisfy \eqref{eq:goal} and \eqref{eq:choices} up to $m\le\lfloor an\rfloor$.
+    With probability $1-O_{k,a,g,\rho,\beta}(1/n)$ over $F_m$, for every $0\le l\le m$ and every $0<\eps\le1/2$, $\mathsf{Count}(F_l,\eps,\beta)$ returns a number $\widehat Z$ satisfying
+    \[
+        (1-\eps)Z(F_l)\le\widehat Z\le(1+\eps)Z(F_l).
+    \]
+\end{proposition}
+\begin{proof}
+    Fix an index $i<m$ and an integer depth $\log n\le h\le\beta n$.
+    Consider first the full recursion in \cref{alg:moments} without the work limits.
+    By \cref{pr:quant}, at $u=h$ and $r=k^2h$, the three additive terms of \eqref{eq:quant}, including the factor $e^{4kh}$, are at most $e^{-kh},e^{-36kh},e^{-4kh}$, respectively.
+    Indeed, $c_0 k\ge5$ for sufficiently large $k$ and \eqref{eq:choices} gives $gn\ge8kh$ and $\omega(\xi n-k^2h)\ge8kh$.
+    Each fixed entry therefore has weighted squared error in expectation at most $5e^{-kh/3}$.
+    Condition on the next clause $f$ alone, which fixes $R_0$ and leaves the distribution of $F_i$ unchanged.
+    Fix $S\subseteq\partial f$.
+    On $\mathcal A_i$, the root passes $\mathcal G_h$.
+    If $\mathcal W_h\ge e^{-kh/16}$ and the absolute error exceeds $e^{-kh/32}$, the weighted squared error exceeds $e^{-3kh/16}$.
+    By \eqref{eq:longpath} and Markov,
+    \begin{equation}\label{eq:entry}
+        \Prb\{\mathcal A_i,\ |\widehat m(S)-m_{F_i}(S)|>e^{-kh/32} \mid f\} \le e^{-4kh}+5 e^{-7kh/48}.
+    \end{equation}
+    Here $1/3-3/16=7/48$.
+    The bound for work in \eqref{eq:workevent} holds under the same conditioning.
+    Average over $f$, then take a union over $i,h$ and the $2^k$ actual queries.
+    Apart from \eqref{eq:common}, the failure probability is at most
+    \[
+        mn\big[2^k(n^{-4k}+5n^{-7k/48})+n^{-k}+n^{-k2^k}\big] +2m e^{Ap}n^{-s}=O_k(1/n).
+    \]
+    The bound counts the event of a small ratio from \cref{lem:longpaths} only once for the entire list.
+    The same holds for the event in \eqref{eq:common}.
+    On the complementary event, simultaneously for all $i,h$ above,
+    \[
+        r_i\ge n^{-1},\qquad |\widehat r_i-r_i|\le e^{-kh/32},
+    \]
+    and no work limit is exceeded.
+    For each fixed $i,h$, the computation depends only on $F_{i+1}$.
+    Hence these estimates apply to each shorter prefix as well.
+
+    Now fix any $1\le l\le m$ and any $0<\eps\le1/2$.
+    If the depth chosen for $F_l$ exceeds $\beta n$, then the output is exact.
+    Otherwise, $\log n\le h\le\beta n$ and $e^{-kh/32}\le2^{-h}$.
+    Thus, for $i<l$,
+    \[
+        \left|\frac{\widehat r_i}{r_i}-1\right| \le n2^{-h}\le\frac{2^{-j}}{16(l+1)}.
+    \]
+    In particular all estimated ratios are positive.
+    Using $|\log(1+x)|\le2|x|$ for $|x|\le1/2$ gives
+    \[
+        \left|\log\frac{\widehat Z}{Z(F_l)}\right| \le\sum_{i=0}^{l-1}\left|\log\frac{\widehat r_i}{r_i}\right| \le 2^{-j}/8 .
+    \]
+    This implies the desired relative error.
+    The empty prefix is counted exactly, completing the proof.
+\end{proof}
+
+\subsection{Implementation and bit complexity}\label{sec:implementation}
+
+\paragraph{Caching by the deleted set.}
+Calls reached by different deletion orders can share a cache entry.
+For fixed $(i,h,R_0)$, deleting a set of variables $U$ leaves a state uniquely determined by $U$.
+Indeed,
+\[
+    G=F_i\del U,\quad u=h-|U|,\qquad R(U)=\left(R_0\cup\bigcup_{f:\,\partial f\cap U\ne\varnothing} \partial f\right)\setminus U .
+\]
+Each clause contributes its sites on its first deletion and can never add a deleted site back.
+This proves the formula by induction, including for clauses hit more than once.
+The current degree at $v\in R(U)$ is $d_i(U\cup\{v\})-d_i(U)$.
+At positive depth the child key $U\cup\{v\}$ is reachable.
+
+The algorithm stores an $n$-bit key for each set $U$ in a binary trie.
+On a cache miss, it checks the limit of $2^{5kh}$ states before inserting a new key.
+It also scans the prefix to verify $d_i(U)\le3k2^kh$ before allocating any table, even at a leaf.
+For each extension, it checks the bound for the child before allocating its vector or expanding the clauses at the pivot.
+The algorithm returns failure immediately if either limit is exceeded.
+A depth-first traversal evaluates each key at most once, since every recursive call strictly increases $|U|$.
+Thus, outside the event in \eqref{eq:workevent}, the computed table agrees with the full recursion used in the proof of \eqref{eq:entry}.
+
+For every admitted state $|R|\le k^2 h+k\,d_i(U)$, and for every admitted extension $d\le3k2^k h$.
+There are at most $|R|$ child calls or lookups per state, $2^{|R|}$ coordinates per pivot and $2^{kd}$ patterns per coordinate.
+Testing a rejected extension costs only polynomial work in the input size and the length of the counters.
+
+\paragraph{Exact projection on a dyadic mesh.}
+Let $q_*=2^k-1$.
+At one pivot use common denominator $2^Pq_*^d$ in \eqref{eq:staralg}.
+Write $A_T$ for the integer numerator of $\widehat N_v(T)$ and $B_{\rm int}$ for the integer numerator of $\widehat D_v$.
+Each child coordinate has modulus at most $2^{|R'|/2}$ by the layer norm bound, including the exact empty coordinate.
+As $\sum_I|c_I|=2^d$, all partial integer sums have modulus at most $2^{P+|R'|/2}(2q_*)^d$.
+Cancellations, even to $B_{\rm int}=1$, require no extra precision.
+
+Use zero for $B_{\rm int}\le0$.
+For positive $B_{\rm int}$ put $l=t-1$, $M=\binom{|R|-1}l$, $V=\sum_T A_T^2$ and $H=\max(M B_{\rm int}^2,8^l V)$.
+The squared projected coordinate is $M A_T^2/H$, valid also at $V=0$.
+The signed integer returned in mesh units is
+\[
+    \operatorname{sgn}(A_T)\max\{b'\in\mathbb Z_{\ge0}: (b')^2 H\le2^{2P} M A_T^2\}.
+\]
+Use integer binary search with equality allowed.
+These integers have $O(P+|R|+|R'|+kd+1)$ bits since $M\le2^{|R|}$.
+Sum the signed mesh units over the $t$ pivot choices and divide by $t$ toward zero.
+The clipped ratios have denominator dividing $2^{P+k}$, so the final dyadic product uses $O(n+m(P+k)+1)$ bits.
+Both depth ceilings can be implemented with integer lengths and comparisons.
+With a general rational tolerance, the precision index is computed by one shifted comparison after reading the numerator and denominator.
+
+\paragraph{Running time.}
+The recursive branch takes $2^{O(k^2 2^k h)}\operatorname{poly}(n)$ bit operations for all $m$ calls together.
+By \eqref{eq:depth},
+\[
+    16n(m+1)2^j\le2^h\le64n(m+1)/\eps .
+\]
+In the enumeration branch, $2^n<2^{h/\beta}$.
+It follows that the worst-case running time of \cref{alg:count}, apart from reading the precision input, is
+\[
+    (n/\eps)^{O(1+k^2 2^k+\beta^{-1})}.
+\]
+The remaining task is to choose $\beta$ without knowing $a$ or the constants in \eqref{eq:goal}.

@@ -1,0 +1,197 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Cluster Entropy and Power Sums}\label{sec:spectrum}
+Estimates on the number of clusters of each size yield a range of exponents $s$ for which the normalized sum $D_s$ is exponentially large.
+Throughout this section, let
+\[
+    x_*=2^k\log2-\tfrac32\log2,\quad x=x_*+\delta,\quad f=\log2-\delta,\quad h=f-\tfrac12,\qquad 0<\delta<\log2-\tfrac12 .
+\]
+Then $f_{\ann}=p(f+O(p))$.
+All limiting inequalities here are with high probability as $n\to\infty$ at every sufficiently large fixed $k$.
+The notation $o_k(1)$ in such inequalities means that any fixed positive slack is allowed by taking $k$ large first.
+Write $U_\sigma$ for the number of variables with no support and define
+\[
+    a_G=\frac{\log z_G}{pn\log2},\quad I(a)=1-a+a\log a,\quad g(a)=I(a)+a\log2=1-a+a\log(2a).
+\]
+Here $0\log 0=0$ by convention.
+For an assignment sampled under the planted law, $I$ describes the large-deviation cost of the number of free variables.
+Counting clusters requires dividing the number of such assignments by the size of their cluster.
+The following estimate explains why this division contributes the additional term $a\log 2$ in $g(a)$.
+
+\subsection{The size of a cluster}
+
+\begin{lemma}\label{le:entropy}
+    For every fixed $\eta>0$ and all sufficiently large $k$, with high probability, every solution $\sigma$ and its exact core $G$ satisfy
+    \[
+        U_\sigma\le4pn,\qquad |\log_2 z_G-U_\sigma|\le\eta pn .
+    \]
+\end{lemma}
+\begin{proof}
+    Assume without loss of generality that $0<\eta<1$.
+    Fix $\sigma$ and consider the planted Poisson formula from the proof of \cref{le:sparse}.
+    By Poisson thinning,
+    \[
+        U_\sigma\sim\operatorname{Bin}\left(n,e^{-Mkp/[n(1-p)]}\right), \qquad e^{-Mkp/[n(1-p)]}=p(1+O(kp)+o_n(1)).
+    \]
+    By the Chernoff bound, $\Prb(U_\sigma>4pn)$ in this distribution is at most $\exp[-(I(4)+o_k(1)+o_n(1))pn]$.
+    Since $I(4)>f$, multiplying by $O_k(\sqrt n)$ to condition on $M$ clauses and by $\bbE Z$ to sum over all assignments still gives $o(1)$.
+
+    \paragraph{Lower bound on the cluster size.}
+    As in the proof of \cref{mass:le:free}, take the set $S$ of all zero-support variables.
+    Its selection uses only clauses with one true literal in the Poisson experiment.
+    Clauses with two or more true literals are an independent process.
+    Conditional on $S$ with $|S|\le4pn$, the number of these having all true literals in $S$ is Poisson with mean at most
+    \[
+        \frac{Mp}{1-p}\sum_{r=2}^k \binom{k}{r}(|S|/n)^r =O(k^2p^2 n).
+    \]
+    The upper tail at $\eta pn$ is at most $\exp(-3pn)$ for large $k$ by the Poisson bound $(e\,\mathrm{mean}/(\eta pn))^{\eta pn}$.
+    Reserve one variable with a true literal for each such clause, ignoring repetitions.
+    Flipping any subset of the unreserved variables in $S$ preserves all clauses, and stays in the same cluster since $4p<\theta$.
+    The probability that this construction fails for some solution in the original model is at most $O_k(\sqrt n)\bbE Z\exp(-3pn)+o(1)$, where the $o(1)$ term accounts for solutions with $U_\sigma>4pn$.
+
+    \paragraph{Upper bound on the cluster size.}
+    Let $T$ be the variables varying anywhere in the fiber of $\sigma$.
+    By \cref{th:core}, $|T|\le bn$.
+    Every $\sigma$-support of a variable of $T$ must meet $T$ at a second variable.
+    Otherwise its value would be fixed throughout the cluster.
+    The choice of $T$ depends on the entire formula.
+    It therefore suffices to bound the probability that \emph{any} set of at most $bn$ variables has this property and contains at least $\eta pn$ variables with a supporting clause.
+
+    For a fixed set $Y$ of size $yn\le bn$, the number of clauses supporting a variable in $Y$ and containing no other variable of $Y$ is Poisson with mean at least
+    \[
+        \frac{Mkp}{1-p}\,y(1-2ky) \ge ny(k\log2-o_k(1)-o_n(1)).
+    \]
+    This follows by conditioning on the unique true position and using a union bound on the other $k-1$ positions.
+    Supports touching the set again form an independent Poisson process of mean at most $O(k^2 y^2 n)\le O(k^2 p^{3/2}n)$.
+    To have $\eta pn$ supported variables but no external supports requires at least $\eta pn$ of the latter clauses.
+    Its tail is at most $\exp(-6pn)$ for large $k$.
+    For each size $yn$, summing the probability of having no such external support over the choices of $Y$ gives at most
+    \[
+        \exp\{ny[\log(ep/y)+o_k(1)+o_n(1)]\}\le\exp(2pn).
+    \]
+    Here the maximum of $y\log(ep e^v/y)$ is $p e^v$.
+    By independence of the two Poisson processes, the probability of failure after taking a union bound over sets, sizes and assignments is at most
+    \[
+        O_k(\sqrt n)\bbE Z\cdot n\exp(2pn-6pn)=o(1).
+    \]
+    Thus, simultaneously for every solution $\sigma$, at most $\eta pn$ variables of $T$ are supported under $\sigma$.
+    Consequently $z_G\le2^{|T|}\le2^{U_\sigma+\eta pn}$, as desired.
+\end{proof}
+
+\subsection{Counting clusters according to their size}
+
+\begin{proposition}\label{pr:spectrum}
+    For any fixed closed interval $J\subset[0,5]$ and any $\xi>0$, with high probability
+    \begin{equation}\label{eq:sigma}
+        \#\{G:z_G>0,\ a_G\in J\} \le \exp\{pn(\sup_{a\in J}[f-g(a)]+\xi)\}.
+    \end{equation}
+    All positive clusters have $a_G\le5$ with high probability.
+    In particular a strictly negative exponent excludes those clusters.
+\end{proposition}
+\begin{proof}
+    Fix $\eta>0$ to be specified later.
+    Partition $J$ into finitely many intervals $[u,v]$ of length at most $\eta$, allowing singletons.
+    Let $N_{u,v}$ be the number of solutions $\sigma$ for which $U_\sigma/(pn)\in[u-\eta,v+\eta]$.
+    On the event of \cref{le:entropy}, each cluster in this interval contributes at least $2^{upn}$ such solutions.
+    Hence
+    \[
+        \#\{G:z_G>0,\ a_G\in[u,v]\}\le 2^{-upn} N_{u,v}.
+    \]
+    The expectation of $N_{u,v}$ is bounded by
+    \[
+        O_k(\sqrt n)\exp\!\left\{pn\left(f- \inf_{a\in[u-\eta,v+\eta]\cap[0,6]}I(a)+o_k(1)+o_n(1)\right)\right\}.
+    \]
+    Indeed, apply the binomial relative entropy bound in the planted Poisson experiment and sum over at most $n+1$ possible values of $U_\sigma$.
+    The expansion of the binary relative entropy divided by $p$ is uniform on $[0,6]$, including zero, and the polynomial factor from the sum can be absorbed into $o_n(1)$.
+    Choose $\eta$ so small that the oscillation of $I$ over distances at most $2\eta$, plus $\eta\log 2$, is at most $\xi/4$.
+    By Markov's inequality, for large enough $k$, with high probability
+    \[
+        2^{-upn} N_{u,v}\le \exp\{pn(\sup_{a\in[u,v]}[f-g(a)]+\xi/2)\}
+    \]
+    for all the intervals simultaneously.
+    Summing the finitely many bounds and applying \cref{le:entropy} proves \eqref{eq:sigma}.
+    The assertion $a_G\le5$ also follows from \cref{le:entropy} with $\eta<1$.
+\end{proof}
+
+\begin{theorem}[Cluster counts and power sums]\label{th:small}
+    Let $a_+\in(1/2,1)$ be the unique upper root of $g(a_+)=f$.
+    With high probability,
+    \begin{align}
+        \frac{\log\#\{G:z_G>0\}}{pn}&=h+o_k(1), \label{eq:num}\\
+        h+\tfrac12\log2-o_k(1)\le \frac{\log Z}{pn}&\le a_+\log 2+o_k(1), \label{eq:zup}\\
+        \frac{\log D_s}{pn}&\ge h-s(a_+-1/2)\log2-o_k(1) \qquad(0\le s\le1). \label{eq:smin}
+    \end{align}
+    At zero tilt give weight one to each nonempty cluster.
+    For every fixed $\eta>0$ the fraction of clusters with $|a_G-1/2|\ge\eta$ is exponentially small in $pn$ for sufficiently large $k$.
+\end{theorem}
+\begin{proof}
+    The minimum of $g$ is $g(1/2)=1/2$, and $g'(a)=\log(2a)$.
+    \Cref{pr:spectrum} gives the upper bound in \eqref{eq:num} and excludes $a_G\ge a_++\eta$ for every fixed $\eta>0$.
+    On $[0,a_+]$, $f-g(a)+a\log2=f-I(a)$ is increasing.
+    Summing over finitely many bins with arbitrarily small mesh, bounding each size by the upper edge of its bin, proves the upper bound in \eqref{eq:zup}.
+
+    \paragraph{Lower bound on the number of clusters.}
+    The satisfiability threshold gives a matching lower bound in \eqref{eq:num}.
+    Fix $0<\xi<h$ and append $t=\lfloor(x+h-\xi/3)n\rfloor-M$ independent clauses.
+    Since
+    \[
+        x+h-\xi/3=2^k\log 2-(1+\log 2)/2-\xi/3,
+    \]
+    the augmented formula is satisfiable with high probability by \cite{DSS}.
+    Conditional on the smaller formula on the geometric event, a given cluster can survive only if no fresh clause is entirely in its core with all literals false.
+    Each clause has such probability at least $p(1-2b)^k$ for large $n$.
+    If there were fewer than $\exp((h-\xi)pn)$ clusters then conditional satisfiability would have probability at most
+    \[
+        \exp\{(h-\xi)pn-tp(1-2b)^k\}=o(1)
+    \]
+    for sufficiently large $k$.
+    This proves the lower bound by averaging.
+    No independence of survival across clusters is used.
+
+    \paragraph{Lower bounds on the count and the power sums.}
+    The strict minimum of $g$ now gives the fraction assertion by \eqref{eq:sigma} on the two excluded intervals, choosing $\xi$ smaller than the strict gap.
+    In particular exponentially many clusters have $a_G\ge1/2-\eta$.
+    Summing their sizes yields the lower bound in \eqref{eq:zup}.
+    Similarly, summing $z_G^s$ over the same clusters gives
+    \[
+        \frac{\log Y_s}{pn} \ge h+s(1/2-\eta)\log 2-o_k(1).
+    \]
+    Combining this inequality with $D_s=Y_s/Z^s$ and the upper bound in \eqref{eq:zup} proves \eqref{eq:smin}, since $\eta$ was arbitrary and $s\in[0,1]$.
+\end{proof}
+
+\subsection{Small exponents in the tilted distribution}
+Define
+\[
+    s_-=\frac{h}{(a_+-1/2)\log2},\qquad s_{\rm tan}=\frac{g'(a_+)}{\log2}=\log_2(2a_+).
+\]
+For fixed $0\le s<s_-$, \cref{th:small} gives $D_s\ge e^{\kappa pn}$ for some $\kappa>0$ with high probability.
+Under the fractional law $r_G=z_G^s/Y_s=w_G^s/D_s$, for any fixed $C>0$,
+\[
+    \sum_{G:w_G\ge n^{-C}} r_G\le n^C e^{-\kappa pn}.
+\]
+Polynomially many independent draws from this tilt miss all such clusters with high probability.
+The conclusion $D_s\le n^B$ of \cref{th:tail} is also impossible in this range.
+Strict convexity gives $s_-<s_{\rm tan}$.
+Indeed, $s_-\log2$ is the secant slope of $g$ between $1/2$ and $a_+$, and $s_{\rm tan}\log 2$ is its derivative at $a_+$.
+The maximizer of $f-g(a)+sa\log 2$ over $0\le a\le a_+$ first reaches $a_+$ at $s=s_{\rm tan}$.
+This calculation concerns the upper bound in \eqref{eq:sigma}.
+It gives neither a matching lower bound for all cluster sizes nor polynomial control of $D_s$ for $s\ge s_{\rm tan}$.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{c|cccc}
+        $\delta$ & $0.01$ & $0.05$ & $0.075$ & $0.10$\\ \hline
+        $a_+$ & $0.9854$ & $0.9235$ & $0.8812$ & $0.8349$\\
+        $s_-$ & $0.5443$ & $0.4876$ & $0.4472$ & $0.4013$\\
+        $s_{\rm tan}$ & $0.9788$ & $0.8852$ & $0.8175$ & $0.7396$
+    \end{tabular}
+    \caption{Values of the upper root and the two slopes, rounded to four decimal places.}
+    \label{tab:cluster-slopes}
+\end{table}
+For example, by Table~\ref{tab:cluster-slopes}, at $\delta=0.1$ the choice $s=0.4$ lies strictly below $s_-$.
+Equation~\eqref{eq:zup} also yields a strict loss from $f$ for $\delta>0$, since $f-a_+\log2=I(a_+)>0$.
+By \eqref{eq:tree}, $B_k(x)=f_{\ann}(x)+O(k^3p^2)$.
+Consequently, for each fixed $\delta$ in this section and sufficiently large $k$,
+\[
+    \Prb\{0<Z\le \exp[n(B_k(x)-p I(a_+)/2)]\}\longrightarrow1 .
+\]
+This gives an explicit loss at the Bethe scale, independently of the identification of the crossing in \cref{th:structure}.
