@@ -80,95 +80,185 @@ The following lemma gives the tree estimates directly for hard constraints.
 \end{lemma}
 
 \begin{proof}
-    The proof first establishes the moment bounds and convergence of the BP iterates.
-    Stationarity of the Bethe functional then permits differentiation along the family of fixed points.
+    The density $x$ determines the root degree distribution, the coefficient of $\ell(\mu_x)$ and the input law $\mu_x$.
+    The key to proving $B'(x)=\ell_x$ is that the first-order effects of changing the input law cancel between the two terms of $B(x,\mu)$.
+    The proof first controls the BP iterates and their dependence on $x$, then uses this cancellation to differentiate with the input law held fixed.
 
     \paragraph{Moment bounds.}
-    Write $d=kx\le2k/p$.
-    Assume that the two moment bounds in \eqref{eq:tree} hold for the input law.
-    Separating one of the $k-1$ factors in $S$ gives
+    Write $d=kx$, $M=1/4+k^2p$, and $h(s)=-\log(1-s)$.
+    For the moment and contraction estimates, allow $0\le x\le 2/p$.
+    Suppose the input law is symmetric and satisfies the first line of \eqref{eq:tree}, as does $\delta_{1/2}$.
+    By Cauchy--Schwarz applied to the integral of $(1-t)^{-1}$ from $0$ to $s$, one has $h(s)^2\le s^2/(1-s)$.
+    Since $S\le Q_1$, independence gives
     \[
-        \bbE\frac{S^2}{1-S} \le \bbE\frac{1}{1-Q_1}\prod_{j=2}^{k-1}\bbE Q_j^2 \le 3(1/4+k^2p)^{k-2}=O(p^2).
+        \bbE h(S)^2\le\bbE\frac{S^2}{1-S}\le\bbE\frac{1}{1-Q_1}\prod_{j=2}^{k-1}\bbE Q_j^2\le 3M^{k-2}=O(p^2),
     \]
-    Let $Q'=W_1/(W_0+W_1)$.
-    By Poisson thinning, $W_0,W_1$ are independent.
-    The generating function of the Poisson distribution gives
+    where $M^{k-2}=16p^2(1+4k^2p)^{k-2}$ and $k^3p=o_k(1)$.
+
+    The two root signs split the clauses into independent groups of sizes $D_0,D_1\sim\Poi(d/2)$ by Poisson thinning.
+    Hence $W_0$ and $W_1$ are independent, identically distributed and strictly positive, so $Q'=W_1/(W_0+W_1)$ lies in $(0,1)$ and has a symmetric law.
+    The Poisson generating function gives
     \[
-        \bbE(1-Q')^{-1}=1+\bbE W_1\,\bbE W_0^{-1} =1+\exp\left(\frac d2\bbE\frac{S^2}{1-S}\right)=2+O(kp).
+        \bbE W_1=\exp\left(-\frac d2\bbE S\right),\qquad \bbE W_0^{-1}=\exp\left(\frac d2\bbE\frac S{1-S}\right).
     \]
-    By symmetry, $4+16\Var(Q')\le\bbE\bigl(1/(Q'(1-Q'))\bigr) =2\bbE(1-Q')^{-1}$.
-    This proves the induction starting from $Q=1/2$.
+    Thus the terms linear in $S$ cancel, leaving
+    \[
+        \bbE(1-Q')^{-1}=1+\bbE W_1\,\bbE W_0^{-1}=1+\exp\left(\frac d2\bbE\frac{S^2}{1-S}\right)=2+O(kp).
+    \]
+    For $0<z<1$, the identity $z(1-z)=1/4-(z-1/2)^2$ gives $1/(z(1-z))\ge 4+16(z-1/2)^2$.
+    By symmetry, $4+16\Var(Q')\le\bbE\left[1/(Q'(1-Q'))\right] =2\bbE(1-Q')^{-1}$.
+    Hence $\bbE(1-Q')^{-1}\le3$ and $\bbE(Q')^2=1/4+O(kp)\le M$ for sufficiently large $k$.
+    This closes the induction over the depth.
 
     \paragraph{Contraction in the log odds.}
-    Let $q(w)=(1+e^{-w})^{-1}$.
-    The output log odds are a sum of independent fair signs times $-\log(1-S)$, where each child probability is $q(w)$ or $q(-w)$ according to its literal.
-    Couple two updates by using the same offspring and signs, and independent copies of a coupling $(X,Y)$ of child log odds.
-    For $u\in\{3/2,2\}$, the coupled outputs satisfy
-    \begin{equation}\label{eq:tree-contract}
-        \bbE|X'-Y'|^u \le d(k-1)^u(1/4+k^2p)^{u(k-2)/2}\bbE|X-Y|^u.
-    \end{equation}
-    Indeed, conditional on all the clause contributions except for their root signs, the $u$-th moment of their signed sum is at most the $u/2$-th power of the sum of their squares, and hence at most the sum of their $u$-th powers.
-    Within each clause, change one input at a time.
-    Writing $S=q(w)A$, the absolute derivative with respect to $w$ is $Aq(w)(1-q(w))/(1-Aq(w))\le A$.
-    Now use independence of the other $k-2$ inputs, the moment bounds, and $|\sum_{j=1}^{k-1}a_j|^u\le(k-1)^{u-1}\sum_j|a_j|^u$.
-    This proves \eqref{eq:tree-contract}.
-
-    The coefficient is at most $1/2$ for both values of $u$ and at most $e^{-k/2}$ for $u=2$, for sufficiently large $k$.
-    On the same tree, the $L^2$ norms of the successive differences are summable.
-    The log odds therefore converge almost surely and in $L^2$ to a finite random variable.
-    Its image under $q$ has a fixed point law $\mu_x$ satisfying the claimed bounds by Fatou's lemma.
-    The log normalizations converge in mean since the individual log costs are bounded by $-\log(1-Q_1)$, whose second moment is bounded by the inverse moment estimate, and the offspring count has finite second moment.
-
-    Here and below, Wasserstein distances refer to the laws of the log odds.
-    For $x<y$, couple the updates by adding an independent $\Poi(k(y-x))$ number of clauses.
-    At $u=3/2$, the $u$-th absolute moment of the additional signed sum is at most $k(y-x)\bbE|{\log(1-S)}|^u$.
-    Applying \eqref{eq:tree-contract} to the common clauses and using the triangle inequality gives
-    \begin{equation}\label{eq:bp-continuity}
-        \Wass_1(\mu_x,\mu_y)\le\Wass_{3/2}(\mu_x,\mu_y) \le C_k|x-y|^{2/3}.
-    \end{equation}
-
-    \paragraph{Stationarity.}
-    For two symmetric input laws $\mu,\nu$ satisfying the above moment bounds, let $\Delta=\nu-\mu$, $\rho_t=\mu+t\Delta$, and $w=\Wass_1(\mu,\nu)$.
-    Conditional on the degree and the signs, each log normalization is the logarithm of a sum of exponential weights over allowed assignments minus the sum of the one-variable log normalizations.
-    Its first derivatives in the input log odds have absolute value at most one.
-    Mixed derivatives in distinct coordinates are covariances of indicators and have absolute value at most $1/4$.
-    Thus integrating one coordinate against $\Delta$ costs at most $w$.
-    For two coordinates, independent couplings and the mixed derivative bound give an upper bound $w^2/4$ on the absolute rectangular difference in expectation.
-    With $b$ inputs, the first and second derivatives of the expectation under $\rho_t^{\otimes b}$ are consequently bounded by $bw$ and $b(b-1)w^2/4$, respectively.
-    These bounds are integrable over the Poisson degree.
-
-    Take $\mu=\mu_x$.
-    To compute the derivative of the variable contribution at $t=0$, mark one input and remove its clause.
-    The old log normalization integrates to zero against $\Delta$.
-    Restoring this clause adds
+    Write $q(w)=(1+e^{-w})^{-1}$, so that a child with log odds $w$ takes spin $s\in\{-1,+1\}$ with probability $q(sw)$.
+    For $D\sim\Poi(d)$ child clauses the output log odds are
     \[
-        \log\left(1-rq_0\prod_{j=1}^{k-2}Q_j\right),
+        X'=\log(W_1/W_0)=\sum_{f=1}^D\eta_f h(S_f),\qquad \eta_f=-s_{fo}.
     \]
-    where $q_0$ is integrated against $\Delta$ and $r$ is the old root probability of falsifying the restored literal.
-    Summation over the choice of the marked clause leaves an ordinary Poisson star by the identity $\bbE\bigl(D f(D-1)\bigr)=kx\bbE f(D)$ for $D\sim\Poi(kx)$.
-    Hence $r$ has law $\mu_x$ and is independent of the restored inputs.
-    The coefficient $kx(k-1)$ is precisely the one obtained by differentiating $(k-1)x\ell(\rho_t)$.
-    The two derivatives cancel, so
+    Couple two updates using the same tree and signs, with independent copies of a coupling $(X,Y)$ of the two input log odds at the children.
+    The two laws of the input probabilities are symmetric and satisfy the moment bounds above.
+    For $u\in\{3/2,2\}$, the outputs satisfy
+    \begin{equation}\label{eq:tree-contract}
+        \bbE|X'-Y'|^u\le c_u(x)\bbE|X-Y|^u,\qquad c_u(x)=d(k-1)^u M^{u(k-2)/2}.
+    \end{equation}
+
+    To see this, first condition on everything except the independent fair signs $\eta_f$ at the root.
+    For the differences $a_f=h(S_f)-h(\widetilde S_f)$ of the two clause contributions,
     \[
-        |B(x,\nu)-B(x,\mu_x)|\le C_k w^2.
+        \bbE_\eta\left|\sum_f\eta_f a_f\right|^u\le\left(\bbE_\eta\left|\sum_f\eta_f a_f\right|^2\right)^{u/2}=\left(\sum_f a_f^2\right)^{u/2}\le\sum_f|a_f|^u.
+    \]
+    Next, within one clause, replace the $k-1$ inputs one at a time.
+    If $A$ is the product of the other $k-2$ probabilities, then
+    \[
+        \left|\frac{\partial}{\partial w}h(Aq(sw))\right|=\frac{Aq(sw)(1-q(sw))}{1-Aq(sw)}\le A.
+    \]
+    At each replacement $A$ is independent of the pair being changed, and $\bbE A^u\le(\bbE A^2)^{u/2}\le M^{u(k-2)/2}$.
+    Thus each change has $u$-th absolute moment at most $M^{u(k-2)/2}\bbE|X-Y|^u$.
+    The $L^u$ triangle inequality costs a factor $(k-1)^u$ in the moment bound for one clause.
+    Taking expectations over $D$ now gives \eqref{eq:tree-contract}.
+
+    Since $c_u(x)=O(k^{u+1}p^{u-1})$, both coefficients are at most $1/2$ and $c_2(x)\le e^{-k/2}$ for sufficiently large $k$.
+    Compute the free-boundary log odds $X_t$ for all depths $t$ on the same Poisson tree, starting from $X_0=0$.
+    The first update satisfies $\bbE X_1^2=d\,h(2^{-(k-1)})^2$ by independence of the root signs.
+    Applying \eqref{eq:tree-contract} to consecutive depths gives
+    \[
+        \|X_{t+1}-X_t\|_2\le e^{-kt/4}\|X_1\|_2.
+    \]
+    The differences are summable in $L^2$ and absolutely summable almost surely.
+    In particular, $X_t$ converges to a finite $X_\infty$ with $\bbE|X_t-X_\infty|^2\le C_k e^{-kt/2}$.
+    Passing to the limit in the recursion on the finitely many independent child subtrees shows that $\mu_x=\Law(q(X_\infty))$ is a fixed point.
+    Fatou's lemma gives the same moment bounds at the limit.
+    Finally, $|\log(1-P)|\le h(S)$ and $|\log(W_0+W_1)-\log 2|\le\sum_f h(S_f)$.
+    The bound on $\bbE h(S)^2$ and the finite second moment of $D$ give uniform integrability in the depth.
+    Thus both log normalizations converge in mean and $B(x)=B(x,\mu_x)$.
+
+    \paragraph{Dependence on the density.}
+    Let $\Wass_u(\mu,\nu)$ denote the Wasserstein distance of order $u$ between the corresponding laws of the log odds.
+    For $0\le x<y\le1/p$, couple the two fixed point updates using $\Poi(kx)$ common clauses and an independent $\Poi(k(y-x))$ number of extra clauses at density $y$.
+    Use an optimal coupling of the input log odds on each common child.
+    The signed-sum bound applies to the common and extra clauses together, giving
+    \[
+        \Wass_u(\mu_x,\mu_y)^u\le c_u(x)\Wass_u(\mu_x,\mu_y)^u+k(y-x)\bbE_{\mu_y}h(S)^u,
+    \]
+    where the last expectation uses independent inputs of law $\mu_y$.
+    Taking $u=3/2$ and using $c_u(x)\le1/2$ yields
+    \begin{equation}\label{eq:bp-continuity}
+        \Wass_1(\mu_x,\mu_y)\le\Wass_{3/2}(\mu_x,\mu_y)\le C_k|x-y|^{2/3}.
+    \end{equation}
+    The choice $u=3/2$ ensures that $\Wass_1(\mu_x,\mu_y)^2=o(|x-y|)$, which is needed below.
+
+    \paragraph{Stationarity of the Bethe functional.}
+    Fix $x,y\in[0,1/p]$ and write $w=\Wass_1(\mu_x,\mu_y)$.
+    At fixed density $x$, replacing $\mu_x$ by $\mu_y$ changes the Bethe functional by only $O_k(w^2)$.
+    To prove this, isolate the effect of changing each input separately while keeping the others at law $\mu_x$.
+
+    First consider either log normalization $H=\log(1-P)$ or $H=\log(W_0+W_1)$, conditioning in the latter case on the degree and the root signs.
+    Let $z_1,\ldots,z_b$ be the log odds of the $b$ input falsification probabilities.
+    Thus $b=k$ for the clause and $b=(k-1)D$ for the root.
+    In both cases
+    \[
+        H(z)=\log\sum_{\omega\in\Omega}\exp\left(\sum_{i=1}^b\omega_i z_i\right)-\sum_{i=1}^b\log(1+e^{z_i}),
+    \]
+    where $\Omega$ consists of the satisfying assignments of the clause or the star, and $\omega_i$ indicates that input $i$ falsifies its literal.
+    For the star the sum includes both choices of the root spin, with unit weight.
+    Under the probability measure proportional to the exponential weights, $\partial_i H=\bbE\omega_i-q(z_i)$ and $\partial_i\partial_j H=\Cov(\omega_i,\omega_j)$ for $i\ne j$.
+    Hence $|\partial_i H|\le1$ and $|\partial_i\partial_j H|\le1/4$.
+
+    For each input take an independent optimal coupling $(X_i,Y_i)$ of the log odds under $\mu_x$ and $\mu_y$, so $\bbE|X_i-Y_i|=w$.
+    Write $X^{(i)}$ for the vector $X$ with only coordinate $i$ replaced by $Y_i$.
+    Replacing the coordinates in order gives
+    \[
+        \left|\bbE(H(Y)-H(X))-\sum_{i=1}^b\bbE(H(X^{(i)})-H(X))\right|\le\frac14\binom b2 w^2.
+    \]
+    Indeed, changing an earlier coordinate $j<i$ alters the increment at $i$ by the integral of $\partial_i\partial_j H$ over the rectangle with opposite corners $(X_i,X_j)$ and $(Y_i,Y_j)$.
+    Its absolute value is at most $|Y_i-X_i||Y_j-X_j|/4$.
+    Independence gives the stated error after summation.
+
+    For a single clause the expected change at any one input is
+    \[
+        \delta=\bbE\left(\log(1-q(Y_1)S)-\log(1-q(X_1)S)\right),
+    \]
+    where $S$ is the product of $k-1$ independent inputs from $\mu_x$, independent of $(X_1,Y_1)$.
+    Thus $\ell_y-\ell_x=k\delta+O_k(w^2)$.
+
+    For the root, mark the clause containing the input being changed and temporarily remove it.
+    Let $r$ be the probability under the remaining root weights that the root falsifies its literal in the marked clause.
+    If the marked input has falsification probability $a$, restoring the clause multiplies the root normalization by
+    \[
+        1-ra\prod_{j=1}^{k-2}Q_j.
+    \]
+    Given $D=j\ge1$, there are $j$ choices of the marked clause and $j-1$ clauses left at the root.
+    Since $j\Prb(D=j)=kx\Prb(D=j-1)$, averaging the sum over marked clauses amounts to attaching one fresh clause to a $\Poi(kx)$ star and multiplying by $kx$.
+    In this experiment $r$ has law $\BP_x(\mu_x)=\mu_x$ by symmetry and is independent of the restored inputs.
+    The product $r\prod_{j=1}^{k-2}Q_j$ therefore has exactly the law of $S$, so the expected change is again $\delta$.
+
+    Write $A(x,\mu)$ for the expected root log normalization at density $x$ with input law $\mu$.
+    Each marked clause has $k-1$ inputs, and the error from changing pairs of inputs is $O_k(w^2)$ since $\bbE b^2=O_k(1)$.
+    The two first-order terms therefore cancel in
+    \[
+        \begin{aligned}
+            B(x,\mu_y)-B(x,\mu_x)&= A(x,\mu_y)-A(x,\mu_x)-(k-1)x(\ell_y-\ell_x)\\
+            &= kx(k-1)\delta-(k-1)x\,k\delta+O_k(w^2)=O_k(w^2).
+        \end{aligned}
     \]
 
     \paragraph{Differentiation in the density.}
-    At a fixed input law, the derivative of the variable term inserts a fresh clause at rate $k$.
-    Its expected log increment belongs to $[-3,0]$ for every old degree by the inverse moment bound.
-    A second Poisson difference gives a bound of $3k^2$ on the absolute second derivative.
-    At the fixed point the partial derivative of $B$ in the density is $k\ell_x-(k-1)\ell_x=\ell_x$.
-    Expanding at $y$ with input $\mu_y$, and then applying stationarity at $x$ and \eqref{eq:bp-continuity}, yields
+    First change the density from $x$ to $y$ and then change the input law at density $y$.
+    By stationarity at $y$ and \eqref{eq:bp-continuity},
     \[
-        B(y)-B(x)=(y-x)\ell_y+O_k(|y-x|^2+|y-x|^{4/3}).
+        \begin{aligned}
+            B(y)-B(x)&=\bigl(B(y,\mu_x)-B(x,\mu_x)\bigr)+\bigl(B(y,\mu_y)-B(y,\mu_x)\bigr)\\
+            &=B(y,\mu_x)-B(x,\mu_x)+O_k(|y-x|^{4/3}).
+        \end{aligned}
     \]
-    The first derivative bound in the input coordinates gives $|\ell_x-\ell_y|\le k\Wass_1(\mu_x,\mu_y)$.
-    This proves $B'(x)=\ell_x$.
+    It remains to vary the density with the input law fixed at $\mu_x$.
+    Let $g(j)$ be the expected root log normalization with exactly $j$ clauses and this input law.
+    Since $|g(j)|\le\log2+j\bbE h(S)$, termwise differentiation of the Poisson series gives
+    \[
+        \left.\frac{\partial}{\partial z}A(z,\mu_x)\right|_{z=x}=k\bbE(g(D+1)-g(D)),\qquad D\sim\Poi(kx).
+    \]
+    Adding one independent clause changes the log normalization by $\log(1-rS)$, where the old root falsification probability $r$ has law $\mu_x$ and is independent of $S$.
+    The expected increment is therefore $\ell_x$.
+    It follows that $B'(x)=k\ell_x-(k-1)\ell_x=\ell_x$, with one-sided derivatives at the endpoints.
+    The bound $|\partial_i H|\le1$ for the clause also gives $|\ell_y-\ell_x|\le k w$, so the derivative is continuous.
 
-    Finally, $\bbE P=p$ and $\bbE P^2=p^2(1+O(k^3p))$.
-    Symmetry gives $\bbE Q^3=1/8+O(k^2p)$, so separating one inverse factor yields $\bbE\bigl(P^3/(1-P)\bigr)=O(p^3)$.
-    Taylor expansion and Jensen's inequality imply $0\le\log(1-p)-\ell_x\le Ck^3p^3$.
-    Integrating from $B(0)=\log 2$ proves \eqref{eq:tree}.
+    \paragraph{Comparison with the annealed bound.}
+    By symmetry $\bbE P=p$, so Jensen's inequality gives $\ell_x\le\log(1-p)\le-p$.
+    To estimate the gap, use the second moment bound to obtain
+    \[
+        \bbE P^2=(\bbE Q^2)^k=p^2(1+O(k^3p)),\qquad \Var(P)=O(k^3p^3).
+    \]
+    Symmetry about $1/2$ also gives $\bbE Q^3=1/8+(3/2)\Var(Q)=1/8+O(k^2p)$.
+    Separating one factor as in the moment estimate yields
+    \[
+        \bbE\frac{P^3}{1-P}\le 3(\bbE Q^3)^{k-1}=O(p^3).
+    \]
+    Applying $0\le h(s)-s-s^2/2\le s^3/(1-s)$ to $P$ and $p$ now gives
+    \[
+        0\le\log(1-p)-\ell_x\le\tfrac12\Var(P)+O(p^3)=O(k^3p^3).
+    \]
+    Since $B(0)=\log 2$, integration over $[0,x]$ with $x\le1/p$ proves $0\le f_{\ann}(x)-B(x)\le Ck^3p^2$.
 \end{proof}
 
 \subsection{Marked neighborhoods}\label{sec:marked}
