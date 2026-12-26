@@ -10,7 +10,7 @@ An event holds with high probability if its probability is $1-o_n(1)$, and with 
 Here the notation $o_k(1)$ denotes a quantity tending to zero as $k$ tends to infinity.
 
 A clause $f$ consists of its variable set $\partial f$ and its falsifying vector $s_f\in\{-1,+1\}^{\partial f}$.
-The clauses of $F_m=(f_1,\ldots,f_m)$ are indexed, so two clauses with identical contents can occur at different indices.
+The clauses of $F_m=(f_1,\ldots,f_m)$ are indexed and so two clauses with identical contents are allowed to occur at different indices.
 Whenever an ordering of the variables in a random clause is needed, choose it uniformly and independently.
 The incidence graph is the bipartite graph on the variables and the clause indices, with an edge $(v,f)$ whenever $v\in\partial f$.
 Two variables are adjacent if they occur together in a clause.
@@ -29,12 +29,11 @@ For a pair of solutions of $G$, define
     R(\sigma,\tau)=\frac1{|V|}\sum_{v\in V}\sigma_v\tau_v =1-\frac{2d_H(\sigma,\tau)}{|V|},\qquad K_G(\sigma)=\#\{\tau\in\Sol(G):d_H(\sigma,\tau)\le\theta|V|\}.
 \]
 Thus $\cE_b(G)$ counts pairs with $|R(\sigma,\tau)|>b$.
-Without arguments, $R$ also denotes the set of variables in a moment table.
+With abuse of notations, it is mentioned here that $R$ is also use to denote the set of variables in a moment table.
 
 \subsection{Belief propagation on a Poisson tree}\label{sec:bethe}
 
-Consider a rooted random tree in which each variable has independently $\Poi(kx)$ child clauses and each clause has $k-1$ child variables.
-The root is a variable.
+Consider a rooted random tree rooted at a (possibly specified) variable in which each variable has independently $\Poi(kx)$ child clauses and each clause has $k-1$ child variables.
 All incidence signs are independent and uniform.
 Suppose that the probability of spin $+1$ at a child variable in the absence of its parent clause has law $\mu$, symmetric about $1/2$.
 By symmetry the probability of falsifying the incoming literal also has law $\mu$.
@@ -45,7 +44,7 @@ For independent $Q_1,\ldots,Q_k\sim\mu$, write
 For each child clause $f$ take an independent copy $S_f$ of $S$.
 Index the root spins $-1,+1$ by $b=0,1$, respectively, and define
 \[
-    W_b=\prod_{f:\,s_{fo}=2b-1}(1-S_f),\qquad \BP_x(\mu)=\Law\left(\frac{W_1}{W_0+W_1}\right).
+    W_b\defeq\prod_{f:\,s_{fo}=2b-1}(1-S_f),\qquad \BP_x(\mu)\defeq\Law\left(\frac{W_1}{W_0+W_1}\right).
 \]
 Here $o$ is the root.
 Indeed, a child clause whose root literal is false is satisfied with probability $1-S_f$, while a clause whose root literal is true contributes a factor of one.
@@ -66,15 +65,16 @@ For a related analysis of BP at positive temperature, see~\cite{CMR}.
 The following lemma gives the tree estimates directly for hard constraints.
 
 \begin{lemma}\label{lem:tree-input}
-    For sufficiently large $k$ and $0\le x\le 1/p$, the sequence $\mu_{x,t}$ converges to a fixed point $\mu_x$ of $\BP_x$.
-    The liminf in \Cref{def:bethe} is a limit.
+    For sufficiently large $k$ and $0\le x\le 1/p$, the sequence $\mu_{x,t}$ converges to a fixed point $\mu_x$ of $\BP_x$ and thus the $\liminf$ in \Cref{def:bethe} is a limit.
     Let $Q\sim\mu_x$, $\ell_x=\ell(\mu_x)$, and $A_x=\bbE\log(W_0+W_1)$ at this fixed point.
     Uniformly in $x$,
-    \begin{align}
-        &0<Q<1\ \text{a.s.},\qquad \bbE(1-Q)^{-1}\le3,\qquad \bbE Q^2\le 1/4+k^2p,\nonumber\\
-        &B(x)=A_x-(k-1)x\ell_x,\qquad B'(x)=\ell_x\le\log(1-p)\le-p,\label{eq:tree}\\
-        &0\le f_{\ann}(x)-B(x)\le Ck^3p^2,\qquad f_{\ann}(x)=\log2+x\log(1-p).\nonumber
-    \end{align}
+    \begin{equation}\label{eq:tree}
+    \begin{aligned}
+        &0<Q<1\ \text{a.s.},\qquad \bbE(1-Q)^{-1}\le3,\qquad \bbE Q^2\le 1/4+k^2p,\\
+        &B(x)=A_x-(k-1)x\ell_x,\qquad B'(x)=\ell_x\le\log(1-p)\le-p,\\
+        &0\le f_{\ann}(x)-B(x)\le Ck^3p^2,\qquad f_{\ann}(x)=\log2+x\log(1-p).
+    \end{aligned}
+    \end{equation}
     The derivatives at the endpoints are one-sided.
     The first line also holds at each finite depth and for densities up to $2/p$.
 \end{lemma}
