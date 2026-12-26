@@ -2,68 +2,118 @@
 \documentclass[letterpaper,11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{fullpage}
-\let\relationmid\mid
-% The alpha bibliography style supplies alphanumeric citation labels.
-\PassOptionsToPackage{numbers}{natbib}
-\usepackage{macros}
-\let\mid\relationmid
-\usepackage{notations}
+
+% Mathematics, lists, algorithms, and figures
+\usepackage{mathtools,amssymb,amsthm,thmtools,bbm,fixdif}
+\usepackage{enumitem}
+\usepackage[linesnumbered,boxed,ruled,vlined]{algorithm2e}
+\usepackage{microtype}
+\usepackage{xcolor,tikz,caption}
+
+% Citations and cross-references
+\usepackage[numbers]{natbib}
+\usepackage[pdfencoding=auto,pagebackref,colorlinks]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+% Theorem environments share a counter within each section.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\crefname{question}{Question}{Questions}
+
+% Mathematical symbols
+\newcommand{\bbE}{\ensuremath{\mathbb{E}}}
+\newcommand{\bbP}{\ensuremath{\mathbb{P}}}
+\newcommand{\calB}{\ensuremath{\mathcal{B}}}
+\newcommand{\calE}{\ensuremath{\mathcal{E}}}
+\newcommand{\calM}{\ensuremath{\mathcal{M}}}
+\newcommand{\calT}{\ensuremath{\mathcal{T}}}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\dist}{\ensuremath{\mathrm{dist}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\poly}[1]{\ensuremath{\mathrm{poly}}\left(#1\right)}
+
+% Probability laws and counting measures
+\newcommand{\Prb}{\bbP}
+\newcommand{\ii}{\mathbbm{1}}
+\newcommand{\one}{\ii}
+\DeclareMathOperator{\Poi}{Pois}
+\DeclareMathOperator{\Law}{Law}
+\newcommand{\satdiff}{\mathrm{d}}
+
+% Formulae and marked trees
+\newcommand{\cM}{\calM}
+\newcommand{\cT}{\calT}
+\newcommand{\cB}{\calB}
+\newcommand{\cE}{\calE}
+\newcommand{\del}{\mathbin{\ominus}}
+\newcommand{\su}{s_{\mathrm{loc}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\sig}{\sigma}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ann}{\mathrm{ann}}
 
 \setlength{\marginparwidth}{2cm}
 \numberwithin{equation}{section}
-\renewcommand*{\theHtheorem}{\theHsection.\arabic{theorem}}
+% \renewcommand*{\theHtheorem}{\theHsection.\arabic{theorem}}
 \allowdisplaybreaks[2]
-\raggedbottom
-\setlength{\emergencystretch}{1.5em}
-\setcounter{tocdepth}{1}
-% Keep the section-level table of contents on a single page.
-\makeatletter
-\renewcommand*{\l@section}{\addvspace{.55em}\@dottedtocline{1}{0em}{2em}}
-\makeatother
+% \raggedbottom
+% \setlength{\emergencystretch}{1.5em}
+% \setcounter{tocdepth}{1}
+% \makeatletter
+% \renewcommand*{\l@section}{\addvspace{.55em}\@dottedtocline{1}{0em}{2em}}
+% \makeatother
 \hypersetup{
-  pdftitle={Deterministic Approximate Counting for Random k-SAT below the Bethe Threshold},
-  pdfauthor={Kun He, Zhidan Li, Kuan Yang},
-  bookmarksnumbered=true,bookmarksdepth=2,
-  citecolor=green!42!black,linkcolor=blue!70!black,urlcolor=blue!70!black
+    pdftitle={Deterministic Approximate Counting for Random k-SAT below the Bethe Threshold},
+    pdfauthor={Kun He, Zhidan Li, Kuan Yang},
+    bookmarksnumbered=true,
+    bookmarksdepth=2,
+    citecolor=green!42!black,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
 }
 
-\title{\bfseries Deterministic Approximate Counting for Random $k$-SAT\\
-       below the Bethe Threshold}
-\author{%
-    Kun He\textsuperscript{1}\quad
-    Zhidan Li\textsuperscript{2}\quad
-    Kuan Yang\textsuperscript{2}%
+\title{Deterministic Approximate Counting for Random $k$-SAT below the Bethe Threshold}
+\author{
+    Kun He\textsuperscript{1}
+    \quad
+    Zhidan Li\textsuperscript{2}
+    \quad
+    Kuan Yang\textsuperscript{2}
 }
 \date{}
 
 \begin{document}
+
 \maketitle
+
 \begin{abstract}
-    This paper presents a deterministic algorithm for approximately counting the satisfying assignments of a random $k$-SAT formula.
-    Let $\alpha_{\rm B}(k)$ denote the infimum of the densities at which the free entropy falls strictly below the free-boundary Bethe prediction with high probability.
-    For every sufficiently large fixed $k$ and every fixed density $\alpha<\alpha_{\rm B}(k)$, the algorithm runs in time $(n/\eps)^{O_{k,\alpha}(1)}$.
-    With probability $1-O_{k,\alpha}(1/n)$ over the input formula, the algorithm gives a relative $\eps$-approximation simultaneously for all prefixes of the formula and all $0<\eps\le 1/2$.
-    Equality of the Bethe free entropy and the local entropy of a solution characterizes the threshold.
-    As the clause width tends to infinity,
+    This paper studies the approximate counting problem for random $k$-SAT. Let $Z(F)$ denote the number of satisfying assignments of a random $k$-SAT formula $F$ with $n$ variables and $\lfloor\alpha n\rfloor$ clauses. Belief propagation on a Poisson tree with free boundary conditions gives the Bethe prediction $B_k(\alpha)$ for the free entropy $n^{-1}\log Z(F)$. The Bethe threshold $\alpha_{\rm B}(k)$ is the infimum of the densities $\alpha$ for which there exists a constant $c>0$ such that $n^{-1}\log Z(F)\le B_k(\alpha)-c$ with high probability. For sufficiently large $k$, this threshold is characterized by the equality of $B_k(\alpha)$ and the local entropy of a solution. The local entropy is the analogous tree prediction when the count is restricted to solutions within Hamming distance $n/k^3$ of that solution. As $k\to\infty$,
     \[
         \alpha_{\rm B}(k)=2^k\log 2-\frac32\log 2+o_k(1).
     \]
 
-    Consequently, for every fixed $\delta>0$, the algorithm applies up to density $2^k\log 2-\frac32\log 2-\delta$ for all sufficiently large $k$.
-    This improves the density bound $2^k/\poly{k}$ for approximate counting of Chen, Lonkar, Wang, Yang, and Yin (STOC 2025).
+    For every sufficiently large fixed $k$ and every fixed density $0\le\alpha<\alpha_{\rm B}(k)$, a deterministic algorithm approximates $Z(F)$ in time $(n/\eps)^{O_{k,\alpha}(1)}$.
+    With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all prefixes of $F$ and all $0<\eps\le 1/2$.
+    For any fixed $\delta>0$ and all sufficiently large $k$, this improves the density bound of Chen, Lonkar, Wang, Yang, and Yin (STOC 2025) from $2^k/\poly{k}$ to $2^k\log 2-\frac32\log 2-\delta$.
 
-    The algorithm expresses the count as a product of clause satisfaction probabilities.
-    To estimate each probability, the recursion deletes a variable together with its incident clauses and computes joint moments of the remaining spins.
-    The independence of the literal signs yields cancellation in the squared error of the recursion.
-    At each order, the algorithm projects the moment estimates onto a Euclidean ball.
-    The analysis controls the products of normalizing factors along all deletion paths.
-    The key structural ingredient is an exponential bound on the number of solution pairs with atypical overlap, which holds simultaneously after deleting any sufficiently small fraction of variables.
-    The proof of this estimate requires no a priori lower bound on the number of solutions.
+    The algorithm adds clauses one at a time, using a projected recursion for joint spin moments to estimate the fraction of current solutions satisfying each new clause.
+    The error analysis exploits cancellation from independent literal signs and an exponential bound on the number of solution pairs with atypical overlap.
+    This bound holds uniformly after deleting any sufficiently small fraction of variables and requires no prior lower bound on the solution count.
 
-    Above the threshold, the projected recursion continues to predict the Bethe free entropy.
-    At density $2^k\log 2-\frac32\log 2+\delta$, for every fixed $0<\delta<\log 2-1/2$ and sufficiently large $k$, the formula is satisfiable with high probability.
-    For any fixed $0<\eps\le1/2$, the projected recursion fails to give a relative $\eps$-approximation with high probability.
-    In this regime, for every $\eta>0$, with probability at least $1-\eta$, a bounded number of Hamming clusters carries at least a $1-\eta$ fraction of the solutions.
+    Consider $\alpha=2^k\log 2-\frac32\log 2+\delta$ just above the Bethe threshold, with fixed $0<\delta<\log 2-1/2$ and sufficiently large $k$.
+    For each fixed $0<\eps\le1/2$, with high probability $F$ is satisfiable but the projected recursion tracks the Bethe prediction and fails to give a relative $\eps$-approximation.
+    For each $0<\eta<1$, $O_{k,\delta,\eta}(1)$ Hamming clusters cover at least $(1-\eta)Z(F)$ solutions with probability at least $1-\eta$.
 \end{abstract}
 
 \vfill

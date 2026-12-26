@@ -16,25 +16,72 @@ Consequently,
 \[
     \bbE Z(F)=2^n(1-2^{-k})^m.
 \]
-By Markov's inequality, this gives the upper bound $\log 2/(-\log(1-2^{-k}))$ on the satisfiability threshold.
-For sufficiently large $k$, Ding, Sly, and Sun~\cite{DSS} established the existence of the threshold and showed that
+By Markov's inequality, $F$ is unsatisfiable with high probability if $\alpha>\log 2/(-\log(1-2^{-k}))$.
+Friedgut~\cite{Fri99} proved a sharp satisfiability transition at a possibly $n$-dependent density.
+Achlioptas and Peres~\cite{AP04} used the second moment to locate it within $O(k)$ of $2^k\log 2$.
+Coja-Oghlan and Panagiotou~\cite{COP16} determined the constant-order correction.
+For every sufficiently large fixed $k$, Ding, Sly, and Sun~\cite{DSS} proved that the threshold converges as $n\to\infty$ to a limit satisfying
 \[
     \alpha_{\rm SAT}(k)=2^k\log 2-\frac{1+\log 2}{2}+o_k(1).
 \]
-For approximate counting, even determining the typical value of $n^{-1}\log Z(F)$ up to $o_n(1)$ leaves a multiplicative uncertainty of $\exp(o(n))$ in the answer.
-In particular, one needs to account for the fluctuations of the number of solutions from instance to instance.
 
-One way to obtain such an estimate is to sample approximately uniform satisfying assignments and estimate the fraction of them satisfying an additional clause.
-The range of densities in which this approach can be applied is closely related to the algorithmic problem of finding a solution.
-For example, the algorithm of Coja-Oghlan~\cite{Coj10} finds a satisfying assignment up to density $(1-o_k(1))2^k\log k/k$.
-This is also the leading order of the reconstruction threshold~\cite{WYYZ}.
-Both densities are smaller than the satisfiability threshold by a factor of order $k/\log k$.
+\paragraph{The geometry of the solution space.}
+Let $\mu_F$ be the uniform distribution on the solutions of a satisfiable formula $F$.
+\Cref{fig:thresholds} illustrates the predicted evolution of $\mu_F$ as $\alpha$ increases.
+Its mass spreads from one dominant region over many clusters and then concentrates on a few of them.
 
+\begin{figure}[htbp]
+    \centering
+    \input{figures/random-k-sat-thresholds}
+    \captionsetup{font=small}
+    \caption[Phase diagram for random $k$-SAT]{
+        Conjectural phase diagram for random $k$-SAT, adapted from~\cite{KMRTSZ,DSS}.
+        Within each panel, larger disks indicate greater solution mass.
+    }
+    \label{fig:thresholds}
+\end{figure}
+
+On the limiting Poisson tree, \emph{uniqueness} requires the influence of distant boundary conditions on the root marginal to vanish even in the worst case.
+Montanari and Shah~\cite{MS07} obtained $\alpha_{\rm uniq}(k)=(2+o_k(1))\log k/k$ for exponential decay at all temperatures.
+\emph{Extremality} requires only that the influence of a typical boundary sampled from the Gibbs measure vanish~\cite{KMRTSZ}.
+In the second panel of \Cref{fig:thresholds}, exceptional boundary conditions can still bias the root, while a typical distant boundary reveals vanishing information about it.
+
+For a satisfiable formula $F$, choose a uniform variable $v$ and independently sample $\sigma\sim\mu_F$.
+Let $\Delta_r$ be the absolute change in the probability that $v$ is true upon revealing the values of $\sigma$ outside the radius-$r$ neighborhood of $v$ in the factor graph.
+Set $\Delta_r=0$ if $F$ is unsatisfiable.
+Reconstruction is possible if $\lim_{r\to\infty}\limsup_{n\to\infty}\bbE\Delta_r>0$, where the expectation is over $F$, $v$, and $\sigma$.
+The \emph{clustering threshold} is the infimum of densities at which reconstruction is possible and $F$ is satisfiable with high probability.
+Wang, Yin, Yu, and Zhang~\cite[Theorem~1.2]{WYYZ} showed that $\alpha_{\rm clust}(k)=(1+o_k(1))2^k\log k/k$.
+
+The middle panel illustrates a distinct geometric property known as \emph{shattering}.
+Achlioptas and Coja-Oghlan~\cite[Theorem~2]{ACO08} proved that for some $\delta_k\to0$ and every density
+\[
+    (1+\delta_k)\frac{2^k\log k}{k}\le\alpha\le(1-\delta_k)2^k\log 2,
+\]
+the solutions split with high probability into exponentially many regions at pairwise Hamming distance $\Omega(n)$.
+Each region carries exponentially small $\mu_F$-mass.
+
+In the predicted \emph{condensed} phase, most solutions lie in a bounded number of clusters.
+The cavity method~\cite[Eq.~(80)]{MRTS} places the condensation threshold at
+\[
+    \alpha_{\rm cond}(k)=2^k\log 2-\frac32\log 2+o_k(1),
+\]
+only a constant distance below $\alpha_{\rm SAT}(k)$.
+Above $\alpha_{\rm SAT}(k)$, the solution space is empty with high probability.
+
+\paragraph{Search, sampling, and counting.}
+Coja-Oghlan's algorithm~\cite{Coj10} finds a satisfying assignment with high probability up to density $(1-o_k(1))2^k\log k/k$.
+This matches the leading order of $\alpha_{\rm clust}(k)$, a factor of order $k/\log k$ below $\alpha_{\rm SAT}(k)$.
+In the model with independent literal occurrences, Bresler and Huang~\cite{BH22} proved a barrier for low-degree polynomial search algorithms at sufficiently large constant multiples of this scale.
+Whether general polynomial-time search algorithms can go substantially further remains open.
+
+For approximate counting, even an $o_n(1)$ error in $n^{-1}\log Z(F)$ leaves a multiplicative uncertainty of $\exp(o(n))$ in $Z(F)$.
+One approach to relative approximation is to sample nearly uniform solutions of each prefix and estimate the fraction satisfying the next clause.
 Galanis, Goldberg, Guo, and Yang~\cite{GGGY21} gave a polynomial-time approximate counting algorithm at densities up to $2^{k/300}/k^3$ for sufficiently large $k$.
 He, Wu, and Yang~\cite{HWY23} improved the density range for sampling to $2^{k/3}/\poly{k}$.
 Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly{k}$.
 In this regime, He, Li, and Yang~\cite{HLY} improved the dependence of the sampling time on the width and density.
-More recently, Galanis, {\v S}tefankovi{\v c}, and Zhang~\cite{GSZ} gave a sampling algorithm up to the reconstruction threshold.
+More recently, Galanis, {\v S}tefankovi{\v c}, and Zhang~\cite{GSZ} gave a polynomial-time sampler for all sufficiently large $k$ and every fixed density below the reconstruction threshold.
 These developments raise the following question.
 \begin{quote}
     \itshape Is there a polynomial-time algorithm for approximately counting the satisfying assignments of a random $k$-SAT formula at densities of order $2^k$, even in regimes where no efficient algorithm is known for finding a single satisfying assignment?
@@ -52,8 +99,6 @@ Write $B=B_k$ and define
     \alpha_{\rm B}(k)&\defeq\inf\mathcal D_k,
 \end{align*}
 where $\log 0=-\infty$.
-Thus $\alpha_{\rm B}(k)$ is defined by a strict loss in free entropy.
-This definition does not require a choice of a partition of the solution space into clusters.
 
 \begin{theorem}[Deterministic approximate counting]\label{th:counter}
     There exists a deterministic algorithm with the following guarantee.
@@ -110,9 +155,10 @@ In particular, it is the same for all the subformulas that arise in a single rec
     Apply \Cref{th:counter} at the stated density and take prefixes.
 \end{proof}
 
-The location in \Cref{th:structure} agrees with the large-$k$ prediction for condensation in~\cite[Eq.~(80)]{MRTS}.
-In particular, the difference between the satisfiability threshold and the counting threshold tends to $\log 2-1/2$.
-The behavior at the endpoint $\alpha=\alpha_{\rm B}(k)$ and the equivalence of different geometric definitions of condensation for fixed $k$ remain open here.
+The large-$k$ expansion of $\alpha_{\rm B}(k)$ in \Cref{th:structure} matches the cavity prediction for $\alpha_{\rm cond}(k)$ up to $o_k(1)$.
+In particular, $\alpha_{\rm SAT}(k)-\alpha_{\rm B}(k)=\log 2-1/2+o_k(1)$.
+For any fixed $0<c<\log 2$ and sufficiently large $k$, the algorithm therefore applies at density $c2^k$, well inside the clustering regime in \Cref{fig:thresholds}, where the solution space shatters with high probability~\cite{ACO08}.
+The behavior at $\alpha=\alpha_{\rm B}(k)$ and the equivalence of the Bethe and geometric criteria for condensation at fixed $k$ remain open here.
 
 \subsection{Technique overview}\label{sec:overview}
 
@@ -194,7 +240,8 @@ The projection has a further consequence.
 Even if the true moments violate the bounds used in the algorithm, the computed moments still satisfy them.
 Comparing just the first few levels of the recursion with free BP shows that the logarithm of every positive output, divided by $n$, continues to follow $B$ in probability in the sense of \Cref{bar:th:out}.
 Thus a strict loss from the Bethe prediction gives an exponential error for this procedure on satisfiable instances.
-At fixed positive offsets above $2^k\log 2-\frac32\log 2$ in the range of \cref{mass:cor:cover}, a bounded number of Hamming clusters carries all but an arbitrarily small fraction of the solution mass with arbitrarily high probability.
+A precise form of the fourth panel of \Cref{fig:thresholds} holds at fixed positive offsets above $2^k\log 2-\frac32\log 2$ in the range of \cref{mass:cor:cover}.
+With arbitrarily high probability, a bounded number of Hamming clusters cover all but an arbitrarily small fraction of the solutions.
 
 \subsection{Organization}
 

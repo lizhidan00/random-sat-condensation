@@ -1,0 +1,64 @@
+% !TeX root = ../random-sat-condensation.tex
+% Phase diagram adapted from KMR+07 and DSS22 (BibTeX keys KMRTSZ and DSS).
+% Layout reference: https://lizhidan00.github.io/files/publications/fast-random-k-SAT.pdf#page=4
+% Coordinates and disk radii are in units of the side length of a panel.
+\begin{tikzpicture}[
+    x=.15\linewidth, y=.15\linewidth,
+    panel/.style={draw=black!55, line width=.4pt},
+    phase/.style={font=\small, anchor=north, inner sep=0pt, text height=1.6ex, text depth=.4ex},
+    threshold/.style={anchor=south, inner sep=2pt},
+    cluster/.style={fill=black!90}
+]
+    \foreach \leftedge/\name in {0/uniqueness,1.25/extremality,2.5/clustering,3.75/condensation,5/unsatisfiable} {
+        \draw[panel] (\leftedge,0) rectangle ++(1,1);
+        \node[phase] at (\leftedge+.5,-.075) {\name};
+    }
+    \foreach \gap/\symbolname in {1.125/uniq,2.375/clust,3.625/cond,4.875/SAT} {
+        \draw[thin] (\gap,.82) -- (\gap,1.03) node[threshold] {$\alpha_{\rm \symbolname}$};
+    }
+
+    % A single dominant region.
+    \fill[cluster] (.5,.5) circle[radius=.46];
+
+    % A typical solution still lies in the dominant region.
+    \begin{scope}[shift={(1.25,0)}]
+        \fill[cluster] (.52,.48) circle[radius=.32];
+        \foreach \cx/\cy/\rad in {
+            .15/.33/.045, .17/.56/.017, .18/.69/.017, .28/.80/.046,
+            .40/.88/.046, .65/.83/.017, .78/.75/.017, .86/.62/.017,
+            .90/.36/.046, .78/.19/.046, .65/.115/.017, .50/.08/.046,
+            .38/.14/.017, .26/.19/.017
+        } {
+            \fill[cluster] (\cx,\cy) circle[radius=\rad];
+        }
+    \end{scope}
+
+    % Many well-separated regions share the solution mass.
+    \begin{scope}[shift={(2.5,0)}]
+        \foreach \cx/\cy/\rad in {
+            .16/.32/.017, .18/.69/.017, .24/.45/.017, .27/.38/.044,
+            .28/.80/.045, .32/.54/.077, .32/.65/.018, .32/.29/.016,
+            .366/.385/.042, .38/.14/.017, .39/.62/.018, .42/.70/.045,
+            .46/.27/.094, .46/.59/.017, .49/.49/.079, .50/.76/.045,
+            .50/.08/.045, .531/.633/.041, .54/.39/.016, .575/.76/.016,
+            .581/.55/.015, .603/.70/.043, .61/.22/.045,
+            .628/.634/.014, .65/.83/.017, .66/.36/.075, .68/.70/.016,
+            .70/.54/.092, .74/.29/.015, .74/.19/.017, .79/.40/.045,
+            .86/.62/.017, .91/.36/.045
+        } {
+            \fill[cluster] (\cx,\cy) circle[radius=\rad];
+        }
+    \end{scope}
+
+    % A few regions carry most of the solution mass.
+    \begin{scope}[shift={(3.75,0)}]
+        \foreach \cx/\cy/\rad in {
+            .32/.29/.016, .43/.71/.017, .47/.27/.094, .51/.75/.045,
+            .51/.68/.016, .53/.39/.017, .57/.095/.016, .72/.56/.017
+        } {
+            \fill[cluster] (\cx,\cy) circle[radius=\rad];
+        }
+    \end{scope}
+
+    \draw[->,thin] (4.15,-.355) node[left, font=\small] {clause density $\alpha$} -- (6,-.355);
+\end{tikzpicture}
