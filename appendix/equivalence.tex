@@ -1,0 +1,575 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Equivalence of the Bethe and Condensation Thresholds}\label{sec:equivalence}
+
+This appendix proves that, for every sufficiently large fixed $k$, the thermodynamic Bethe threshold $\alpha_{\rm B}(k)=x_\dagger(k)$ of \cref{th:structure} coincides with the standard geometric, overlap, replica-symmetry-breaking, and local-weak-convergence definitions of the condensation threshold in the random $k$-SAT model.
+Throughout this section, $k$ is fixed and sufficiently large so that all results in Sections~\ref{sec:preliminary}--\ref{sec:barrier} and Appendices~\ref{sec:geometry}--\ref{sec:mass} apply, with $p=2^{-k}$, $\theta=k^{-3}$, $q=10\sqrt{p}$, $b=p^{3/4}$, and $\lambda=1/8$.
+As in \cref{sec:mass}, on an unsatisfiable formula $F$ we set $\mu_F$ to be the zero measure, so expectations and integrals against $\mu_F$ or $\mu_F^{\otimes 2}$ vanish on $\{Z(F)=0\}$.
+
+\subsection{Definitions and main result}
+
+For a formula $F$ on $n$ variables, recall the normalized overlap $R(\sigma,\tau)=n^{-1}\sum_{v=1}^n\sigma_v\tau_v=1-2d_H(\sigma,\tau)/n$ and the Hamming ball mass $W_F(\sigma)=\mu_F\{\tau:d_H(\sigma,\tau)\le\theta n\}$.
+Define the two-point correlation functional and the replica-symmetric overlap at density $x\ge0$ by
+\[
+    \Xi(F)\defeq\ii_{\{Z(F)>0\}}\frac{1}{n^2}\sum_{u,v=1}^n\bigl(\langle\sigma_u\sigma_v\rangle_{\mu_F}-\langle\sigma_u\rangle_{\mu_F}\langle\sigma_v\rangle_{\mu_F}\bigr)^2,\qquad
+    q_{\rm RS}(x)\defeq\bbE_{\mu_x}\bigl[(2Q-1)^2\bigr],
+\]
+where $\langle\cdot\rangle_{\mu_F}$ denotes expectation under $\mu_F$ and $\mu_x$ is the free-boundary BP fixed point of \cref{lem:tree-input}.
+On the density interval $[2^k\log 2-2,2^k\log 2]$---which contains both $x_\dagger(k)=2^k\log 2-\frac{3}{2}\log 2+o_k(1)$ and the satisfiability threshold $\alpha_{\rm SAT}(k)=2^k\log 2-\frac{1+\log 2}{2}+o_k(1)$ of~\cite{DSS}---\cref{th:core,mass:le:pairs} show that with probability $1-o_n(1)$ the $\theta n$-Hamming balls partition ${\rm Sol}(F)$ into clusters $G$ (fibers of signed cores) of diameter at most $bn$, with pairwise overlap at most $q$ between distinct clusters.
+Writing $w_G=|G|/Z(F)$ for the cluster weights ordered as $w_{(1)}\ge w_{(2)}\ge\cdots$, on this event we have
+\[
+    \mu_F^{\otimes 2}\bigl(d_H(\sigma,\tau)\le\theta n\bigr)=\bbE_{\mu_F}[W_F(\sigma)]=\sum_G w_G^2,\qquad w_{(1)}^2\le\sum_G w_G^2\le w_{(1)}.
+\]
+
+Consider the following four thresholds for $F_{\lfloor xn\rfloor}=F(k,n,\lfloor xn\rfloor)$:
+\begin{align*}
+    \alpha_{\rm geom}(k) &\defeq \inf\left\{x\ge0\,\middle|\,\limsup_{n\to\infty}\bbE\Bigl[\mu_{F_{\lfloor xn\rfloor}}^{\otimes 2}\bigl(d_H(\sigma,\tau)\le\theta n\bigr)\Bigr]>0\right\},\\
+    \alpha_{\rm RS}(k) &\defeq \inf\left\{x\ge0\,\middle|\,\limsup_{n\to\infty}\bbE\bigl[\Xi(F_{\lfloor xn\rfloor})\bigr]>0\right\},\\
+    \alpha_{\rm ov}(k) &\defeq \inf\left\{x\ge0\,\middle|\,\limsup_{n\to\infty}\bbE\Bigl[\bbE_{\mu_{F_{\lfloor xn\rfloor}}^{\otimes 2}}\bigl[\bigl(R(\sigma,\tau)-q_{\rm RS}(x)\bigr)^2\bigr]\Bigr]>0\right\},\\
+    \alpha_{\rm loc}(k) &\defeq \inf\Bigl\{x\ge0\,\Bigm|\,(F_{\lfloor xn\rfloor},\mu_{F_{\lfloor xn\rfloor}})\text{ does not converge locally weakly to }\cT_x\Bigr\}.
+\end{align*}
+Here local weak convergence $(F_{\lfloor xn\rfloor},\mu_{F_{\lfloor xn\rfloor}})\to\cT_x$ means that for every fixed radius $R\ge1$ and every bounded relabeling-invariant observable $\phi$ of the radius-$R$ marked neighborhood,
+\[
+    \bbE\Bigl[\ii_{\{Z(F_{\lfloor xn\rfloor})>0\}}\bbE_{\sigma\sim\mu_{F_{\lfloor xn\rfloor}}}\bigl[\phi_1(F_{\lfloor xn\rfloor},\sigma)\bigr]\Bigr]\to\cT_x\phi
+\]
+as $n\to\infty$.
+On $[2^k\log 2-2,2^k\log 2]$, the inequality $w_{(1)}^2\le\sum_G w_G^2\le w_{(1)}$ shows that $\alpha_{\rm geom}(k)$ also equals
+\[
+    \inf\Bigl\{x\in I:\limsup_{n\to\infty}\bbE\Bigl[\sum_G w_G^2\Bigr]>0\Bigr\}
+    =\inf\Bigl\{x\in I:\limsup_{n\to\infty}\bbE\bigl[w_{(1)}\bigr]>0\Bigr\}.
+\]
+
+\begin{theorem}[Coincidence of the Bethe and condensation thresholds]\label{eqv:th:main}
+    For every sufficiently large fixed $k$,
+    \[
+        \alpha_{\rm B}(k)=\alpha_{\rm geom}(k)=\alpha_{\rm RS}(k)=\alpha_{\rm ov}(k)=\alpha_{\rm loc}(k)=x_\dagger(k).
+    \]
+    More precisely:
+    \begin{enumerate}[label=(\roman*)]
+        \item For every fixed $x\in[0,x_\dagger(k))$, as $n\to\infty$,
+            \begin{gather*}
+                \bbE\Bigl[\mu_{F_{\lfloor xn\rfloor}}^{\otimes 2}\bigl(d_H(\sigma,\tau)\le\theta n\bigr)\Bigr]\to0,\qquad
+                \bbE\bigl[\Xi(F_{\lfloor xn\rfloor})\bigr]\to0,\\
+                \bbE\Bigl[\bbE_{\mu_{F_{\lfloor xn\rfloor}}^{\otimes 2}}\bigl[\bigl(R(\sigma,\tau)-q_{\rm RS}(x)\bigr)^2\bigr]\Bigr]\to0,
+            \end{gather*}
+            and $(F_{\lfloor xn\rfloor},\mu_{F_{\lfloor xn\rfloor}})$ converges locally weakly to $\cT_x$.
+        \item For Lebesgue-almost every $x\in(x_\dagger(k),\alpha_{\rm SAT}(k))$,
+            \[
+                \limsup_{n\to\infty}\bbE\Bigl[\sum_G w_G(F_{\lfloor xn\rfloor})^2\Bigr]>0
+                \qquad\text{and}\qquad
+                \limsup_{n\to\infty}\bbE\bigl[w_{(1)}(F_{\lfloor xn\rfloor})\bigr]>0,
+            \]
+            and in the Poisson clause-count model $F^{\rm Poi}(n,x)$ both inequalities hold pointwise for every fixed $x\in(x_\dagger(k),\alpha_{\rm SAT}(k))$.
+            Furthermore, the set of densities $x\in(x_\dagger(k),\alpha_{\rm SAT}(k))$ at which $\limsup_{n\to\infty}\bbE[\Xi(F_{\lfloor xn\rfloor})]>0$ is dense in $(x_\dagger(k),\alpha_{\rm SAT}(k))$.
+    \end{enumerate}
+\end{theorem}
+
+\paragraph{Overview of the proof.}
+Part~(i) follows directly from \cref{th:structure}, \cref{pr:bootstrap}, and \cref{lem:single}.
+    For the converse, the main step is to show that absence of geometric condensation on any small density interval $[x_0,x_1]\subset(x_\dagger(k),\alpha_{\rm SAT}(k))$ forces all finite-order spin moments $m_F(S)$ to track the free-boundary BP products $y_{F,L}(S)$ in $L^2$.
+    In \cref{lem:single}, this comparison relied on the true denominator path weight $\mathcal W_h$, whose lower tail used the exponential pair bound \eqref{eq:goal} available only below $x_\dagger(k)$.
+    Instead, we rewrite the single-step recursion via the dual identity
+    \[
+        D_v^*\bigl(m_G(T\cup\{v\})-y_{G,L}(T\cup\{v\})\bigr)=(N_v(T)-N_v^*(T))-(D_v-D_v^*)m_G(T\cup\{v\})+H_L(T),
+    \]
+    which replaces the true path weight $\mathcal W_h$ by the \emph{unconditional} BP path weight $W_h$ of \eqref{bar:eq:path}, already controlled at every density up to $1/p$ by \cref{bar:lem:weight}.
+    Because \cref{mass:le:pairs} separates distinct clusters to overlap at most $q=10\sqrt{p}$, absence of geometric condensation suffices to bound both the base case and the good-layer event for $\bbE_T[m_G(T\cup\{v\})^2]$.
+    Walsh inversion then upgrades moment convergence to local weak convergence to the marked tree $\cT_Y$, contradicting the deterministic inequality $n^{-1}\sum_v h_v^{(M)}(W_t(\sigma))\le n^{-1}\log Z(F)$ together with \cref{lem:loss-above-crossing}.
+    Finally, to deduce $\alpha_{\rm RS}(k)=x_\dagger(k)$, we rule out the degenerate possibility $w_{(1)}\to1$ using the probability that a single fresh clause destroys the signed core of the largest cluster.
+
+\subsection{Below the Bethe threshold}
+
+\begin{lemma}\label{eqv:lem:below}
+    Assertion~(i) of \cref{eqv:th:main} holds for every sufficiently large fixed $k$ and every fixed $x\in[0,x_\dagger(k))$.
+    In particular,
+    \[
+        x_\dagger(k)=\alpha_{\rm B}(k)\le\min\bigl\{\alpha_{\rm geom}(k),\,\alpha_{\rm RS}(k),\,\alpha_{\rm ov}(k),\,\alpha_{\rm loc}(k)\bigr\}.
+    \]
+\end{lemma}
+\begin{proof}
+    Fix $x\in[0,x_\dagger(k))$ and write $m=\lfloor xn\rfloor$.
+    For sufficiently large $k$, $d_H(\sigma,\tau)\le\theta n$ implies $R(\sigma,\tau)\ge1-2\theta>\theta$.
+    By \eqref{eq:goal} (with $U=\varnothing$) and \cref{pr:bootstrap}, there exists $g=g(k,x)>0$ such that, with probability $1-O_{k,x}(1/n)$, both $\cE_\theta(F_m)\le\exp(2nB(m/n)-8gn)$ and $Z(F_m)\ge\exp(nB(m/n)-gn/2)$ hold.
+    On this event, $\mu_{F_m}^{\otimes 2}(d_H(\sigma,\tau)\le\theta n)\le\cE_\theta(F_m)/Z(F_m)^2\le e^{-7gn}$.
+    Boundedness in $[0,1]$ yields $\bbE[\mu_{F_m}^{\otimes 2}(d_H(\sigma,\tau)\le\theta n)]\to0$.
+
+    By \cref{pr:bootstrap}, $\Prb(Z(F_m)<\cB_m e^{-gn/2})=O_{k,x}(1/n)=o(1)$, so \cref{lem:single} applies to every fixed finite subset $S\subset[n]$:
+    \begin{equation}\label{eqv:eq:below-single}
+        \lim_{L\to\infty}\limsup_{n\to\infty}\bbE\Bigl[\ii_{\{Z(F_m)>0\}}\bigl(m_{F_m}(S)-y_{F_m,L}(S)\bigr)^2\Bigr]=0.
+    \end{equation}
+    By permutation symmetry,
+    \[
+        \bbE\bigl[\Xi(F_m)\bigr]=O(1/n)+\bbE\Bigl[\ii_{\{Z(F_m)>0\}}\bigl(m_{F_m}(\{1,2\})-m_{F_m}(\{1\})m_{F_m}(\{2\})\bigr)^2\Bigr].
+    \]
+    Since $y_{F_m,L}(\{1,2\})=y_{F_m,L}(\{1\})y_{F_m,L}(\{2\})$ and all factors lie in $[-1,1]$, the triangle inequality and \eqref{eqv:eq:below-single} for $S=\{1\},\{2\},\{1,2\}$ give $\bbE[\Xi(F_m)]\to0$.
+
+    Similarly, expanding the square of the overlap gives
+    \[
+        \bbE_{\mu_{F_m}^{\otimes 2}}\bigl[(R(\sigma,\tau)-q_{\rm RS}(x))^2\bigr]
+        =\frac{1}{n^2}\sum_{u,v=1}^n m_{F_m}(\{u,v\})^2-\frac{2q_{\rm RS}(x)}{n}\sum_{v=1}^n m_{F_m}(\{v\})^2+q_{\rm RS}(x)^2.
+    \]
+    By permutation symmetry, \eqref{eqv:eq:below-single} for $S=\{1\},\{1,2\}$, the independent tree coupling of \cref{sec:fixed}, and \cref{lem:tree-input}, as $n\to\infty$ and then $L\to\infty$,
+    \[
+        \bbE\bigl[\ii_{\{Z(F_m)>0\}}m_{F_m}(\{1\})^2\bigr]\to\bbE_{\mu_x}\bigl[(2Q-1)^2\bigr]=q_{\rm RS}(x),\qquad
+        \bbE\bigl[\ii_{\{Z(F_m)>0\}}m_{F_m}(\{1,2\})^2\bigr]\to q_{\rm RS}(x)^2,
+    \]
+    which proves $\bbE[\bbE_{\mu_{F_m}^{\otimes 2}}[(R(\sigma,\tau)-q_{\rm RS}(x))^2]]\to0$.
+
+    Finally, to deduce local weak convergence to $\cT_x$, let $\phi$ be any bounded observable of the radius-$R$ neighborhood.
+    Expose $B_R(1)$ in $F_m$.
+    For any fixed rooted signed tree $T$ of depth $R$ with $I_0$ interior variables, $C_0$ clauses, and $B_0$ boundary variables $\partial T$, conditional on $B_R(1)\cong T$ the remaining formula $F_m^{(T)}$ on $N=n-I_0$ variables has $m'=m-C_0$ independent random clauses, and $\partial T$ is a prescribed $B_0$-tuple in $F_m^{(T)}$.
+    Since $m'/N=x+O(1/n)<x_\dagger(k)$, \cref{pr:bootstrap,lem:single} apply to $F_m^{(T)}$ for all $2^{B_0}$ subsets $S\subseteq\partial T$.
+    By the Walsh--Parseval and continuous-mapping argument detailed in \cref{eqv:pr:local-contradiction} below, the marginal of $\mu_{F_m}$ on $B_R(1)$ converges in law to $\cT_x$, giving $\bbE[\ii_{\{Z(F_m)>0\}}\bbE_{\sigma\sim\mu_{F_m}}[\phi_1(F_m,\sigma)]]\to\cT_x\phi$.
+\end{proof}
+
+\subsection{A good-layer bound for true spin moments}
+
+For any $n\ge k$ and $y\ge0$, let $F^{\rm Poi}(n,y)$ denote the random $k$-SAT formula on $[n]$ obtained by drawing $M\sim\Poi(yn)$ and then sampling $M$ independent clauses, each with a uniform $k$-subset of $[n]$ and independent fair signs.
+For a closed interval $[x_0,x_1]\subset(x_\dagger(k),\alpha_{\rm SAT}(k))$ of length $\eta=x_1-x_0>0$, let $F^{\rm Poi}(n,Y)$ denote the mixture obtained by first sampling $Y\sim\operatorname{Unif}[x_0,x_1]$ and then sampling $F^{\rm Poi}(n,Y)$ given $Y$.
+
+The next lemma controls the layer averages of $m_G(T\cup\{v\})^2$ needed when we replace the BP layer event of \cref{lem:single} by a true-moment layer event.
+
+\begin{lemma}\label{eqv:lem:goodlayer}
+    Let $h\ge1$ be an integer, $r_0=10^6 k^2 h$, and $\lambda=1/8$.
+    Let $G$ be a random formula on $N$ variables whose law is invariant under variable permutations, and put
+    \[
+        \eta(G)\defeq\bbE\Bigl[\ii_{\{Z(G)>0\}}\mu_G^{\otimes 2}\bigl(|R(\sigma,\tau)|>q\bigr)\Bigr].
+    \]
+    For any fixed integer $r\ge r_0-h+1$, fixed $r$-subset $R\subseteq[N]$, uniform $v\in R$, and $1\le t\le r$, define
+    \[
+        \mathcal B_{\rm good}(G,R,v)\defeq\left\{\bbE_{T\subset R\setminus\{v\},\,|T|=t-1}\bigl[m_G(T\cup\{v\})^2\bigr]\le\lambda^{t-1}\right\}.
+    \]
+    For all sufficiently large $k$, as $N\to\infty$,
+    \[
+        \limsup_{N\to\infty}\Prb\bigl(Z(G)>0,\ \mathcal B_{\rm good}(G,R,v)^c\bigr)\le e^{-k^2 h/256}+2\lambda^{-(r-1)}\limsup_{N\to\infty}\eta(G).
+    \]
+\end{lemma}
+\begin{proof}
+    Set $s=r-1\ge9\cdot10^5 k^2 h$, $j=t-1\in\{0,1,\ldots,s\}$, and $R^-=R\setminus\{v\}$.
+    By permutation invariance, we may sample $G$ first and then independently draw a uniform $v\in[N]$ and a uniform $s$-subset $R^-\subset[N]\setminus\{v\}$.
+    On $\{Z(G)>0\}$, write
+    \[
+        Z_G\defeq\bbE_{T\subset R^-,\,|T|=j}\bigl[m_G(T\cup\{v\})^2\bigr]
+        =\bbE_{\sigma,\tau\sim\mu_G}\bigl[\sigma_v\tau_v\,e_j\bigl((\sigma_u\tau_u)_{u\in R^-}\bigr)\bigr],
+    \]
+    where $e_j(x_1,\ldots,x_s)\defeq\binom{s}{j}^{-1}\sum_{|T|=j}\prod_{u\in T}x_u$.
+    We consider three cases.
+
+    \paragraph{Case 1: $j=0$.}
+    Here $Z_G=m_G(\{v\})^2\le1=\lambda^0$, so the failure probability is zero.
+
+    \paragraph{Case 2: $j\ge kh$.}
+    For fixed $G$ with $Z(G)>0$, replacing sampling $j+1$ distinct variables without replacement by sampling with replacement incurs a total variation error of at most $\binom{j+1}{2}/N\le r^2/N$.
+    Hence
+    \[
+        \bbE_{v,R^-}[Z_G]\le\bbE_{\sigma,\tau\sim\mu_G}\bigl[|R(\sigma,\tau)|^{j+1}\bigr]+\frac{r^2}{N}
+        \le q^j+\mu_G^{\otimes 2}(|R|>q)+\frac{r^2}{N}.
+    \]
+    Averaging over $G$ and applying Markov's inequality yields
+    \[
+        \Prb\bigl(Z(G)>0,\ Z_G>\lambda^j\bigr)\le\left(\frac{q}{\lambda}\right)^j+\frac{\eta(G)+r^2/N}{\lambda^j}.
+    \]
+    Since $q/\lambda=80\sqrt{p}\le2^{-k/4}$ for large $k$ and $j\ge kh$, we obtain $(q/\lambda)^j\le2^{-k^2h/4}\le e^{-k^2h/256}$.
+
+    \paragraph{Case 3: $1\le j<kh$.}
+    Put $\alpha\defeq j/s\le kh/(9\cdot10^5 k^2 h)\le10^{-6}$.
+    First fix any $x\in\{-1,+1\}^s$ with $s_+$ entries equal to $+1$ and $s_-=s-s_+$ entries equal to $-1$, and write $\bar x=(s_+-s_-)/s$ and $s_0=\min(s_+,s_-)\le s/2$.
+    Then $\sum_{i=0}^s\binom{s}{i}e_i(x)z^i=(1+z)^{s_+}(1-z)^{s_-}$.
+    On any circle $|z|=\rho>0$, we have $|1+z||1-z|=|1-z^2|\le1+\rho^2$ and $|1\pm z|\le1+\rho$, so
+    \[
+        |1+z|^{s_+}|1-z|^{s_-}\le(1+\rho^2)^{s_0}(1+\rho)^{|s_+-s_-|}\le\exp\Bigl(\frac{s\rho^2}{2}+s|\bar x|\rho\Bigr).
+    \]
+    Cauchy's integral formula and $\binom{s}{j}\ge(s/j)^j=\alpha^{-j}$ give
+    \[
+        |e_j(x)|\le\left(\frac{\alpha}{\rho}\exp\Bigl(\frac{\rho^2}{2\alpha}+\frac{|\bar x|\rho}{\alpha}\Bigr)\right)^j.
+    \]
+    Choosing $\rho=\min(\sqrt{\alpha},\alpha/|\bar x|)$ (or $\rho=\sqrt{\alpha}$ if $\bar x=0$) ensures $\rho^2/(2\alpha)\le1/2$, $|\bar x|\rho/\alpha\le1$, and $\alpha/\rho=\max(\sqrt{\alpha},|\bar x|)$, whence
+    \[
+        |e_j(x)|\le\Bigl(e^{3/2}\max\bigl(\sqrt{\alpha},\,|\bar x|\bigr)\Bigr)^j.
+    \]
+    Whenever $|\bar x|\le1/100$, since $\sqrt{\alpha}\le10^{-3}$ and $e^{3/2}/100<0.045$, it follows that $|e_j(x)|\le(0.045)^j<\frac{1}{2}(0.125)^j=\frac{1}{2}\lambda^j$.
+
+    Set $B(G,R^-)\defeq\mu_G^{\otimes 2}\bigl(|s^{-1}\sum_{u\in R^-}\sigma_u\tau_u|>1/100\bigr)$.
+    Since $|e_j|\le1$ everywhere, we have $Z_G\le\frac{1}{2}\lambda^j+B(G,R^-)$, so $\{Z_G>\lambda^j\}\subseteq\{B(G,R^-)>\frac{1}{2}\lambda^j\}$.
+    For any fixed pair $(\sigma,\tau)$ with $|R(\sigma,\tau)|\le q$ and any fixed $v$, the values $\{\sigma_u\tau_u:u\in[N]\setminus\{v\}\}\subset[-1,1]$ have mean $\mu$ satisfying $|\mu|\le(Nq+1)/(N-1)\le2q<1/200$ for large $k,N$.
+    By Hoeffding's inequality for sampling without replacement,
+    \[
+        \Prb_{R^-}\left(\left|\frac{1}{s}\sum_{u\in R^-}\sigma_u\tau_u\right|>\frac{1}{100}\right)
+        \le2\exp\left(-\frac{2s(1/200)^2}{2^2}\right)=2e^{-s/80000}.
+    \]
+    Averaging over $(\sigma,\tau)\sim\mu_G^{\otimes 2}$ and $G$, and applying Markov's inequality,
+    \[
+        \Prb\bigl(Z(G)>0,\ Z_G>\lambda^j\bigr)
+        \le\frac{2}{\lambda^j}\bigl(2e^{-s/80000}+\eta(G)\bigr)
+        =4\cdot8^j e^{-s/80000}+\frac{2\eta(G)}{\lambda^j}.
+    \]
+    Since $j<kh$ and $s\ge9\cdot10^5 k^2 h$, we have $4\cdot8^j e^{-s/80000}\le4\exp(3kh-11.25k^2 h)\le e^{-10k^2 h}\le e^{-k^2 h/256}$.
+    Combining the three cases and using $\lambda^{-j}\le\lambda^{-(r-1)}$ completes the proof.
+\end{proof}
+
+\subsection{BP moment approximation from small overlap probability}
+
+We now adapt \cref{lem:single} using the BP path weights $W_a(G,R)$ from \eqref{bar:eq:path} so that no exponential pair bound below $x_\dagger(k)$ is required.
+
+\begin{lemma}\label{eqv:lem:bp-moments}
+    For every sufficiently large fixed $k$, there exist constants $C_k>0$ and $h_0(k)\ge1$ depending only on $k$, and for each integer $h\ge h_0(k)$ a constant $K_{k,h}>0$ depending only on $k,h$, such that the following holds.
+    Let $[x_0,x_1]\subset(x_\dagger(k),\alpha_{\rm SAT}(k))$ satisfy $0<\eta\defeq x_1-x_0\le\frac{1}{100k}$, let $F_n\sim F^{\rm Poi}(n,Y)$ with $Y\sim\operatorname{Unif}[x_0,x_1]$, and put
+    \[
+        \bar\eta\defeq\limsup_{n\to\infty}\bbE\Bigl[\ii_{\{Z(F_n)>0\}}\mu_{F_n}^{\otimes 2}\bigl(|R(\sigma,\tau)|>q\bigr)\Bigr].
+    \]
+    Then for every integer $h\ge h_0(k)$, every integer $L\ge32h$, and every fixed subset $S\subset[n]$ with $|S|\le r_0=10^6 k^2 h$,
+    \begin{equation}\label{eqv:eq:bp-moments}
+        \limsup_{n\to\infty}\bbE\Bigl[\ii_{\{Z(F_n)>0\}}\bigl(m_{F_n}(S)-y_{F_n,L}(S)\bigr)^2\Bigr]
+        \le C_k e^{-kh/8}+K_{k,h}\bar\eta.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Fix $h\ge1$ and $L\ge32h$.
+    Recall $W_a(G,R)$ from \eqref{bar:eq:path} computed with depth-$L$ free BP spin means $b_{G',L}$:
+    \[
+        W_0=1,\qquad W_a(G,R)=\min\bigl(\{1\}\cup\{D_v^* W_{a-1}(G',R'):v\in R\}\bigr),
+    \]
+    where for $v\in R$ we put $G'=G\del v$ and $R'=(R\setminus\{v\})\cup\bigcup_{c\ni v}(\partial c\setminus\{v\})$.
+    In the Walsh notation of \cref{sec:fixed},
+    \begin{align*}
+        D_v&=\sum_{\pi_I=0}c_I\chi_I m_{G'}(B_I), & N_v(T)&=D_v m_G(T\cup\{v\})=\sum_{\pi_I=1}c_I\chi_I m_{G'}(T\sym B_I),\\
+        D_v^*&=\sum_{\pi_I=0}c_I\chi_I y_{G',L}(B_I), & N_v^*(T)&=\sum_{\pi_I=1}c_I\chi_I y_{G',L}(T\sym B_I),
+    \end{align*}
+    and $H_L(T)=N_v^*(T)-D_v^* y_{G,L}(T\cup\{v\})$.
+    Under the product spin measure giving $v$ a fair spin and each $u\in V(G')$ an independent spin with mean $b_{G',L}(u)\in[-1,1]$, the parity definition of $B_I$ implies that $D_v^*$ and $N_v^*(T)$ are the exact expectations of $(1-p)^{-D}\prod_{c\ni v}\ii_{\{\sigma\models c\}}$ and $\sigma_v(\prod_{u\in T}\sigma_u)(1-p)^{-D}\prod_{c\ni v}\ii_{\{\sigma\models c\}}$, respectively, even when incident clauses share variables.
+    Hence $0\le D_v^*\le(1-p)^{-D}$ and $|H_L(T)|\le2(1-p)^{-D}$ deterministically on every graph.
+
+    Choose a deterministic degree cutoff $d_*=d_*(k,h)$ sufficiently large that
+    \begin{equation}\label{eqv:eq:dstar}
+        16\,\bbE_{D\sim\Poi(kx_+)}\bigl[\ii_{\{D>d_*\}}(1-p)^{-D}\bigr]\le e^{-k^2 h/256},
+    \end{equation}
+    which is possible because $x_+=(\log 2)/p$ implies $\bbE_{D\sim\Poi(kx_+)}[(1-p)^{-D}]\le e^{3k}<\infty$.
+    Since $x_1\le x_+$, stochastic monotonicity of $\Poi(kx_1)\preceq\Poi(kx_+)$ implies that \eqref{eqv:eq:dstar} holds also for $D\sim\Poi(kx_1)$.
+    Set $r_{\max}=r_0+h(k-1)d_*$.
+
+    For each remaining depth $a'\in\{0,1,\ldots,h\}$, put $N=n-(h-a')$ and, for $y\in[x_0,x_1]$,
+    \[
+        y_{a'}\defeq y\cdot\frac{n}{N}\frac{\binom{N}{k}}{\binom{n}{k}}=y\prod_{i=0}^{h-a'-1}\frac{n-i-k}{n-i-1}.
+    \]
+    By Poisson thinning, deleting any fixed variable $v$ and its incident clauses from $G\sim F^{\rm Poi}(N,y_{a'})$ leaves a star of degree $D\sim\Poi(k y_{a'})$ with independent uniform $(k-1)$-subsets of $[N]\setminus\{v\}$ and independent fair signs, together with a completely independent bulk $G'=G\del v\sim F^{\rm Poi}(N-1,y_{a'-1})$.
+
+    For each $a'\in\{0,\ldots,h\}$, each integer $r$ in the finite range
+    \begin{equation}\label{eqv:eq:rrange}
+        r_0-(h-a')\le r\le r_0+(h-a')(k-1)d_*,
+    \end{equation}
+    and each $0\le t\le r$, fix nested sets $S\subseteq R\subseteq[N]$ of sizes $|S|=t$, $|R|=r$, and define
+    \[
+        E_{a'}(r,t;y)\defeq\bbE_{G\sim F^{\rm Poi}(N,y_{a'})}\Bigl[\ii_{\{Z(G)>0\}}W_{a'}(G,R)^2\bigl(m_G(S)-y_{G,L}(S)\bigr)^2\Bigr],
+    \]
+    \[
+        F_{a'}(r,t)\defeq\frac{1}{\eta}\int_{x_0}^{x_1}E_{a'}(r,t;y)\,\satdiff y,\qquad
+        \overline F_{a'}(r,t)\defeq\limsup_{n\to\infty}F_{a'}(r,t).
+    \]
+    By permutation equivariance, $E_{a'}(r,t;y)$ depends only on $(a',r,t,y)$, with $0\le F_{a'}(r,t)\le4$ and $F_{a'}(r,0)=0$.
+    Also, for $Y\sim\operatorname{Unif}[x_0,x_1]$, the total variation distance between $\Law(Y_{a'})$ and $\Law(Y)$ is $O_{k,h,\eta}(1/n)\to0$, so for $G\sim F^{\rm Poi}(N,Y_{a'})$ we have $\limsup_{n\to\infty}\eta(G)=\bar\eta$.
+
+    Set $\zeta\defeq e^{-k^2 h/256}+e^{-kL/4}+2\lambda^{-r_{\max}}\bar\eta$.
+    We prove by induction on $a'\in\{0,\ldots,h\}$ that, for a constant $C_k$ depending only on $k$ and all $(r,t)$ in \eqref{eqv:eq:rrange},
+    \begin{equation}\label{eqv:eq:ind}
+        \overline F_{a'}(r,t)\le 4\lambda^t e^{-ka'/3}+C_k e^{4ka'}\zeta.
+    \end{equation}
+
+    \paragraph{Base case ($a'=0$).}
+    Since $W_0=1$, for $t\ge1$,
+    \[
+        F_0(r,t)\le2\bbE\bigl[\ii_{\{Z(G)>0\}}m_G(S)^2\bigr]+2\bbE\bigl[y_{G,L}(S)^2\bigr].
+    \]
+    By permutation symmetry and sampling without replacement, $\bbE[\ii_{\{Z(G)>0\}}m_G(S)^2]\le q^t+\eta(G)+O(t^2/N)$, whose limsup is at most $q^t+\bar\eta\le\lambda^t+\bar\eta$.
+    By the unconditional tree coupling and \eqref{eq:tree}, $\limsup_{n\to\infty}\bbE[y_{G,L}(S)^2]\le(4k^2p)^t\le\lambda^t$.
+    Since $2\bar\eta\le\zeta$, taking $C_k\ge1$ proves \eqref{eqv:eq:ind} for $a'=0$.
+
+    \paragraph{Induction step ($a'\ge1$, $t\ge1$).}
+    Fix $y\in[x_0,x_1]$ and average over uniform $v\in R$ and uniform $(t-1)$-subset $T\subset R\setminus\{v\}$.
+    On $\{Z(G)>0\}$ we have $Z(G')\ge\frac{1}{2}Z(G)>0$, and direct expansion verifies the dual identity
+    \[
+        D_v^*\bigl(m_G(T\cup\{v\})-y_{G,L}(T\cup\{v\})\bigr)
+        =\bigl(N_v(T)-N_v^*(T)\bigr)-(D_v-D_v^*)m_G(T\cup\{v\})+H_L(T).
+    \]
+    Writing $W'=W_{a'-1}(G',R')\in[0,1]$ and using $W_{a'}(G,R)\le D_v^* W'$ gives, on $\{Z(G)>0\}$,
+    \begin{multline*}
+        W_{a'}(G,R)^2\bigl(m_G(T\cup\{v\})-y_{G,L}(T\cup\{v\})\bigr)^2\\
+        \le3(W')^2\Bigl[\bigl(N_v(T)-N_v^*(T)\bigr)^2+(D_v-D_v^*)^2 m_G(T\cup\{v\})^2+H_L(T)^2\Bigr].
+    \end{multline*}
+    On $\mathcal B_{\rm good}(G,R,v)^c$, bound $W_{a'}^2(m_G-y_{G,L})^2\le4$.
+    On $\{Z(G)>0\}\cap\mathcal B_{\rm good}(G,R,v)$, condition on $(G,R,v)$ and average over $T$ first: because $W'$ and $D_v-D_v^*$ do not depend on $T$, this bounds the middle term by $\lambda^{t-1}(W')^2(D_v-D_v^*)^2$.
+    Next set $\delta_{G'}(A)\defeq\ii_{\{Z(G')>0\}}(m_{G'}(A)-y_{G',L}(A))$, substitute $N_v(T)-N_v^*(T)=\sum_{\pi_I=1}c_I\chi_I\delta_{G'}(T\sym B_I)$ and $D_v-D_v^*=\sum_{\pi_I=0}c_I\chi_I\delta_{G'}(B_I)$, and drop the indicators $\ii_{\{Z(G)>0\}}$ and $\ii_{\mathcal B_{\rm good}(G,R,v)}$ from the nonnegative right-hand side.
+
+    Conditional on $(y,R,v,T,D,\text{unsigned star},G')$, both $W'$ and all $\delta_{G'}(A)$ are fixed, whereas the signs of the $D$ deleted clauses are independent and fair.
+    Hence distinct patterns $I$ are orthogonal, and the empty pattern $I=\varnothing$ has $\delta_{G'}(\varnothing)=0$.
+    Integrating out the deleted signs and then integrating out the independent bulk $G'\sim F^{\rm Poi}(N-1,y_{a'-1})$ gives
+    \begin{align*}
+        E_{a'}(r,t;y)
+        &\le 4\Prb_y\bigl(Z(G)>0,\ \mathcal B_{\rm good}(G,R,v)^c\bigr)+3\bbE_y\bigl[H_L(T)^2\bigr]\\
+        &\quad+3\,\bbE_{D\sim\Poi(k y_{a'})}\left[\bbE_{\text{unsigned star}\mid D}\sum_{I\ne\varnothing}b_I c_I^2 E_{a'-1}\bigl(|R'|,|A_I|;y\bigr)\right],
+    \end{align*}
+    where $(b_I,A_I)=(1,T\sym B_I)$ if $\pi_I=1$ and $(\lambda^{t-1},B_I)$ if $\pi_I=0$.
+
+    For all sufficiently large $n$ and every $y\in[x_0,x_1]$, we have $0<y_{a'}\le x_1$ and $x_1-y_{a'}\le2\eta$, so for every integer $d\ge0$,
+    \[
+        \Prb\bigl(\Poi(k y_{a'})=d\bigr)
+        =e^{k(x_1-y_{a'})}\left(\frac{y_{a'}}{x_1}\right)^d\Prb\bigl(\Poi(k x_1)=d\bigr)
+        \le e^{2k\eta}\Prb\bigl(\Poi(k x_1)=d\bigr).
+    \]
+    Averaging over $y\in[x_0,x_1]$ and noting $3e^{2k\eta}\le4$ (as $k\eta\le1/100$) yields
+    \begin{align*}
+        F_{a'}(r,t)
+        &\le 4\Prb_Y\bigl(Z(G)>0,\ \mathcal B_{\rm good}(G,R,v)^c\bigr)+3\bbE_Y\bigl[H_L(T)^2\bigr]\\
+        &\quad+4\,\bbE_{D\sim\Poi(k x_1)}\left[\bbE_{\text{unsigned star}\mid D}\sum_{I\ne\varnothing}b_I c_I^2 F_{a'-1}\bigl(|R'|,|A_I|\bigr)\right].
+    \end{align*}
+
+    Split the last expectation according to $D>d_*$, collisions when $D\le d_*$, and collision-free stars with $D\le d_*$.
+    \begin{itemize}
+        \item On $\{D>d_*\}$, use $F_{a'-1}\le4$, $b_I\le1$, $\sum_I c_I^2=(1-p)^{-D}$, and \eqref{eqv:eq:dstar}; this contributes at most $16\,\bbE_{D\sim\Poi(kx_1)}[\ii_{\{D>d_*\}}(1-p)^{-D}]\le e^{-k^2 h/256}\le\zeta$.
+        \item On $\{D\le d_*\}$ with a collision among the $(k-1)D$ fresh slots or with $R\setminus\{v\}$, the probability is $O_{k,h,d_*}(1/n)$, contributing $o_n(1)$.
+        \item On $\{D\le d_*\}$ without collisions, $|R'|=r-1+(k-1)D$ belongs to \eqref{eqv:eq:rrange} for $a'-1$, and every pattern selecting $l$ nonpivot slots satisfies $b_I\lambda^{|A_I|}=\lambda^{t-1}8^{-l}\le\lambda^{t-1}4^{-l}$ whenever $A_I\ne\varnothing$ (while $F_{a'-1}(|R'|,0)=0$).
+    \end{itemize}
+    Let $n\to\infty$: by \cref{eqv:lem:goodlayer} (with $r\le r_{\max}$), $4\limsup_n\Prb_Y(Z(G)>0,\mathcal B_{\rm good}^c)\le4\zeta$; by the unconditional tree coupling and \eqref{eq:tree-contract} (exactly as in \cref{lem:single}), $3\limsup_n\bbE_Y[H_L(T)^2]\le C_k' e^{-kL/4}\le C_k'\zeta$.
+    Inserting the induction hypothesis \eqref{eqv:eq:ind} for the finitely many child pairs $(|R'|,|A_I|)$ on $\{D\le d_*\}$ and then dropping $\ii_{\{D\le d_*\}}$ gives
+    \[
+        \overline F_{a'}(r,t)\le(5+C_k')\zeta+16\lambda^{t-1}e^{-k(a'-1)/3}\bbE\sum_{I\ne\varnothing}c_I^2 4^{-l}+4C_k e^{4k(a'-1)}\zeta\,\bbE(1-p)^{-D},
+    \]
+    with $D\sim\Poi(kx_1)$.
+    Using $\bbE\sum_{I\ne\varnothing}c_I^2 4^{-l}\le e^{-0.42k}$ and $\bbE(1-p)^{-D}\le e^{3k}$ (as in \cref{lem:single}), for sufficiently large $k$ we have $4e^{-(0.42-1/3)k}\le\lambda=1/8$ and $4e^{-k}\le1/2$.
+    Choosing $C_k\ge2(5+C_k')$ closes \eqref{eqv:eq:ind}.
+
+    \paragraph{Removing the BP path weight.}
+    Take $a'=h$ and pad $S$ to a fixed set $R_0$ of size $r_0=10^6 k^2 h$.
+    Applying the proof of \cref{bar:lem:weight} at fixed $h$, $L\ge32h$, and $r_0=10^6 k^2 h$ (noting that on the independent Poisson forest of offspring mean $ky\le k/p$, with $s=160$ and $z=e^{-2k}$, we still have $z^{-h}(1+2^{s+1}z)^{r_0}\le e^{3kh}$ for sufficiently large $k$, while the truncation cost $C_k'' r_0 e^{kh-kL/2}\le C_k'' r_0 e^{-15kh}$ is at most $\frac{1}{2}e^{-4kh}$ for all $h\ge h_0(k)$, and the neighborhood coupling error is $o_n(1)$ uniformly in $y\in[x_0,x_1]$), we obtain
+    \[
+        \limsup_{n\to\infty}\Prb\bigl(W_h(F_n,R_0)<e^{-kh/16}\bigr)\le e^{-4kh}.
+    \]
+    Splitting on $\{W_h<e^{-kh/16}\}$ (where $(m_{F_n}(S)-y_{F_n,L}(S))^2\le4$) and $\{W_h\ge e^{-kh/16}\}$ (multiplying \eqref{eqv:eq:ind} by $e^{kh/8}$) yields
+    \begin{multline*}
+        \limsup_{n\to\infty}\bbE\Bigl[\ii_{\{Z(F_n)>0\}}\bigl(m_{F_n}(S)-y_{F_n,L}(S)\bigr)^2\Bigr]\\
+        \le 4e^{-4kh}+e^{kh/8}\Bigl(4\lambda^{|S|}e^{-kh/3}+C_k e^{4kh}\bigl(e^{-k^2 h/256}+e^{-8kh}+2\lambda^{-r_{\max}}\bar\eta\bigr)\Bigr).
+    \end{multline*}
+    For sufficiently large $k$ (in particular $k\ge1200$, so $k/256>34/8$), every exponent multiplying $h$ is at most $-kh/8$.
+    Setting $K_{k,h}=2C_k e^{33kh/8}\lambda^{-r_{\max}}$ and enlarging $C_k$ proves \eqref{eqv:eq:bp-moments}.
+\end{proof}
+
+\subsection{Local weak convergence contradiction and geometric condensation}
+
+\begin{proposition}\label{eqv:pr:local-contradiction}
+    For every sufficiently large fixed $k$ and every fixed $x_0\in(x_\dagger(k),\alpha_{\rm SAT}(k))$, there exist constants $\eta_0=\eta_0(k,x_0)\in(0,\frac{1}{100k}]$ and $\bar\eta_*=\bar\eta_*(k,x_0)>0$ such that for every $0<\eta\le\eta_0$ with $x_1=x_0+\eta<\alpha_{\rm SAT}(k)$, the Poisson mixture $F_n\sim F^{\rm Poi}(n,Y)$ ($Y\sim\operatorname{Unif}[x_0,x_1]$) satisfies
+    \[
+        \limsup_{n\to\infty}\bbE\Bigl[\mu_{F_n}^{\otimes 2}\bigl(d_H(\sigma,\tau)\le\theta n\bigr)\Bigr]\ge\bar\eta_*.
+    \]
+    The same lower bound holds at $F^{\rm Poi}(n,x_0)$ directly without averaging over $Y$.
+\end{proposition}
+\begin{proof}
+    Choose $\delta'>0$ such that $x_0-\delta'>x_\dagger(k)$ and $x_0+2\delta'<\alpha_{\rm SAT}(k)$.
+    By \cref{lem:cross}, $\su(z)-B(z)\ge\frac{1}{2}p(x_0-\delta'-x_\dagger)\defeq3\eps_0>0$ for all $z\in[x_0-\delta',x_0+2\delta']$.
+    Because \eqref{eq:upper} and \eqref{eq:ball} hold uniformly on $I$, the proof of \cref{lem:loss-above-crossing} provides a single constant $c_{\rm gap}=c_{\rm gap}(k,x_0,\delta')>0$ such that uniformly for all $m$ with $m/n\in[x_0-\delta',x_0+2\delta']$,
+    \[
+        \Prb\bigl(Z(F_m)>e^{n(B(m/n)-c_{\rm gap})}\bigr)\le e^{-\Omega(n)}.
+    \]
+    Decrease $\delta'$ if needed so that $\|B'\|_\infty\delta'\le c_{\rm gap}/2$.
+
+    By \eqref{eq:localapprox}, fix integers $M,t\ge1$ such that the radius-$R$ ($R=t+M+2$) local observable $\phi=h_o^{(M)}(W_t)\in[0,\log 2]$ satisfies
+    \[
+        \cT_{x_0}\phi\ge\su(x_0)-\frac{\su(x_0)-B(x_0)}{4}.
+    \]
+    Set $\delta_1\defeq\frac{1}{2}(\su(x_0)-B(x_0))>0$.
+    By continuity of $y\mapsto\cT_y\phi$ (established in \cref{sec:graph}), choose $\eta_0\in(0,\min(\delta',\frac{1}{100k}))$ so small that
+    \begin{equation}\label{eqv:eq:tree-gap}
+        \cT_y\phi\ge B(x_0)+\delta_1\qquad\text{for all }y\in[x_0,x_0+\eta_0].
+    \end{equation}
+    Let $0<\eta\le\eta_0$, $x_1=x_0+\eta$, and $F_n\sim F^{\rm Poi}(n,Y)$ with $Y\sim\operatorname{Unif}[x_0,x_1]$ and clause count $M_n\sim\Poi(Yn)$.
+    Since $M_n/n\in[x_0-\delta',x_1+\delta']$ with probability $1-o_n(1)$, we have
+    \begin{equation}\label{eqv:eq:upper-gap}
+        \Prb\left(\frac{1}{n}\log Z(F_n)\le B(x_0)-\frac{c_{\rm gap}}{2}\right)\longrightarrow1,
+    \end{equation}
+    while $\Prb(Z(F_n)>0)\to1$ by~\cite{DSS} and the transfer argument in \cref{cor:failure}.
+
+    \paragraph{Deterministic upper bound on the local entropy.}
+    For any formula $F$ on $[n]$ and any $\sigma\in{\rm Sol}(F)$, form $W_t=W_t(\sigma)$ via \eqref{eq:peel} and its residual formula on $W_t$.
+    Different residual connected components share no retained clause, and every unretained clause already has a $\sigma$-true literal outside $W_t$.
+    Keeping all variables outside $W_t$ and in residual components of size $>M$ fixed to $\sigma$, and choosing a satisfying assignment independently on every residual component $C$ of size $|C|\le M$, produces $\prod_{|C|\le M}Z_C=\exp(\sum_{v=1}^n h_v^{(M)}(W_t(\sigma)))$ distinct solutions of $F$.
+    Thus $n^{-1}\sum_{v=1}^n\phi_v(F,\sigma)\le n^{-1}\log Z(F)$ deterministically for every $\sigma\in{\rm Sol}(F)$.
+    Averaging over $\sigma\sim\mu_{F_n}$ and $F_n$, and using \eqref{eqv:eq:upper-gap} together with $0\le\phi\le\log 2$, yields
+    \begin{equation}\label{eqv:eq:det-upper}
+        \limsup_{n\to\infty}\bbE\Bigl[\ii_{\{Z(F_n)>0\}}\bbE_{\sigma\sim\mu_{F_n}}\bigl[\phi_1(F_n,\sigma)\bigr]\Bigr]\le B(x_0)-\frac{c_{\rm gap}}{2}.
+    \end{equation}
+
+    \paragraph{Quantitative lower bound from \cref{eqv:lem:bp-moments}.}
+    Put $\Delta\defeq\delta_1+c_{\rm gap}/2>0$ and $\eps\defeq\Delta/(16\log 2)$.
+    Let $\mathcal T_{\rm good}(K_0)$ be the event that the radius-$R$ neighborhood $B_R(1)$ of variable~$1$ in $F_n$ is a tree (no cycles and distinct boundary variables) containing at most $K_0$ variables in total.
+    Choose $K_0=K_0(k,R,\eps)$ large enough that, uniformly for $y\in[x_0,x_0+\eta_0]$, both the limiting Poisson tree of depth $R$ and $B_R(1)$ in $F_n$ violate $\mathcal T_{\rm good}(K_0)$ with probability at most $\eps$.
+    Let $\mathfrak T_{K_0}$ denote the finite set of isomorphism types of such rooted signed trees $T$.
+
+    For each $T\in\mathfrak T_{K_0}$, let $I_0=|V_{\rm int}(T)|$, $C_0$ be its clause count, and $B_0=|\partial T|\le K_0$ be its number of boundary variables.
+    For $\nu\in\mathcal P(\{-1,+1\}^{\partial T})$, define
+    \[
+        Z_T(\nu)\defeq\sum_{\eta\in\{-1,+1\}^{V(T)}}\ii_{\{\eta\models T\}}\,\nu(\eta_{\partial T}),\qquad
+        \Psi_T(\nu)\defeq\begin{cases}
+            \displaystyle\frac{1}{Z_T(\nu)}\sum_{\eta\models T}\phi(T,\eta)\,\nu(\eta_{\partial T}), & Z_T(\nu)>0,\\
+            0, & Z_T(\nu)=0.
+        \end{cases}
+    \]
+    Every $k$-SAT tree $T$ with $k\ge2$ admits at least one satisfying assignment $\eta^*$, and by \cref{lem:tree-input} we have $0<Q<1$ a.s.\ under $\mu_y$ for every $y\in[x_0,x_0+\eta_0]$.
+    Hence $Z_T(\nu_Q)\ge\prod_{j=1}^{B_0}Q_j^{(\eta^*_{w_j})}>0$ a.s., where $\nu_Q=\bigotimes_{j=1}^{B_0}\operatorname{Ber}(Q_j)$ with $Q_1,\ldots,Q_{B_0}\stackrel{\text{i.i.d.}}{\sim}\mu_y$.
+    By continuity of $y\mapsto\mu_y$ from \eqref{eq:bp-continuity} and compactness of $[x_0,x_0+\eta_0]$, there exists $\delta_0=\delta_0(k,x_0,K_0)>0$ such that for every $T\in\mathfrak T_{K_0}$ and every $y\in[x_0,x_0+\eta_0]$,
+    \[
+        \Prb_{Q\sim\mu_y^{\otimes B_0}}\bigl(Z_T(\nu_Q)<2\delta_0\bigr)\le\frac{\eps}{|\mathfrak T_{K_0}|}.
+    \]
+    Moreover, since $0\le\phi\le\log 2$ and $|Z_T(\nu_1)-Z_T(\nu_2)|\le2^{I_0+1}d_{\rm TV}(\nu_1,\nu_2)$, for any $\nu_1,\nu_2\in\mathcal P(\{-1,+1\}^{\partial T})$ with $Z_T(\nu_2)\ge\delta_0$ we have
+    \begin{equation}\label{eqv:eq:psi-lip}
+        |\Psi_T(\nu_1)-\Psi_T(\nu_2)|\le\frac{2^{K_0+3}\log 2}{\delta_0}\,d_{\rm TV}(\nu_1,\nu_2).
+    \end{equation}
+    Indeed, if $2^{I_0+1}d_{\rm TV}(\nu_1,\nu_2)\le\delta_0/2$ then $Z_T(\nu_1)\ge\delta_0/2$ and comparing numerators and denominators directly gives \eqref{eqv:eq:psi-lip}; otherwise $|\Psi_T(\nu_1)-\Psi_T(\nu_2)|\le\log 2<\frac{2^{I_0+2}\log 2}{\delta_0}\,d_{\rm TV}(\nu_1,\nu_2)$.
+
+    Fix $T\in\mathfrak T_{K_0}$ and let $F_n^{(T)}$ be obtained from $F_n$ by deleting all $I_0$ interior variables and $C_0$ clauses of $B_R(1)$.
+    By Poisson thinning, conditional on $Y$ and the labeled tree $B_R(1)$, $F_n^{(T)}$ is independent of $B_R(1)$ and has law $F^{\rm Poi}(n-I_0,Y^{(T)})$ with $d_{\rm TV}(\Law(Y^{(T)}),\Law(Y))=O_{k,K_0,\eta}(1/n)\to0$.
+    On $\{B_R(1)\cong T\}$, we have $\ii_{\{Z(F_n)>0\}}\bbE_{\sigma\sim\mu_{F_n}}[\phi_1(F_n,\sigma)]=\ii_{\{Z(F_n^{(T)})>0\}}\Psi_T(\mu_{F_n^{(T)};\,\partial T})$ identically (since $\Psi_T(\nu)=0$ when $Z_T(\nu)=0$).
+
+    For any integer $h\ge\max(h_0(k),K_0)$ and $L=32h$, let $\nu_{F_n^{(T)},L}$ be the product measure on $\{-1,+1\}^{\partial T}$ with spin means $b_{F_n^{(T)},L}(w)$ ($w\in\partial T$).
+    By the Walsh--Parseval identity and Cauchy--Schwarz,
+    \[
+        d_{\rm TV}\bigl(\mu_{F_n^{(T)};\,\partial T},\,\nu_{F_n^{(T)},L}\bigr)^2
+        \le\frac{1}{4}\sum_{S\subseteq\partial T}\bigl(m_{F_n^{(T)}}(S)-y_{F_n^{(T)},L}(S)\bigr)^2.
+    \]
+    Applying \cref{eqv:lem:bp-moments} to $F_n^{(T)}$ for all $2^{B_0}$ subsets $S\subseteq\partial T$ yields
+    \[
+        \limsup_{n\to\infty}\bbE\Bigl[\ii_{\{Z(F_n^{(T)})>0\}}d_{\rm TV}\bigl(\mu_{F_n^{(T)};\,\partial T},\,\nu_{F_n^{(T)},L}\bigr)^2\Bigr]
+        \le2^{K_0}\bigl(C_k e^{-kh/8}+K_{k,h}\bar\eta\bigr),
+    \]
+    where $\bar\eta=\limsup_{n\to\infty}\bbE[\ii_{\{Z(F_n)>0\}}\mu_{F_n}^{\otimes 2}(|R|>q)]$.
+    On the other hand, as $n\to\infty$ at fixed $L$, the depth-$L$ neighborhoods of $\partial T$ in $F_n^{(T)}$ couple to $B_0$ independent Poisson trees of rate $kY$, so $(Y,\nu_{F_n^{(T)},L})$ converges in law to $(Y,\nu_{Q^{(L)}})$ with $Q^{(L)}\sim\mu_{Y,L}^{\otimes B_0}$.
+    By \cref{lem:tree-input} and \eqref{eq:tree-contract}, coupling $Q^{(L)}$ and $Q$ on the same infinite Poisson trees gives $\bbE[d_{\rm TV}(\nu_{Q^{(L)}},\nu_Q)]\le B_0 C_k' e^{-kL/4}$ uniformly over $y\in[x_0,x_0+\eta_0]$.
+    Together with \eqref{eqv:eq:psi-lip} on $\{Z_T(\nu_Q)\ge2\delta_0\}$ and $(\log 2)\eps=\Delta/16$, we may choose $h=h(k,x_0)\ge\max(h_0(k),K_0)$ (and $L=32h$) sufficiently large that, for every $T\in\mathfrak T_{K_0}$:
+    \begin{enumerate}[label=(\alph*)]
+        \item $\sup_{y\in[x_0,x_0+\eta_0]}\bbE\bigl|\Psi_T(\nu_{Q^{(L)}})-\Psi_T(\nu_Q)\bigr|\le\frac{\Delta}{8|\mathfrak T_{K_0}|}$ and $\sup_{y\in[x_0,x_0+\eta_0]}\Prb(Z_T(\nu_{Q^{(L)}})\le\delta_0)\le\frac{2\eps}{|\mathfrak T_{K_0}|}$;
+        \item $\bigl(2^{K_0}C_k e^{-kh/8}\bigr)^{1/2}\le\frac{\delta_0\Delta}{2^{K_0+8}|\mathfrak T_{K_0}|\log 2}$.
+    \end{enumerate}
+    Finally, choose $\bar\eta_*=\bar\eta_*(k,x_0)>0$ small enough that
+    \[
+        \bigl(2^{K_0}K_{k,h}\bar\eta_*\bigr)^{1/2}\le\frac{\delta_0\Delta}{2^{K_0+8}|\mathfrak T_{K_0}|\log 2}.
+    \]
+
+    Suppose now for contradiction that $\limsup_{n\to\infty}\bbE[\mu_{F_n}^{\otimes 2}(d_H(\sigma,\tau)\le\theta n)]<\bar\eta_*$.
+    Since $[x_0,x_1]\subset[2^k\log 2-2,2^k\log 2]$, \cref{mass:le:pairs} implies $\bar\eta=\limsup_{n\to\infty}\bbE[\mu_{F_n}^{\otimes 2}(d_H(\sigma,\tau)\le\theta n)]<\bar\eta_*$.
+    Then for every $T\in\mathfrak T_{K_0}$, using \eqref{eqv:eq:psi-lip} on $\{Z_T(\nu_{F_n^{(T)},L})\ge\delta_0\}$ and boundedness $|\Psi_T|\le\log 2$ on its complement (together with $\Prb(Z(F_n^{(T)})=0)\to0$), we obtain
+    \[
+        \liminf_{n\to\infty}\bbE\Bigl[\ii_{\{B_R(1)\cong T\}}\ii_{\{Z(F_n)>0\}}\bbE_{\sigma\sim\mu_{F_n}}[\phi_1(F_n,\sigma)]\Bigr]
+        \ge\bbE_Y\Bigl[p_Y(T)\bbE_{\mu_Y^{\otimes B_0}}[\Psi_T(\nu_Q)]\Bigr]-\frac{\Delta}{4|\mathfrak T_{K_0}|}-\frac{2\eps\log 2}{|\mathfrak T_{K_0}|},
+    \]
+    where $p_y(T)$ is the Poisson-tree probability of $T$ at rate $ky$.
+    Summing over $T\in\mathfrak T_{K_0}$, accounting for $\Prb(\mathcal T_{\rm good}(K_0)^c)\le\eps$ (costing at most $\eps\log 2$ on the tree), and applying \eqref{eqv:eq:tree-gap} yields
+    \begin{align*}
+        \liminf_{n\to\infty}\bbE\Bigl[\ii_{\{Z(F_n)>0\}}\bbE_{\sigma\sim\mu_{F_n}}\bigl[\phi_1(F_n,\sigma)\bigr]\Bigr]
+        &\ge\bbE_Y[\cT_Y\phi]-\frac{\Delta}{4}-3\eps\log 2\\
+        &\ge B(x_0)+\delta_1-\frac{\Delta}{2}
+        =B(x_0)-\frac{c_{\rm gap}}{2}+\frac{\Delta}{2},
+    \end{align*}
+    contradicting \eqref{eqv:eq:det-upper}.
+
+    For the fixed-density Poisson model $F^{\rm Poi}(n,x_0)$ without averaging over $Y$, the exact same proof of \cref{eqv:lem:bp-moments} and the preceding steps applies verbatim upon replacing $Y$ by $x_0$: after $j\le h$ deletions, $y_{a'}=x_0-O_{k,h}(1/n)$ satisfies $d_{\rm TV}(\Poi(y_{a'}N),\Poi(x_0 N))=O_{k,h}(n^{-1/2})\to0$ and $\Prb(\Poi(k y_{a'})=d)\le(1+O_{k,h}(1/n))\Prb(\Poi(k x_0)=d)$.
+\end{proof}
+
+\subsection{Proof of the main equivalence}
+
+We first transfer \cref{eqv:pr:local-contradiction} to fixed clause counts $F_{\lfloor xn\rfloor}$, and then rule out the single-cluster degeneracy to identify $\alpha_{\rm RS}(k)$.
+
+\begin{proof}[Proof of \cref{eqv:th:main}]
+    Part~(i) and the lower bound $x_\dagger(k)\le\min\{\alpha_{\rm geom}(k),\alpha_{\rm RS}(k),\alpha_{\rm ov}(k),\alpha_{\rm loc}(k)\}$ are given by \cref{eqv:lem:below}.
+    Also, for every fixed $x\in(x_\dagger(k),\alpha_{\rm SAT}(k))$, the deterministic bound \eqref{eqv:eq:det-upper} applied to $F_{\lfloor xn\rfloor}$ (with \cref{lem:loss-above-crossing}) shows $\limsup_n\bbE[\ii_{\{Z>0\}}\bbE_{\mu_{F_{\lfloor xn\rfloor}}}[\phi_1]]\le B(x)-c<\cT_x\phi$, whence $(F_{\lfloor xn\rfloor},\mu_{F_{\lfloor xn\rfloor}})$ cannot converge locally weakly to $\cT_x$; thus $\alpha_{\rm loc}(k)=x_\dagger(k)$.
+
+    \paragraph{Geometric condensation almost everywhere and $\alpha_{\rm geom}(k)=\alpha_{\rm ov}(k)=x_\dagger(k)$.}
+    Write $g_n(m)\defeq\bbE[\mu_{F(n,m)}^{\otimes 2}(d_H(\sigma,\tau)\le\theta n)]\in[0,1]$ and define
+    \[
+        S_0\defeq\Bigl\{y\in(x_\dagger(k),\alpha_{\rm SAT}(k)):\lim_{n\to\infty}g_n(\lfloor yn\rfloor)=0\Bigr\}.
+    \]
+    For any interval $[x_0,x_1]\subset(x_\dagger(k),\alpha_{\rm SAT}(k))$ of length $\eta=x_1-x_0>0$ and $F_n\sim F^{\rm Poi}(n,Y)$ ($Y\sim\operatorname{Unif}[x_0,x_1]$), the Poisson clause count $M\sim\Poi(Yn)$ satisfies, for every $m\ge0$,
+    \[
+        \Prb(M=m)=\frac{1}{\eta}\int_{x_0}^{x_1}e^{-yn}\frac{(yn)^m}{m!}\,\satdiff y
+        =\frac{1}{\eta n}\int_{x_0 n}^{x_1 n}e^{-u}\frac{u^m}{m!}\,\satdiff u\le\frac{1}{\eta n}.
+    \]
+    Since $M/n-Y\xrightarrow{\Prb}0$, we have $\Prb(M\notin[\lfloor x_0 n\rfloor,\lfloor x_1 n\rfloor])\to0$.
+    Therefore
+    \begin{equation}\label{eqv:eq:poi-to-det}
+        \bbE\Bigl[\mu_{F_n}^{\otimes 2}\bigl(d_H(\sigma,\tau)\le\theta n\bigr)\Bigr]
+        \le\frac{1}{\eta n}\sum_{m=\lfloor x_0 n\rfloor}^{\lfloor x_1 n\rfloor}g_n(m)+o_n(1)
+        \le\frac{1}{\eta}\int_{x_0}^{x_1}g_n(\lfloor yn\rfloor)\,\satdiff y+o_n(1).
+    \end{equation}
+    Suppose for contradiction that $S_0$ has positive Lebesgue measure, and let $x_0\in S_0$ be a Lebesgue density point of $S_0$.
+    Let $\eta_0,\bar\eta_*>0$ be given by \cref{eqv:pr:local-contradiction} at $x_0$, and choose $0<\eta\le\eta_0$ with $x_1=x_0+\eta<\alpha_{\rm SAT}(k)$ small enough that $\eta^{-1}\operatorname{Leb}([x_0,x_1]\setminus S_0)<\bar\eta_*/2$.
+    Applying Fatou's lemma to \eqref{eqv:eq:poi-to-det} yields
+    \[
+        \limsup_{n\to\infty}\bbE\Bigl[\mu_{F_n}^{\otimes 2}\bigl(d_H(\sigma,\tau)\le\theta n\bigr)\Bigr]
+        \le\frac{1}{\eta}\int_{x_0}^{x_1}\limsup_{n\to\infty}g_n(\lfloor yn\rfloor)\,\satdiff y
+        \le\frac{1}{\eta}\operatorname{Leb}\bigl([x_0,x_1]\setminus S_0\bigr)<\frac{\bar\eta_*}{2},
+    \]
+    contradicting \cref{eqv:pr:local-contradiction}.
+    Hence $\operatorname{Leb}(S_0)=0$.
+    On $[2^k\log 2-2,2^k\log 2]$, \cref{th:core,mass:le:pairs} identify $\mu_F^{\otimes 2}(d_H\le\theta n)=\sum_G w_G^2\le w_{(1)}$ with probability $1-o_n(1)$, so for Lebesgue-almost every $x\in(x_\dagger(k),\alpha_{\rm SAT}(k))$ both $\limsup_n\bbE[\sum_G w_G^2]>0$ and $\limsup_n\bbE[w_{(1)}]>0$.
+    In particular $\alpha_{\rm geom}(k)=x_\dagger(k)$, and the pointwise statement for $F^{\rm Poi}(n,x)$ follows directly from the second sentence of \cref{eqv:pr:local-contradiction}.
+
+    Moreover, by \cref{lem:tree-input}, $q_{\rm RS}(x)=4\operatorname{Var}_{\mu_x}(Q)\le4k^2 p\le1/4$, while on the event of \cref{mass:le:pairs} every same-cluster pair satisfies $R(\sigma,\tau)\ge1-2b\ge3/4$ and hence $(R(\sigma,\tau)-q_{\rm RS}(x))^2\ge1/4$.
+    Thus $\bbE[\bbE_{\mu_{F_{\lfloor xn\rfloor}}^{\otimes 2}}[(R(\sigma,\tau)-q_{\rm RS}(x))^2]]\ge\frac{1}{4}\bbE[\mu_{F_{\lfloor xn\rfloor}}^{\otimes 2}(d_H\le\theta n)]-o_n(1)$, giving $\alpha_{\rm ov}(k)\le\alpha_{\rm geom}(k)=x_\dagger(k)$ and hence $\alpha_{\rm ov}(k)=x_\dagger(k)$.
+
+    \paragraph{Density of replica symmetry breaking and $\alpha_{\rm RS}(k)=x_\dagger(k)$.}
+    Suppose for contradiction that some nondegenerate closed interval $[x_0,x_1]\subset(x_\dagger(k),\alpha_{\rm SAT}(k))$ satisfies $\lim_{n\to\infty}\bbE[\Xi(F_{\lfloor yn\rfloor})]=0$ for every $y\in[x_0,x_1]$.
+    Shrinking $[x_0,x_1]$ if needed, assume $\eta\defeq x_1-x_0\le\eta_0(k,x_0)$.
+    Let $m\sim\operatorname{Unif}\{\lfloor x_0 n\rfloor,\ldots,\lfloor x_1 n\rfloor-1\}$ be independent of the clause list.
+    By bounded convergence ($0\le\Xi\le4$), $\bbE[\Xi(F_m)]\to0$.
+
+    On the event $\mathcal E_{\rm core}(F_m)$ of \cref{th:core} (which holds with failure probability $o_n(1)$ uniformly over $m/n\in[2^k\log 2-2,2^k\log 2]$), let $G_1$ be a cluster of maximal weight $w_{(1)}=w_{(1)}(F_m)$ and pick any $\tau\in G_1$.
+    Writing $V=\operatorname{Cov}_{\mu_{F_m}}(\sigma)$, Cauchy--Schwarz and the law of total variance conditioned on $\ii_{\{\sigma\in G_1\}}$ give (as in \cref{sec:discussion})
+    \[
+        \sqrt{\Xi(F_m)}=\frac{\|V\|_{\rm F}}{n}\ge\frac{\tau^{\mathsf T}V\tau}{n^2}=\operatorname{Var}_{\mu_{F_m}}\bigl(R(\sigma,\tau)\bigr)
+        \ge w_{(1)}(1-w_{(1)})(1-2b-q)^2\ge\frac{1}{2}w_{(1)}(1-w_{(1)}).
+    \]
+    Since $\bbE[\Xi(F_m)]\to0$, it follows that $w_{(1)}(F_m)(1-w_{(1)}(F_m))\xrightarrow{\Prb}0$.
+
+    Put $p_1(n)\defeq\Prb(w_{(1)}(F_m)\ge1/2)$ and fix any $\eps\in(0,1/4)$.
+    Define
+    \[
+        \mathcal A_{n,\eps}\defeq\mathcal E_{\rm core}(F_m)\cap\{Z(F_m)>0\}\cap\bigl\{w_{(1)}(F_m)\ge\tfrac{1}{2}\bigr\}\cap\bigl\{w_{(1)}(F_m)(1-w_{(1)}(F_m))\le\eps/2\bigr\}.
+    \]
+    Then $\Prb(\mathcal A_{n,\eps})\ge p_1(n)-o_n(1)$, and on $\mathcal A_{n,\eps}$ we have $1-w_{(1)}(F_m)\le\eps$.
+    Conditional on $F_m\in\mathcal A_{n,\eps}$, choose a maximal cluster $G_1$ measurably from $F_m$; its signed core $K(G_1)$ satisfies $|K(G_1)|\ge(1-b)n$.
+    The next independent random clause $f_{m+1}$ chooses all $k$ of its variables inside $K(G_1)$ and falsifies all $k$ literals on $K(G_1)$ with conditional probability at least
+    \[
+        p\,\frac{(\lceil(1-b)n\rceil)_k}{(n)_k}\ge\frac{p}{2}
+    \]
+    for large $k,n$ (since $kb=kp^{3/4}=o_k(1)$).
+    Call this event $E_{\rm kill}$.
+    On $\mathcal A_{n,\eps}\cap E_{\rm kill}$, no solution of $G_1$ satisfies $f_{m+1}$, so
+    \[
+        Z(F_{m+1})\le Z(F_m)-|G_1|=\bigl(1-w_{(1)}(F_m)\bigr)Z(F_m)\le\eps Z(F_m).
+    \]
+    Set $Q_i\defeq\log\max(Z(F_i),1)\in[0,n\log 2]$, which is nonincreasing in $i$.
+    Since $x_1<\alpha_{\rm SAT}(k)$, we have $\Prb(Z(F_{m+1})=0)=o_n(1)$.
+    On $\mathcal A_{n,\eps}\cap E_{\rm kill}\cap\{Z(F_{m+1})\ge1\}$, we have $Q_m-Q_{m+1}=\log(Z(F_m)/Z(F_{m+1}))\ge\log(1/\eps)$, so
+    \[
+        \bbE[Q_m-Q_{m+1}]\ge\log(1/\eps)\cdot\Bigl(\frac{p}{2}\Prb(\mathcal A_{n,\eps})-\Prb(Z(F_{m+1})=0)\Bigr)
+        =\log(1/\eps)\cdot\Bigl(\frac{p}{2}p_1(n)-o_n(1)\Bigr).
+    \]
+    On the other hand, telescoping over the uniform choice of $m$ gives
+    \[
+        \bbE[Q_m-Q_{m+1}]=\frac{\bbE[Q_{\lfloor x_0 n\rfloor}]-\bbE[Q_{\lfloor x_1 n\rfloor}]}{\lfloor x_1 n\rfloor-\lfloor x_0 n\rfloor}
+        \le\frac{n\log 2}{\eta n-1}\le\frac{2\log 2}{\eta}.
+    \]
+    Letting $n\to\infty$ gives $\frac{p}{2}\log(1/\eps)\limsup_{n\to\infty}p_1(n)\le\frac{2\log 2}{\eta}$ for every $\eps\in(0,1/4)$, and sending $\eps\downarrow0$ forces $\lim_{n\to\infty}p_1(n)=0$.
+
+    Combined with $w_{(1)}(F_m)(1-w_{(1)}(F_m))\xrightarrow{\Prb}0$, this yields $w_{(1)}(F_m)\xrightarrow{\Prb}0$.
+    Hence $\bbE[g_n(m)]=\bbE[\mu_{F_m}^{\otimes 2}(d_H(\sigma,\tau)\le\theta n)]\le\bbE[w_{(1)}(F_m)]+o_n(1)\to0$.
+    By the first inequality of \eqref{eqv:eq:poi-to-det} (the single omitted endpoint $m=\lfloor x_1 n\rfloor$ contributes at most $(\eta n)^{-1}=o_n(1)$), the corresponding Poisson mixture $F_n\sim F^{\rm Poi}(n,Y)$ satisfies $\bbE[\mu_{F_n}^{\otimes 2}(d_H(\sigma,\tau)\le\theta n)]\to0$, contradicting \cref{eqv:pr:local-contradiction}.
+    Therefore the densities at which $\limsup_{n\to\infty}\bbE[\Xi(F_{\lfloor xn\rfloor})]>0$ are dense in $(x_\dagger(k),\alpha_{\rm SAT}(k))$, and $\alpha_{\rm RS}(k)=x_\dagger(k)$.
+\end{proof}
+
+\begin{remark}[Relation to strong mass concentration]
+    Let $\alpha_{\rm strong}(k)$ denote the infimum of densities $x\in I$ at which, for every $\eps>0$, there exists $K=K(k,x,\eps)$ satisfying
+    \[
+        \liminf_{n\to\infty}\Prb\Bigl(\sum_{r=1}^K w_{(r)}(F_{\lfloor xn\rfloor})\ge1-\eps\Bigr)\ge1-\eps.
+    \]
+    \cref{eqv:th:main} together with \cref{mass:cor:cover} gives
+    \[
+        x_\dagger(k)=\alpha_{\rm B}(k)=\alpha_{\rm geom}(k)=\alpha_{\rm RS}(k)=\alpha_{\rm ov}(k)=\alpha_{\rm loc}(k)\le\alpha_{\rm strong}(k)\le x_\dagger(k)+o_k(1).
+    \]
+    Establishing the equality $\alpha_{\rm strong}(k)=x_\dagger(k)$ at fixed $k$---that is, excluding partial condensation in which $O(1)$ clusters carry a positive fraction of the uniform measure while a complementary fraction remains diffused over small clusters arbitrarily close to $x_\dagger(k)$---remains open.
+\end{remark}
