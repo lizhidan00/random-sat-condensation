@@ -20,7 +20,7 @@ To include the case where a ratio vanishes, define the following quantities for 
     d_n=p\Delta,\qquad Y_i=\log\max(d_n,|\wh r_i|),\qquad P_j=n\log2+\sum_{i<j}Y_i .
 \]
 Every nonzero ratio has modulus at least $d_n$, by the two dyadic roundings and the exact final Walsh sum.
-In particular, $\{\,\wh Z\text{ is returned and }\wh Z\ne0\,\}$ implies $P_m=\log|\wh Z|$.
+Once $h\le\beta n$, in particular, $\{\,\wh Z\text{ is returned and }\wh Z\ne0\,\}$ implies $P_m=\log|\wh Z|$.
 The statistic $P_m$ is defined even if an implementation would have stopped early.
 
 \begin{theorem}[Bethe limit of the projected recursion]\label{bar:th:out}
@@ -87,7 +87,7 @@ The tree law used in bounds is always unconditional.
 
 \subsection{Lower tail of the BP path weight}
 \begin{lemma}\label{bar:lem:weight}
-    For every deterministic prefix length $i\le m$ and every deterministic set $R_0$ of size $r_0$,
+    For all sufficiently large fixed $k$ and all sufficiently large $n$, for every deterministic prefix length $i\le m$ and every deterministic set $R_0$ of size $r_0$,
     \[
         \Prb\big(W_b(F_i,R_0)<e^{-kb/16}\big) \le e^{-4kb}+O_k(n^{-1/6}).
     \]
@@ -178,7 +178,7 @@ Jensen's inequality for the pivot average and both roundings toward zero preserv
 In particular $E_a\le4$ even for sizes outside the displayed range, and $E_a(r,0;m')=0$.
 
 \begin{lemma}\label{bar:lem:compare}
-    Uniformly over the displayed ranges,
+    For all sufficiently large fixed $k$ and all sufficiently large $n$, uniformly over the displayed ranges,
     \begin{equation}\label{bar:eq:ind}
         E_a(r,t;m')\le C\lambda^t e^{-ka/3} +C_k e^{4ka}\eta,\qquad \eta=n^{-1/12}+e^{-kL/4}+\Delta^2 .
     \end{equation}
@@ -201,7 +201,7 @@ In particular $E_a\le4$ even for sizes outside the displayed range, and $E_a(r,0
     On the coupled forest the BP means at other roots are unchanged by removing $v$, and the new child means give the directed messages into the star.
     Hence $H_T=D_v^*(b_{G,L+1}(v)-b_{G,L}(v))y_G(T)$ there.
     On every graph $|H_T|\le2(1-p)^{-D}$.
-    By Cauchy--Schwarz, the bounded fourth exponential moment $\bbE(1-p)^{-4D}\le C_k$, tree contraction and the coupling error,
+    By Cauchy--Schwarz, the bounded fourth moment $\bbE(1-p)^{-4D}\le C_k$, tree contraction and the coupling error,
     \begin{equation}\label{bar:eq:res}
         \bbE\|H\|^2\le C_k(e^{-kL/4}+n^{-1/12}).
     \end{equation}

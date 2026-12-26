@@ -13,7 +13,7 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
 \subsection{Effective bounds for the local statistics}
 
 \begin{lemma}\label{lem:effective}
-    For any rational $0<d<1$ and any integer $R\ge1$, there is an algorithm which, given $k,R,d$, computes positive rational lower bounds for $b,c$ in \cref{pr:local} with $\eps=d$, uniformly over the observables $|\phi|\le1$.
+    For sufficiently large $k$, any rational $0<d<1$, and any integer $R\ge1$, there is an algorithm which, given $k,R,d$, computes positive rational lower bounds for $b,c$ in \cref{pr:local} with $\eps=d$, uniformly over the observables $|\phi|\le1$.
     A positive rational failure exponent for \eqref{eq:upper} can also be computed uniformly over $[0,x_+]$.
 \end{lemma}
 \begin{proof}
@@ -174,10 +174,10 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     For the node, combine the bound $\log2+\sum_{a=1}^{D'}-\log(1-S_a)$ on the absolute value with the inverse moment and the Poisson second moment.
     For the clause, use $-\log(1-Q_1)$.
     The same estimates hold for the finite-depth inputs.
-    Cauchy--Schwarz thus bounds the omitted contribution to $B$ by $5(1+k/p)^2\sqrt{V/D_*}$.
+    Cauchy--Schwarz thus bounds the omitted contribution to $B$ by $5(1+k/p)^2\sqrt{V/D_*}$, using $1+(k-1)x\le 1+k/p$ for the combined node and clause terms.
     All remaining sums are finite products and sums of Poisson probabilities, spin weights and logarithms of positive computable numbers.
     On a fixed finite tree, the free messages are rational and the spin sums can be evaluated by enumeration.
-    The endpoint $x_-=(\log2-k^{-2})/p$ is computable.
+    The endpoints $x_-=(\log2-k^{-2})/p$ and $x_+=(\log2)/p$ are computable; using rational enclosures $[x_-^{(L)},x_-^{(U)}]\ni x_-$ and $[x_+^{(L)},x_+^{(U)}]\ni x_+$, we certify $x_-^{(U)}<b_1<x_+^{(L)}$ and evaluate the leftmost subcell on the rational enclosure $[x_-^{(L)},q_1]\subseteq[0,1/p]$, where all tree bounds remain valid and strict inequalities persist for sufficiently tight enclosures.
     Rational enclosures for exponentials and logarithms can be obtained by Taylor expansion with range reduction.
     Subdivide cells and refine the intervals until the strict inequality is certified on each subcell.
     Whenever the strict inequality holds, the margin on the compact cell is positive.
@@ -204,7 +204,7 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     \[
         n^{-1}\log K_F(\sigma)\le\cT_x\phi+d+H_2(\tau)+M\gamma < B(x)-2d .
     \]
-    The failure rate can be taken to be any positive rational below $\min(c_H,\tau/4,p^2,c_L)/2$.
+    The failure rate can be taken to be any positive rational below $\min(c_H,\tau/4,p^2,c_L)/2$ (replacing $c_H$ by half the certified positive rational margin of the second line of \eqref{eq:cell}).
     Apply the total-count bound with a new rational tolerance $\eta<\min(d,b_2/2)$ and its computed failure rate.
     The two terms for close pairs are bounded by $e^{2nB}(e^{-nd}+e^{-nb_2/2})$.
     On the far range of \Cref{sec:conclude}, including the full range at $x\le x_-$, both the count loss and failure rate can be taken as $p^2$, since $k^{-6}$ dominates $k^3p^2$ and $p^2$.
@@ -226,7 +226,7 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
 
 \begin{proof}[Proof of \cref{th:counter}]
     If $m=0$, return $2^n$.
-    Otherwise use the enumeration of \Cref{pr:certificate}.
+    Otherwise read the clause width $k$ from the input formula $F_m$ and use the enumeration of \Cref{pr:certificate}.
     For each triple $(b_1,g,\rho)$, compute positive rational constants satisfying \eqref{eq:choices}, and output the record $(b_1,g,\rho,\beta)$.
     Such constants can be found by enumerating rationals and certifying the strict inequalities with rational interval bounds.
     Fix a deterministic order for this computation, including the order in which the tests are interleaved.

@@ -12,8 +12,8 @@ For $Y\subseteq[n]$, let $N_\sigma(Y)$ be the number of clauses supporting a var
 The application below requires the following estimate for every fixed $\tau>0$, including arbitrarily small $\tau$ at a given $k$.
 
 \begin{lemma}\label{lem:internal-support}
-    Fix $0<\tau<\theta$.
-    There exist $b,c>0$ depending on $k,\tau$ such that, uniformly for $x=m/n\in I$, with probability at least $1-e^{-cn}$ all but at most $e^{n(B(x)-b)}$ satisfying assignments $\sigma$ of $F_m$ satisfy
+    Fix sufficiently large $k$ and $0<\tau<\theta$.
+    There exist $b,c>0$ depending on $k,\tau$ such that, for all sufficiently large $n$ and uniformly for $x=m/n\in I$, with probability at least $1-e^{-cn}$ all but at most $e^{n(B(x)-b)}$ satisfying assignments $\sigma$ of $F_m$ satisfy
     \begin{equation}\label{eq:sparse}
         N_\sigma(Y)\le 12|Y| \qquad\text{for every }Y\subseteq[n]\text{ with } \tau n\le |Y|\le\theta n.
     \end{equation}
@@ -53,7 +53,7 @@ The application below requires the following estimate for every fixed $\tau>0$, 
 The following bound on the number of clauses incident to a small set of variables also applies in \cref{sec:conclude}.
 
 \begin{lemma}\label{lem:few-touched}
-    For every fixed $\omega>0$ and sufficiently small fixed $\tau>0$, with exponentially high probability, every set of at most $\tau n$ variables meets at most $\omega n$ clauses of $F_m$, uniformly for $m/n\le x_+$.
+    For every fixed $\omega>0$ and sufficiently small fixed $\tau>0$, for all sufficiently large $n$, with exponentially high probability, every set of at most $\tau n$ variables meets at most $\omega n$ clauses of $F_m$, uniformly for $m/n\le x_+$.
 \end{lemma}
 \begin{proof}
     Enlarge the set of variables to size $\lceil\tau n\rceil$.

@@ -10,7 +10,7 @@ The estimates below use the common event of \eqref{eq:common}.
 
 \subsection{Approximating moments on a prescribed set of variables}\label{sec:finiteBP}
 \begin{proposition}\label{pr:finiteBP}
-    For all sufficiently large $n$, integers $1\le h$, $32h\le L\le(\log n)/(100k)$, any $i\le m$ and deterministic $S\subseteq[n]$ with $|S|\le k^2h$,
+    For all sufficiently large $k$ and all sufficiently large $n$, integers $1\le h$, $32h\le L\le(\log n)/(100k)$, any integer $0\le i\le m$ and deterministic $S\subseteq[n]$ with $|S|\le k^2h$,
     \begin{equation}\label{eq:finiteBP}
         \bbE\left(\ii_{\{Z(F_i)>0\}}\big(m_{F_i}(S)-y_{F_i,L}(S)\big)^2\right) \le C_{k,a}\big(e^{-kh/5}+n^{-1/14}\big).
     \end{equation}
@@ -57,7 +57,7 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     By permutation invariance, it suffices to average over a uniform nested pair $S\subseteq R$ of the prescribed sizes.
     At $u=0$, \Cref{lem:layers} bounds the true second moment on the test by $\lambda^t+e^{-6gn}$ after averaging over labels.
     The BP product costs at most $(4k^2p)^t+O_k(n^{-1/6})$ without the test.
-    In particular $E^{m'}_{0,L}\le4\lambda^t+O_k(n^{-1/6})$.
+    In particular $E^{m'}_{0,L}\le4\lambda^t+O_{k,a}(n^{-1/6})$.
 
     Set $\eta=e^{-c_0k^2h}+e^{-kL/4}+n^{-1/12}$ with $c_0=10^{-5}$.
     The induction claim throughout \eqref{eq:rangeBP} is
@@ -148,7 +148,7 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     \[
         |\bbE T_i+\ell_{i/n}|\le\bbE |T_i+\log V_{i/n}| \le C_{k,a} n^{-\gamma}.
     \]
-    The restriction to $E_i$ in the inverse moment estimate is essential.
+    The restriction to $E_i$ in the inverse moment estimate is essential (for $a>0$).
     Indeed, prescribe all $2^k$ signings of one fixed support in order on the first $2^k$ clauses, an event of probability $(2^k\binom nk)^{-2^k}$.
     At $i=2^k-1$ the counts are $2^{n-k}$ and zero.
     For large $n$, $R_i^f=2^k\exp\bigl(n(B(2^k/n)-\log2)-gn\bigr)$.

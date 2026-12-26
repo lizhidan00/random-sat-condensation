@@ -66,11 +66,11 @@ The other two requirements follow from \eqref{eq:goal} and \eqref{eq:reslack}.
 For the above choice of $J$ and $q_n$, the negative moment estimate applies with an exponential truncation.
 
 \begin{lemma}\label{lem:longqueue}
-    For the independent bulk and queue of \cref{lem:shortqueue}, with any deterministic bulk count up to $m$ and any finite list of lengths in $[b,k]$, for $0\le j\le J$,
+    For all sufficiently large $k$ and all sufficiently large $n$, for the independent bulk and queue of \cref{lem:shortqueue}, with any deterministic bulk count up to $m$ and any finite list of lengths in $[b,k]$, for $0\le j\le J$,
     \begin{equation}\label{eq:longcap}
         \bbE\Biggl(\ii_{\mathcal P_j(G)}\ii_{\mathcal H_j(G\cup\mathcal Q)} \min\biggl(B_*,\Bigl(\frac{Z(G)} {\max(Z(G\cup\mathcal Q),L_i)}\Bigr)^s\biggr)\Biggr) \le K_j e^{A w(\mathcal Q)}.
     \end{equation}
-    Here $K_j\le2$ for $j\le J/2$ and all sufficiently large $n$.
+    Here $K_j\le2$ for $j\le J/2$.
 \end{lemma}
 \begin{proof}
     Take $M_*=B_*$ in \cref{lem:shortqueue}.
@@ -82,7 +82,7 @@ For the above choice of $J$ and $q_n$, the negative moment estimate applies with
 For fixed $i,h$ let $R_0$ be a prescribed set of $k^2h$ variables and $\mathcal U$ the reachable sets of size at most $h$, including the empty set, as in \cref{sec:shortpath}.
 Retain the definition of $D_i(U)$.
 \begin{lemma}\label{lem:longpaths}
-    For every such $i,h,R_0$,
+    For all sufficiently large $k$ and all sufficiently large $n$, for every $0\le i\le m$, $1\le h\le\beta n$, and prescribed $R_0$ as above,
     \begin{align}
         \Prb(\mathcal A_i,\ \min_{U\in\mathcal U}D_i(U)<e^{-kh/16}) &\le e^{-4kh},\label{eq:longpath}\\
         \Prb(|\mathcal U|>2^{5kh}\ \text{or}\ \max_{U\in\mathcal U} d_i(U)>3k2^k h) &\le e^{-kh}+e^{-k2^kh}.\label{eq:workevent}

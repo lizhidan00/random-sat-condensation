@@ -57,7 +57,7 @@ This still requires the residual bound for the promised cluster.
 The response must be evaluated for the particular formula at fields of strength $t/|G|$.
 
 \subsection{Joint probabilities under a power tilt}
-Fix a constant $0<s<1$ and use $\nu_s=\sum_G r_G\mu_G$ with $r_G=w_G^s/D_s$.
+Fix a constant $0<s<1$ and $0<\eps\le1/2$, and use $\nu_s=\sum_G r_G\mu_G$ with $r_G=w_G^s/D_s$.
 Assume $D_s\le n^B$ and take
 \begin{equation}\label{eq:tau}
     \tau=\left(\frac{(\eps/2)^s}{n^B}\right)^{1/(1-s)} .
@@ -71,7 +71,7 @@ Any required cluster has $w_G\ge\tau^{1/s}$ since $D_s\ge1$.
 One may instead assume this cutoff and the power-sum bound directly.
 
 \begin{theorem}[Counting from tilted joint probabilities]\label{th:survey}
-    Under these two bounds, a deterministic polynomial-time relative counter follows if joint probabilities under $\nu_s$ can be estimated in deterministic polynomial time to additive error $\tau/32$ on the explicit polynomial family below.
+    Under these two bounds, for all sufficiently large $n$, a deterministic $\operatorname{poly}(n/\eps)$-time relative $\eps$-counter follows if joint probabilities under $\nu_s$ can be estimated in deterministic $\operatorname{poly}(n/\eps)$ time to additive error $\tau/32$ on the explicit polynomial family below.
     Each query fixes $O(\log(n/\eps))$ spins.
     No estimate of the unnormalized $Y_s$ is required.
 \end{theorem}
@@ -108,8 +108,9 @@ One may instead assume this cutoff and the power-sum bound directly.
     Let $A$ denote each resulting pin event.
     Request
     \[
-        \nu_s(A),\qquad \nu_s(A,\sigma_i=+1)\quad(i\in[n]).
+        \nu_s(A),\qquad \nu_s(A,\sigma_i=+1)\quad(i\in[n]\setminus W),
     \]
+    where $W$ denotes the set of variables visited by the walk (for $i\in W$, $\nu_s(A,\sigma_i=+1)$ equals $\nu_s(A)$ if $A$ pins $\sigma_i=+1$ and $0$ if $A$ pins $\sigma_i=-1$, requiring no oracle call).
     There are at most $N(16^{50})^{t-1}2^t(n+1)$ queries, polynomial for fixed $s,B$.
 
     \paragraph{Recovery of a given cluster.}
@@ -145,7 +146,7 @@ For implementable cutoffs one can use rational constants with slack, round $\tau
 Taking $s\uparrow1$ with $n$ would require a fresh complexity analysis.
 
 \subsection{Joint probabilities under the uniform solution distribution}
-The same family of walks can be used without a tilt.
+The same family of walks can be used without a tilt for $0<\eps\le1/2$.
 Assume at least one cluster has $w_G\ge u$ and $L_G\le L$, with the polynomial bounds of \cref{sec:weakfield}.
 Set $\tau=u\eps$ in the walk construction and request the same additive accuracy $\tau/32$ under $\mu$ itself.
 Require the verified canonical core for a trial to contain all the queried pins with their specified signs.

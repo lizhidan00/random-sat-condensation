@@ -55,7 +55,7 @@ See \cref{sec:implementation} for the implementation of these limits.
     \]
 \end{proposition}
 \begin{proof}
-    Fix an index $i<m$ and an integer depth $\log n\le h\le\beta n$.
+    Fix an index $i<m$ and an integer depth $\max(1,\log n)\le h\le\beta n$ (for sufficiently large $n$, $\log n\ge1$).
     Consider first the full recursion in \cref{alg:moments} without the work limits.
     By \cref{pr:quant}, at $u=h$ and $r=k^2h$, the three additive terms of \eqref{eq:quant}, including the factor $e^{4kh}$, are at most $e^{-kh},e^{-36kh},e^{-4kh}$, respectively.
     Indeed, $c_0 k\ge5$ for sufficiently large $k$ and \eqref{eq:choices} gives $gn\ge8kh$ and $\omega(\xi n-k^2h)\ge8kh$.
@@ -116,7 +116,7 @@ The current degree at $v\in R(U)$ is $d_i(U\cup\{v\})-d_i(U)$.
 At positive depth the child key $U\cup\{v\}$ is reachable.
 
 The algorithm stores an $n$-bit key for each set $U$ in a binary trie.
-On a cache miss, it checks the limit of $2^{5kh}$ states before inserting a new key.
+On a cache miss, it checks the limit of $2^{5kh}$ states and reserves the new key upon entry before recursing to children.
 It also scans the prefix to verify $d_i(U)\le3k2^kh$ before allocating any table, even at a leaf.
 For each extension, it checks the bound for the child before allocating its vector or expanding the clauses at the pivot.
 The algorithm returns failure immediately if either limit is exceeded.
@@ -150,12 +150,14 @@ Both depth ceilings can be implemented with integer lengths and comparisons.
 With a general rational tolerance, the precision index is computed by one shifted comparison after reading the numerator and denominator.
 
 \paragraph{Running time.}
+Assume $m\le n/p=2^k n$ and $\beta$ satisfies \eqref{eq:choices}.
 The recursive branch takes $2^{O(k^2 2^k h)}\operatorname{poly}(n)$ bit operations for all $m$ calls together.
 By \eqref{eq:depth},
 \[
     16n(m+1)2^j\le2^h\le64n(m+1)/\eps .
 \]
-In the enumeration branch, $2^n<2^{h/\beta}$.
+In the recursive branch ($h\le\beta n$), \eqref{eq:choices} gives $\beta<1/K=2^{-k}/k^2$ and $h\ge6$, forcing $n>2^k$ and hence $m+1<2n^2$.
+In the enumeration branch ($h>\beta n$), exact enumeration takes $2^n\operatorname{poly}(n,m,k)$; if $n\le2^k$ this is at most $(n/\eps)^{O(2^k)}$ (as $n/\eps\ge2$), while if $n>2^k$ then $m+1<2n^2$ and $2^n<2^{h/\beta}\le(128n^3/\eps)^{1/\beta}$.
 It follows that the worst-case running time of \cref{alg:count}, apart from reading the precision input, is
 \[
     (n/\eps)^{O(1+k^2 2^k+\beta^{-1})}.

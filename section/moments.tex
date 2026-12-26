@@ -44,7 +44,7 @@ On vectors indexed by $\mathcal T_{v,t}$ use the norm
     \|y\|^2=\frac1{|\mathcal T_{v,t}|}\sum_{T\in\mathcal T_{v,t}}y_T^2.
 \]
 Let $\Pi_t$ denote projection onto the ball of radius $R_*=\lambda^{(t-1)/2}$ in this norm, where $\lambda=1/8$.
-Let $[\,\cdot\,]_\Delta$ denote rounding toward zero to the nearest multiple of $\Delta$, applied entrywise to vectors.
+Let $[\,\cdot\,]_\Delta$ denote truncation toward zero to a multiple of $\Delta$, namely $[x]_\Delta=\operatorname{sgn}(x)\lfloor |x|/\Delta\rfloor\Delta$, applied entrywise to vectors.
 
 \begin{algorithm}[tbp]
     \caption{$\mathsf{Moments}(G,R,u)$}\label{alg:moments}
@@ -81,7 +81,7 @@ Then $m(S)^2=\bbE_{\sigma,\tau}\prod_{x\in S}z_x$.
 The following lemma bounds the amount by which the squared norm of the true moment vector exceeds the squared projection radius.
 
 \begin{lemma}\label{lem:layers}
-    Suppose $N\ge n/2$ and $\Prb(|\sum z_x|>\theta N)\le e^{-6gn}$.
+    For all sufficiently large $k$ and $n$, suppose $N\ge n/2$ and $\Prb(|\sum z_x|>\theta N)\le e^{-6gn}$.
     For $v$ fixed and a uniform $r$-subset $V$ of the other sites, let $A_l(V)$ average $m(T\cup\{v\})^2$ over $l$-subsets $T$ of $V$.
     For $0\le l\le r\le\xi n$,
     \[
@@ -152,7 +152,7 @@ The first term below contracts with the depth.
 The three terms in $B_0(r)$ account for projection and rounding, exceptional pairs, and the growth of the reservoir, respectively.
 
 \begin{proposition}\label{pr:quant}
-    For all $1\le h\le\beta n$, $0\le u\le h$, $r\ge k^2h-(h-u)$ and $0\le t\le r\le N$, uniformly in $m'\le m$,
+    For all sufficiently large $k$ and all sufficiently large $n$, for all $1\le h\le\beta n$, $0\le u\le h$, $r\ge k^2h-(h-u)$ and $0\le t\le r\le N$, uniformly in $m'\le m$,
     \begin{equation}\label{eq:quant}
         E_u^{m'}(r,t)\le 2\lambda^t e^{-ku/3}+e^{4ku}B_0(r),\qquad B_0(r)=e^{-c_0k^2h}+e^{-5gn}+e^{\omega(r-\xi n)} .
     \end{equation}

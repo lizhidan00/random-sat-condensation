@@ -8,7 +8,7 @@ Recall the convention for the boundary of a neighborhood in \cref{sec:marked}.
 \begin{proposition}\label{pr:local}
     Fix a sufficiently large $k$, an integer $R\ge 1$ and a constant $\eps>0$.
     Let $\phi$ be a function of the signed and marked neighborhood of radius $R$, invariant under relabeling, with $|\phi|\le 1$.
-    There exist constants $b,c>0$ depending only on $k,R,\eps$ such that, uniformly for $x=m/n\in I$, with probability at least $1-e^{-cn}$, it holds that
+    There exist constants $b,c>0$ depending only on $k,R,\eps$ such that, for all sufficiently large $n$ and uniformly for $x=m/n\in I$, with probability at least $1-e^{-cn}$, it holds that
     \begin{align}
         Z(F_m)&\le e^{n(B(x)+\eps)},\label{eq:upper}\\
         \#\bigg\{\sigma\in{\rm Sol}(F_m): \bigg|\frac1n\sum_v\phi_v(F_m,\sigma)-\cT_x\phi\bigg|>\eps\bigg\} &\le e^{n(B(x)-b)}.\label{eq:rigid}
@@ -44,7 +44,7 @@ Let $Z_H^{\rm bulk}$ and $Z_H^{\rm fields}$ be the respective partition function
     \begin{equation}\label{eq:int}
         \bbE\log Z_H^{\rm bulk} \le \bbE\log Z_H^{\rm fields}-(k-1)Nz L_u+O_{k,z,u}(1).
     \end{equation}
-    Moreover, for bounded $z$ and any fixed $\delta>0$, the probability that $\log Z_H^{\rm bulk}$ deviates from its expectation by more than $\delta N$ is exponentially small in $N$, uniformly over $H$.
+    Moreover, for bounded $z$, any fixed $\delta>0$, and all sufficiently large $N$, the probability that $\log Z_H^{\rm bulk}$ deviates from its expectation by more than $\delta N$ is exponentially small in $N$, uniformly over $H$.
 \end{lemma}
 \begin{proof}
     The case $z=0$ is immediate.
@@ -145,7 +145,7 @@ The upper bound follows by dropping all clauses.
 For the lower bound, keep a single satisfying assignment and apply \eqref{eq:tree} to each boundary weight.
 
 \begin{lemma}\label{lem:probe-history}
-    For every $\eta>0$, if $D$ is sufficiently large and then $t>0$ is sufficiently small, the following inequalities hold with exponentially high probability over the formula and the probes.
+    In the Poisson model of mean $xn$, for every $\eta>0$, if $D$ is sufficiently large and then $t>0$ is sufficiently small, the following inequalities hold with exponentially high probability over the formula and the probes, uniformly for $x\in I$ and for all sufficiently large $n$.
     \begin{align}
         \#\{\text{probes}\}&\le 2tn,\qquad C_D\cdot\#\{\text{discarded probes}\}\le\eta tn,\nonumber\\
         \bigg|\sum_{j\in\mathcal J}(a(T_j)-i(T_j)A_x)\bigg|&\le\eta tn,\qquad \bigg|\sum_{j\in\mathcal J}f(T_j)-tn\,\cT_x\phi\bigg|\le\eta tn. \label{eq:history}
@@ -206,7 +206,7 @@ Conditioning on cleanliness would also restrict the degrees of untested boundary
     The remaining partition function factors over the trees with normalized boundary fields.
     For each tree $T$, its expected log contribution is at most
     \begin{equation}\label{eq:tilt}
-        a(T)+\lambda f(T)+\lambda^2/2+O_{k,R,D}(|z-x|)+o_u(1).
+        a(T)+\lambda f(T)+\lambda^2/2+O_{k,R,D}(|z-x|)+O_{k,R,D}(1-u).
     \end{equation}
     Indeed, at $z=x$ and $u=1$ the boundary fields are independent with law $\mu_x$.
     The first derivative at $\lambda=0$ is the mean of $\phi$, and the second derivative is its variance under the tilted measure, which is at most one.
@@ -218,13 +218,13 @@ Conditioning on cleanliness would also restrict the degrees of untested boundary
     Combining \eqref{eq:int}, \eqref{eq:account}, \eqref{eq:history} and \eqref{eq:tilt} gives
     \begin{align}
         \bbE(\log Z_H^{\rm bulk}\mid\text{history}) &\le nB(x)+\lambda tn\,\cT_x\phi\nonumber\\
-        &\quad+\bigl(C_k\eta+\lambda^2+O_{k,R,D}(t)\bigr)tn +o_u(1)n+O_{k,u}(1).\label{eq:probe}
+        &\quad+\bigl(C_k\eta+\lambda^2+O_{k,R,D}(t)\bigr)tn +O_{k,R,D}(1-u)n+O_{k,R,D,u}(1).\label{eq:probe}
     \end{align}
     To see the cancellation, the sum of the $a(T_j)$ differs from $I_0A_x$ by at most $(1+|A_x|)\eta tn$.
     This cancels the linear correction in \eqref{eq:account}.
     The remaining tested variables contribute at most $\eta tn\log 2$, and $I_0\le 2C_Dtn$.
 
-    Choose $\lambda<\eps/64$, then $\eta<\eps/4$ sufficiently small, $D$ sufficiently large, $t>0$ sufficiently small, and finally $u$ sufficiently close to one.
+    Choose $\lambda<\min(1,\eps/64)$, then $\eta<\eps/4$ sufficiently small, $D$ sufficiently large, $t>0$ sufficiently small, and finally $u$ sufficiently close to one.
     With these choices the error terms in \eqref{eq:probe} sum to at most $\lambda\eps tn/8$ for large $n$.
     By the conditional concentration bound of \cref{lem:probe-interpolation} with deviation $\lambda\eps tn/8$ and \cref{lem:probe-history}, \eqref{eq:history} and
     \[

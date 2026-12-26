@@ -1,0 +1,42 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+_minted*/
+
+# Compiled manuscript PDF (avoid ignoring figure PDFs in subdirectories)
+/random-ksat-counting.pdf
+/random-sat-condensation.pdf
+
+# Local-only directories (do not push to Overleaf)
+AI discussion/
+output/
+tmp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+*~
