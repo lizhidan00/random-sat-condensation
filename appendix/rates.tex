@@ -12,7 +12,7 @@ The estimates below use the common event of \eqref{eq:common}.
 \begin{proposition}\label{pr:finiteBP}
     For all sufficiently large $n$, integers $1\le h$, $32h\le L\le(\log n)/(100k)$, any $i\le m$ and deterministic $S\subseteq[n]$ with $|S|\le k^2h$,
     \begin{equation}\label{eq:finiteBP}
-        \bbE\left[\ii_{\{Z(F_i)>0\}}\big(m_{F_i}(S)-y_{F_i,L}(S)\big)^2\right] \le C_{k,a}\big(e^{-kh/5}+n^{-1/14}\big).
+        \bbE\left(\ii_{\{Z(F_i)>0\}}\big(m_{F_i}(S)-y_{F_i,L}(S)\big)^2\right) \le C_{k,a}\big(e^{-kh/5}+n^{-1/14}\big).
     \end{equation}
 \end{proposition}
 
@@ -51,7 +51,7 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     \paragraph{Induction on the remaining depth.}
     For $S\subseteq R$, $t=|S|$, set
     \[
-        E^{m'}_{u,L}(r,t)=\bbE\left[\ii_{\mathcal G_u}\mathcal W_u^2 (m_G(S)-y_{G,L}(S))^2\right].
+        E^{m'}_{u,L}(r,t)=\bbE\left(\ii_{\mathcal G_u}\mathcal W_u^2 (m_G(S)-y_{G,L}(S))^2\right).
     \]
     Here $\mathcal G_u,\mathcal W_u$ are defined in \cref{sec:fixed}, and the integrand is taken to be zero outside $\mathcal G_u$.
     By permutation invariance, it suffices to average over a uniform nested pair $S\subseteq R$ of the prescribed sizes.
@@ -82,9 +82,9 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     This leaves the ordinary missed bulk for each fixed child query.
     Thus with the patterns of \eqref{eq:masteralg},
     \[
-        E^{m'}_{u,L}(r,t) \le C'_{k,a}\eta+ 3\,\bbE\left[\ii_{\{D\le J_n\}}\! \sum_{I\ne\varnothing} b_I c_I^2 E^{m'-D}_{u-1,L}(r',|A_I|)\right].
+        E^{m'}_{u,L}(r,t) \le C'_{k,a}\eta+ 3\,\bbE\left(\ii_{\{D\le J_n\}}\! \sum_{I\ne\varnothing} b_I c_I^2 E^{m'-D}_{u-1,L}(r',|A_I|)\right).
     \]
-    Indeed the omitted tail costs at most $12\bbE[(1-p)^{-D}\ii_{\{D>J_n\}}]=O_k(n^{-1})$ by the exponential degree moment.
+    Indeed the omitted tail costs at most $12\bbE\bigl((1-p)^{-D}\ii_{\{D>J_n\}}\bigr)=O_k(n^{-1})$ by the exponential degree moment.
     On the retained degrees $r-1\le r'\le r-1+kD$ puts the child in \eqref{eq:rangeBP} at $u-1$.
     Here $r,kD\le\xi n$ for large $n$.
     The parity argument following \eqref{eq:masteralg} applies to these unsigned positions without excluding collisions.
@@ -131,7 +131,7 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     \paragraph{From ratios to logarithms.}
     The $L^2$ approximation in \eqref{eq:passcouple} implies an $L^1$ approximation for the log increments.
     The only difficulty is that the logarithm is unbounded near zero.
-    Independence and \eqref{eq:tree} give $\bbE V_z^{-2}\le\bbE[(1-Q_1)^{-1}(1-Q_2)^{-1}]\le9$.
+    Independence and \eqref{eq:tree} give $\bbE V_z^{-2}\le\bbE\bigl((1-Q_1)^{-1}(1-Q_2)^{-1}\bigr)\le9$.
     On the graph let $E_i=\mathcal A_i\cap\mathcal A_{i+1}\cap\{R_i^f\ge n^{-1}\}$.
     By \eqref{eq:common} and \Cref{lem:longpaths}, $\Prb(E_i^c)=O_{k,a}(1/n)$.
     On $E_i$ the actual ratio equals $R_i^f$, and
@@ -141,7 +141,7 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     Both tests in \eqref{eq:longcap} hold for the single fresh clause.
     Integrating its capped variable under the original product law yields
     \[
-        \bbE[\ii_{E_i}(R_i^f)^{-2}] \le \bbE[\ii_{E_i}(R_i^f)^{-s}]\le2e^{Ap}.
+        \bbE(\ii_{E_i}(R_i^f)^{-2}) \le \bbE(\ii_{E_i}(R_i^f)^{-s})\le2e^{Ap}.
     \]
     Use $|\log r-\log v|\le |r-v|(r^{-1}+v^{-1})$ and Cauchy--Schwarz on $E_i$, then \Cref{lem:logmoment} and $\bbE|\log V_{i/n}|^2\le9$ on its complement.
     The latter costs $O_{k,a}(n^{-1/2})$, giving
@@ -151,7 +151,7 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     The restriction to $E_i$ in the inverse moment estimate is essential.
     Indeed, prescribe all $2^k$ signings of one fixed support in order on the first $2^k$ clauses, an event of probability $(2^k\binom nk)^{-2^k}$.
     At $i=2^k-1$ the counts are $2^{n-k}$ and zero.
-    For large $n$, $R_i^f=2^k\exp\{n[B(2^k/n)-\log2]-gn\}$.
+    For large $n$, $R_i^f=2^k\exp\bigl(n(B(2^k/n)-\log2)-gn\bigr)$.
     Thus unconditional inverse moments of every fixed positive order grow exponentially.
 
     \paragraph{Summation.}

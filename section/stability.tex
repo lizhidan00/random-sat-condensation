@@ -34,7 +34,7 @@ Thus the supremum is finite.
     Switch positions one at a time.
     Given the other clauses, their signed sum $z$ and the other inputs in the current clause, the average over its independent root sign tests the marked input $w$ through
     \[
-        \tfrac12[f(z+\ell(w))+f(z-\ell(w))],\qquad \ell(w)=-\log(1-Rq(w)).
+        \tfrac12\bigl(f(z+\ell(w))+f(z-\ell(w))\bigr),\qquad \ell(w)=-\log(1-Rq(w)).
     \]
     Here $R$ is the product of the other $k-2$ child falsification probabilities of this clause.
     By symmetry, reflecting $w$ according to the sign of the child literal leaves its law unchanged.
@@ -54,7 +54,7 @@ Thus the supremum is finite.
         \bbE U^2=k|x-y|\bbE\ell^2 \le Ck|x-y|\bbE\frac{S^2}{1-S} \le Ckp^2|x-y|.
     \]
     The first inequality uses $\log^2(1-S)\le CS^2/(1-S)$, and the second follows by separating one factor in the product $S$ to bound the inverse moment.
-    Taylor's inequality gives $|\bbE[f(z+U)-f(z)]|\le \bbE U^2/2$ for every $z$.
+    Taylor's inequality gives $|\bbE\bigl(f(z+U)-f(z)\bigr)|\le \bbE U^2/2$ for every $z$.
     Taking the supremum over $f$ and applying the fixed point identities gives
     \begin{equation}\label{eq:d2}
         d_2(\nu_x,\nu_y)\le C k^2p\,d_2(\nu_x,\nu_y)+Ckp^2|x-y| \quad \Longrightarrow\quad d_2(\nu_x,\nu_y)\le Ckp^2|x-y|.
@@ -106,7 +106,7 @@ Indeed, the second derivative of $2q f$ is uniformly bounded.
     For a given marked position, decompose the integral as follows.
     \begin{align*}
         \int G\,\satdiff(\cM_x-\cM_y) &=\int G(w,\perp)\,\satdiff(m_x-m_y)(w)\\
-        &\quad+\int [G(w,\xi)-G(w,\perp)]\,\satdiff(\cM_x-\cM_y)(w,\xi).
+        &\quad+\int \bigl(G(w,\xi)-G(w,\perp)\bigr)\,\satdiff(\cM_x-\cM_y)(w,\xi).
     \end{align*}
     The first term is bounded by the first line of \eqref{eq:slot} times $C d_2(\nu_x,\nu_y)$, and the second by the second line times $\Delta$.
     It remains to average these bounds and sum over all positions.
@@ -117,8 +117,8 @@ Indeed, the second derivative of $2q f$ is uniformly bounded.
     The probability of at most $D_0$ blockers is therefore bounded above by the lower tail of $\operatorname{Bin}(j-1,p(1-b_0)^{k-1})$, even for nonidentical positions.
     More explicitly, with $r=p(1-b_0)^{k-1}$,
     \begin{align*}
-        \sum_{j\ge1} j\Prb(D=j)\bbE[HJ_-\mid D=j] &\le \sum_{j\ge1} j\Prb(D=j) \Prb\{\operatorname{Bin}(j-1,r)\le D_0\}\\
-        &=kx\Prb\{\Poi(kxr)\le D_0\}\le kxb_0/2,
+        \sum_{j\ge1} j\Prb(D=j)\bbE(HJ_-\mid D=j) &\le \sum_{j\ge1} j\Prb(D=j) \Prb(\operatorname{Bin}(j-1,r)\le D_0)\\
+        &=kx\Prb(\Poi(kxr)\le D_0)\le kxb_0/2,
     \end{align*}
     by \eqref{eq:rare}.
     This calculation bounds the weighted expectation directly, without conditioning the identity \eqref{eq:J} on $H$.
@@ -137,12 +137,12 @@ Indeed, the second derivative of $2q f$ is uniformly bounded.
     Off $V_*$ the output decoration cannot change.
     The field changes in absolute value by $\ell$, and
     \[
-        \bbE|J_+-1|\le 2\bbE S=O(p),\qquad \bbE[J_+\ell]=\bbE\ell=O(p),\qquad \bbE[J_+\ii_{V_*}]\le\Prb(V_*)+\bbE|J_+-1|=O(p).
+        \bbE|J_+-1|\le 2\bbE S=O(p),\qquad \bbE(J_+\ell)=\bbE\ell=O(p),\qquad \bbE(J_+\ii_{V_*})\le\Prb(V_*)+\bbE|J_+-1|=O(p).
     \]
     For the first inequality, conditional on the falsification probabilities and a false root literal, the clause passes with probability $1-S$.
     Therefore the conditional expectation of $|J_+-1|$ equals $2S$ in this case.
     This calculation does not condition on any child's eligibility.
-    For the second bound use \eqref{eq:J} and $\bbE\ell\le\bbE S+\bbE[S^2/(1-S)]$.
+    For the second bound use \eqref{eq:J} and $\bbE\ell\le\bbE S+\bbE\bigl(S^2/(1-S)\bigr)$.
 
     Write $g(w,\xi)=2q(w)f(w,\xi)$.
     This function is bounded and uniformly Lipschitz in $w$.
@@ -156,7 +156,7 @@ Indeed, the second derivative of $2q f$ is uniformly bounded.
     \[
         |(\Psi_y\cM_y-\Psi_x\cM_y)f|\le Ckb_0p|x-y|.
     \]
-    The differentiation is justified since the conditional expectations are bounded at every count by $\bbE[K\mid D]=1$.
+    The differentiation is justified since the conditional expectations are bounded at every count by $\bbE(K\mid D)=1$.
 
     \paragraph{Combining the two estimates.}
     Taking the supremum over $f$ and using \eqref{eq:d2} and \eqref{eq:dec} gives

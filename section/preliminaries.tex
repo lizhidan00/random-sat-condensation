@@ -6,10 +6,8 @@
 For an integer $n\ge1$, let $[n]=\{1,\ldots,n\}$.
 All logarithms are natural unless a base is specified.
 Let $H_2(u)=-u\log u-(1-u)\log(1-u)$, with $0\log0=0$, and let $(n)_j=n(n-1)\cdots(n-j+1)$.
-First fix $k$ and then let $n$ tend to infinity.
-An event holds with high probability if its probability is $1-o_n(1)$, and with exponentially high probability if its failure probability is at most $e^{-cn}$ for a constant $c>0$.
-The constants in these statements may depend on the fixed parameters.
-The notation $o_k(1)$ denotes a quantity tending to zero as $k$ tends to infinity.
+An event holds with high probability if its probability is $1-o_n(1)$, and with exponentially high probability if its failure probability is at most $e^{-cn}$ for a constant $c>0$ which may have dependence on other claimed fixed parameters.
+Here the notation $o_k(1)$ denotes a quantity tending to zero as $k$ tends to infinity.
 
 A clause $f$ consists of its variable set $\partial f$ and its falsifying vector $s_f\in\{-1,+1\}^{\partial f}$.
 The clauses of $F_m=(f_1,\ldots,f_m)$ are indexed, so two clauses with identical contents can occur at different indices.
@@ -98,7 +96,7 @@ The following lemma gives the tree estimates directly for hard constraints.
     \[
         \bbE(1-Q')^{-1}=1+\bbE W_1\,\bbE W_0^{-1} =1+\exp\left(\frac d2\bbE\frac{S^2}{1-S}\right)=2+O(kp).
     \]
-    By symmetry, $4+16\operatorname{Var}(Q')\le\bbE[1/(Q'(1-Q'))] =2\bbE(1-Q')^{-1}$.
+    By symmetry, $4+16\operatorname{Var}(Q')\le\bbE\bigl(1/(Q'(1-Q'))\bigr) =2\bbE(1-Q')^{-1}$.
     This proves the induction starting from $Q=1/2$.
 
     \paragraph{Contraction in the log odds.}
@@ -147,7 +145,7 @@ The following lemma gives the tree estimates directly for hard constraints.
         \log\left(1-rq_0\prod_{j=1}^{k-2}Q_j\right),
     \]
     where $q_0$ is integrated against $\Delta$ and $r$ is the old root probability of falsifying the restored literal.
-    Summation over the choice of the marked clause leaves an ordinary Poisson star by the identity $\bbE[D f(D-1)]=kx\bbE f(D)$ for $D\sim\Poi(kx)$.
+    Summation over the choice of the marked clause leaves an ordinary Poisson star by the identity $\bbE\bigl(D f(D-1)\bigr)=kx\bbE f(D)$ for $D\sim\Poi(kx)$.
     Hence $r$ has law $\mu_x$ and is independent of the restored inputs.
     The coefficient $kx(k-1)$ is precisely the one obtained by differentiating $(k-1)x\ell(\rho_t)$.
     The two derivatives cancel, so
@@ -168,7 +166,7 @@ The following lemma gives the tree estimates directly for hard constraints.
     This proves $B'(x)=\ell_x$.
 
     Finally, $\bbE P=p$ and $\bbE P^2=p^2(1+O(k^3p))$.
-    Symmetry gives $\bbE Q^3=1/8+O(k^2p)$, so separating one inverse factor yields $\bbE[P^3/(1-P)]=O(p^3)$.
+    Symmetry gives $\bbE Q^3=1/8+O(k^2p)$, so separating one inverse factor yields $\bbE\bigl(P^3/(1-P)\bigr)=O(p^3)$.
     Taylor expansion and Jensen's inequality imply $0\le\log(1-p)-\ell_x\le Ck^3p^3$.
     Integrating from $B(0)=\log 2$ proves \eqref{eq:tree}.
 \end{proof}

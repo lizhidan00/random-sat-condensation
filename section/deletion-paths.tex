@@ -14,7 +14,7 @@ In particular, changing the number of sites or clauses of a subproblem never cha
 \paragraph{A lower bound for every choice of $g$.}
 For \emph{every} fixed $g>0$,
 \begin{equation}\label{eq:reslack}
-    \Prb\{\forall i\le\lfloor an\rfloor:\ Z(F_i)\ge\cB_i e^{-gn/2}\} =1-O_{k,a,g}(1/n).
+    \Prb(\forall i\le\lfloor an\rfloor:\ Z(F_i)\ge\cB_i e^{-gn/2}) =1-O_{k,a,g}(1/n).
 \end{equation}
 Indeed take the original slack $g_*$ of \cref{pr:bootstrap} at $a$ and keep its original floored logarithms.
 Use the mean estimate there and \cref{lem:logmoment} on a grid with successive changes in $nB$ at most $n\min(g,g_*)/4$.
@@ -31,7 +31,7 @@ Set $s=128$, $A=s+.001$, $b=\lfloor k/2\rfloor$, and
 First fix $J_0$, then $\tau_0,d_0$, then $\beta$, all positive rationals satisfying
 \begin{align}
     J_0&<\min(q/16,\rho/4),\qquad \tau_0<\min(J_0/8,p),\qquad d_0=\tau_0/(16sp),\nonumber\\
-    \beta&<\min\left\{J_0/4,q/4,\rho/2,1/K,\tau_0/(sk), \xi/(2k^2),g/(8k),\omega\xi/(16k)\right\},\label{eq:choices}\\
+    \beta&<\min\left(J_0/4,q/4,\rho/2,1/K,\tau_0/(sk), \xi/(2k^2),g/(8k),\omega\xi/(16k)\right),\label{eq:choices}\\
     H_2(\beta)&+d_0\log(2 e k\beta/(p d_0))<0.\nonumber
 \end{align}
 The last test holds for all sufficiently small $\beta>0$ with the preceding constants fixed.
@@ -47,7 +47,7 @@ With $\mathcal L_i$ defined as in \cref{sec:shortpath} using this value of $q_n$
 \]
 These events satisfy
 \begin{equation}\label{eq:common}
-    \Prb\{\exists i\le m:\mathcal A_i^c\}=O_{k,a,g,\rho,\beta}(1/n),
+    \Prb(\exists i\le m:\mathcal A_i^c)=O_{k,a,g,\rho,\beta}(1/n),
 \end{equation}
 where fixed constants in the input estimates are implicit.
 Indeed, the ratio of consecutive bounds in \eqref{eq:expansion-union} is at most $eC_k q<1/2$ up to size $q_n$, for sufficiently large $k$.
@@ -55,7 +55,7 @@ Summing these bounds for the longest prefix and including the two-clause case gi
 For the incidence bound, enlarge a violating set to $\lceil\beta n\rceil$ variables and choose $\lceil d_0n\rceil$ clauses meeting it.
 A union bound gives a failure probability of at most
 \[
-    \binom n{\lceil\beta n\rceil}\binom m{\lceil d_0n\rceil} (2k\beta)^{\lceil d_0n\rceil} \le\exp\!\left(n\left[H_2(\beta)+d_0\log\frac{2 e k\beta}{p d_0}+o(1)\right]\right).
+    \binom n{\lceil\beta n\rceil}\binom m{\lceil d_0n\rceil} (2k\beta)^{\lceil d_0n\rceil} \le\exp\!\Biggl(n\biggl(H_2(\beta)+d_0\log\frac{2 e k\beta}{p d_0}+o(1)\biggr)\Biggr).
 \]
 The exponent is negative by \eqref{eq:choices}.
 Both bounds apply to all shorter prefixes by monotonicity.
@@ -68,7 +68,7 @@ For the above choice of $J$ and $q_n$, the negative moment estimate applies with
 \begin{lemma}\label{lem:longqueue}
     For the independent bulk and queue of \cref{lem:shortqueue}, with any deterministic bulk count up to $m$ and any finite list of lengths in $[b,k]$, for $0\le j\le J$,
     \begin{equation}\label{eq:longcap}
-        \bbE\left[\ii_{\mathcal P_j(G)}\ii_{\mathcal H_j(G\cup\mathcal Q)} \min\left\{B_*,\left(\frac{Z(G)} {\max(Z(G\cup\mathcal Q),L_i)}\right)^s\right\}\right] \le K_j e^{A w(\mathcal Q)}.
+        \bbE\Biggl(\ii_{\mathcal P_j(G)}\ii_{\mathcal H_j(G\cup\mathcal Q)} \min\biggl(B_*,\Bigl(\frac{Z(G)} {\max(Z(G\cup\mathcal Q),L_i)}\Bigr)^s\biggr)\Biggr) \le K_j e^{A w(\mathcal Q)}.
     \end{equation}
     Here $K_j\le2$ for $j\le J/2$ and all sufficiently large $n$.
 \end{lemma}
@@ -84,14 +84,14 @@ Retain the definition of $D_i(U)$.
 \begin{lemma}\label{lem:longpaths}
     For every such $i,h,R_0$,
     \begin{align}
-        \Prb\{\mathcal A_i,\ \min_{U\in\mathcal U}D_i(U)<e^{-kh/16}\} &\le e^{-4kh},\label{eq:longpath}\\
-        \Prb\{|\mathcal U|>2^{5kh}\ \text{or}\ \max_{U\in\mathcal U} d_i(U)>3k2^k h\} &\le e^{-kh}+e^{-k2^kh}.\label{eq:workevent}
+        \Prb(\mathcal A_i,\ \min_{U\in\mathcal U}D_i(U)<e^{-kh/16}) &\le e^{-4kh},\label{eq:longpath}\\
+        \Prb(|\mathcal U|>2^{5kh}\ \text{or}\ \max_{U\in\mathcal U} d_i(U)>3k2^k h) &\le e^{-kh}+e^{-k2^kh}.\label{eq:workevent}
     \end{align}
     Also the probability that all $\mathcal A_i$ hold and some $r_i=Z(F_{i+1})/Z(F_i)<1/n$, $i<m$, is at most $2m e^{Ap}n^{-s}$.
 \end{lemma}
 \begin{proof}
     Apply \cref{lem:deletion-set} with $d_*=d_0n$ and $M_*=B_*$.
-    By \eqref{eq:choices}, $h\le\min\{J/2,q_n-1,n/K\}$ and
+    By \eqref{eq:choices}, $h\le\min(J/2,q_n-1,n/K)$ and
     \[
         skh/16+2sp d_0n\le (sk\beta/16+2sp d_0)n<\tau_0n.
     \]

@@ -41,7 +41,7 @@ All comparisons use the same probe $a$ on the two formulas.
 \begin{theorem}[Sensitivity to clause replacement]\label{mass:th:noise}
     For every $\eta>0$ there is $v=v(k,\delta,\eta)>0$ such that, for any $l\to\infty$ with $l=o(n)$,
     \begin{equation}\label{mass:eq:noise}
-        \limsup_{n\to\infty} \Prb\{\|T(F)-T(F^{(l)})\|_{\op}\le v\}\le\eta .
+        \limsup_{n\to\infty} \Prb(\|T(F)-T(F^{(l)})\|_{\op}\le v)\le\eta .
     \end{equation}
     There is also a constant $c_*>0$ depending only on $k,\delta$ such that for all sufficiently large $n$,
     \begin{equation}\label{mass:eq:oneswap}
@@ -78,13 +78,13 @@ All comparisons use the same probe $a$ on the two formulas.
     A new clause lies entirely among its common variables and is false there with probability at least $p(1-2b)^k$.
     Consequently the conditional probability of any refreshed solution near the list is at most
     \[
-        L\exp[-lp(1-2b)^k].
+        L\exp(-lp(1-2b)^k).
     \]
     Averaging over $F$ and the positions incurs a further error of $o(1)$ for failure of the geometric events for $H$.
     This proves \eqref{mass:eq:noise}.
 
     \paragraph{A single replacement.}
-    The preceding argument also gives an upper bound of $\eta/2+L\exp[-lp(1-2b)^k]+o(1)$ on the probability in \eqref{mass:eq:noise} for each \emph{fixed} $l$.
+    The preceding argument also gives an upper bound of $\eta/2+L\exp(-lp(1-2b)^k)+o(1)$ on the probability in \eqref{mass:eq:noise} for each \emph{fixed} $l$.
     For example take $\eta=1/4$ and fix $l$ so that the preceding bound is below $1/4$.
     Then the expected squared operator difference is bounded below by a positive constant.
     Telescope through the $l$ replacements in random order.
@@ -96,7 +96,7 @@ All comparisons use the same probe $a$ on the two formulas.
     For fixed satisfiable $F,F'$ use a random ordered $k$-tuple of distinct variables for the probe and a uniform forbidden pattern $z\in\{-1,+1\}^k$.
     With first two labels $i,j$,
     \[
-        \bbE_z[z_1z_2(r_F(a)-r_{F'}(a))] =-pn\, (T(F)-T(F'))_{ij}.
+        \bbE_z\bigl(z_1z_2(r_F(a)-r_{F'}(a))\bigr) =-pn\, (T(F)-T(F'))_{ij}.
     \]
     This follows by summing the assignment probabilities over all forbidden patterns.
     Jensen's inequality and averaging over ordered labels give

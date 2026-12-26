@@ -24,12 +24,12 @@ Fix $s\in(0,1]$ and $A\ge1$.
 Let $H_*(F)>0$ be a possibly noncomputable normalizer.
 Define a capped weight
 \[
-    U_G(F)=\min\{1,(z_G(F)/H_*(F))^s\}.
+    U_G(F)=\min(1,(z_G(F)/H_*(F))^s).
 \]
 Assume that the following bounds hold for every added clause $a$ and every $F$, with a common $\ell\ge0$.
 \begin{align}
     H_*(F+a)&\ge e^{-\ell}H_*(F),\qquad \rho=128 k^2 b e^{s\ell}<1, \label{eq:lip}\\
-    \bbE_{\mathrm{Poi}}\sum_{G:\,|G|\ge(1-b)n} U_G(F)&\le n^A , \qquad \Prb_{M}\{0<H_*(F)\le n^A Z(F)\}=1-o(1). \label{eq:moment}
+    \bbE_{\mathrm{Poi}}\sum_{G:\,|G|\ge(1-b)n} U_G(F)&\le n^A , \qquad \Prb_{M}\bigl(0<H_*(F)\le n^A Z(F)\bigr)=1-o(1). \label{eq:moment}
 \end{align}
 Here $\bbE_{\mathrm{Poi}}$ refers to a Poisson number of clauses with mean $M$, whereas $\Prb_M$ refers to exactly $M$ clauses.
 The cap ensures that the contribution of each core to the first quantity in \eqref{eq:moment} is at most one, even for an exceptionally large cluster.
@@ -95,7 +95,7 @@ The existence of such a normalizer above the Bethe threshold remains open.
     For a clause vertex with $r$ children, the factor in \eqref{eq:residual-intersection} is at most $(8k^2/n)^r$ since $r\ge1$.
     Since $\sum r=j-1$ and $t\le j-1$, summing over labeled trees gives
     \[
-        \bbE_{\mathrm{Poi}}\!\left[U_G\one_{\{L_G\ge j\}}\right] \le 16^j n(bn)^{j-1}\left(\frac{8 k^2 e^{s\ell}}{n}\right)^{j-1} \bbE_{\mathrm{Poi}}U_G =16n\rho^{j-1}\bbE_{\mathrm{Poi}}U_G .
+        \bbE_{\mathrm{Poi}}\!\left(U_G\one_{\{L_G\ge j\}}\right) \le 16^j n(bn)^{j-1}\left(\frac{8 k^2 e^{s\ell}}{n}\right)^{j-1} \bbE_{\mathrm{Poi}}U_G =16n\rho^{j-1}\bbE_{\mathrm{Poi}}U_G .
     \]
     The bound holds trivially for $j=1$.
     This step uses no conditional independence of residual clauses given a solution core.

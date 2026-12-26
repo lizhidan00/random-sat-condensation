@@ -27,9 +27,9 @@ The application below requires the following estimate for every fixed $\tau>0$, 
     A random clause contains at least two variables of a fixed $Y$ with probability at most $Ck^2y^2$.
     By the union bound over $Y$ and $12yn$ clause indices, the probability of finding such a set with at least $12yn$ of these clauses is at most
     \[
-        \binom{n}{yn}\binom{m}{12yn}(Ck^2y^2)^{12yn} \le \left[\frac{e}{y}\left(\frac{C'k^2y}{p}\right)^{12}\right]^{yn}.
+        \binom{n}{yn}\binom{m}{12yn}(Ck^2y^2)^{12yn} \le \left(\frac{e}{y}\left(\frac{C'k^2y}{p}\right)^{12}\right)^{yn}.
     \]
-    The expression inside the brackets is at most $C''k^{24}p^{9/2}<1/2$.
+    The base of the power on the right is at most $C''k^{24}p^{9/2}<1/2$.
     Since $y\ge\tau$, summing over the possible sizes gives an exponentially small probability.
     This bound holds simultaneously for all assignments.
 
@@ -39,7 +39,7 @@ The application below requires the following estimate for every fixed $\tau>0$, 
     A union bound over the positions of this literal and another variable in $Y$ shows that a clause contributes to $N_\sigma(Y)$ with probability at most $Ck^2py^2$.
     The same union bound now gives
     \[
-        \binom{n}{yn}\binom{m}{12yn}(Ck^2py^2)^{12yn} \le \left[\frac{e}{y}(C'k^2y)^{12}\right]^{yn} \le (C''k^{-9})^{yn}.
+        \binom{n}{yn}\binom{m}{12yn}(Ck^2py^2)^{12yn} \le \left(\frac{e}{y}(C'k^2y)^{12}\right)^{yn} \le (C''k^{-9})^{yn}.
     \]
     Summing over the possible sizes and then over $\sigma$, the expected number of solutions violating \eqref{eq:sparse} in this range is at most
     \[
@@ -60,7 +60,7 @@ The following bound on the number of clauses incident to a small set of variable
     A fresh clause meets this set with probability at most $2k\tau$ for large $n$.
     Thus the failure probability is bounded by
     \[
-        \binom{n}{\lceil\tau n\rceil} \binom{m}{\lceil\omega n\rceil}(2k\tau)^{\lceil\omega n\rceil} \le \exp\bigg(n\bigg[H_2(\tau)+ \omega\log\frac{2ek\tau}{p\omega}+o_n(1)\bigg]\bigg),
+        \binom{n}{\lceil\tau n\rceil} \binom{m}{\lceil\omega n\rceil}(2k\tau)^{\lceil\omega n\rceil} \le \exp\Biggl(n\biggl(H_2(\tau)+ \omega\log\frac{2ek\tau}{p\omega}+o_n(1)\biggr)\Biggr),
     \]
     where $H_2$ is the binary entropy.
     The exponent is negative for sufficiently small $\tau$.
@@ -100,7 +100,7 @@ For an integer $M\ge1$, let
     Here $|Y_j|\le|U|\le\theta n$ and the last inequality follows from \eqref{eq:sparse}.
     Since the sets $Y_j$ are decreasing, iteration gives
     \begin{equation}\label{eq:outside}
-        |U\setminus W_t|\le n\max\{\tau,2^{-t}\theta\}.
+        |U\setminus W_t|\le n\max(\tau,2^{-t}\theta).
     \end{equation}
 
     Hence there are at most $\sum_{j\le\tau n}\binom nj\le e^{nH_2(\tau)}$ choices of the exterior flips $Y=U\setminus W_t$.

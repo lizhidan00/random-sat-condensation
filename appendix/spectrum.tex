@@ -30,9 +30,9 @@ The following estimate explains why this division contributes the additional ter
     Fix $\sigma$ and consider the planted Poisson formula from the proof of \cref{le:sparse}.
     By Poisson thinning,
     \[
-        U_\sigma\sim\operatorname{Bin}\left(n,e^{-Mkp/[n(1-p)]}\right), \qquad e^{-Mkp/[n(1-p)]}=p(1+O(kp)+o_n(1)).
+        U_\sigma\sim\operatorname{Bin}\left(n,e^{-Mkp/(n(1-p))}\right), \qquad e^{-Mkp/(n(1-p))}=p(1+O(kp)+o_n(1)).
     \]
-    By the Chernoff bound, $\Prb(U_\sigma>4pn)$ in this distribution is at most $\exp[-(I(4)+o_k(1)+o_n(1))pn]$.
+    By the Chernoff bound, $\Prb(U_\sigma>4pn)$ in this distribution is at most $\exp(-(I(4)+o_k(1)+o_n(1))pn)$.
     Since $I(4)>f$, multiplying by $O_k(\sqrt n)$ to condition on $M$ clauses and by $\bbE Z$ to sum over all assignments still gives $o(1)$.
 
     \paragraph{Lower bound on the cluster size.}
@@ -66,7 +66,7 @@ The following estimate explains why this division contributes the additional ter
     Its tail is at most $\exp(-6pn)$ for large $k$.
     For each size $yn$, summing the probability of having no such external support over the choices of $Y$ gives at most
     \[
-        \exp\{ny[\log(ep/y)+o_k(1)+o_n(1)]\}\le\exp(2pn).
+        \exp\Bigl(ny\bigl(\log(ep/y)+o_k(1)+o_n(1)\bigr)\Bigr)\le\exp(2pn).
     \]
     Here the maximum of $y\log(ep e^v/y)$ is $p e^v$.
     By independence of the two Poisson processes, the probability of failure after taking a union bound over sets, sizes and assignments is at most
@@ -82,7 +82,7 @@ The following estimate explains why this division contributes the additional ter
 \begin{proposition}\label{pr:spectrum}
     For any fixed closed interval $J\subset[0,5]$ and any $\xi>0$, with high probability
     \begin{equation}\label{eq:sigma}
-        \#\{G:z_G>0,\ a_G\in J\} \le \exp\{pn(\sup_{a\in J}[f-g(a)]+\xi)\}.
+        \#\{G:z_G>0,\ a_G\in J\} \le \exp\Bigl(pn\bigl(\sup_{a\in J}(f-g(a))+\xi\bigr)\Bigr).
     \end{equation}
     All positive clusters have $a_G\le5$ with high probability.
     In particular a strictly negative exponent excludes those clusters.
@@ -98,14 +98,14 @@ The following estimate explains why this division contributes the additional ter
     \]
     The expectation of $N_{u,v}$ is bounded by
     \[
-        O_k(\sqrt n)\exp\!\left\{pn\left(f- \inf_{a\in[u-\eta,v+\eta]\cap[0,6]}I(a)+o_k(1)+o_n(1)\right)\right\}.
+        O_k(\sqrt n)\exp\!\Biggl(pn\biggl(f- \inf_{a\in[u-\eta,v+\eta]\cap[0,6]}I(a)+o_k(1)+o_n(1)\biggr)\Biggr).
     \]
     Indeed, apply the binomial relative entropy bound in the planted Poisson experiment and sum over at most $n+1$ possible values of $U_\sigma$.
     The expansion of the binary relative entropy divided by $p$ is uniform on $[0,6]$, including zero, and the polynomial factor from the sum can be absorbed into $o_n(1)$.
     Choose $\eta$ so small that the oscillation of $I$ over distances at most $2\eta$, plus $\eta\log 2$, is at most $\xi/4$.
     By Markov's inequality, for large enough $k$, with high probability
     \[
-        2^{-upn} N_{u,v}\le \exp\{pn(\sup_{a\in[u,v]}[f-g(a)]+\xi/2)\}
+        2^{-upn} N_{u,v}\le \exp\Bigl(pn\bigl(\sup_{a\in[u,v]}(f-g(a))+\xi/2\bigr)\Bigr)
     \]
     for all the intervals simultaneously.
     Summing the finitely many bounds and applying \cref{le:entropy} proves \eqref{eq:sigma}.
@@ -141,7 +141,7 @@ The following estimate explains why this division contributes the additional ter
     Each clause has such probability at least $p(1-2b)^k$ for large $n$.
     If there were fewer than $\exp((h-\xi)pn)$ clusters then conditional satisfiability would have probability at most
     \[
-        \exp\{(h-\xi)pn-tp(1-2b)^k\}=o(1)
+        \exp\bigl((h-\xi)pn-tp(1-2b)^k\bigr)=o(1)
     \]
     for sufficiently large $k$.
     This proves the lower bound by averaging.
@@ -192,6 +192,6 @@ Equation~\eqref{eq:zup} also yields a strict loss from $f$ for $\delta>0$, since
 By \eqref{eq:tree}, $B_k(x)=f_{\ann}(x)+O(k^3p^2)$.
 Consequently, for each fixed $\delta$ in this section and sufficiently large $k$,
 \[
-    \Prb\{0<Z\le \exp[n(B_k(x)-p I(a_+)/2)]\}\longrightarrow1 .
+    \Prb\Bigl(0<Z\le \exp\bigl(n(B_k(x)-p I(a_+)/2)\bigr)\Bigr)\longrightarrow1 .
 \]
 This gives an explicit loss at the Bethe scale, independently of the identification of the crossing in \cref{th:structure}.

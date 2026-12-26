@@ -7,7 +7,7 @@ As a consequence, even a relative counter that succeeds with high probability at
 Write $\mu_G$ for the uniform distribution on a positive fiber, and let $\nu=\sum_G r_G\mu_G$ for arbitrary nonnegative weights of sum one.
 Define the uncentered matrix
 \[
-    T=\frac1n\bbE_\nu[\sigma\sigma^{\mathsf T}],\qquad T\succeq0,\quad \operatorname{tr} T=1 .
+    T=\frac1n\bbE_\nu(\sigma\sigma^{\mathsf T}),\qquad T\succeq0,\quad \operatorname{tr} T=1 .
 \]
 In particular, $r_G$ need not equal the fraction of all solutions in the cluster.
 The following proposition applies on the event in \cref{th:core}.
@@ -82,7 +82,7 @@ The following reduction preserves this guarantee.
     For a fixed layout let $g_v$ be the sum of counts over signs of all but the first added clause, with first forbidden pattern $v\in\{-1,1\}^k$.
     Exactly,
     \[
-        g_v=2(2^k-1)^{a-1}Z\,[1-\mu(\sigma_{\text{first block}}=v)] .
+        g_v=2(2^k-1)^{a-1}Z\,\bigl(1-\mu(\sigma_{\text{first block}}=v)\bigr) .
     \]
     The factor two is from the isolated variable.
     For first two labels $i,j$ the signed sum therefore yields
@@ -123,7 +123,7 @@ A polynomial lower bound on that mass alone would not suffice.
     Assume satisfiability with high probability.
     Suppose that for each fixed $\epsilon_0>0$,
     \begin{equation}\label{eq:tight}
-        \lim_{u\downarrow0}\limsup_{n\to\infty} \Prb\left\{\sum_{G:w_G<u}w_G>\epsilon_0\right\}=0 .
+        \lim_{u\downarrow0}\limsup_{n\to\infty} \Prb\left(\sum_{G:w_G<u}w_G>\epsilon_0\right)=0 .
     \end{equation}
     Assume also that for some fixed $C$ and each fixed $u>0$, all clusters with $w_G\ge u$ have $L_G\le C\log n$ with high probability.
     With the clause schedule available, the following two deterministic polynomial-time tasks imply each other.

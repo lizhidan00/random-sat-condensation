@@ -100,7 +100,7 @@ On outcomes violating a root clause, set $\xi'$ arbitrarily, since such outcomes
     Let $\bbE_{\rm prod}$ denote expectation under the product experiment.
     For each bounded function $f$, the output message $(X,\xi)$ under the marked tree law satisfies
     \[
-        \bbE_{\cT_x} f(X,\xi)=\bbE_{\rm prod}[K f(X',\xi')],
+        \bbE_{\cT_x} f(X,\xi)=\bbE_{\rm prod}\bigl(K f(X',\xi')\bigr),
     \]
     where
     \begin{equation}\label{eq:weight}
@@ -111,7 +111,7 @@ On outcomes violating a root clause, set $\xi'$ arbitrarily, since such outcomes
     \end{equation}
     Under the product law,
     \begin{equation}\label{eq:J}
-        Q_{aj}\sim\mu_x,\quad \Prb(\text{child literal false}\mid Q_{aj})=Q_{aj},\quad \bbE[J_a\mid (Q_{aj})_j,\text{root sign}]=1.
+        Q_{aj}\sim\mu_x,\quad \Prb(\text{child literal false}\mid Q_{aj})=Q_{aj},\quad \bbE(J_a\mid (Q_{aj})_j,\text{root sign})=1.
     \end{equation}
 \end{lemma}
 \begin{proof}
@@ -129,7 +129,7 @@ On outcomes violating a root clause, set $\xi'$ arbitrarily, since such outcomes
     To verify \eqref{eq:J}, consider one child and write $Q$ for its falsification probability.
     For every bounded function $f$,
     \[
-        \bbE[f(Q)\ii_{\{\text{literal false}\}}] =\frac12\int f(q(w))m_x(\satdiff w) =\int u f(u)\mu_x(\satdiff u).
+        \bbE(f(Q)\ii_{\{\text{literal false}\}}) =\frac12\int f(q(w))m_x(\satdiff w) =\int u f(u)\mu_x(\satdiff u).
     \]
     By reflection, the corresponding contribution of a true literal is $\int(1-u) f(u)\mu_x(\satdiff u)$.
     The first two identities follow.
@@ -137,8 +137,8 @@ On outcomes violating a root clause, set $\xi'$ arbitrarily, since such outcomes
 \end{proof}
 
 The same calculation applies when the input densities differ across positions, using the corresponding law at each position.
-In particular, $\bbE[K\mid D]=1$ also for these inputs.
-First average the $J_a$ given the $Q_{aj}$ and the root signs, then reflect all root signs to obtain $\bbE[2q(X')\mid D]=1$.
+In particular, $\bbE(K\mid D)=1$ also for these inputs.
+First average the $J_a$ given the $Q_{aj}$ and the root signs, then reflect all root signs to obtain $\bbE(2q(X')\mid D)=1$.
 The last identity of \eqref{eq:J} does not in general hold after conditioning further on the child decorations.
 
 \subsection{Size of the root component}
@@ -158,7 +158,7 @@ The last identity of \eqref{eq:J} does not in general hold after conditioning fu
     Thus each clause is a blocking support with probability at least $p(1-b_0)^{k-1}$.
     Since $2q(X')\le 2$, the eligibility probability is bounded by
     \begin{equation}\label{eq:rare}
-        2\Prb\{\Poi(kxp(1-b_0)^{k-1})\le D_0\}\le b_0.
+        2\Prb(\Poi(kxp(1-b_0)^{k-1})\le D_0)\le b_0.
     \end{equation}
     The last inequality follows since the mean is $k\log 2+O(1/k+k^2b_0)$, and the lower tail is $O_{D_0}(k^{D_0}p)$.
     This proves the induction.
@@ -167,7 +167,7 @@ The last identity of \eqref{eq:J} does not in general hold after conditioning fu
     Let $R$ be the product of the falsification probabilities of the other $k-2$ children, and let $V$ be the event that every true literal among these children belongs to an eligible variable.
     Under the original product measure,
     \begin{equation}\label{eq:side}
-        \Prb(V)\le \bigg(\frac{1+b_0}{2}\bigg)^{k-2}\le Cp,\quad \bbE(1-R)^{-4}\le 3^4,\quad \bbE\bigg[\frac{\ii_V}{1-R}\bigg]\le Cp^{3/4}.
+        \Prb(V)\le \bigg(\frac{1+b_0}{2}\bigg)^{k-2}\le Cp,\quad \bbE(1-R)^{-4}\le 3^4,\quad \bbE\bigg(\frac{\ii_V}{1-R}\bigg)\le Cp^{3/4}.
     \end{equation}
     For the second estimate, choose four distinct positions among the other children and apply $1-R\ge 1-Q_{aj}$ at each of them together with \eqref{eq:tree}.
     The third estimate follows from H\"older's inequality.

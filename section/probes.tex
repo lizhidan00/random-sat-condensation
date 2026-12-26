@@ -101,7 +101,7 @@ Taking the difference between two consecutive expected changes gives the bound o
 Write $v=I_0/n\le 1/2$.
 Substituting $z=x-(k-1)xv+O_k(v^2+1/n)$ into the first-order Taylor expansion gives
 \begin{equation}\label{eq:account}
-    N[A_1(z)-(k-1)z\ell_x] =nB(x)-I_0 A_x+O_k(nv^2+1).
+    N(A_1(z)-(k-1)z\ell_x) =nB(x)-I_0 A_x+O_k(nv^2+1).
 \end{equation}
 Here the coefficient of $I_0$ is $-B(x)-(k-1)x\ell_x=-A_x$.
 Replacing $A_1(z),\ell_x$ by $A_u(z),L_u$ incurs an additional error $O_k((1-u)n)$.
@@ -134,7 +134,7 @@ For a fixed signed tree $T$, assign independent probability weights of law $\mu_
 Let $a(T)$ be the expected log partition function of this tree and $f(T)$ the expected value of $\phi$ for an assignment drawn according to the normalized satisfying weight.
 For a random signed Poisson tree of depth $R$, it holds that
 \begin{equation}\label{eq:balance}
-    \bbE[a(T)-i(T)A_x]=0,\qquad \bbE f(T)=\cT_x\phi.
+    \bbE(a(T)-i(T)A_x)=0,\qquad \bbE f(T)=\cT_x\phi.
 \end{equation}
 For the first equality, eliminate the variables from the boundary towards the root.
 The log partition function is the sum of the log normalizers over the interior variables.
@@ -217,8 +217,8 @@ Conditioning on cleanliness would also restrict the degrees of untested boundary
 
     Combining \eqref{eq:int}, \eqref{eq:account}, \eqref{eq:history} and \eqref{eq:tilt} gives
     \begin{align}
-        \bbE[\log Z_H^{\rm bulk}\mid\text{history}] &\le nB(x)+\lambda tn\,\cT_x\phi\nonumber\\
-        &\quad+[C_k\eta+\lambda^2+O_{k,R,D}(t)]tn +o_u(1)n+O_{k,u}(1).\label{eq:probe}
+        \bbE(\log Z_H^{\rm bulk}\mid\text{history}) &\le nB(x)+\lambda tn\,\cT_x\phi\nonumber\\
+        &\quad+\bigl(C_k\eta+\lambda^2+O_{k,R,D}(t)\bigr)tn +o_u(1)n+O_{k,u}(1).\label{eq:probe}
     \end{align}
     To see the cancellation, the sum of the $a(T_j)$ differs from $I_0A_x$ by at most $(1+|A_x|)\eta tn$.
     This cancels the linear correction in \eqref{eq:account}.
@@ -235,7 +235,7 @@ Conditioning on cleanliness would also restrict the degrees of untested boundary
     To remove the randomness of the probes, fix a formula $F$ and let $\mathcal A$ be the set of its solutions for which $n^{-1}\sum_v\phi_v(F,\sigma)\ge\cT_x\phi+\eps$.
     For each $\sigma\in\mathcal A$, by independence of the probe bits,
     \[
-        \Prb\bigg\{\sum_{v\text{ a probe}}\phi_v(F,\sigma) <tn(\cT_x\phi+3\eps/4)\bigg\}\le e^{-\Omega(n)}.
+        \Prb\bigg(\sum_{v\text{ a probe}}\phi_v(F,\sigma) <tn(\cT_x\phi+3\eps/4)\bigg)\le e^{-\Omega(n)}.
     \]
     By linearity of expectation and Markov's inequality, with probability at least $3/4$ at least half of $\mathcal A$ pass this test.
     On the other hand, except for an exponentially small probability over $F$, the two preceding bounds on the history and the log partition function hold with conditional probability at least $3/4$ over the probes.

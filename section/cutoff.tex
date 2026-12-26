@@ -25,10 +25,10 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     Assume that inserting or deleting a clause, or changing one bit, changes $Y$ by at most $L\ge1$.
     For $0<s\le1$ and sufficiently large $n$,
     \[
-        \Prb\{|Y-\bbE Y|>sn\}\le \exp[-n\kappa(s,L)],\qquad \kappa(s,L)=\frac{s^2}{1000(C+2)L^2}.
+        \Prb(|Y-\bbE Y|>sn)\le \exp\bigl(-n\kappa(s,L)\bigr),\qquad \kappa(s,L)=\frac{s^2}{1000(C+2)L^2}.
     \]
     Indeed restrict the count to within $sn/(4L)$ of its mean.
-    The two Poisson tails cost at most $2\exp[-s^2 n/(48(C+1)L^2)]$ by Chernoff.
+    The two Poisson tails cost at most $2\exp\bigl(-s^2 n/(48(C+1)L^2)\bigr)$ by Chernoff.
     Conditional means differ from the unconditional one by at most $sn/4+L\sqrt{Cn}$, by coupling two lists as prefixes.
     The count is at most $(C+1)n$.
     Use bounded differences at scale $sn/2$ with replacement cost $2L$ per independent input.
@@ -48,10 +48,10 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     A retained tree has at most $C_D$ sites, so each of $a(T)-i(T)A_x$, $f(T)$ is bounded in modulus by $M_D$.
     Every exploration tests at most $C_D$ sites even when stopped.
 
-    Choose rational $\lambda_0=d/128$, $0<\eta<\lambda_0 d/[256(H+4)]$.
+    Choose rational $\lambda_0=d/128$, $0<\eta<\lambda_0 d/\bigl(256(H+4)\bigr)$.
     Given that the root is a probe, the limiting probability of failing cleanliness is at most
     \[
-        q_D=U[(3kC/D)^D+t]\qquad (D>3kC)
+        q_D=U\bigl((3kC/D)^D+t\bigr)\qquad (D>3kC)
     \]
     by the Poisson tail at $D$ for the offspring count (allowing one parent incidence) and a union bound for other probes.
     Choose integer $D$ large, then rational probe rate $t>0$ small enough that
@@ -86,10 +86,10 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     For each tree frontier site the added or softened fields in \eqref{eq:tilt} cost at most $3k|z-x|+3kC(1-u)$ in expected log weight.
     Since at most $2tn$ trees are retained, the excess in the conditional mean per original site over $B(x)+\lambda_0 t\cT_x\phi$ is at most
     \[
-        (H+4)\eta t+\lambda_0^2t+C_*[t^2+(1-u)]+o_n(1).
+        (H+4)\eta t+\lambda_0^2t+C_*\bigl(t^2+(1-u)\bigr)+o_n(1).
     \]
     Here the $O_{k,u}(1)$ distinct-site interpolation error is divided by $n$.
-    Shrink $t$, then choose rational $u<1$ close enough to one so $C_*[t^2+1-u]<\lambda_0td/32$.
+    Shrink $t$, then choose rational $u<1$ close enough to one so $C_*(t^2+1-u)<\lambda_0td/32$.
     The display is below $s_2=\lambda_0td/8$ for large $n$.
     Apply conditional concentration at $s_2$ with $L=(1-u)^{-1}$.
 
@@ -103,7 +103,7 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     Conditioning on the total clause count introduces a factor $O_k(\sqrt n+1)$.
     Thus it suffices to take
     \[
-        b=\lambda_0td/16,\qquad c=\tfrac14\min\{\kappa(s_1,L_D),\kappa(s_2,L)\}
+        b=\lambda_0td/16,\qquad c=\tfrac14\min\bigl(\kappa(s_1,L_D),\kappa(s_2,L)\bigr)
     \]
     for \eqref{eq:rigid}.
     For \eqref{eq:upper}, take $I_0=0$ and $\lambda=0$, choose a rational $u$ with $6kC(1-u)<d/4$, and use the failure exponent $\kappa(d/2,(1-u)^{-1})/4$.
@@ -190,13 +190,13 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     On a cell take the two rational losses $b_L,c_L$ of \Cref{lem:effective} at tolerance $d$.
     Let
     \[
-        c_H=-[H_2(\tau)+\gamma\log(2 e k\tau/(p\gamma))]/2>0 .
+        c_H=-\bigl(H_2(\tau)+\gamma\log(2 e k\tau/(p\gamma))\bigr)/2>0 .
     \]
     By the incidence union bound in \cref{sec:graph} the probability of a violation for sets of size at most $\tau n$ is at most $e^{-c_H n}$ for large $n$.
     The two support estimates in that section permit the following coarse losses for all sufficiently large $k$, independently of the cell.
     In the unsigned small-set range the base is below $1/2$, so the failure rate is at least $\tau/4$.
     In the planted range the base is also below $1/2$.
-    The expected failing root count is at most $(n+1)\exp(n[f_{\rm ann}-(\log 2)p^{3/2}])$.
+    The expected failing root count is at most $(n+1)\exp\bigl(n(f_{\rm ann}-(\log 2)p^{3/2})\bigr)$.
     As $f_{\rm ann}-B=O(k^3p^2)=o_k(p^{3/2})$, Markov gives count loss $p^2$ and failure rate $p^2$ for large $k$.
 
     Choose a rational $0<b_2<\min(b_L,p^2)/2$.
@@ -238,7 +238,7 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     Comparing the complete records with $m/n$ takes polynomial time for $m\le n/p$.
 
     Fix $a<x_\dagger$.
-    Since $x_-<x_\dagger$, there exists a rational $b_1$ strictly between $\max\{a,x_-\}$ and $x_\dagger$.
+    Since $x_-<x_\dagger$, there exists a rational $b_1$ strictly between $\max(a,x_-)$ and $x_\dagger$.
     By \cref{pr:certificate}, the first record with first coordinate strictly larger than $a$ is completed after a finite number of steps depending only on $k,a$.
     Let $\mathcal R$ be the finite initial segment ending at this record.
     For all sufficiently large $n$ and all $m\le an$, the algorithm selects a record in $\mathcal R$.

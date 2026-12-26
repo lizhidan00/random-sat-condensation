@@ -17,7 +17,7 @@ Let $\wh r_i$ be the ratio from the full recursion before any resource abort.
 It may be clipped to $[0,1]$ or left raw, consistently throughout.
 To include the case where a ratio vanishes, define the following quantities for the analysis.
 \[
-    d_n=p\Delta,\qquad Y_i=\log\max\{d_n,|\wh r_i|\},\qquad P_j=n\log2+\sum_{i<j}Y_i .
+    d_n=p\Delta,\qquad Y_i=\log\max(d_n,|\wh r_i|),\qquad P_j=n\log2+\sum_{i<j}Y_i .
 \]
 Every nonzero ratio has modulus at least $d_n$, by the two dyadic roundings and the exact final Walsh sum.
 In particular, $\{\,\wh Z\text{ is returned and }\wh Z\ne0\,\}$ implies $P_m=\log|\wh Z|$.
@@ -132,7 +132,7 @@ The tree law used in bounds is always unconditional.
     Conditional on the chosen root spin the answer is the same by symmetry of its fresh outgoing signs.
     Independence across child clauses and the Poisson formula give
     \begin{equation}\label{bar:eq:gen}
-        \Psi_{j+1}=2^s z\exp\{d[c_s-1+ (1-p)^s((1+\Psi_j)^{k-1}-1)]\}.
+        \Psi_{j+1}=2^s z\exp\Bigl(d\bigl(c_s-1+ (1-p)^s((1+\Psi_j)^{k-1}-1)\bigr)\Bigr).
     \end{equation}
     For a nonempty child selection there is no boundary factor for this clause.
     Each selected subtree uses the spin fixed by its incoming sign, independently of its own outgoing signs.
@@ -168,7 +168,7 @@ The bulk has $N=n-b+a$ sites, any $m'\le m$ independent clauses, and $R$ is dete
 \]
 For fixed $S\subseteq R$, $|S|=t$, define
 \[
-    E_a(r,t;m')=\bbE[W_a^2(\wh m(S)-y_G(S))^2].
+    E_a(r,t;m')=\bbE(W_a^2(\wh m(S)-y_G(S))^2).
 \]
 The expectation is the same for every fixed nested pair of the specified sizes by permutation equivariance of the full recursion and BP.
 The weight is common to all coordinates.
@@ -251,7 +251,7 @@ In particular $E_a\le4$ even for sizes outside the displayed range, and $E_a(r,0
     Insert the induction hypothesis, then extend the nonnegative coefficient bounds to all degrees.
     With $z_0=p/(1-p)$,
     \[
-        \bbE\sum_{I\ne\varnothing}c_I^2 4^{-l} =\bbE\big[1+z_0^2(2(5/4)^{k-1}-1)\big]^D-1\le e^{-0.42k},\qquad \bbE(1-p)^{-D}\le e^{3k}.
+        \bbE\sum_{I\ne\varnothing}c_I^2 4^{-l} =\bbE\big(1+z_0^2(2(5/4)^{k-1}-1)\big)^D-1\le e^{-0.42k},\qquad \bbE(1-p)^{-D}\le e^{3k}.
     \]
     Indeed $\bbE D\le2k/p$ and $\log(8/5)>0.42$.
     The main term contracts since $64e^{-(0.42-1/3)k}\le\lambda$, and the additive term closes since $64e^{-k}+e^{-4k}\le1$ for large $k$, enlarging its constant as needed.
@@ -307,11 +307,11 @@ In particular $E_a\le4$ even for sizes outside the displayed range, and $E_a(r,0
     This proves the claim.
 
     \paragraph{Concentration of the product.}
-    Let $\mathcal F_i$ be the prefix filtration and $g_i=\bbE[Y_i\mid\mathcal F_i]$.
+    Let $\mathcal F_i$ be the prefix filtration and $g_i=\bbE(Y_i\mid\mathcal F_i)$.
     Draw two conditionally independent next clauses, keeping $m,h$ and the prefix fixed, and let $Y_i^{(1)},Y_i^{(2)}$ denote the results.
     The preceding coupling and Cauchy--Schwarz give
     \[
-        \bbE(g_i-\ell_{i/n})^2 =\bbE[(Y_i^{(1)}-\ell_{i/n})(Y_i^{(2)}-\ell_{i/n})]=o(1),
+        \bbE(g_i-\ell_{i/n})^2 =\bbE\bigl((Y_i^{(1)}-\ell_{i/n})(Y_i^{(2)}-\ell_{i/n})\bigr)=o(1),
     \]
     since the two tree targets are independent of one another and their logs have mean $\ell_{i/n}$.
     They need not be independent of the prefix.

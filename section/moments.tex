@@ -140,7 +140,7 @@ Thus \eqref{eq:longpath} bounds the loss on removing the weight.
 Take $R$ uniform of size $r$, independently of $G$, and take $S$ uniform of size $t$ in $R$.
 Write
 \[
-    E_u^{m'}(r,t)=\bbE\big[\ii_{\mathcal G_u}\mathcal W_u^2 (\widehat m(S)-m_G(S))^2\big],
+    E_u^{m'}(r,t)=\bbE\big(\ii_{\mathcal G_u}\mathcal W_u^2 (\widehat m(S)-m_G(S))^2\big),
 \]
 with integrand zero outside the event.
 For every fixed nested pair $S\subseteq R$ the expectation over $G$ alone has this same value.
@@ -206,7 +206,7 @@ The three terms in $B_0(r)$ account for projection and rounding, exceptional pai
     Square the sums first and drop the parent indicator on the resulting nonnegative terms.
     This gives
     \[
-        E_u^{m'}(r,t)\le B_0(r)+64\bbE[(\mathcal W')^2 (U_N(T)^2+\lambda^{t-1}U_D^2)] .
+        E_u^{m'}(r,t)\le B_0(r)+64\bbE\bigl((\mathcal W')^2 (U_N(T)^2+\lambda^{t-1}U_D^2)\bigr) .
     \]
     Now condition on $R,v,T$, the incident indices, their unsigned ordered sites and $G'$.
     The child table, child test and child weight are fixed.
@@ -249,11 +249,11 @@ The three terms in $B_0(r)$ account for projection and rounding, exceptional pai
     If its current size is $w$, the multiplier on $\lambda^w$ is $\lambda^{-1}$ on a hit and $\lambda$ otherwise.
     Thus, given also $R,v,T$,
     \[
-        \bbE[b_I\lambda^{|A_I|}]\le \lambda^{t-1}[\lambda+5\xi(\lambda^{-1}-\lambda)]^l \le\lambda^{t-1}4^{-l}.
+        \bbE(b_I\lambda^{|A_I|})\le \lambda^{t-1}\bigl(\lambda+5\xi(\lambda^{-1}-\lambda)\bigr)^l \le\lambda^{t-1}4^{-l}.
     \]
     Writing $z_0=p/(1-p)$, the pattern sum at degree $d$ is
     \[
-        \sum_{I\ne\varnothing}c_I^2 4^{-l(I)} =[1+z_0^2(2(5/4)^{k-1}-1)]^d-1 .
+        \sum_{I\ne\varnothing}c_I^2 4^{-l(I)} =\bigl(1+z_0^2(2(5/4)^{k-1}-1)\bigr)^d-1 .
     \]
     The two choices at the pivot receive no parity penalty.
     Since $d\sim\operatorname{Bin}(m',k/N)$ has mean at most $2k/p$, the expectation of this sum is at most $\exp(4k z_0^2(5/4)^{k-1}/p)-1\le e^{-.42k}$ for large $k$ by $\log(8/5)>.42$.
@@ -267,7 +267,7 @@ The three terms in $B_0(r)$ account for projection and rounding, exceptional pai
     The size bound $r'\le r+kd$ implies $B_0(r')\le e^{\omega kd}B_0(r)$.
     Also,
     \[
-        \sum_I c_I^2=(1-p)^{-d},\qquad \bbE[(1-p)^{-d}e^{\omega kd}] \le\exp\{(2k/p)((1-p)^{-1}e^{\omega k}-1)\}\le e^{3k}
+        \sum_I c_I^2=(1-p)^{-d},\qquad \bbE\bigl((1-p)^{-d}e^{\omega kd}\bigr) \le\exp\bigl((2k/p)((1-p)^{-1}e^{\omega k}-1)\bigr)\le e^{3k}
     \]
     since $\omega=p^2$.
     For $kd>\xi n$ use the child expectation bound four after integrating the missed bulk, and majorize the degree indicator by $e^{\omega(kd-\xi n)}$.

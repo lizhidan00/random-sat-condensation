@@ -15,7 +15,7 @@ Discard candidates with a residual component larger than $L$ or with residual co
 For each remaining candidate, record the exact count and recompute the signed core from a witness.
 For a retained core with prescribed spins $g_i$, put
 \[
-    d_G(\sigma)=|G|^{-1}\sum_{i\in G}\one_{\{\sigma_i\ne g_i\}}, \quad R_G(t)=\bbE_\mu e^{-t d_G},\quad m_G(t)=\frac{\bbE_\mu[d_G e^{-t d_G}]}{R_G(t)} .
+    d_G(\sigma)=|G|^{-1}\sum_{i\in G}\one_{\{\sigma_i\ne g_i\}}, \quad R_G(t)=\bbE_\mu e^{-t d_G},\quad m_G(t)=\frac{\bbE_\mu(d_G e^{-t d_G})}{R_G(t)} .
 \]
 The field in the exponent is $t/|G|$ per disagreeing variable.
 The distance vanishes on the target cluster.
@@ -120,7 +120,7 @@ One may instead assume this cutoff and the power-sum bound directly.
     For a walk $W$ contained in $G$, let $A_W$ pin its variables to their prescribed values in $G$, and let $\ell_W=\sum_{G'\ne G} r_{G'}\mu_{G'}(A_W)$.
     Averaging the preceding estimate over the other clusters gives
     \[
-        \bbE[\ell_W\mid W\subseteq G]\le \frac{0.65^{t-1}}{0.95^t}\le\tau/8.
+        \bbE(\ell_W\mid W\subseteq G)\le \frac{0.65^{t-1}}{0.95^t}\le\tau/8.
     \]
     Consequently, some enumerated walk with the prescribed signs gives an event $A$ with outside mass at most $\tau/8$.
     For every $i\in G$ the sign of
