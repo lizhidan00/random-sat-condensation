@@ -3,7 +3,7 @@
 Under the assumptions of \cref{sec:mass}, replacing a single random clause can change both a normalized matrix of pair correlations and the probability of satisfying a fresh clause by a constant in mean square.
 For this purpose define
 \[
-    T(F)=\frac1n\int\sigma\sigma^{\mathsf T}\,\satdiff\mu_F,\qquad r_F(a)=\frac{Z(F+a)}{Z(F)}
+    T(F)=\frac1n\int\sigma\sigma^{\transpose}\,\satdiff\mu_F,\qquad r_F(a)=\frac{Z(F+a)}{Z(F)}
 \]
 for a fresh independent uniform clause $a$.
 On unsatisfiable inputs set both quantities to zero.
@@ -67,7 +67,7 @@ All comparisons use the same probe $a$ on the two formulas.
     This entire finite list can be chosen from $F$ before any new clause is exposed.
 
     If the two matrices are within $v$ and the refreshed formula has the properties above, consider the mean $a_G$ of $\sigma/\sqrt n$ inside a heavy refreshed cluster.
-    Since $T(F^{(l)})\succeq u a_G a_G^{\mathsf T}$, the quadratic form on the complement of $P$ gives $\|(I-P)a_G\|^2\le 2v/u$.
+    Since $T(F^{(l)})\succeq u a_G a_G^{\transpose}$, the quadratic form on the complement of $P$ gives $\|(I-P)a_G\|^2\le 2v/u$.
     For any member $\sigma$ of this cluster, $\|\sigma/\sqrt n-a_G\|\le 2\sqrt b$ by its diameter.
     Thus some net point is at distance at most $\sqrt{2v/u}+2\sqrt b+\sqrt\theta/16<\sqrt{\theta/8}$ from $\sigma/\sqrt n$.
     Each incorrect sign contributes at least $1/n$ to the squared distance, so the list has a seed within $\theta n/8$ of a refreshed solution.
@@ -101,7 +101,7 @@ All comparisons use the same probe $a$ on the two formulas.
     This follows by summing the assignment probabilities over all forbidden patterns.
     Jensen's inequality and averaging over ordered labels give
     \[
-        \bbE_a |r_F(a)-r_{F'}(a)|^2 \ge p^2\frac n{n-1}\|T(F)-T(F')\|_{\rm F}^2.
+        \bbE_a |r_F(a)-r_{F'}(a)|^2 \ge p^2\frac n{n-1}\|T(F)-T(F')\|_{\Frob}^2.
     \]
     The diagonal difference vanishes on this event.
     Unsatisfiability of either input has probability $o(1)$ and the matrix difference is bounded.

@@ -7,7 +7,7 @@ As a consequence, even a relative counter that succeeds with high probability at
 Write $\mu_G$ for the uniform distribution on a positive fiber, and let $\nu=\sum_G r_G\mu_G$ for arbitrary nonnegative weights of sum one.
 Define the uncentered matrix
 \[
-    T=\frac1n\bbE_\nu(\sigma\sigma^{\mathsf T}),\qquad T\succeq0,\quad \operatorname{tr} T=1 .
+    T=\frac1n\bbE_\nu(\sigma\sigma^{\transpose}),\qquad T\succeq0,\quad \tr T=1 .
 \]
 In particular, $r_G$ need not equal the fraction of all solutions in the cluster.
 The following proposition applies on the event in \cref{th:core}.
@@ -22,14 +22,14 @@ The following proposition applies on the event in \cref{th:core}.
 \end{proposition}
 \begin{proof}
     Let $P$ denote the orthogonal projection onto the span of the $d_0$ leading eigenvectors of $\wh T$.
-    Since $\operatorname{tr} T=1$ and $T$ is positive semidefinite, its $(d_0+1)$-st largest eigenvalue is at most $1/(d_0+1)$.
+    Since $\tr T=1$ and $T$ is positive semidefinite, its $(d_0+1)$-st largest eigenvalue is at most $1/(d_0+1)$.
     By the variational characterization of eigenvalues,
     \[
-        \sup_{v\in\ker P,\,\|v\|=1}v^{\mathsf T}Tv \le\lambda_{d_0+1}(\wh T)+\gamma \le\frac1{d_0+1}+2\gamma .
+        \sup_{v\in\ker P,\,\|v\|=1}v^{\transpose}Tv \le\lambda_{d_0+1}(\wh T)+\gamma \le\frac1{d_0+1}+2\gamma .
     \]
     For an approximate diagonalization, allow an additional error $1/n$ in this bound.
     Let $a=\bbE_{\mu_G}\sigma/\sqrt n$.
-    By Jensen's inequality, $T\succeq r_G aa^{\mathsf T}$.
+    By Jensen's inequality, $T\succeq r_G aa^{\transpose}$.
     Evaluating the two quadratic forms on $(I-P)a$ yields
     \[
         r_G\|(I-P)a\|^4\le \left(\frac1{d_0+1}+2\gamma+\frac1n\right)\|(I-P)a\|^2 .
@@ -137,7 +137,7 @@ A polynomial lower bound on that mass alone would not suffice.
     Such a sequence exists by convergence in probability and enters only the analysis.
     The layout error on good trials is at most a $k$-dependent constant times the tolerance.
 
-    Conversely, given (ii), first symmetrize the estimate via $(\wh T+\wh T^{\mathsf T})/2$ (which does not increase the operator-norm error since $T$ is symmetric), then form the list from \cref{pr:net}, verify with cutoff $C\log n$, deduplicate and sum the exact positive counts.
+    Conversely, given (ii), first symmetrize the estimate via $(\wh T+\wh T^{\transpose})/2$ (which does not increase the operator-norm error since $T$ is symmetric), then form the list from \cref{pr:net}, verify with cutoff $C\log n$, deduplicate and sum the exact positive counts.
     The sum is at most $Z$.
     For every fixed $u>0$ the list contains every cluster of mass at least $u$ with high probability, and these pass verification.
     For a fixed $\epsilon_0$, take a limsup in $n$ of the failure probability, then send $u$ to zero in \eqref{eq:tight}.

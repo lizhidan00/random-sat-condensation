@@ -115,10 +115,10 @@ Indeed, the second derivative of $2q f$ is uniformly bounded.
     Conditional on the count $D=j$, the other clauses remain independent under their normalized $J$ weights, even when the intermediate inputs have different laws.
     In each clause the blocking event forces its own weight to be one.
     Its probability is at least $p(1-b_0)^{k-1}$.
-    The probability of at most $D_0$ blockers is therefore bounded above by the lower tail of $\operatorname{Bin}(j-1,p(1-b_0)^{k-1})$, even for nonidentical positions.
+    The probability of at most $D_0$ blockers is therefore bounded above by the lower tail of $\Bin(j-1,p(1-b_0)^{k-1})$, even for nonidentical positions.
     More explicitly, with $r=p(1-b_0)^{k-1}$,
     \begin{align*}
-        \sum_{j\ge1} j\Prb(D=j)\bbE(HJ_-\mid D=j) &\le \sum_{j\ge1} j\Prb(D=j) \Prb(\operatorname{Bin}(j-1,r)\le D_0)\\
+        \sum_{j\ge1} j\Prb(D=j)\bbE(HJ_-\mid D=j) &\le \sum_{j\ge1} j\Prb(D=j) \Prb(\Bin(j-1,r)\le D_0)\\
         &=kx\Prb(\Poi(kxr)\le D_0)\le kxb_0/2,
     \end{align*}
     by \eqref{eq:rare}.
@@ -187,6 +187,6 @@ Indeed, the second derivative of $2q f$ is uniformly bounded.
     \]
     It remains to verify the signs at the two endpoints.
     At $x_-$, $B(x_-)\ge k^{-2}-O(p+k^3p^2)>b_0\log2\ge\su(x_-)$.
-    At $x_+$, $B(x_+)\le f_{\rm ann}(x_+)<0\le\su(x_+)$.
+    At $x_+$, $B(x_+)\le f_{\ann}(x_+)<0\le\su(x_+)$.
     The conclusion follows from continuity.
 \end{proof}

@@ -1,7 +1,7 @@
 % !TeX root = ../random-sat-condensation.tex
 \section{The Free Entropy Below the Crossing}\label{sec:bridge}
 
-This section establishes the equality $\alpha_{\rm B}=x_\dagger$.
+This section establishes the equality $\alphaBethe=x_\dagger$.
 The main difficulty in applying \eqref{eq:goal} is that it bounds the \emph{number} of exceptional pairs.
 Bounding the probability that two independent uniform solutions form such a pair also requires a lower bound on the number of solutions.
 The proof obtains this bound by adding the clauses one at a time.
@@ -21,7 +21,7 @@ The following proposition is the main result of this section.
     \[
         \max_{j\le m}|\bbE Q_j^f-nB(j/n)|=o(n),\qquad \Prb(\forall j\le m:\ Z(F_j)\ge\cB_j e^{-gn/2})=1-O_{k,a}(1/n).
     \]
-    In particular $n^{-1}\log Z(F_m)\to B(a)$ in probability and $\alpha_{\rm B}=x_\dagger$.
+    In particular $n^{-1}\log Z(F_m)\to B(a)$ in probability and $\alphaBethe=x_\dagger$.
 \end{proposition}
 
 Assume $m\ge1$, since the case of an empty formula is immediate.
@@ -177,7 +177,7 @@ For each $3\le l\le q_n$, a union bound gives
 The ratio of consecutive upper bounds is at most $eC_k(l+1)/n$.
 
 \begin{lemma}\label{lem:logmoment}
-    Uniformly in deterministic $i<m$, $\bbE T_i^2=O_{k,a}(1)$ and $\operatorname{Var}Q_j^f=O_{k,a}(n)$ for every $j\le m$.
+    Uniformly in deterministic $i<m$, $\bbE T_i^2=O_{k,a}(1)$ and $\Var Q_j^f=O_{k,a}(n)$ for every $j\le m$.
 \end{lemma}
 \begin{proof}
     Put $V_i=\bigl(\log(Z(F_i)/\max(Z(F_{i+1}),L_i))\bigr)_+$, taking zero at a zero numerator.
@@ -196,7 +196,7 @@ The ratio of consecutive upper bounds is at most $eC_k(l+1)/n$.
     Subtracting each floored logarithm from the floored logarithm of this common formula gives two random variables with the same marginal law as $T_{j-1}$.
     Thus, for $j\ge1$, the Efron--Stein inequality yields
     \[
-        \operatorname{Var}Q_j^f \le \frac12\sum_{l=1}^j \bbE\big((Q_j^f-Q_j^{f,(l)})^2\big) \le 2j\,\bbE T_{j-1}^2 .
+        \Var Q_j^f \le \frac12\sum_{l=1}^j \bbE\big((Q_j^f-Q_j^{f,(l)})^2\big) \le 2j\,\bbE T_{j-1}^2 .
     \]
     The claim for $j=0$ is immediate.
 \end{proof}
@@ -363,8 +363,8 @@ The only lower bound required on the number of solutions concerns the prefix und
     \paragraph{Tree approximation and the base case.}
     For fixed $r,L$, the neighborhoods of the $r$ sites through $L+1$ variable generations couple to independent signed Poisson trees of rate $km'/N$ with error $o_n(1)$ uniformly in $m'$.
     Indeed truncate the number of explored sites and clauses at a fixed large number, using the uniform finite expected tree size at these depths.
-    After testing $u$ variables and exposing $d$ clause indices, the next fresh count is $\operatorname{Bin}(m'-d,k/(N-u))$ on the unexposed indices.
-    At fixed cutoff its distance to the stated Poisson law and the collision probability are $O_{k,\mathrm{cutoff}}(1/n)$.
+    After testing $u$ variables and exposing $d$ clause indices, the next fresh count is $\Bin(m'-d,k/(N-u))$ on the unexposed indices.
+    At fixed cutoff its distance to the stated Poisson law and the collision probability are $O_{k,\cutoff}(1/n)$.
     Remove the cutoff after $n\to\infty$.
     The pivot degree satisfies $\bbE e^{cD}\le\exp\bigl((2k/p)(e^c-1)\bigr)$ for every fixed $c>0$.
     The tree moment and square contraction bounds of \cref{sec:bethe} hold also at rates up to $2k/p$.
@@ -395,7 +395,7 @@ The only lower bound required on the number of solutions concerns the prefix und
     Hence, on $\mathcal G_{a'}$,
     \begin{align*}
         D_v&=\sum_{\pi_I=0}c_I\chi_I m_{G'}(B_I),\\
-        N_v(T)=D_v m_G(T\cup\{v\}) &=\sum_{\pi_I=1}c_I\chi_I m_{G'}(T\mathbin{\triangle} B_I).
+        N_v(T)=D_v m_G(T\cup\{v\}) &=\sum_{\pi_I=1}c_I\chi_I m_{G'}(T\sym B_I).
     \end{align*}
 
     \paragraph{The error in one BP update.}
@@ -441,7 +441,7 @@ The only lower bound required on the number of solutions concerns the prefix und
     This bounds the two difference contributions together by
     \[
         3\,\bbE\sum_{I\ne\varnothing} b_I c_I^2 E_{a'-1}^{m'-D}(|R'|,|A_I|), \qquad (b_I,A_I)= \begin{cases}
-            (1,T\mathbin{\triangle} B_I)&\pi_I=1,\\
+            (1,T\sym B_I)&\pi_I=1,\\
             (\lambda^{t-1},B_I)&\pi_I=0 .
         \end{cases}
     \]

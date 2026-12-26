@@ -22,7 +22,7 @@ Achlioptas and Peres~\cite{AP04} used the second moment to locate it within $O(k
 Coja-Oghlan and Panagiotou~\cite{COP16} determined the constant-order correction.
 For every sufficiently large fixed $k$, Ding, Sly, and Sun~\cite{DSS} proved that the threshold converges as $n\to\infty$ to a limit satisfying
 \[
-    \alpha_{\rm SAT}(k)=2^k\log 2-\frac{1+\log 2}{2}+o_k(1).
+    \alphaSAT(k)=2^k\log 2-\frac{1+\log 2}{2}+o_k(1).
 \]
 
 \paragraph{The geometry of the solution space.}
@@ -42,7 +42,7 @@ Its mass spreads from one dominant region over many clusters and then concentrat
 \end{figure}
 
 On the limiting Poisson tree, \emph{uniqueness} requires the influence of distant boundary conditions on the root marginal to vanish even in the worst case.
-Montanari and Shah~\cite{MS07} obtained $\alpha_{\rm uniq}(k)=(2+o_k(1))\log k/k$ for exponential decay at all temperatures.
+Montanari and Shah~\cite{MS07} obtained $\alphaUniq(k)=(2+o_k(1))\log k/k$ for exponential decay at all temperatures.
 \emph{Extremality} requires only that the influence of a typical boundary sampled from the Gibbs measure vanish~\cite{KMRTSZ}.
 In the second panel of \Cref{fig:thresholds}, exceptional boundary conditions can still bias the root, while a typical distant boundary reveals vanishing information about it.
 
@@ -51,7 +51,7 @@ Let $\Delta_r$ be the absolute change in the probability that $v$ is true upon r
 Set $\Delta_r=0$ if $F$ is unsatisfiable.
 Reconstruction is possible if $\lim_{r\to\infty}\limsup_{n\to\infty}\bbE\Delta_r>0$, where the expectation is over $F$, $v$, and $\sigma$.
 The \emph{clustering threshold} is the infimum of densities at which reconstruction is possible and $F$ is satisfiable with high probability.
-Wang, Yin, Yu, and Zhang~\cite[Theorem~1.2]{WYYZ} showed that $\alpha_{\rm clust}(k)=(1+o_k(1))2^k\log k/k$.
+Wang, Yin, Yu, and Zhang~\cite[Theorem~1.2]{WYYZ} showed that $\alphaClust(k)=(1+o_k(1))2^k\log k/k$.
 
 The middle panel illustrates a distinct geometric property known as \emph{shattering}.
 Achlioptas and Coja-Oghlan~\cite[Theorem~2]{ACO08} proved that for some $\delta_k\to0$ and every density
@@ -64,22 +64,22 @@ Each region carries exponentially small $\mu_F$-mass.
 In the predicted \emph{condensed} phase, most solutions lie in a bounded number of clusters.
 The cavity method~\cite[Eq.~(80)]{MRTS} places the condensation threshold at
 \[
-    \alpha_{\rm cond}(k)=2^k\log 2-\frac32\log 2+o_k(1),
+    \alphaCond(k)=2^k\log 2-\frac32\log 2+o_k(1),
 \]
-only a constant distance below $\alpha_{\rm SAT}(k)$.
-Above $\alpha_{\rm SAT}(k)$, the solution space is empty with high probability.
+only a constant distance below $\alphaSAT(k)$.
+Above $\alphaSAT(k)$, the solution space is empty with high probability.
 
 \paragraph{Search, sampling, and counting.}
 Coja-Oghlan's algorithm~\cite{Coj10} finds a satisfying assignment with high probability up to density $(1-o_k(1))2^k\log k/k$.
-This matches the leading order of $\alpha_{\rm clust}(k)$, a factor of order $k/\log k$ below $\alpha_{\rm SAT}(k)$.
+This matches the leading order of $\alphaClust(k)$, a factor of order $k/\log k$ below $\alphaSAT(k)$.
 In the model with independent literal occurrences, Bresler and Huang~\cite{BH22} proved a barrier for low-degree polynomial search algorithms at sufficiently large constant multiples of this scale.
 Whether general polynomial-time search algorithms can go substantially further remains open.
 
 For approximate counting, even an $o_n(1)$ error in $n^{-1}\log Z(F)$ leaves a multiplicative uncertainty of $\exp(o(n))$ in $Z(F)$.
 One approach to relative approximation is to sample nearly uniform solutions of each prefix and estimate the fraction satisfying the next clause.
 Galanis, Goldberg, Guo, and Yang~\cite{GGGY21} gave a polynomial-time approximate counting algorithm at densities up to $2^{k/300}/k^3$ for sufficiently large $k$.
-He, Wu, and Yang~\cite{HWY23} improved the density range for sampling to $2^{k/3}/\poly{k}$.
-Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly{k}$.
+He, Wu, and Yang~\cite{HWY23} improved the density range for sampling to $2^{k/3}/{\poly\left(k\right)}$.
+Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/{\poly\left(k\right)}$.
 In this regime, He, Li, and Yang~\cite{HLY} improved the dependence of the sampling time on the width and density.
 
 More recently, Galanis, {\v S}tefankovi{\v c}, and Zhang~\cite{GSZ} gave a polynomial-time sampler for all sufficiently large $k$ and every fixed density below the reconstruction threshold.
@@ -97,13 +97,13 @@ The density bound is expressed in terms of the free-boundary Bethe prediction $B
 Let $F_i$ denote the formula consisting of the first $i$ clauses, on the original $n$ variables.
 Write $B=B_k$ and define
 \begin{align*}
-    \mathcal D_k \defeq \left\{x\ge0\,\middle|\, \exists c>0,\quad \lim_{n\to\infty}\Prb\left( \frac1n\log Z(F_{\lfloor xn\rfloor})\le B(x)-c \right)=1\right\},\qquad \alpha_{\rm B}(k)\defeq\inf\mathcal D_k,
+    \mathcal D_k \defeq \left\{x\ge0\,\middle|\, \exists c>0,\quad \lim_{n\to\infty}\Prb\left( \frac1n\log Z(F_{\lfloor xn\rfloor})\le B(x)-c \right)=1\right\},\qquad \alphaBethe(k)\defeq\inf\mathcal D_k,
 \end{align*}
 with convention $\log 0=-\infty$.
 
 \begin{theorem}[Deterministic approximate counting]\label{th:counter}
     There exists a deterministic algorithm with the following guarantee.
-    Fix a sufficiently large integer $k$ and a real number $0\le a<\alpha_{\rm B}(k)$.
+    Fix a sufficiently large integer $k$ and a real number $0\le a<\alphaBethe(k)$.
     Let $F$ consist of $\lfloor an\rfloor$ independent random clauses.
     With probability $1-O_{k,a}(1/n)$ over $F$, the following holds simultaneously for all $0\le m\le\lfloor an\rfloor$ and all $0<\eps\le1/2$.
     On input $(F_m,\eps)$, the algorithm outputs $\widehat Z(F_m,\eps)$ satisfying
@@ -113,7 +113,7 @@ with convention $\log 0=-\infty$.
     On every input with $m\le an$, the running time in bit operations is $(n/\eps)^{O_{k,a}(1)}$ under the precision convention of \Cref{sec:bits}.
 \end{theorem}
 
-To analyze the algorithm in \Cref{th:counter}, the second theorem identifies the \emph{Bethe threshold $\alpha_{\rm B}(k)$} and provides necessary structural properties.
+To analyze the algorithm in \Cref{th:counter}, the second theorem identifies the \emph{Bethe threshold $\alphaBethe(k)$} and provides necessary structural properties.
 Represent an assignment by a vector in $\{-1,+1\}^n$.
 For a formula $G$ on $N$ variables, let $\cE_b(G)$ be the number of ordered pairs of satisfying assignments $(\sigma,\tau)$ such that
 \[
@@ -131,7 +131,7 @@ The quantity $\su(x)$ which is postponed to be formally defined in \Cref{sec:tre
     For every sufficiently large $k$, the equation $B(x)=\su(x)$ has a unique solution $x_\dagger$ in $I$.
     Moreover,
     \[
-        x_-<x_\dagger<x_+,\qquad \alpha_{\rm B}(k)=x_\dagger =2^k\log 2-\frac32\log 2+o_k(1),\qquad (x_\dagger,x_+]\subseteq\mathcal D_k.
+        x_-<x_\dagger<x_+,\qquad \alphaBethe(k)=x_\dagger =2^k\log 2-\frac32\log 2+o_k(1),\qquad (x_\dagger,x_+]\subseteq\mathcal D_k.
     \]
     For every fixed $0\le a<x_\dagger$, $n^{-1}\log Z(F_{\lfloor an\rfloor})\xrightarrow{\Prb}B(a)$.
     There exist constants $g,c,\rho>0$ depending only on $k,a$ such that, for all sufficiently large $n$,
@@ -140,9 +140,9 @@ The quantity $\su(x)$ which is postponed to be formally defined in \Cref{sec:tre
     \end{equation}
 \end{theorem}
 
-The large-$k$ expansion of $\alpha_{\rm B}(k)$ in \Cref{th:structure} matches the cavity prediction for $\alpha_{\rm cond}(k)$ up to $o_k(1)$.
-Therefore, the slack from this Bethe threshold $\alpha_{\rm B}(k)$ to the satisfiability threshold $\alpha_{\rm SAT}(k)$ is $\alpha_{\rm SAT}(k)-\alpha_{\rm B}(k)=\log 2-1/2+o_k(1)$.
-It is mentioned here that the behavior at $\alpha=\alpha_{\rm B}(k)$ and the equivalence of the Bethe and geometric criteria for condensation at fixed $k$ remain open here.
+The large-$k$ expansion of $\alphaBethe(k)$ in \Cref{th:structure} matches the cavity prediction for $\alphaCond(k)$ up to $o_k(1)$.
+Therefore, the slack from this Bethe threshold $\alphaBethe(k)$ to the satisfiability threshold $\alphaSAT(k)$ is $\alphaSAT(k)-\alphaBethe(k)=\log 2-1/2+o_k(1)$.
+It is mentioned here that the behavior at $\alpha=\alphaBethe(k)$ and the equivalence of the Bethe and geometric criteria for condensation at fixed $k$ remain open here.
 
 \subsection{Technique overview}\label{sec:overview}
 
@@ -224,7 +224,7 @@ In fact, the expected number of such pairs can exceed this scale exponentially e
 The key estimate is the following.
 For every fixed $\eps>0$, there exists $b>0$ such that, uniformly for $x=m/n\in I$, with exponentially high probability,
 \begin{equation}\label{eq:ball}
-    \#\left\{\sigma\in{\rm Sol}(F_m)\,\middle|\, \left|\frac1n\log K_{F_m}(\sigma)-\su(x)\right|>\eps \right\} \le \exp\bigl(n(B(x)-b)\bigr).
+    \#\left\{\sigma\in\Sol(F_m)\,\middle|\, \left|\frac1n\log K_{F_m}(\sigma)-\su(x)\right|>\eps \right\} \le \exp\bigl(n(B(x)-b)\bigr).
 \end{equation}
 The proof first exposes a collection of disjoint neighborhoods and applies a diluted spin interpolation to the remaining formula.
 This gives an exponential bound on the number of solutions with atypical local statistics.

@@ -30,7 +30,7 @@ The following estimate explains why this division contributes the additional ter
     Fix $\sigma$ and consider the planted Poisson formula from the proof of \cref{le:sparse}.
     By Poisson thinning,
     \[
-        U_\sigma\sim\operatorname{Bin}\left(n,e^{-Mkp/(n(1-p))}\right), \qquad e^{-Mkp/(n(1-p))}=p(1+O(kp)+o_n(1)).
+        U_\sigma\sim\Bin\left(n,e^{-Mkp/(n(1-p))}\right), \qquad e^{-Mkp/(n(1-p))}=p(1+O(kp)+o_n(1)).
     \]
     By the Chernoff bound, $\Prb(U_\sigma>4pn)$ in this distribution is at most $\exp(-(I(4)+o_k(1)+o_n(1))pn)$.
     Since $I(4)>f$, multiplying by $O_k(\sqrt n)$ to condition on $M$ clauses and by $\bbE Z$ to sum over all assignments still gives $o(1)$.
@@ -43,7 +43,7 @@ The following estimate explains why this division contributes the additional ter
     \[
         \frac{Mp}{1-p}\sum_{r=2}^k \binom{k}{r}(|S|/n)^r =O(k^2p^2 n).
     \]
-    The upper tail at $\eta pn$ is at most $\exp(-3pn)$ for large $k$ by the Poisson bound $(e\,\mathrm{mean}/(\eta pn))^{\eta pn}$.
+    The upper tail at $\eta pn$ is at most $\exp(-3pn)$ for large $k$ by the Poisson bound $(e\,\mean/(\eta pn))^{\eta pn}$.
     Reserve one variable with a true literal for each such clause, ignoring repetitions.
     Flipping any subset of the unreserved variables in $S$ preserves all clauses, and stays in the same cluster since $4p<\theta$.
     The probability that this construction fails for some solution in the original model is at most $O_k(\sqrt n)\bbE Z\exp(-3pn)+o(1)$, where the $o(1)$ term accounts for solutions with $U_\sigma>4pn$.
@@ -161,7 +161,7 @@ The following estimate explains why this division contributes the additional ter
 \subsection{Small exponents in the tilted distribution}
 Define
 \[
-    s_-=\frac{h}{(a_+-1/2)\log2},\qquad s_{\rm tan}=\frac{g'(a_+)}{\log2}=\log_2(2a_+).
+    s_-=\frac{h}{(a_+-1/2)\log2},\qquad \sTan=\frac{g'(a_+)}{\log2}=\log_2(2a_+).
 \]
 For fixed $0\le s<s_-$, \cref{th:small} gives $D_s\ge e^{\kappa pn}$ for some $\kappa>0$ with high probability.
 Under the fractional law $r_G=z_G^s/Y_s=w_G^s/D_s$, for any fixed $C>0$,
@@ -170,11 +170,11 @@ Under the fractional law $r_G=z_G^s/Y_s=w_G^s/D_s$, for any fixed $C>0$,
 \]
 Polynomially many independent draws from this tilt miss all such clusters with high probability.
 The conclusion $D_s\le n^B$ of \cref{th:tail} is also impossible in this range.
-Strict convexity gives $s_-<s_{\rm tan}$.
-Indeed, $s_-\log2$ is the secant slope of $g$ between $1/2$ and $a_+$, and $s_{\rm tan}\log 2$ is its derivative at $a_+$.
-The maximizer of $f-g(a)+sa\log 2$ over $0\le a\le a_+$ first reaches $a_+$ at $s=s_{\rm tan}$.
+Strict convexity gives $s_-<\sTan$.
+Indeed, $s_-\log2$ is the secant slope of $g$ between $1/2$ and $a_+$, and $\sTan\log 2$ is its derivative at $a_+$.
+The maximizer of $f-g(a)+sa\log 2$ over $0\le a\le a_+$ first reaches $a_+$ at $s=\sTan$.
 This calculation concerns the upper bound in \eqref{eq:sigma}.
-It gives neither a matching lower bound for all cluster sizes nor polynomial control of $D_s$ for $s\ge s_{\rm tan}$.
+It gives neither a matching lower bound for all cluster sizes nor polynomial control of $D_s$ for $s\ge \sTan$.
 
 \begin{table}[htbp]
     \centering
@@ -182,7 +182,7 @@ It gives neither a matching lower bound for all cluster sizes nor polynomial con
         $\delta$ & $0.01$ & $0.05$ & $0.075$ & $0.10$\\ \hline
         $a_+$ & $0.9854$ & $0.9235$ & $0.8812$ & $0.8349$\\
         $s_-$ & $0.5443$ & $0.4876$ & $0.4472$ & $0.4013$\\
-        $s_{\rm tan}$ & $0.9788$ & $0.8852$ & $0.8175$ & $0.7396$
+        $\sTan$ & $0.9788$ & $0.8852$ & $0.8175$ & $0.7396$
     \end{tabular}
     \caption{Values of the upper root and the two slopes, rounded to four decimal places.}
     \label{tab:cluster-slopes}

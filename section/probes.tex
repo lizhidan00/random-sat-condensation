@@ -11,7 +11,7 @@ Recall the convention for the boundary of a neighborhood in \cref{sec:marked}.
     There exist constants $b,c>0$ depending only on $k,R,\eps$ such that, for all sufficiently large $n$ and uniformly for $x=m/n\in I$, with probability at least $1-e^{-cn}$, it holds that
     \begin{align}
         Z(F_m)&\le e^{n(B(x)+\eps)},\label{eq:upper}\\
-        \#\bigg\{\sigma\in{\rm Sol}(F_m): \bigg|\frac1n\sum_v\phi_v(F_m,\sigma)-\cT_x\phi\bigg|>\eps\bigg\} &\le e^{n(B(x)-b)}.\label{eq:rigid}
+        \#\bigg\{\sigma\in\Sol(F_m): \bigg|\frac1n\sum_v\phi_v(F_m,\sigma)-\cT_x\phi\bigg|>\eps\bigg\} &\le e^{n(B(x)-b)}.\label{eq:rigid}
     \end{align}
     The estimate in \eqref{eq:upper} holds for all $0\le x\le x_+$.
 \end{proposition}
@@ -37,14 +37,14 @@ Consider the following two random models.
         A constraint chooses a uniformly random spin and gives it weight $1-uS$, and gives the other spin weight one.
         Here $S$ is the product of $k-1$ independent samples from $\mu_x$, drawn afresh for every constraint.
 \end{itemize}
-Let $Z_H^{\rm bulk}$ and $Z_H^{\rm fields}$ be the respective partition functions, and let $L_u=\bbE\log(1-uP)$, where $P$ is the product of $k$ independent samples from $\mu_x$.
+Let $\Zbulk_H$ and $\Zfields_H$ be the respective partition functions, and let $L_u=\bbE\log(1-uP)$, where $P$ is the product of $k$ independent samples from $\mu_x$.
 
 \begin{lemma}\label{lem:probe-interpolation}
     For $N\ge k$ and $z\ge 0$,
     \begin{equation}\label{eq:int}
-        \bbE\log Z_H^{\rm bulk} \le \bbE\log Z_H^{\rm fields}-(k-1)Nz L_u+O_{k,z,u}(1).
+        \bbE\log \Zbulk_H \le \bbE\log \Zfields_H-(k-1)Nz L_u+O_{k,z,u}(1).
     \end{equation}
-    Moreover, for bounded $z$, any fixed $\delta>0$, and all sufficiently large $N$, the probability that $\log Z_H^{\rm bulk}$ deviates from its expectation by more than $\delta N$ is exponentially small in $N$, uniformly over $H$.
+    Moreover, for bounded $z$, any fixed $\delta>0$, and all sufficiently large $N$, the probability that $\log \Zbulk_H$ deviates from its expectation by more than $\delta N$ is exponentially small in $N$, uniformly over $H$.
 \end{lemma}
 \begin{proof}
     The case $z=0$ is immediate.
@@ -217,7 +217,7 @@ Conditioning on cleanliness would also restrict the degrees of untested boundary
 
     Combining \eqref{eq:int}, \eqref{eq:account}, \eqref{eq:history} and \eqref{eq:tilt} gives
     \begin{align}
-        \bbE(\log Z_H^{\rm bulk}\mid\text{history}) &\le nB(x)+\lambda tn\,\cT_x\phi\nonumber\\
+        \bbE(\log \Zbulk_H\mid\text{history}) &\le nB(x)+\lambda tn\,\cT_x\phi\nonumber\\
         &\quad+\bigl(C_k\eta+\lambda^2+O_{k,R,D}(t)\bigr)tn +O_{k,R,D}(1-u)n+O_{k,R,D,u}(1).\label{eq:probe}
     \end{align}
     To see the cancellation, the sum of the $a(T_j)$ differs from $I_0A_x$ by at most $(1+|A_x|)\eta tn$.
@@ -228,7 +228,7 @@ Conditioning on cleanliness would also restrict the degrees of untested boundary
     With these choices the error terms in \eqref{eq:probe} sum to at most $\lambda\eps tn/8$ for large $n$.
     By the conditional concentration bound of \cref{lem:probe-interpolation} with deviation $\lambda\eps tn/8$ and \cref{lem:probe-history}, \eqref{eq:history} and
     \[
-        \log Z_H^{\rm bulk}\le nB(x)+\lambda tn(\cT_x\phi+\eps/4)
+        \log \Zbulk_H\le nB(x)+\lambda tn(\cT_x\phi+\eps/4)
     \]
     hold jointly with exponentially high probability.
 
@@ -243,7 +243,7 @@ Conditioning on cleanliness would also restrict the degrees of untested boundary
     Removing the discarded probes decreases the sum for any assignment by at most $\eta tn$.
     Consequently,
     \[
-        \frac{|\mathcal A|}{2} \exp\big(\lambda tn(\cT_x\phi+\eps/2)\big) \le Z_H^{\rm bulk} \le \exp\big(nB(x)+\lambda tn(\cT_x\phi+\eps/4)\big).
+        \frac{|\mathcal A|}{2} \exp\big(\lambda tn(\cT_x\phi+\eps/2)\big) \le \Zbulk_H \le \exp\big(nB(x)+\lambda tn(\cT_x\phi+\eps/4)\big).
     \]
     Applying the same argument to $-\phi$ proves \eqref{eq:rigid} in the Poisson model.
     Conditioning on the clause count being $m=xn$ costs a factor $O_k(\sqrt n+1)$ in the failure probabilities for both \eqref{eq:upper} and \eqref{eq:rigid}.

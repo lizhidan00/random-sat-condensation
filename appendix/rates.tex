@@ -37,8 +37,8 @@ The example in \cref{sec:unicycle} shows why this fails for a set chosen after o
     Here $r=O_k(\log^2 n)$, so the probability of reaching the size cutoff is $O_k(n^{-1/6})$.
     Test variables breadth first and expose the indices of new incident clauses and their supports.
     After $u_0$ tested variables and $s_0$ discovered clauses, all unexposed clauses independently avoid the tested sites.
-    The next fresh count has law $\operatorname{Bin}(m'-s_0,k/(N-u_0))$.
-    Its total variation distance from $\operatorname{Pois}(d)$ is $O_k(B/n)$.
+    The next fresh count has law $\Bin(m'-s_0,k/(N-u_0))$.
+    Its total variation distance from $\Poi(d)$ is $O_k(B/n)$.
     Coupling each Bernoulli of mean $q$ to a Poisson of that mean costs $O(q^2)$, and the difference of the means of the sums is $O_k(B/n)$.
     On a common count within the cutoff, the other positions are uniform without replacement in their respective clauses.
     The chance per position of hitting a previously seen label is $O_k(B/n)$.

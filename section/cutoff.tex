@@ -196,8 +196,8 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     The two support estimates in that section permit the following coarse losses for all sufficiently large $k$, independently of the cell.
     In the unsigned small-set range the base is below $1/2$, so the failure rate is at least $\tau/4$.
     In the planted range the base is also below $1/2$.
-    The expected failing root count is at most $(n+1)\exp\bigl(n(f_{\rm ann}-(\log 2)p^{3/2})\bigr)$.
-    As $f_{\rm ann}-B=O(k^3p^2)=o_k(p^{3/2})$, Markov gives count loss $p^2$ and failure rate $p^2$ for large $k$.
+    The expected failing root count is at most $(n+1)\exp\bigl(n(f_{\ann}-(\log 2)p^{3/2})\bigr)$.
+    As $f_{\ann}-B=O(k^3p^2)=o_k(p^{3/2})$, Markov gives count loss $p^2$ and failure rate $p^2$ for large $k$.
 
     Choose a rational $0<b_2<\min(b_L,p^2)/2$.
     The following bound then holds for all but at most $e^{n(B-b_2)}$ roots.
@@ -234,7 +234,7 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     On an input with $n$ variables, simulate the first $n$ bit steps of this computation, including the time spent checking all inequalities.
     Choose the first complete record with $b_1\ge m/n$.
     If no such record is found, return failure.
-    Otherwise return $\mathsf{Count}(F_m,\eps,\beta)$ for the selected $\beta$.
+    Otherwise return $\Count(F_m,\eps,\beta)$ for the selected $\beta$.
     Comparing the complete records with $m/n$ takes polynomial time for $m\le n/p$.
 
     Fix $a<x_\dagger$.
@@ -255,5 +255,5 @@ The test requires no rate of convergence in \cref{pr:bootstrap}.
     The lower bound on $k$ in \cref{th:counter} is absolute.
     The tree estimates, the comparison of exponents, the bound on rare literals, and the contraction of the moment recursion all hold for sufficiently large $k$ independently of the final choice of $g,\rho$.
     The length of the finite initial segment $\mathcal R$ and the minimum value of $\beta$ may depend on both $k$ and $a$.
-    In particular, this argument gives no uniform bound on the degree of the polynomial as $a\uparrow\alpha_{\rm B}$.
+    In particular, this argument gives no uniform bound on the degree of the polynomial as $a\uparrow\alphaBethe$.
 \end{remark}

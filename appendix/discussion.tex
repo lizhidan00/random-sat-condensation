@@ -8,7 +8,7 @@ This appendix identifies the estimates that follow from the mass bound and gives
 \subsection{The choice of the tilt}
 In the notation of \cref{sec:spectrum}, the prediction for the complexity in~\cite[Eqs.~(78)--(81)]{MRTS} is $p\bigl(f-g(a)\bigr)$ to leading order.
 The change of variables is $\zeta=\tfrac32\log2-\delta$ and $\sigma=a$.
-Substituting $a=2^{s-1}$ in their equation for the Parisi parameter gives the value $s_{\rm tan}$ discussed there.
+Substituting $a=2^{s-1}$ in their equation for the Parisi parameter gives the value $\sTan$ discussed there.
 The first moment estimate gives the corresponding upper bound and identifies its maximum to leading order.
 A matching lower bound at the upper endpoint remains open.
 Results proving concentration on a bounded number of clusters up to arbitrarily small mass in random regular NAE-SAT \cite{NSS1,NSS2} concern a different input law and predicate.
@@ -66,10 +66,10 @@ The next estimate concerns the clusters of the random formula itself.
 Consequently, along inputs having some $r_G\ge u>0$ uniformly, no upper bound $C\lambda^j+o_n(1)$ with fixed $C$ and $\lambda<1-2b$ can hold for all fixed even $j$.
 Choose $j$ first and then let $n$ grow.
 
-For a genuine mixture with $0<r_G<1$, fix a representative $\tau$ of this cluster and put $V=\operatorname{Cov}_\nu(\sigma)$.
+For a genuine mixture with $0<r_G<1$, fix a representative $\tau$ of this cluster and put $V=\Cov_\nu(\sigma)$.
 Conditioning on membership in the cluster gives
 \[
-    \frac{\|V\|_{\rm F}}n\ge \frac{\tau^{\mathsf T}V\tau}{n^2} =\operatorname{Var}_\nu(R(\sigma,\tau)) \ge r_G(1-r_G)(1-2b-q)^2 .
+    \frac{\|V\|_{\Frob}}n\ge \frac{\tau^{\transpose}V\tau}{n^2} =\Var_\nu(R(\sigma,\tau)) \ge r_G(1-r_G)(1-2b-q)^2 .
 \]
 The first inequality is matrix Cauchy--Schwarz.
 Independent one-site predictions with the correct means still miss a macroscopic correlation matrix in this case.
@@ -88,7 +88,7 @@ By \cref{th:tail}, a positive answer would yield an algorithm that, given the si
 Taking $H_*=Z$ on satisfiable formulas would relate the sum in \eqref{eq:moment} directly to $D_s$.
 However, the addition of one clause can eliminate all solutions of a formula.
 The difficulty is to control the capped sum while retaining the pointwise estimate on the change of $H_*$ under clause insertion.
-The estimates of \cref{sec:spectrum} suggest studying this question for $s$ close to $s_{\rm tan}$.
+The estimates of \cref{sec:spectrum} suggest studying this question for $s$ close to $\sTan$.
 
 \begin{question}\label{qu:joint}
     Can the joint probabilities in \cref{th:survey} be estimated to the required accuracy in time polynomial in $n/\eps$?

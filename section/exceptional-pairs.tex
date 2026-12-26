@@ -14,7 +14,7 @@ The following lemma gives a consequence of the same estimate above the crossing.
     \[
         Z(F_{\lfloor yn\rfloor})\le \exp(n(B(y)-c)).
     \]
-    In particular, $(x_\dagger,x_+]\subseteq\mathcal D_k$ and $\alpha_{\rm B}(k)\le x_\dagger$.
+    In particular, $(x_\dagger,x_+]\subseteq\mathcal D_k$ and $\alphaBethe(k)\le x_\dagger$.
 \end{lemma}
 \begin{proof}
     By \cref{lem:cross}, $\su(y)>B(y)$.
@@ -49,7 +49,7 @@ The following lemma gives a consequence of the same estimate above the crossing.
     \[
         1-2p+p\frac{(un)_k}{(n)_k}\le 1-2p+pu^k.
     \]
-    By independence, the expected number of such solution pairs is at most $\exp\bigl(n(2 f_{\rm ann}(x)+f_x(u))\bigr)$, where
+    By independence, the expected number of such solution pairs is at most $\exp\bigl(n(2 f_{\ann}(x)+f_x(u))\bigr)$, where
     \[
         f_x(u)=H_2(u)-\log2+x\log\frac{1-2p+pu^k}{(1-p)^2} \le H_2(u)-\log2+\frac{xp}{(1-p)^2}u^k.
     \]
@@ -69,7 +69,7 @@ The following lemma gives a consequence of the same estimate above the crossing.
             \]
     \end{itemize}
     This proves the estimate.
-    By \eqref{eq:tree}, $2(f_{\rm ann}(x)-B(x))=O(k^3p^2)=o_k(k^{-6})$.
+    By \eqref{eq:tree}, $2(f_{\ann}(x)-B(x))=O(k^3p^2)=o_k(k^{-6})$.
     Summing over at most $n+1$ possible agreement fractions and applying Markov's inequality gives the desired exponential bound for these pairs.
 
     \paragraph{Pairs at distance at most $\theta n$.}
@@ -82,7 +82,7 @@ The following lemma gives a consequence of the same estimate above the crossing.
     For a solution in that set, use the trivial bound $K_F(\sigma)\le Z(F)$.
     With exponentially high probability,
     \begin{align}
-        \sum_{\sigma\in{\rm Sol}(F)} K_F(\sigma) &\le Z(F)e^{n(\su(x)+d/4)}+e^{n(B(x)-b)}Z(F)\nonumber\\
+        \sum_{\sigma\in\Sol(F)} K_F(\sigma) &\le Z(F)e^{n(\su(x)+d/4)}+e^{n(B(x)-b)}Z(F)\nonumber\\
         &\le e^{2nB(x)}\big(e^{-nd/2}+e^{-nb/2}\big).\label{eq:near}
     \end{align}
     Since the two estimates are uniform in the respective ranges of $x$, combining them and decreasing the positive constants gives \eqref{eq:basic}.

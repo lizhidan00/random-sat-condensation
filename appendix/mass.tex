@@ -58,10 +58,10 @@ The following estimate holds uniformly over a neighborhood of $x$.
 \begin{proof}
     Write $f=\log 2-3\delta/4$.
     Expanding $\log(1-p)$ gives $\bbE Z(H)\le\exp\bigl((f+O(p))pN\bigr)$.
-    Let $\Prb_{\rm pl}$ be the law obtained by first choosing a uniform assignment $\sigma$ and then sampling $H$ with $m$ clauses conditioned on $\sigma\models H$.
+    Let $\Prb_{\planted}$ be the law obtained by first choosing a uniform assignment $\sigma$ and then sampling $H$ with $m$ clauses conditioned on $\sigma\models H$.
     For any event $\mathcal A$ concerning $(H,\sigma)$, the change of measure gives
     \begin{equation}\label{mass:eq:planted}
-        \bbE\mu_H(\mathcal A) =\bbE Z(H)\cdot\bbE_{\rm pl}\left(\frac{\one_{\mathcal A}}{Z(H)}\right).
+        \bbE\mu_H(\mathcal A) =\bbE Z(H)\cdot\bbE_{\planted}\left(\frac{\one_{\mathcal A}}{Z(H)}\right).
     \end{equation}
     Indeed, the planted probability of each satisfying pair $(H,\sigma)$ is $\Prb(H)/\bbE Z(H)$.
     Apply \eqref{mass:eq:planted} to the event $U\ge a_0pN$.
@@ -275,10 +275,10 @@ The comparison concerns expectations of the nonnegative, clause-order invariant 
     Average \eqref{mass:eq:starlower} on $\mathcal D$.
     Independence of $\mathcal D$ and $F$ gives, for $t\ge t_0(k,\delta)$ large enough that $1-e^{-c_2pt}\ge1/2$,
     \begin{align*}
-        \frac1{16}e^{-(\xi_k+\zeta_k)pt} \bbE\bigl(\one_{\rm pairs}B_F(e^{-5kt})\bigr) &\le \bbE_{\mathcal P}\bigl(\one_{\mathcal D}\mu_{F^+}(A)\bigr)\\
+        \frac1{16}e^{-(\xi_k+\zeta_k)pt} \bbE\bigl(\one_{\pairs}B_F(e^{-5kt})\bigr) &\le \bbE_{\mathcal P}\bigl(\one_{\mathcal D}\mu_{F^+}(A)\bigr)\\
         &\le 2(2\lambda t+1)\exp(-c_3pt+C_k(t^2+t)/n).
     \end{align*}
-    Here $\one_{\rm pairs}$ denotes the indicator of the event of \cref{mass:le:pairs}.
+    Here $\one_{\pairs}$ denotes the indicator of the event of \cref{mass:le:pairs}.
     The first line remains valid on unsatisfiable formulas by the zero-mass convention.
     The second line uses \eqref{mass:eq:law} and \eqref{mass:eq:upper}.
     For fixed $k$ the linear prefactor is absorbed by $C_{k,\delta}\exp(c_3pt/4)$.
@@ -304,7 +304,7 @@ If $s=1-\beta$, then
 \[
     D_s=\sum_G w_G^s=\int W_F^{-\beta}\,\satdiff\mu_F,\qquad \sum_{G:w_G\le u} w_G\le u^\beta D_s .
 \]
-In particular $\bbE(\one_{\rm pairs}D_s)\le C'$ and $D_s$ is tight on this event.
+In particular $\bbE(\one_{\pairs}D_s)\le C'$ and $D_s$ is tight on this event.
 Every cluster of mass more than $u$ is among the largest $\lceil1/u\rceil$.
 The following formulation makes the dependence on the error parameter explicit.
 

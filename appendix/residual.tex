@@ -16,7 +16,7 @@ These finite sums are defined independently of that interpretation.
 For any signed $G$, set $W=[n]\setminus G$.
 Define $L_G$ to be the maximum component size in the graph on $W$ joining variables in a common residual clause after assigning $G$, with $L_G=0$ for $W=\varnothing$.
 Keep this definition even if an empty clause occurs.
-An exact count and a witness, if any, cost $\operatorname{poly}(n+|F|)2^{L_G}$ by component enumeration.
+An exact count and a witness, if any, cost $\poly(n+|F|)2^{L_G}$ by component enumeration.
 The bound $|W|\le bn$ alone still allows exponential cost.
 
 \paragraph{A sufficient moment condition.}
@@ -29,9 +29,9 @@ Define a capped weight
 Assume that the following bounds hold for every added clause $a$ and every $F$, with a common $\ell\ge0$.
 \begin{align}
     H_*(F+a)&\ge e^{-\ell}H_*(F),\qquad \rho=128 k^2 b e^{s\ell}<1, \label{eq:lip}\\
-    \bbE_{\mathrm{Poi}}\sum_{G:\,|G|\ge(1-b)n} U_G(F)&\le n^A , \qquad \Prb_{M}\bigl(0<H_*(F)\le n^A Z(F)\bigr)=1-o(1). \label{eq:moment}
+    \bbE_{\poiModel}\sum_{G:\,|G|\ge(1-b)n} U_G(F)&\le n^A , \qquad \Prb_{M}\bigl(0<H_*(F)\le n^A Z(F)\bigr)=1-o(1). \label{eq:moment}
 \end{align}
-Here $\bbE_{\mathrm{Poi}}$ refers to a Poisson number of clauses with mean $M$, whereas $\Prb_M$ refers to exactly $M$ clauses.
+Here $\bbE_{\poiModel}$ refers to a Poisson number of clauses with mean $M$, whereas $\Prb_M$ refers to exactly $M$ clauses.
 The cap ensures that the contribution of each core to the first quantity in \eqref{eq:moment} is at most one, even for an exceptionally large cluster.
 All parameters can depend on $k,x,s$.
 For instance, $\ell\le k/4$ suffices for the second inequality in \eqref{eq:lip} when $k$ is sufficiently large.
@@ -84,8 +84,8 @@ The existence of such a normalizer above the Bethe threshold remains open.
     To this end let $F$ have a Poisson number of clauses of mean $M$, and let $a_1,\ldots,a_t$ be independent fresh clauses.
     For any nonnegative function $\varphi$ depending on the formula only through its multiset of clauses and the ordered tuple of marked clauses, the Poisson distribution gives
     \begin{align*}
-        &\bbE_{\mathrm{Poi}}\sum_{i_1,\ldots,i_t\ \mathrm{distinct}} \varphi(F;C_{i_1},\ldots,C_{i_t})\\
-        &\qquad=M^t\,\bbE_{\mathrm{Poi},a_1,\ldots,a_t} \varphi(F+a_1+\cdots+a_t;a_1,\ldots,a_t),
+        &\bbE_{\poiModel}\sum_{i_1,\ldots,i_t\ \distinct} \varphi(F;C_{i_1},\ldots,C_{i_t})\\
+        &\qquad=M^t\,\bbE_{\poiModel,a_1,\ldots,a_t} \varphi(F+a_1+\cdots+a_t;a_1,\ldots,a_t),
     \end{align*}
     where $C_i$ denotes the clause at position $i$.
     Indeed, multiplying the Poisson probability of $m$ by the falling factorial $(m)_t$ gives $M^t$ times the Poisson probability of $m-t$.
@@ -95,7 +95,7 @@ The existence of such a normalizer above the Bethe threshold remains open.
     For a clause vertex with $r$ children, the factor in \eqref{eq:residual-intersection} is at most $(8k^2/n)^r$ since $r\ge1$.
     Since $\sum r=j-1$ and $t\le j-1$, summing over labeled trees gives
     \[
-        \bbE_{\mathrm{Poi}}\!\left(U_G\one_{\{L_G\ge j\}}\right) \le 16^j n(bn)^{j-1}\left(\frac{8 k^2 e^{s\ell}}{n}\right)^{j-1} \bbE_{\mathrm{Poi}}U_G =16n\rho^{j-1}\bbE_{\mathrm{Poi}}U_G .
+        \bbE_{\poiModel}\!\left(U_G\one_{\{L_G\ge j\}}\right) \le 16^j n(bn)^{j-1}\left(\frac{8 k^2 e^{s\ell}}{n}\right)^{j-1} \bbE_{\poiModel}U_G =16n\rho^{j-1}\bbE_{\poiModel}U_G .
     \]
     The bound holds trivially for $j=1$.
     This step uses no conditional independence of residual clauses given a solution core.

@@ -1,7 +1,7 @@
 % !TeX root = ../random-sat-condensation.tex
 \section{The Projected Recursion above the Bethe Threshold}\label{sec:barrier}
 
-How does the projected recursion behave at a density above $\alpha_{\rm B}(k)$?
+How does the projected recursion behave at a density above $\alphaBethe(k)$?
 The proof of \cref{th:counter} uses the overlap bound twice, to control the true normalizing factors and to estimate the error introduced by projection.
 Neither application is justified above the crossing.
 The estimates returned by \cref{alg:moments}, however, satisfy the bounds imposed by the projection on \emph{every} input.
@@ -101,7 +101,7 @@ The tree law used in bounds is always unconditional.
     Let $D_v^\infty$ be the corresponding star denominator on the tree with infinite-depth child messages, and let $d_v$ be its number of child clauses.
     For each ancestor-closed $U$ one has
     \begin{equation}\label{bar:eq:id}
-        \prod_{v\in U}D_v^\infty= 2^{-|U|}(1-p)^{-\sum_{v\in U}d_v} \sum_{\sig_U}\prod_{a:\,{\rm parent}(a)\in U} \left(1-I_{a,U}(\sig_U) \prod_{w\in{\rm children}(a)\setminus U}Q_{aw}\right).
+        \prod_{v\in U}D_v^\infty= 2^{-|U|}(1-p)^{-\sum_{v\in U}d_v} \sum_{\sig_U}\prod_{a:\,\parent(a)\in U} \left(1-I_{a,U}(\sig_U) \prod_{w\in\children(a)\setminus U}Q_{aw}\right).
     \end{equation}
     Here $Q_{aw}$ is the infinite cavity probability that $w$ falsifies its literal.
     The indicator $I_{a,U}$ tests that all literals on $U$ in $a$ are false, including the parent literal.
@@ -115,7 +115,7 @@ The tree law used in bounds is always unconditional.
     Write $\partial_0 U$ for the other clauses with parent in $U$, and $I_a$ for the indicator that the chosen parent spin falsifies its literal.
     For $s=160$ the inverse $s$th power of the left side is at most
     \begin{equation}\label{bar:eq:charge}
-        C(U)=2^{s|U|}(1-p)^{s\sum_{v\in U} d_v} \prod_{a\in\partial_0 U}(1-S_a)^{-s I_a}, \qquad S_a=\prod_{w\in{\rm children}(a)}Q_{aw}.
+        C(U)=2^{s|U|}(1-p)^{s\sum_{v\in U} d_v} \prod_{a\in\partial_0 U}(1-S_a)^{-s I_a}, \qquad S_a=\prod_{w\in\children(a)}Q_{aw}.
     \end{equation}
     For a boundary clause the expected factor including $(1-p)^s$ is
     \[
@@ -335,8 +335,8 @@ In particular $E_a\le4$ even for sizes outside the displayed range, and $E_a(r,0
 
     To finish the proof, it suffices to verify satisfiability throughout the stated interval.
     By \Cref{th:structure}, $x_\dagger<x_0<x_+$ and $(x_\dagger,x_+]\subseteq\mathcal D_k$.
-    At and above $x_+$ even the first moment tends to zero, since $f_{\rm ann}(x_+)<0$.
-    The established large-$k$ satisfiability bound \cite[Theorem 1 and (1.3)]{DSS} is $\alpha_{\rm SAT}\ge 2^k\log2-(1+\log2)/2-o_k(1)$.
+    At and above $x_+$ even the first moment tends to zero, since $f_{\ann}(x_+)<0$.
+    The established large-$k$ satisfiability bound \cite[Theorem 1 and (1.3)]{DSS} is $\alphaSAT\ge 2^k\log2-(1+\log2)/2-o_k(1)$.
     The limiting difference between the two displayed threshold locations is $\log2-1/2$.
     Hence there is a positive margin at $x_0$.
     For a fixed density strictly below the satisfiability threshold in that model, take a slightly higher density still below it.

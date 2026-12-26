@@ -43,10 +43,10 @@ The application below requires the following estimate for every fixed $\tau>0$, 
     \]
     Summing over the possible sizes and then over $\sigma$, the expected number of solutions violating \eqref{eq:sparse} in this range is at most
     \[
-        2^n(1-p)^m\exp(-c_0np^{3/2}\log k) =\exp\big(n(f_{\rm ann}(x)-c_0p^{3/2}\log k)\big)
+        2^n(1-p)^m\exp(-c_0np^{3/2}\log k) =\exp\big(n(f_{\ann}(x)-c_0p^{3/2}\log k)\big)
     \]
     for some absolute $c_0>0$.
-    By \eqref{eq:tree}, $f_{\rm ann}(x)-B(x)=O(k^3p^2)=o_k(p^{3/2}\log k)$.
+    By \eqref{eq:tree}, $f_{\ann}(x)-B(x)=O(k^3p^2)=o_k(p^{3/2}\log k)$.
     Markov's inequality completes the proof.
 \end{proof}
 
@@ -69,17 +69,17 @@ The following bound on the number of clauses incident to a small set of variable
 
 \subsection{Comparison with the residual formula}
 
-Fix $\sigma\in{\rm Sol}(F)$ and form $W_t$ according to \eqref{eq:peel}.
+Fix $\sigma\in\Sol(F)$ and form $W_t$ according to \eqref{eq:peel}.
 For an integer $M\ge1$, let
 \[
-    H_t=\sum_{v=1}^n h_v^{(M)}(W_t),\qquad B_t^{\rm big}=\#\{v\in W_t:\text{the component of }v\text{ has size }>M\}.
+    H_t=\sum_{v=1}^n h_v^{(M)}(W_t),\qquad \Bbig_t=\#\{v\in W_t:\text{the component of }v\text{ has size }>M\}.
 \]
 
 \begin{lemma}\label{lem:ball-comparison}
     Suppose that $\sigma$ satisfies \eqref{eq:sparse} and that every set of at most $\tau n$ variables meets at most $\omega n$ clauses.
     If $2^{-t}\theta\le\tau<1/2$ and $|W_t|\le\theta n$, then
     \begin{equation}\label{eq:sand}
-        H_t\le\log K_F(\sigma) \le H_t+n H_2(\tau)+(\log2)(B_t^{\rm big}+M\omega n).
+        H_t\le\log K_F(\sigma) \le H_t+n H_2(\tau)+(\log2)(\Bbig_t+M\omega n).
     \end{equation}
     The upper bound holds without the assumption $|W_t|\le\theta n$.
 \end{lemma}
@@ -108,7 +108,7 @@ For an integer $M\ge1$, let
     Drop every residual clause whose original clause meets $Y$ and ignore all new constraints caused by the exterior flips.
     Each dropped clause belongs to a single original residual component.
     Thus at most $\omega n$ components of size at most $M$ are affected, and allowing arbitrary assignments on each of them increases the count by a factor at most $2^M$ per component.
-    Allowing all assignments on the larger components contributes at most $2^{B_t^{\rm big}}$.
+    Allowing all assignments on the larger components contributes at most $2^{\Bbig_t}$.
     Multiplying these bounds proves the upper bound in \eqref{eq:sand}.
 \end{proof}
 
@@ -140,7 +140,7 @@ For an integer $M\ge1$, let
     By \cref{lem:small-tree-component}, the first two means are bounded by $b_0<\theta/2$ and $2b_0/M$, respectively.
     Together with the continuity of $\su$ from \cref{pr:slope}, these bounds imply that throughout a sufficiently small neighborhood of $x_0$, with exponentially high probability, all but at most $e^{n(B(x)-b)}$ solutions satisfy
     \[
-        |W_t|\le\theta n,\qquad B_t^{\rm big}/n\le 2b_0/M+\eps/8,\qquad |H_t/n-\su(x)|\le\eps/3
+        |W_t|\le\theta n,\qquad \Bbig_t/n\le 2b_0/M+\eps/8,\qquad |H_t/n-\su(x)|\le\eps/3
     \]
     for some $b>0$.
     Combining \cref{lem:internal-support,lem:few-touched} and \cref{lem:ball-comparison} proves the desired estimate on this neighborhood, decreasing $b$ to absorb the finite union of exceptional sets.

@@ -6,7 +6,7 @@ By \eqref{eq:tree}, an error of order $p$ in the value of $B(x_\dagger)$ corresp
 The goal is therefore to establish $B(x_\dagger)=p\log 2+o_k(p)$.
 
 There are two ways of estimating $K_{F_j}(\sigma)$.
-For a fixed assignment $\sigma$, conditioning on $\sigma\in{\rm Sol}(F_j)$ makes the numbers of clauses supported by the different variables particularly easy to analyze after Poissonization.
+For a fixed assignment $\sigma$, conditioning on $\sigma\in\Sol(F_j)$ makes the numbers of clauses supported by the different variables particularly easy to analyze after Poissonization.
 On the other hand, \eqref{eq:ball} estimates $K_{F_j}(\sigma)$ for all but a small number of solutions of the ordinary random formula.
 To compare the two estimates, it suffices to find one solution that satisfies both.
 Only this last step requires \cref{pr:bootstrap}.
@@ -15,7 +15,7 @@ Only this last step requires \cref{pr:bootstrap}.
 \begin{lemma}[The size of a planted Hamming ball]\label{lem:planted}
     Fix $0<\zeta<1/100$.
     For sufficiently large $k$ and then $n$, let $j/n\in I$ and fix an assignment $\sigma$.
-    Conditional on $\sigma\in{\rm Sol}(F_j)$, with probability at least $1-e^{-c_\zeta pn}$,
+    Conditional on $\sigma\in\Sol(F_j)$, with probability at least $1-e^{-c_\zeta pn}$,
     \[
         (1-2\zeta)p\log2\le n^{-1}\log K_{F_j}(\sigma) \le p(\log2+4\zeta),
     \]
@@ -150,4 +150,4 @@ Writing $X_{<K}$ for this number, Markov's inequality gives
 \]
 By \eqref{eq:tree}, with high probability $n^{-1}\log Z\le B(x)-c_\zeta p/4$.
 This one-sided argument uses only planting and the tree calculation.
-It supplies an independent check on the upper bound for $\alpha_{\rm B}$ at fixed additive offsets.
+It supplies an independent check on the upper bound for $\alphaBethe$ at fixed additive offsets.

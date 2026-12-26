@@ -14,9 +14,9 @@ When $F_m$ is satisfiable,
 For $0\le i<m$, let $f$ be the $(i+1)$-st clause.
 To approximate $r_i$ at depth $h$, start with the $k$ variables in $\partial f$ and add the first $k^2h-k$ variables outside $\partial f$ in increasing label order.
 Denote this set by $R_0$.
-Given the table returned by $\mathsf{Moments}(F_i,R_0,h)$, compute
+Given the table returned by $\Moments(F_i,R_0,h)$, compute
 \begin{equation}\label{eq:computed-ratio}
-    \widehat r_i=\operatorname{clip}_{[0,1]} \left(1-p\sum_{S\subseteq\partial f} \Big(\prod_{v\in S}s_{fv}\Big)\widehat m(S)\right).
+    \widehat r_i=\Clip_{[0,1]} \left(1-p\sum_{S\subseteq\partial f} \Big(\prod_{v\in S}s_{fv}\Big)\widehat m(S)\right).
 \end{equation}
 The corresponding identity for $r_i$ follows by expanding the indicator that $f$ is violated.
 Since clipping to $[0,1]$ is nonexpansive and $p2^k=1$, the absolute error in $\widehat r_i$ is at most the maximum absolute error among the $2^k$ entries used in \eqref{eq:computed-ratio}.
@@ -26,11 +26,11 @@ For $m\ge1$, choose the depth
 \begin{equation}\label{eq:depth}
     j=\lceil\log_2(1/\eps)\rceil,\qquad h=j+\lceil\log_2(16n(m+1))\rceil .
 \end{equation}
-The work limits in \cref{alg:count} are enforced separately for each call to $\mathsf{Moments}$ at the root.
+The work limits in \cref{alg:count} are enforced separately for each call to $\Moments$ at the root.
 See \cref{sec:implementation} for the implementation of these limits.
 
 \begin{algorithm}[tbp]
-    \caption{$\mathsf{Count}(F_m,\eps,\beta)$}\label{alg:count}
+    \caption{$\Count(F_m,\eps,\beta)$}\label{alg:count}
     \DontPrintSemicolon
     \If{$m=0$}{\KwRet $2^n$\;}
     Compute $j,h$ by \eqref{eq:depth}\;
@@ -38,7 +38,7 @@ See \cref{sec:implementation} for the implementation of these limits.
     $P\gets k^2h$, \quad $\Delta\gets 2^{-P}$, \quad $\widehat Z\gets 2^n$\;
     \For{$i=0,\ldots,m-1$}{
         Let $f$ be clause $i+1$ and extend $\partial f$ to $R_0$ as above\;
-        Run $\widehat m\gets\mathsf{Moments}(F_i,R_0,h)$ with a fresh cache, aborting before visiting more than $2^{5kh}$ distinct deletion sets or a set $U$ with $d_i(U)>3k2^kh$\;
+        Run $\widehat m\gets\Moments(F_i,R_0,h)$ with a fresh cache, aborting before visiting more than $2^{5kh}$ distinct deletion sets or a set $U$ with $d_i(U)>3k2^kh$\;
         \If{the call aborts}{\KwRet failure\;}
         Compute $\widehat r_i$ by \eqref{eq:computed-ratio} and set $\widehat Z\gets\widehat Z\cdot\widehat r_i$\;
     }
@@ -49,7 +49,7 @@ See \cref{sec:implementation} for the implementation of these limits.
 
 \begin{proposition}\label{pr:fixed-count}
     Fix $a<x_\dagger$, and let $g,\rho,\beta$ satisfy \eqref{eq:goal} and \eqref{eq:choices} up to $m\le\lfloor an\rfloor$.
-    With probability $1-O_{k,a,g,\rho,\beta}(1/n)$ over $F_m$, for every $0\le l\le m$ and every $0<\eps\le1/2$, $\mathsf{Count}(F_l,\eps,\beta)$ returns a number $\widehat Z$ satisfying
+    With probability $1-O_{k,a,g,\rho,\beta}(1/n)$ over $F_m$, for every $0\le l\le m$ and every $0<\eps\le1/2$, $\Count(F_l,\eps,\beta)$ returns a number $\widehat Z$ satisfying
     \[
         (1-\eps)Z(F_l)\le\widehat Z\le(1+\eps)Z(F_l).
     \]
@@ -130,17 +130,17 @@ Testing a rejected extension costs only polynomial work in the input size and th
 \paragraph{Exact projection on a dyadic mesh.}
 Let $q_*=2^k-1$.
 At one pivot use common denominator $2^Pq_*^d$ in \eqref{eq:staralg}.
-Write $A_T$ for the integer numerator of $\widehat N_v(T)$ and $B_{\rm int}$ for the integer numerator of $\widehat D_v$.
+Write $A_T$ for the integer numerator of $\widehat N_v(T)$ and $\Bint$ for the integer numerator of $\widehat D_v$.
 Each child coordinate has modulus at most $2^{|R'|/2}$ by the layer norm bound, including the exact empty coordinate.
 As $\sum_I|c_I|=2^d$, all partial integer sums have modulus at most $2^{P+|R'|/2}(2q_*)^d$.
-Cancellations, even to $B_{\rm int}=1$, require no extra precision.
+Cancellations, even to $\Bint=1$, require no extra precision.
 
-Use zero for $B_{\rm int}\le0$.
-For positive $B_{\rm int}$ put $l=t-1$, $M=\binom{|R|-1}l$, $V=\sum_T A_T^2$ and $H=\max(M B_{\rm int}^2,8^l V)$.
+Use zero for $\Bint\le0$.
+For positive $\Bint$ put $l=t-1$, $M=\binom{|R|-1}l$, $V=\sum_T A_T^2$ and $H=\max(M \Bint^2,8^l V)$.
 The squared projected coordinate is $M A_T^2/H$, valid also at $V=0$.
 The signed integer returned in mesh units is
 \[
-    \operatorname{sgn}(A_T)\max\{b'\in\mathbb Z_{\ge0}: (b')^2 H\le2^{2P} M A_T^2\}.
+    \sgn(A_T)\max\{b'\in\mathbb Z_{\ge0}: (b')^2 H\le2^{2P} M A_T^2\}.
 \]
 Use integer binary search with equality allowed.
 These integers have $O(P+|R|+|R'|+kd+1)$ bits since $M\le2^{|R|}$.
@@ -151,13 +151,13 @@ With a general rational tolerance, the precision index is computed by one shifte
 
 \paragraph{Running time.}
 Assume $m\le n/p=2^k n$ and $\beta$ satisfies \eqref{eq:choices}.
-The recursive branch takes $2^{O(k^2 2^k h)}\operatorname{poly}(n)$ bit operations for all $m$ calls together.
+The recursive branch takes $2^{O(k^2 2^k h)}\poly(n)$ bit operations for all $m$ calls together.
 By \eqref{eq:depth},
 \[
     16n(m+1)2^j\le2^h\le64n(m+1)/\eps .
 \]
 In the recursive branch ($h\le\beta n$), \eqref{eq:choices} gives $\beta<1/K=2^{-k}/k^2$ and $h\ge6$, forcing $n>2^k$ and hence $m+1<2n^2$.
-In the enumeration branch ($h>\beta n$), exact enumeration takes $2^n\operatorname{poly}(n,m,k)$; if $n\le2^k$ this is at most $(n/\eps)^{O(2^k)}$ (as $n/\eps\ge2$), while if $n>2^k$ then $m+1<2n^2$ and $2^n<2^{h/\beta}\le(128n^3/\eps)^{1/\beta}$.
+In the enumeration branch ($h>\beta n$), exact enumeration takes $2^n\poly(n,m,k)$; if $n\le2^k$ this is at most $(n/\eps)^{O(2^k)}$ (as $n/\eps\ge2$), while if $n>2^k$ then $m+1<2n^2$ and $2^n<2^{h/\beta}\le(128n^3/\eps)^{1/\beta}$.
 It follows that the worst-case running time of \cref{alg:count}, apart from reading the precision input, is
 \[
     (n/\eps)^{O(1+k^2 2^k+\beta^{-1})}.

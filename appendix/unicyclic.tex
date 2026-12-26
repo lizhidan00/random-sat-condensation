@@ -17,12 +17,12 @@ Index spins by bits $0,1$ and put
     w=z/2^{k-2},\quad u=1-w/2,\quad h=u^t,\qquad A=\begin{pmatrix}
         1-w&1\\
         1&1
-    \end{pmatrix},\qquad M=\operatorname{diag}(h,1)A^2 .
+    \end{pmatrix},\qquad M=\diag(h,1)A^2 .
 \]
 Here $h$ denotes a local field only in this appendix.
 Summing out the private variables gives $Z(z)=2^{v-2}T$, with
 \[
-    T=\operatorname{tr}M=2+h(2-2w+w^2),\qquad D=\det M=hw^2.
+    T=\tr M=2+h(2-2w+w^2),\qquad D=\det M=hw^2.
 \]
 The ordinary BP Bethe value near zero is $2^{v-2}\Lambda$, where $\Lambda$ is the eigenvalue of $M$ equal to four at zero.
 To see this, first contract the branches with unnormalized messages.
@@ -112,7 +112,7 @@ Condition on the unsigned formula containing a copy chosen by labels and on all 
 Both prescribed signings have conditional probability $2^{-ke}$.
 For the ordinary multiplicative Bethe normalization the outside germ is the same and nonzero at the origin.
 If both full quotients had meromorphic continuations to the disk, their quotient would give a meromorphic continuation of the ratio of the two component germs, a contradiction.
-Therefore failure has limiting lower probability at least $2^{-ke}(1-\exp(-\mu_{\rm uns}))>0$, where $\mu_{\rm uns}$ is the limiting unsigned mean.
+Therefore failure has limiting lower probability at least $2^{-ke}(1-\exp(-\muUns))>0$, where $\muUns$ is the limiting unsigned mean.
 This argument applies also after removing only trees.
 It does not rule out a normalization that treats the two signings differently from ordinary Bethe, or an algorithm on the remaining core.
 
@@ -135,7 +135,7 @@ At $z=1$ the partial counts have polynomial bit length.
 Thus all components of rank at most one can be evaluated exactly.
 The following modification of \cref{alg:count} incorporates this observation while preserving the random input guarantee.
 Select those components on the final input, evaluate them exactly at one, and in the telescoping product keep only the increments whose new clause belongs to an unextracted component.
-Replace $2^n$ by $2^{n_{\rm rem}}$ times the extracted count, where $n_{\rm rem}$ counts the unextracted variables.
+Replace $2^n$ by $2^{\nRem}$ times the extracted count, where $\nRem$ counts the unextracted variables.
 Use the original prefixes, reservoirs, depth and budgets for the retained queries.
 The identity follows by component factorization at every prefix.
 The uniform event of \Cref{sec:bits} already controls every increment before selection, so the same bound on the sum of absolute log errors applies.

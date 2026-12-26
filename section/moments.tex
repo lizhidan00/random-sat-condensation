@@ -31,7 +31,7 @@ A pattern $I$ chooses one subset per incident clause.
 Let $c_I=(-p/(1-p))^{\#\text{nonempty choices}}$, $\chi_I$ be the product of selected signs, $\pi_I$ the pivot parity and $B_I$ the set of other labels of odd multiplicity.
 For $T\subseteq R\setminus\{v\}$ form
 \begin{equation}\label{eq:staralg}
-    \widehat D_v=\sum_{\pi_I=0}c_I\chi_I\widehat m'(B_I),\qquad \widehat N_v(T)=\sum_{\pi_I=1}c_I\chi_I \widehat m'(T\mathbin{\triangle}B_I).
+    \widehat D_v=\sum_{\pi_I=0}c_I\chi_I\widehat m'(B_I),\qquad \widehat N_v(T)=\sum_{\pi_I=1}c_I\chi_I \widehat m'(T\sym B_I).
 \end{equation}
 Using true child moments yields $D_v=Z(G)/(2Z(G')(1-p)^d)$ and $N_v(T)=D_v m_G(T\cup\{v\})$ on satisfiable parents, by integrating against the independent fair pivot and child law.
 
@@ -44,16 +44,16 @@ On vectors indexed by $\mathcal T_{v,t}$ use the norm
     \|y\|^2=\frac1{|\mathcal T_{v,t}|}\sum_{T\in\mathcal T_{v,t}}y_T^2.
 \]
 Let $\Pi_t$ denote projection onto the ball of radius $R_*=\lambda^{(t-1)/2}$ in this norm, where $\lambda=1/8$.
-Let $[\,\cdot\,]_\Delta$ denote truncation toward zero to a multiple of $\Delta$, namely $[x]_\Delta=\operatorname{sgn}(x)\lfloor |x|/\Delta\rfloor\Delta$, applied entrywise to vectors.
+Let $[\,\cdot\,]_\Delta$ denote truncation toward zero to a multiple of $\Delta$, namely $[x]_\Delta=\sgn(x)\lfloor |x|/\Delta\rfloor\Delta$, applied entrywise to vectors.
 
 \begin{algorithm}[tbp]
-    \caption{$\mathsf{Moments}(G,R,u)$}\label{alg:moments}
+    \caption{$\Moments(G,R,u)$}\label{alg:moments}
     \DontPrintSemicolon
     Set $\widehat m(\varnothing)\gets1$ and $\widehat m(S)\gets0$ for every nonempty $S\subseteq R$\;
     \If{$u=0$}{\KwRet $\widehat m$\;}
     \ForEach{$v\in R$}{
         $G'\gets G\del v$,\quad $R'\gets(R\setminus\{v\})\cup\bigcup_{f\ni v}(\partial f\setminus\{v\})$\;
-        $\widehat m'\gets\mathsf{Moments}(G',R',u-1)$\;
+        $\widehat m'\gets\Moments(G',R',u-1)$\;
         Compute $\widehat D_v$ and $\widehat N_v(T)$ for all $T\subseteq R\setminus\{v\}$ by \eqref{eq:staralg}\;
         \For{$t=1,\ldots,|R|$}{
             \eIf{$\widehat D_v>0$}{
@@ -200,7 +200,7 @@ The three terms in $B_0(r)$ account for projection and rounding, exceptional pai
     Extend the child error $e'(A)$ by zero outside $\mathcal G_{u-1}(G')$.
     For every signing of the removed star form
     \[
-        U_N(T)=\sum_{\pi_I=1}c_I\chi_I e'(T\mathbin{\triangle}B_I),\qquad U_D=\sum_{\pi_I=0}c_I\chi_I e'(B_I).
+        U_N(T)=\sum_{\pi_I=1}c_I\chi_I e'(T\sym B_I),\qquad U_D=\sum_{\pi_I=0}c_I\chi_I e'(B_I).
     \]
     These equal the two differences on the parent event by inheritance.
     Square the sums first and drop the parent indicator on the resulting nonnegative terms.
@@ -214,7 +214,7 @@ The three terms in $B_0(r)$ account for projection and rounding, exceptional pai
     Distinct patterns leave at least one sign uncancelled, so their cross terms average to zero.
     More precisely, averaging over the signs conditional on these data gives
     \[
-        \bbE_{\rm signs} U_N(T)^2= \sum_{\pi_I=1}c_I^2e'(T\mathbin{\triangle}B_I)^2,\qquad \bbE_{\rm signs} U_D^2=\sum_{\pi_I=0}c_I^2e'(B_I)^2.
+        \bbE_{\signs} U_N(T)^2= \sum_{\pi_I=1}c_I^2e'(T\sym B_I)^2,\qquad \bbE_{\signs} U_D^2=\sum_{\pi_I=0}c_I^2e'(B_I)^2.
     \]
     This identity also holds when different patterns give the same query in the child table.
 
@@ -225,7 +225,7 @@ The three terms in $B_0(r)$ account for projection and rounding, exceptional pai
     \begin{align}
         E_u^{m'}(r,t)&\le B_0(r)+64\,\bbE\! \sum_{I\ne\varnothing} b_I c_I^2 E_{u-1}^{m'-d}(r',|A_I|), \quad r'=|R'|,\label{eq:masteralg}\\
         (b_I,A_I)&= \begin{cases}
-            (1,T\mathbin{\triangle}B_I),&\pi_I=1,\\
+            (1,T\sym B_I),&\pi_I=1,\\
             (\lambda^{t-1},B_I),&\pi_I=0 .
         \end{cases}\nonumber
     \end{align}
@@ -256,7 +256,7 @@ The three terms in $B_0(r)$ account for projection and rounding, exceptional pai
         \sum_{I\ne\varnothing}c_I^2 4^{-l(I)} =\bigl(1+z_0^2(2(5/4)^{k-1}-1)\bigr)^d-1 .
     \]
     The two choices at the pivot receive no parity penalty.
-    Since $d\sim\operatorname{Bin}(m',k/N)$ has mean at most $2k/p$, the expectation of this sum is at most $\exp(4k z_0^2(5/4)^{k-1}/p)-1\le e^{-.42k}$ for large $k$ by $\log(8/5)>.42$.
+    Since $d\sim\Bin(m',k/N)$ has mean at most $2k/p$, the expectation of this sum is at most $\exp(4k z_0^2(5/4)^{k-1}/p)-1\le e^{-.42k}$ for large $k$ by $\log(8/5)>.42$.
     Hence the leading term from \eqref{eq:masteralg} costs at most
     \[
         128\lambda^{t-1} e^{-k(u-1)/3-.42k}\le 2\lambda^t e^{-ku/3}

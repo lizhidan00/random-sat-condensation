@@ -13,8 +13,8 @@
         \draw[panel] (\leftedge,0) rectangle ++(1,1);
         \node[phase] at (\leftedge+.5,-.075) {\name};
     }
-    \foreach \gap/\symbolname in {1.125/uniq,2.375/clust,3.625/cond,4.875/SAT} {
-        \draw[thin] (\gap,.82) -- (\gap,1.03) node[threshold] {$\alpha_{\rm \symbolname}$};
+    \foreach \gap/\symbolname in {1.125/\alphaUniq,2.375/\alphaClust,3.625/\alphaCond,4.875/\alphaSAT} {
+        \draw[thin] (\gap,.82) -- (\gap,1.03) node[threshold] {$\symbolname$};
     }
 
     % A single dominant region.

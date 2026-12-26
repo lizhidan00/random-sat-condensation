@@ -40,17 +40,37 @@
 \newcommand{\defeq}{\coloneqq}
 \newcommand{\dist}{\ensuremath{\mathrm{dist}}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\poly}[1]{\ensuremath{\mathrm{poly}}\left(#1\right)}
+\DeclareMathOperator{\poly}{poly}
 
 % Probability laws and counting measures
 \newcommand{\Prb}{\bbP}
 \newcommand{\ii}{\mathbbm{1}}
 \newcommand{\one}{\ii}
+\DeclareMathOperator{\Bin}{Bin}
 \DeclareMathOperator{\Poi}{Pois}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
 \DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\Sol}{Sol}
 \newcommand{\satdiff}{\mathrm{d}}
+\newcommand{\Wass}{\mathsf{W}}
+\newcommand{\poiModel}{\mathrm{Poi}}
+\newcommand{\planted}{\mathrm{pl}}
+\newcommand{\prodLaw}{\mathrm{prod}}
+\newcommand{\signs}{\mathrm{signs}}
+\newcommand{\pairs}{\mathrm{pairs}}
+
+% Density thresholds
+\newcommand{\alphaBethe}{\alpha_{\mathrm{B}}}
+\newcommand{\alphaUniq}{\alpha_{\mathrm{uniq}}}
+\newcommand{\alphaClust}{\alpha_{\mathrm{clust}}}
+\newcommand{\alphaCond}{\alpha_{\mathrm{cond}}}
+\newcommand{\alphaSAT}{\alpha_{\mathrm{SAT}}}
 
 % Formulae and marked trees
+\DeclareMathOperator{\parent}{parent}
+\DeclareMathOperator{\children}{children}
+\newcommand{\BP}{\mathsf{BP}}
 \newcommand{\cM}{\calM}
 \newcommand{\cT}{\calT}
 \newcommand{\cB}{\calB}
@@ -60,8 +80,33 @@
 \newcommand{\wh}{\widehat}
 \newcommand{\sig}{\sigma}
 \newcommand{\sym}{\mathbin{\triangle}}
-\newcommand{\op}{\mathrm{op}}
 \newcommand{\ann}{\mathrm{ann}}
+\newcommand{\Bbig}{B^{\mathrm{big}}}
+\newcommand{\Zbulk}{Z^{\mathrm{bulk}}}
+\newcommand{\Zfields}{Z^{\mathrm{fields}}}
+\newcommand{\sTan}{s_{\mathrm{tan}}}
+\newcommand{\muUns}{\mu_{\mathrm{uns}}}
+\newcommand{\nRem}{n_{\mathrm{rem}}}
+
+% Counting algorithms
+\newcommand{\Moments}{\mathsf{Moments}}
+\newcommand{\Count}{\mathsf{Count}}
+\DeclareMathOperator{\Clip}{clip}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\Bint}{B_{\mathrm{int}}}
+
+% Matrices and norms
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\transpose}{\mathsf{T}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm{F}}
+
+% Labels in estimates and summation conditions
+\newcommand{\cutoff}{\mathrm{cutoff}}
+\newcommand{\verified}{\mathrm{verified}}
+\newcommand{\distinct}{\mathrm{distinct}}
+\newcommand{\mean}{\mathrm{mean}}
 
 \setlength{\marginparwidth}{2cm}
 \numberwithin{equation}{section}
@@ -98,14 +143,20 @@
 \maketitle
 
 \begin{abstract}
-    This paper studies the approximate counting problem for random $k$-SAT. Let $Z(F)$ denote the number of satisfying assignments of a random $k$-SAT formula $F$ with $n$ variables and $\lfloor\alpha n\rfloor$ clauses. Belief propagation on a Poisson tree with free boundary conditions gives the Bethe prediction $B_k(\alpha)$ for the free entropy $n^{-1}\log Z(F)$. The Bethe threshold $\alpha_{\rm B}(k)$ is the infimum of the densities $\alpha$ for which there exists a constant $c>0$ such that $n^{-1}\log Z(F)\le B_k(\alpha)-c$ with high probability. For sufficiently large $k$, this threshold is characterized by the equality of $B_k(\alpha)$ and the local entropy of a solution. The local entropy is the analogous tree prediction when the count is restricted to solutions within Hamming distance $n/k^3$ of that solution. As $k\to\infty$,
+    This paper studies the approximate counting problem for random $k$-SAT.
+    Let $Z(F)$ denote the number of satisfying assignments of a random $k$-SAT formula $F$ with $n$ variables and $\lfloor\alpha n\rfloor$ clauses.
+    Belief propagation on a Poisson tree with free boundary conditions gives the Bethe prediction $B_k(\alpha)$ for the free entropy $n^{-1}\log Z(F)$.
+    The Bethe threshold $\alphaBethe(k)$ is the infimum of the densities $\alpha$ for which there exists a constant $c>0$ such that $n^{-1}\log Z(F)\le B_k(\alpha)-c$ with high probability.
+    For sufficiently large $k$, this threshold is characterized by the equality of $B_k(\alpha)$ and the local entropy of a solution.
+    The local entropy is the analogous tree prediction when the count is restricted to solutions within Hamming distance $n/k^3$ of that solution.
+    As $k\to\infty$,
     \[
-        \alpha_{\rm B}(k)=2^k\log 2-\frac32\log 2+o_k(1).
+        \alphaBethe(k)=2^k\log 2-\frac32\log 2+o_k(1).
     \]
 
-    For every sufficiently large fixed $k$ and every fixed density $0\le\alpha<\alpha_{\rm B}(k)$, a deterministic algorithm approximates $Z(F)$ in time $(n/\eps)^{O_{k,\alpha}(1)}$.
+    For every sufficiently large fixed $k$ and every fixed density $0\le\alpha<\alphaBethe(k)$, a deterministic algorithm approximates $Z(F)$ in time $(n/\eps)^{O_{k,\alpha}(1)}$.
     With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all prefixes of $F$ and all $0<\eps\le 1/2$.
-    For any fixed $\delta>0$ and all sufficiently large $k$, this improves the density bound of Chen, Lonkar, Wang, Yang, and Yin (STOC 2025) from $2^k/\poly{k}$ to $2^k\log 2-\frac32\log 2-\delta$.
+    For any fixed $\delta>0$ and all sufficiently large $k$, this improves the density bound of Chen, Lonkar, Wang, Yang, and Yin (STOC 2025) from $2^k/{\poly\left(k\right)}$ to $2^k\log 2-\frac32\log 2-\delta$.
 
     The algorithm adds clauses one at a time, using a projected recursion for joint spin moments to estimate the fraction of current solutions satisfying each new clause.
     The error analysis exploits cancellation from independent literal signs and an exponential bound on the number of solution pairs with atypical overlap.

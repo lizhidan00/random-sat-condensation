@@ -9,7 +9,7 @@ In particular, the algorithms for estimating the specified probabilities in dete
 
 \subsection{One cluster and its response to a weak field}\label{sec:weakfield}
 Suppose that a deterministic polynomial-time algorithm produces a list containing the exact core $G$ of at least one cluster with $w_G\ge u$ and $L_G\le L$.
-Assume that bounds $u^{-1}\le\operatorname{poly}(n/\eps)$ and $L=O(\log(n/\eps))$ are known.
+Assume that bounds $u^{-1}\le\poly(n/\eps)$ and $L=O(\log(n/\eps))$ are known.
 Apply the verification procedure following \cref{th:core} to each candidate.
 Discard candidates with a residual component larger than $L$ or with residual count zero.
 For each remaining candidate, record the exact count and recompute the signed core from a witness.
@@ -22,11 +22,11 @@ The distance vanishes on the target cluster.
 On any other cluster it is at least $(1-q)/2-b\ge 1/3$ by comparison with the witness.
 Thus
 \begin{equation}\label{eq:field}
-    w_G\le R_G(t)\le w_G+e^{-t/3},\quad -\log R_G(T)=\int_0^T m_G(t)\,\satdiff t,\quad m_G'(t)=-\operatorname{Var}_t(d_G)\in[-1/4,0].
+    w_G\le R_G(t)\le w_G+e^{-t/3},\quad -\log R_G(T)=\int_0^T m_G(t)\,\satdiff t,\quad m_G'(t)=-\Var_t(d_G)\in[-1/4,0].
 \end{equation}
 The first inequality follows by separating the target cluster from the other clusters.
 The remaining identities follow by differentiating the finite sums and using $0\le d_G\le1$.
-Here $\operatorname{Var}_t$ denotes the variance under the measure proportional to $e^{-t d_G(\sigma)}\mu(\sigma)$.
+Here $\Var_t$ denotes the variance under the measure proportional to $e^{-t d_G(\sigma)}\mu(\sigma)$.
 
 \begin{proposition}\label{pr:field}
     Take $0<\eps\le1/2$, $T=\lceil3\log(8/(u\eps))\rceil$.
@@ -71,7 +71,7 @@ Any required cluster has $w_G\ge\tau^{1/s}$ since $D_s\ge1$.
 One may instead assume this cutoff and the power-sum bound directly.
 
 \begin{theorem}[Counting from tilted joint probabilities]\label{th:survey}
-    Under these two bounds, for all sufficiently large $n$, a deterministic $\operatorname{poly}(n/\eps)$-time relative $\eps$-counter follows if joint probabilities under $\nu_s$ can be estimated in deterministic $\operatorname{poly}(n/\eps)$ time to additive error $\tau/32$ on the explicit polynomial family below.
+    Under these two bounds, for all sufficiently large $n$, a deterministic $\poly(n/\eps)$-time relative $\eps$-counter follows if joint probabilities under $\nu_s$ can be estimated in deterministic $\poly(n/\eps)$ time to additive error $\tau/32$ on the explicit polynomial family below.
     Each query fixes $O(\log(n/\eps))$ spins.
     No estimate of the unnormalized $Y_s$ is required.
 \end{theorem}
@@ -97,7 +97,7 @@ One may instead assume this cutoff and the power-sum bound directly.
     For the normalized constant vector $\mathbf u$, the identity $\|J\mathbf u\|^2=a$ holds.
     Hence
     \[
-        \|JPJ\|_{\op}\le \|J\mathbf u\mathbf u^{\mathsf T}J\|_{\op} +\|P-\mathbf u\mathbf u^{\mathsf T}\|_{\op} \le a+0.1,
+        \|JPJ\|_{\op}\le \|J\mathbf u\mathbf u^{\transpose}J\|_{\op} +\|P-\mathbf u\mathbf u^{\transpose}\|_{\op} \le a+0.1,
     \]
     which proves the upper bound.
 
@@ -159,6 +159,6 @@ For the walk constructed for the promised cluster, the outside mass is at most $
 The signs still decode correctly, and $U_A\le w_G+\tau/8+\tau/16$.
 It follows that
 \[
-    \frac{Z}{1+3\eps/16}\le \max_{(A,G)\ \mathrm{verified}}\frac{z_G}{U_A}\le Z.
+    \frac{Z}{1+3\eps/16}\le \max_{(A,G)\ \verified}\frac{z_G}{U_A}\le Z.
 \]
 Thus the same enumeration gives a relative $\eps$-approximation using joint probabilities under the original solution distribution, without a power-sum bound or a separate field response estimate.

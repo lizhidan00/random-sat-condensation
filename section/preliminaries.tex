@@ -16,8 +16,8 @@ The incidence graph is the bipartite graph on the variables and the clause indic
 Two variables are adjacent if they occur together in a clause.
 Variable distance is the graph distance under this adjacency relation.
 
-For a formula $G$ on a variable set $V$, let ${\rm Sol}(G)$ be its set of satisfying assignments, including all possible choices on isolated variables.
-For $Z(G)>0$, write $\mu_G$ for the uniform distribution on ${\rm Sol}(G)$.
+For a formula $G$ on a variable set $V$, let $\Sol(G)$ be its set of satisfying assignments, including all possible choices on isolated variables.
+For $Z(G)>0$, write $\mu_G$ for the uniform distribution on $\Sol(G)$.
 For any $S\subseteq V$, set
 \[
     \chi_S(\sigma)=\prod_{v\in S}\sigma_v,\qquad m_G(S)=\bbE_{\sigma\sim\mu_G}\chi_S(\sigma).
@@ -26,7 +26,7 @@ In particular, $m_G(\varnothing)=1$.
 Write $G\del v$ for $G\del\{v\}$.
 For a pair of solutions of $G$, define
 \[
-    R(\sigma,\tau)=\frac1{|V|}\sum_{v\in V}\sigma_v\tau_v =1-\frac{2d_H(\sigma,\tau)}{|V|},\qquad K_G(\sigma)=\#\{\tau\in{\rm Sol}(G):d_H(\sigma,\tau)\le\theta|V|\}.
+    R(\sigma,\tau)=\frac1{|V|}\sum_{v\in V}\sigma_v\tau_v =1-\frac{2d_H(\sigma,\tau)}{|V|},\qquad K_G(\sigma)=\#\{\tau\in\Sol(G):d_H(\sigma,\tau)\le\theta|V|\}.
 \]
 Thus $\cE_b(G)$ counts pairs with $|R(\sigma,\tau)|>b$.
 Without arguments, $R$ also denotes the set of variables in a moment table.
@@ -45,13 +45,13 @@ For independent $Q_1,\ldots,Q_k\sim\mu$, write
 For each child clause $f$ take an independent copy $S_f$ of $S$.
 Index the root spins $-1,+1$ by $b=0,1$, respectively, and define
 \[
-    W_b=\prod_{f:\,s_{fo}=2b-1}(1-S_f),\qquad \mathsf{BP}_x(\mu)=\Law\left(\frac{W_1}{W_0+W_1}\right).
+    W_b=\prod_{f:\,s_{fo}=2b-1}(1-S_f),\qquad \BP_x(\mu)=\Law\left(\frac{W_1}{W_0+W_1}\right).
 \]
 Here $o$ is the root.
 Indeed, a child clause whose root literal is false is satisfied with probability $1-S_f$, while a clause whose root literal is true contributes a factor of one.
 
 \begin{definition}[Free-boundary Bethe prediction]\label{def:bethe}
-    Let $\mu_{x,0}=\delta_{1/2}$ and $\mu_{x,t+1}=\mathsf{BP}_x(\mu_{x,t})$.
+    Let $\mu_{x,0}=\delta_{1/2}$ and $\mu_{x,t+1}=\BP_x(\mu_{x,t})$.
     Define
     \[
         B(x,\mu)=\bbE\log(W_0+W_1)-(k-1)x\ell(\mu),\qquad B(x)=\liminf_{t\to\infty}B(x,\mu_{x,t}).
@@ -66,14 +66,14 @@ For a related analysis of BP at positive temperature, see~\cite{CMR}.
 The following lemma gives the tree estimates directly for hard constraints.
 
 \begin{lemma}\label{lem:tree-input}
-    For sufficiently large $k$ and $0\le x\le 1/p$, the sequence $\mu_{x,t}$ converges to a fixed point $\mu_x$ of $\mathsf{BP}_x$.
+    For sufficiently large $k$ and $0\le x\le 1/p$, the sequence $\mu_{x,t}$ converges to a fixed point $\mu_x$ of $\BP_x$.
     The liminf in \Cref{def:bethe} is a limit.
     Let $Q\sim\mu_x$, $\ell_x=\ell(\mu_x)$, and $A_x=\bbE\log(W_0+W_1)$ at this fixed point.
     Uniformly in $x$,
     \begin{align}
         &0<Q<1\ \text{a.s.},\qquad \bbE(1-Q)^{-1}\le3,\qquad \bbE Q^2\le 1/4+k^2p,\nonumber\\
         &B(x)=A_x-(k-1)x\ell_x,\qquad B'(x)=\ell_x\le\log(1-p)\le-p,\label{eq:tree}\\
-        &0\le f_{\rm ann}(x)-B(x)\le Ck^3p^2,\qquad f_{\rm ann}(x)=\log2+x\log(1-p).\nonumber
+        &0\le f_{\ann}(x)-B(x)\le Ck^3p^2,\qquad f_{\ann}(x)=\log2+x\log(1-p).\nonumber
     \end{align}
     The derivatives at the endpoints are one-sided.
     The first line also holds at each finite depth and for densities up to $2/p$.
@@ -96,7 +96,7 @@ The following lemma gives the tree estimates directly for hard constraints.
     \[
         \bbE(1-Q')^{-1}=1+\bbE W_1\,\bbE W_0^{-1} =1+\exp\left(\frac d2\bbE\frac{S^2}{1-S}\right)=2+O(kp).
     \]
-    By symmetry, $4+16\operatorname{Var}(Q')\le\bbE\bigl(1/(Q'(1-Q'))\bigr) =2\bbE(1-Q')^{-1}$.
+    By symmetry, $4+16\Var(Q')\le\bbE\bigl(1/(Q'(1-Q'))\bigr) =2\bbE(1-Q')^{-1}$.
     This proves the induction starting from $Q=1/2$.
 
     \paragraph{Contraction in the log odds.}
@@ -124,11 +124,11 @@ The following lemma gives the tree estimates directly for hard constraints.
     At $u=3/2$, the $u$-th absolute moment of the additional signed sum is at most $k(y-x)\bbE|{\log(1-S)}|^u$.
     Applying \eqref{eq:tree-contract} to the common clauses and using the triangle inequality gives
     \begin{equation}\label{eq:bp-continuity}
-        \mathsf W_1(\mu_x,\mu_y)\le\mathsf W_{3/2}(\mu_x,\mu_y) \le C_k|x-y|^{2/3}.
+        \Wass_1(\mu_x,\mu_y)\le\Wass_{3/2}(\mu_x,\mu_y) \le C_k|x-y|^{2/3}.
     \end{equation}
 
     \paragraph{Stationarity.}
-    For two symmetric input laws $\mu,\nu$ satisfying the above moment bounds, let $\Delta=\nu-\mu$, $\rho_t=\mu+t\Delta$, and $w=\mathsf W_1(\mu,\nu)$.
+    For two symmetric input laws $\mu,\nu$ satisfying the above moment bounds, let $\Delta=\nu-\mu$, $\rho_t=\mu+t\Delta$, and $w=\Wass_1(\mu,\nu)$.
     Conditional on the degree and the signs, each log normalization is the logarithm of a sum of exponential weights over allowed assignments minus the sum of the one-variable log normalizations.
     Its first derivatives in the input log odds have absolute value at most one.
     Mixed derivatives in distinct coordinates are covariances of indicators and have absolute value at most $1/4$.
@@ -162,7 +162,7 @@ The following lemma gives the tree estimates directly for hard constraints.
     \[
         B(y)-B(x)=(y-x)\ell_y+O_k(|y-x|^2+|y-x|^{4/3}).
     \]
-    The first derivative bound in the input coordinates gives $|\ell_x-\ell_y|\le k\mathsf W_1(\mu_x,\mu_y)$.
+    The first derivative bound in the input coordinates gives $|\ell_x-\ell_y|\le k\Wass_1(\mu_x,\mu_y)$.
     This proves $B'(x)=\ell_x$.
 
     Finally, $\bbE P=p$ and $\bbE P^2=p^2(1+O(k^3p))$.
