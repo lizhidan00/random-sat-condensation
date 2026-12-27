@@ -1,168 +1,146 @@
 % !TeX root = ../random-sat-condensation.tex
 \section{Finite-Size Estimates for Belief Propagation and Prefix Counts}\label{sec:rates}
-In \cref{lem:single}, the number of queried variables and the depth of BP are fixed before $n$ tends to infinity.
-Here both quantities may grow logarithmically with $n$.
-This gives a polynomial rate of convergence for the normalized log count of every prefix.
-Fix $0\le a<x_\dagger$ and $m=\lfloor an\rfloor$.
-Use a single choice of $g,\rho$ from \eqref{eq:goal} with $g<B(a)/4$ throughout Sections~\ref{sec:bridge}--\ref{sec:moments}, and fix \eqref{eq:choices} accordingly.
-All implicit constants here may depend on $k,a$ through these choices.
-The estimates below use the common event of \eqref{eq:common}.
+In \cref{lem:single}, both the number of queried variables and the depth of BP are held fixed before $n$ tends to infinity.
+Here, we allow both quantities to grow logarithmically with $n$, which yields a polynomial rate of convergence for the normalized log count of every prefix.
+Throughout this appendix, fix $0\le a<x_\dagger$ and set $m=\lfloor an\rfloor$.
+We use a single choice of $g,\rho$ from \eqref{eq:goal} with $g<B(a)/4$ throughout Sections~\ref{sec:bridge}--\ref{sec:moments}, and we fix the constants in \eqref{eq:choices} accordingly.
+All implicit constants in this section may depend on $k$ and $a$ through these choices, and the estimates below rely on the common event of \eqref{eq:common}.
 
 \subsection{Approximating moments on a prescribed set of variables}\label{sec:finiteBP}
 \begin{proposition}\label{pr:finiteBP}
-    For all sufficiently large $k$ and all sufficiently large $n$, integers $1\le h$, $32h\le L\le(\log n)/(100k)$, any integer $0\le i\le m$ and deterministic $S\subseteq[n]$ with $|S|\le k^2h$,
+    For all sufficiently large fixed $k$, all sufficiently large $n$, all integers $h\ge 1$, $32h\le L\le(\log n)/(100k)$, and $0\le i\le m$, and every deterministic $S\subseteq[n]$ with $|S|\le k^2h$,
     \begin{equation}\label{eq:finiteBP}
         \bbE\left(\ii_{\{Z(F_i)>0\}}\big(m_{F_i}(S)-y_{F_i,L}(S)\big)^2\right) \le C_{k,a}\big(e^{-kh/5}+n^{-1/14}\big).
     \end{equation}
 \end{proposition}
 
-The product $y_{F_i,L}$ is defined in \cref{sec:fixed}.
-The estimate is uniform in the choice of $S$, with the supremum taken outside the expectation.
-The example in \cref{sec:unicycle} shows why this fails for a set chosen after observing the formula.
+Here, the BP product $y_{F_i,L}$ is defined as in \cref{sec:fixed}.
+The estimate \eqref{eq:finiteBP} is uniform in the choice of $S$, with the supremum taken outside the expectation; the example in \cref{sec:unicycle} shows why such a bound fails when the queried set is selected after observing the formula.
 
 \begin{proof}
-    \emph{An unconditional coupling.}
-    At $u$ remaining steps set $N=n-h+u$.
-    Let $G$ be a random formula on $N$ variables with a deterministic number $m'\le i$ of independent clauses.
-    Put $J_n=\lceil\log n\rceil$.
-    For a fixed reservoir $R$ of size $r$ in the range
-    \begin{equation}\label{eq:rangeBP}
-        k^2 h-(h-u)\le r\le k^2h+(h-u)kJ_n
-    \end{equation}
-    the neighborhoods to $L+1$ variable generations can be coupled to disjoint independent signed Poisson trees of mean variable offspring $d=km'/N$ with failure probability $O_k(n^{-1/6})$.
-    Since $d\le 2k/p$, both \cref{lem:tree-input} and \eqref{eq:tree-contract} apply.
+    We first establish an unconditional logarithmic-depth tree coupling, then run an induction on the remaining recursion depth, and finally remove the path weight.
 
-    To verify the coupling, stop at $B=\lceil n^{1/5}\rceil$ discovered vertices, counting both types, or when a collision occurs.
-    The expected size of the truncated-depth tree forest before this size cutoff is at most $C_k r e^{kL}$, since $d(k-1)\le e^k$ for sufficiently large $k$.
-    Here $r=O_k(\log^2 n)$, so the probability of reaching the size cutoff is $O_k(n^{-1/6})$.
-    Test variables breadth first and expose the indices of new incident clauses and their supports.
-    After $u_0$ tested variables and $s_0$ discovered clauses, all unexposed clauses independently avoid the tested sites.
-    The next fresh count has law $\Bin(m'-s_0,k/(N-u_0))$.
-    Its total variation distance from $\Poi(d)$ is $O_k(B/n)$.
-    Coupling each Bernoulli of mean $q$ to a Poisson of that mean costs $O(q^2)$, and the difference of the means of the sums is $O_k(B/n)$.
-    On a common count within the cutoff, the other positions are uniform without replacement in their respective clauses.
-    The chance per position of hitting a previously seen label is $O_k(B/n)$.
-    The total coupling cost before stopping is $O_k(B^2/n)$.
-    Signs can be taken identical.
-    The pivot degree $D$ has $\bbE e^{cD}\le\exp((2k/p)(e^c-1))$ for fixed $c>0$ on the graph and on the tree.
-    The following argument applies this coupling separately to each unconditional expectation.
-    Conditioning on successful coupling before averaging over literal signs would change the law used in the recursion.
+    \paragraph{An unconditional coupling.}
+    At $u$ remaining steps, set $N=n-h+u$, and let $G$ be a random formula on $N$ variables with a deterministic number $m'\le i$ of independent clauses.
+    Put $J_n=\lceil\log n\rceil$.
+    For any fixed reservoir $R$ of size $r$ in the range
+    \begin{equation}\label{eq:rangeBP}
+        k^2 h-(h-u)\le r\le k^2h+(h-u)kJ_n,
+    \end{equation}
+    the neighborhoods of $R$ through $L+1$ variable generations can be coupled to disjoint independent signed Poisson trees of mean variable offspring $d=km'/N$, with coupling failure probability $O_k(n^{-1/6})$.
+    Since $d\le 2k/p$, both \cref{lem:tree-input} and \eqref{eq:tree-contract} apply to these trees.
+
+    To verify this coupling, halt the breadth-first exploration once $B=\lceil n^{1/5}\rceil$ vertices (counting both variables and clauses) have been discovered, or as soon as a collision occurs.
+    Since $d(k-1)\le e^k$ for sufficiently large $k$, the expected size of the forest of trees truncated at depth $L+1$ before this size cutoff is at most $C_k r e^{kL}$.
+    Because $r=O_k(\log^2 n)$ and $kL\le(\log n)/100$, Markov's inequality implies that the probability of reaching the cutoff $B$ is $O_k(n^{-1/6})$.
+    Reveal variables breadth first by exposing the indices of newly incident clauses together with their variable supports.
+    After $u_0$ tested variables and $s_0$ discovered clauses, all unexposed clauses independently avoid the tested variables, so the next fresh degree has law $\Bin(m'-s_0,k/(N-u_0))$.
+    Its total variation distance from $\Poi(d)$ is $O_k(B/n)$: coupling each Bernoulli trial of mean $q$ to a Poisson variable of the same mean costs $O(q^2)$, and the means of the two sums differ by $O_k(B/n)$.
+    On a matched degree before the cutoff, the remaining positions of each fresh clause are drawn uniformly without replacement, so each position hits a previously seen label with probability $O_k(B/n)$.
+    Summing over all explored steps gives a total coupling error of $O_k(B^2/n)$ before stopping, and the literal signs may be coupled identically.
+    Moreover, the pivot degree $D$ satisfies $\bbE e^{cD}\le\exp((2k/p)(e^c-1))$ for every fixed $c>0$, both on the graph and on the tree.
+    In the argument below, this coupling is applied separately to each unconditional expectation; conditioning on a successful coupling before averaging over literal signs would alter the law used in the recursion.
 
     \paragraph{Induction on the remaining depth.}
-    For $S\subseteq R$, $t=|S|$, set
+    For $S\subseteq R$ with $|S|=t$, define
     \[
-        E^{m'}_{u,L}(r,t)=\bbE\left(\ii_{\mathcal G_u}\mathcal W_u^2 (m_G(S)-y_{G,L}(S))^2\right).
+        E^{m'}_{u,L}(r,t)=\bbE\left(\ii_{\mathcal G_u}\mathcal W_u^2 (m_G(S)-y_{G,L}(S))^2\right),
     \]
-    Here $\mathcal G_u,\mathcal W_u$ are defined in \cref{sec:fixed}, and the integrand is taken to be zero outside $\mathcal G_u$.
-    By permutation invariance, it suffices to average over a uniform nested pair $S\subseteq R$ of the prescribed sizes.
-    At $u=0$, \Cref{lem:layers} bounds the true second moment on the test by $\lambda^t+e^{-6gn}$ after averaging over labels.
-    The BP product costs at most $(4k^2p)^t+O_k(n^{-1/6})$ without the test.
-    In particular $E^{m'}_{0,L}\le4\lambda^t+O_{k,a}(n^{-1/6})$.
+    where $\mathcal G_u$ and $\mathcal W_u$ are defined as in \cref{sec:fixed} and the integrand is understood to be zero outside $\mathcal G_u$.
+    By permutation invariance, this expectation is unchanged if we average over a uniform nested pair $S\subseteq R$ of the prescribed sizes.
+    At $u=0$, \cref{lem:layers} bounds the true second moment on the event $\mathcal G_0$ by $\lambda^t+e^{-6gn}$ after averaging over labels, while the BP product contributes at most $(4k^2p)^t+O_k(n^{-1/6})$ unconditionally.
+    In particular, $E^{m'}_{0,L}(r,t)\le 4\lambda^t+O_{k,a}(n^{-1/6})$.
 
     Set $\eta=e^{-c_0k^2h}+e^{-kL/4}+n^{-1/12}$ with $c_0=10^{-5}$.
-    The induction claim throughout \eqref{eq:rangeBP} is
+    We prove by induction on $u$ that throughout the range \eqref{eq:rangeBP},
     \begin{equation}\label{eq:finiteweighted}
-        E^{m'}_{u,L}(r,t)\le4\lambda^t e^{-ku/3}+C_{k,a} e^{4ku}\eta .
+        E^{m'}_{u,L}(r,t)\le 4\lambda^t e^{-ku/3}+C_{k,a} e^{4ku}\eta .
     \end{equation}
-    Take $u,t\ge1$, since the empty query is exact.
-    With the pivot $v$, set $T=S\setminus\{v\}$ and let $D$ be its degree.
-    In the notation of \Cref{sec:fixed}, $H_L=N^*-D^*y_{G,L}(S)$ has unconditional second moment at most $C_k(e^{-kL/4}+n^{-1/12})$.
-    Indeed, on matched forests the difference is the one-step change of the pivot BP mean times $D^*y_{G,L}(T)$.
-    Apply \eqref{eq:tree-contract}, the bound on the spin means, and Cauchy--Schwarz with $\bbE(1-p)^{-4D}\le C_k$.
-    On mismatch use $|H_L|\le2(1-p)^{-D}$ and Cauchy--Schwarz again.
-    The chance of a bad layer of squared BP means is at most $e^{-(r-1)/128}+O_k(n^{-1/6})$ by the same coupling and Hoeffding.
-    Here $r-1\ge(k^2-1)h$.
+    Take $u,t\ge 1$, as the empty query $t=0$ is exact.
+    With pivot $v\in S$, set $T=S\setminus\{v\}$ and let $D$ be the degree of $v$.
+    In the notation of \cref{sec:fixed}, the discrepancy $H_L=N^*-D^*y_{G,L}(S)$ has unconditional second moment at most $C_k(e^{-kL/4}+n^{-1/12})$.
+    Indeed, on matched forests, $H_L$ equals the one-step change in the pivot BP mean multiplied by $D^*y_{G,L}(T)$; applying \eqref{eq:tree-contract}, the uniform bound on spin means, and Cauchy--Schwarz together with $\bbE(1-p)^{-4D}\le C_k$ yields the $e^{-kL/4}$ term.
+    On a coupling mismatch, the bound $|H_L|\le 2(1-p)^{-D}$ and Cauchy--Schwarz yield the $n^{-1/12}$ term.
+    Similarly, by the same coupling and Hoeffding's inequality, the probability of a bad layer of squared BP means on $R\setminus\{v\}$ is at most $e^{-(r-1)/128}+O_k(n^{-1/6})$, where $r-1\ge(k^2-1)h$.
 
-    Apply the three-term square bound of \Cref{sec:fixed}.
-    The denominator error is common to $T$ at fixed $G,R,v$.
-    Average $y_{G,L}(S)^2$ over $T$ on the good layer before removing its indicator.
-    Extend the child errors by zero off their own test, then drop both parent and layer tests from the nonnegative squares.
-    Only now integrate the removed signs given the unsigned hit data, $R,v,T$ and $G'$.
-    Next integrate $G'$ given the same data without $G'$.
-    This leaves the ordinary missed bulk for each fixed child query.
-    Thus with the patterns of \eqref{eq:masteralg},
+    We now apply the three-term square bound of \cref{sec:fixed}.
+    Since the denominator error is independent of $T$ given $G,R,v$, we first average $y_{G,L}(S)^2$ over $T$ on the good layer before dropping its indicator.
+    Next, we extend each child error by zero outside its own event $\mathcal G_{u-1}(G')$ and drop both the parent event and the good-layer indicator from the resulting nonnegative squared sums.
+    Only at this stage do we integrate over the removed literal signs conditional on the unsigned incidence data, $R,v,T$, and $G'$, and then integrate over $G'$ conditional on the same data excluding $G'$.
+    Because the missed clauses were conditioned only on avoiding $v$, this restores the ordinary independent bulk distribution for each fixed child query.
+    With the Walsh patterns of \eqref{eq:masteralg}, we obtain
     \[
         E^{m'}_{u,L}(r,t) \le C'_{k,a}\eta+ 3\,\bbE\left(\ii_{\{D\le J_n\}}\! \sum_{I\ne\varnothing} b_I c_I^2 E^{m'-D}_{u-1,L}(r',|A_I|)\right).
     \]
-    Indeed the omitted tail costs at most $12\bbE\bigl((1-p)^{-D}\ii_{\{D>J_n\}}\bigr)=O_k(n^{-1})$ by the exponential degree moment.
-    On the retained degrees $r-1\le r'\le r-1+kD$ puts the child in \eqref{eq:rangeBP} at $u-1$.
-    Here $r,kD\le\xi n$ for large $n$.
-    The parity argument following \eqref{eq:masteralg} applies to these unsigned positions without excluding collisions.
-    It bounds the expected sum with $\lambda^{|A_I|}$ in place of the child error by $\lambda^{t-1}e^{-.42k}$.
-    For the additive term use $\bbE\sum_I c_I^2\le e^{3k}$.
-    Since $3 e^{-(.42-1/3)k}\le\lambda$ and $e^{-4k}+3e^{-k}\le1$, induction proves \eqref{eq:finiteweighted} with one sufficiently large $C_{k,a}$.
+    Indeed, the omitted high-degree tail contributes at most $12\,\bbE\bigl((1-p)^{-D}\ii_{\{D>J_n\}}\bigr)=O_k(n^{-1})$ by the exponential moment bound for $D$.
+    On the retained event $\{D\le J_n\}$, the inequalities $r-1\le r'\le r-1+kD$ place the child reservoir size $r'$ inside \eqref{eq:rangeBP} at depth $u-1$, and both $r$ and $kD$ are at most $\xi n$ for sufficiently large $n$.
+    The parity argument following \eqref{eq:masteralg} applies to these unsigned positions without excluding collisions and bounds the expected sum, with $\lambda^{|A_I|}$ in place of the child error, by $\lambda^{t-1}e^{-0.42k}$.
+    For the additive term, we use $\bbE\sum_I c_I^2\le e^{3k}$.
+    Since $3 e^{-(0.42-1/3)k}\le\lambda$ and $e^{-4k}+3e^{-k}\le 1$ for sufficiently large $k$, induction establishes \eqref{eq:finiteweighted} for a single sufficiently large constant $C_{k,a}$.
 
     \paragraph{Removing the path weight.}
-    Pad $S$ to a deterministic $R$ of size $k^2h$.
-    Eventually all the depths here are in $[1,\beta n]$.
-    Hence $\mathcal A_i$ implies $\mathcal G_h$ and \eqref{eq:longpath} holds even for bounded $h$.
-    Every stopping path is reachable.
-    By \eqref{eq:common} the unweighted second moment is at most
+    Pad $S$ to a deterministic reservoir $R$ of size $k^2h$.
+    For sufficiently large $n$, all depths $h$ under consideration lie in $[1,\beta n]$, so $\mathcal A_i$ implies $\mathcal G_h$ and \eqref{eq:longpath} holds even for bounded $h$.
+    Since every stopping path from $R$ is reachable, combining \eqref{eq:common}, \eqref{eq:longpath}, and \eqref{eq:finiteweighted} bounds the unweighted second moment by
     \[
         O_{k,a}(n^{-1})+4e^{-4kh} +e^{kh/8}\big(4\lambda^t e^{-kh/3}+C_{k,a}e^{4kh}\eta\big).
     \]
-    The first term from the induction has exponent $-5kh/24$.
-    For the remaining terms, observe that $c_0k\ge6$, $L\ge32h$, and $e^{33kh/8}\le n^{33/25600}$.
-    Substitution gives \eqref{eq:finiteBP}.
+    The leading term from the induction has exponent $-5kh/24$.
+    For the remaining terms, observe that $c_0k\ge 6$ for sufficiently large $k$, $L\ge 32h$, and $e^{33kh/8}\le n^{33/25600}$ because $kh\le(\log n)/3200$.
+    Substituting these bounds yields \eqref{eq:finiteBP}.
 \end{proof}
 
 \subsection{From a fresh clause to all prefixes}\label{sec:thermo-sum}
 \begin{proposition}\label{pr:prefixrate}
-    For $\gamma=1/32000$ and all sufficiently large $n$,
+    For every sufficiently large fixed $k$, with $\gamma=1/32000$, and for all sufficiently large $n$,
     \begin{equation}\label{eq:prefixlimit}
         \Prb\!\left(\max_{0\le j\le m} \left|\frac{\log Z(F_j)}n-B(j/n)\right|>C_{k,a}n^{-\gamma}\right) \le C_{k,a} n^{-1+3\gamma}.
     \end{equation}
 \end{proposition}
 \begin{proof}
-    Take $h=\lfloor(\log n)/(3200k)\rfloor$, $L=32h$.
-    For $i<m$ put $R_i^f=e^{-T_i}$ and let $V_z=1-\prod_{j=1}^k Q_j$ for independent $Q_j\sim\mu_z$.
-    For each deterministic $i<m$ there is a coupling such that
+    Set $h=\lfloor(\log n)/(3200k)\rfloor$ and $L=32h$.
+    For $i<m$, write $R_i^f=e^{-T_i}$, and let $V_z=1-\prod_{j=1}^k Q_j$ for independent copies $Q_j\sim\mu_z$.
+    We first show that for every deterministic $i<m$, there exists a coupling satisfying
     \begin{equation}\label{eq:passcouple}
         \bbE|R_i^f-V_{i/n}|^2\le C_{k,a}n^{-2\gamma}.
     \end{equation}
-    Condition on just the fresh clause as in \Cref{pr:bootstrap}.
-    By \eqref{eq:finiteBP}, Jensen's inequality for the Walsh sum and \eqref{eq:common}, comparison to $U_{i,L}$ costs $O_{k,a}(e^{-kh/5}+n^{-1/14}+n^{-1})$ in mean square.
-    The last term is paid after averaging the fresh clause, for the possible use of a floor.
-    Couple the queried sites at the exact mean $ki/n$ using \eqref{eq:rangeBP} with $u=h$ and extend the trees to infinity.
-    The bounded product costs $O_k(n^{-1/6})$ on coupling failure.
-    Summing the successive $L^2$ differences of tree means and telescoping the product costs $O_k(e^{-kL/2})$ in mean square.
-    This proves \eqref{eq:passcouple}, since $e^{-kh/5}\le e^{k/5}n^{-2\gamma}$.
+    Condition on the fresh clause alone, as in the proof of \cref{pr:bootstrap}.
+    By \eqref{eq:finiteBP}, Jensen's inequality applied to the Walsh sum, and \eqref{eq:common}, comparing $R_i^f$ to $U_{i,L}$ incurs a mean squared error of $O_{k,a}(e^{-kh/5}+n^{-1/14}+n^{-1})$, where the final $O_{k,a}(n^{-1})$ term is paid after averaging over the fresh clause to account for the possible activation of a floor.
+    Next, couple the $k$ queried variables to independent Poisson trees of exact mean offspring $ki/n$ using \eqref{eq:rangeBP} at $u=h$, and extend those trees to infinite depth.
+    The bounded product incurs an $O_k(n^{-1/6})$ mean squared error on coupling failure, while summing the successive $L^2$ differences of tree means and telescoping the product incurs $O_k(e^{-kL/2})$ in mean square.
+    Since $e^{-kh/5}\le e^{k/5}n^{-2\gamma}$, this establishes \eqref{eq:passcouple}.
 
     \paragraph{From ratios to logarithms.}
-    The $L^2$ approximation in \eqref{eq:passcouple} implies an $L^1$ approximation for the log increments.
-    The only difficulty is that the logarithm is unbounded near zero.
-    Independence and \eqref{eq:tree} give $\bbE V_z^{-2}\le\bbE\bigl((1-Q_1)^{-1}(1-Q_2)^{-1}\bigr)\le9$.
-    On the graph let $E_i=\mathcal A_i\cap\mathcal A_{i+1}\cap\{R_i^f\ge n^{-1}\}$.
-    By \eqref{eq:common} and \Cref{lem:longpaths}, $\Prb(E_i^c)=O_{k,a}(1/n)$.
-    On $E_i$ the actual ratio equals $R_i^f$, and
+    The $L^2$ approximation \eqref{eq:passcouple} implies an $L^1$ bound on the logarithmic increments; the only obstacle is the singularity of the logarithm near zero.
+    By independence and \eqref{eq:tree}, we have $\bbE V_z^{-2}\le\bbE\bigl((1-Q_1)^{-1}(1-Q_2)^{-1}\bigr)\le 9$.
+    On the random formula, set $E_i=\mathcal A_i\cap\mathcal A_{i+1}\cap\{R_i^f\ge n^{-1}\}$.
+    Since $R_i^f=Z(F_{i+1})/Z(F_i)$ on $\mathcal A_i\cap\mathcal A_{i+1}$, combining \eqref{eq:common} with the final assertion of \cref{lem:longpaths} (applied either across the prefix list or directly to index $i$) gives $\Prb(E_i^c)=O_{k,a}(1/n)$.
+    On $E_i$, the true survival ratio equals $R_i^f$, and for all sufficiently large $n$ we have
     \[
         Z(F_{i+1})\ge L_i e^{gn/2-\|B'\|_\infty}\ge L_i,\qquad (R_i^f)^{-s}\le n^s<B_* .
     \]
-    Both tests in \eqref{eq:longcap} hold for the single fresh clause.
-    Integrating its capped variable under the original product law yields
+    Hence both indicator tests in \eqref{eq:longcap} hold for the single fresh clause.
+    Integrating the capped variable under the original product law yields
     \[
-        \bbE(\ii_{E_i}(R_i^f)^{-2}) \le \bbE(\ii_{E_i}(R_i^f)^{-s})\le2e^{Ap}.
+        \bbE(\ii_{E_i}(R_i^f)^{-2}) \le \bbE(\ii_{E_i}(R_i^f)^{-s})\le 2e^{Ap}.
     \]
-    Use $|\log r-\log v|\le |r-v|(r^{-1}+v^{-1})$ and Cauchy--Schwarz on $E_i$, then \Cref{lem:logmoment} and $\bbE|\log V_{i/n}|^2\le9$ on its complement.
-    The latter costs $O_{k,a}(n^{-1/2})$, giving
+    On $E_i$, apply $|\log r-\log v|\le |r-v|(r^{-1}+v^{-1})$ together with Cauchy--Schwarz.
+    On $E_i^c$, apply Cauchy--Schwarz together with \cref{lem:logmoment} and the bound $\bbE|\log V_{i/n}|^2\le \bbE V_{i/n}^{-2}\le 9$, which follows because $0<V_{i/n}<1$ almost surely implies $|\log V_{i/n}|^2=(\log(1/V_{i/n}))^2\le V_{i/n}^{-2}$.
+    The contribution of $E_i^c$ is therefore $O_{k,a}(n^{-1/2})$, yielding
     \[
         |\bbE T_i+\ell_{i/n}|\le\bbE |T_i+\log V_{i/n}| \le C_{k,a} n^{-\gamma}.
     \]
-    The restriction to $E_i$ in the inverse moment estimate is essential (for $a>0$).
-    Indeed, prescribe all $2^k$ signings of one fixed support in order on the first $2^k$ clauses, an event of probability $(2^k\binom nk)^{-2^k}$.
-    At $i=2^k-1$ the counts are $2^{n-k}$ and zero.
-    For large $n$, $R_i^f=2^k\exp\bigl(n(B(2^k/n)-\log2)-gn\bigr)$.
-    Thus unconditional inverse moments of every fixed positive order grow exponentially.
+    Note that the restriction to $E_i$ in the inverse moment estimate is essential whenever $a>0$.
+    Indeed, prescribing all $2^k$ signings of a single fixed variable support in order on the first $2^k$ clauses is an event of probability $\bigl(2^k\binom nk\bigr)^{-2^k}$ on which the solution counts at $i=2^k-1$ and $i+1=2^k$ are $2^{n-k}$ and $0$, respectively.
+    For sufficiently large $n$, this yields $R_i^f=2^k\exp\bigl(n(B(2^k/n)-\log 2)-gn\bigr)$, so every fixed positive-order unconditional inverse moment of $R_i^f$ grows exponentially in $n$.
 
     \paragraph{Summation.}
-    Since $Q_0^f=n\log2$ and $B'=\ell$,
+    Because $Q_0^f=n\log 2$ and $B'=\ell$, we may write
     \[
         \frac{\bbE Q_j^f}{n}-B(j/n) =-\frac1n\sum_{i<j}(\bbE T_i+\ell_{i/n}) +\sum_{i<j}\int_{i/n}^{(i+1)/n}(\ell_{i/n}-\ell_z)\,\satdiff z .
     \]
-    The two terms cost $O_{k,a}(n^{-\gamma})$ and $O_k(n^{-2/3})$ uniformly by the increment bound and \Cref{sec:bethe}.
-    No joint coupling of the increments is needed.
-    Take a grid of spacing $\lfloor n^{1-\gamma}\rfloor$ including both endpoints.
-    \Cref{lem:logmoment} and Chebyshev at tolerance $n^{1-\gamma}$ on $O_k(n^\gamma)$ grid points cost $O_{k,a}(n^{-1+3\gamma})$ in total.
-    Interpolate by monotonicity of $Q_j^f$ and bounded derivative of $B$, then use \eqref{eq:common} once to remove all floors.
-    This proves \eqref{eq:prefixlimit}.
+    By the increment bound above and the regularity of $\ell$ from \cref{sec:bethe}, the two terms on the right-hand side are uniformly $O_{k,a}(n^{-\gamma})$ and $O_k(n^{-2/3})$, respectively, without requiring any joint coupling of the increments.
+    Choose a deterministic grid of indices with spacing $\lfloor n^{1-\gamma}\rfloor$ that includes both endpoints $0$ and $m$.
+    Applying \cref{lem:logmoment} and Chebyshev's inequality at tolerance $n^{1-\gamma}$ to each of the $O_k(n^\gamma)$ grid points incurs a total failure probability of $O_{k,a}(n^{-1+3\gamma})$.
+    Interpolating between grid points using the monotonicity of $Q_j^f$ and the bounded derivative of $B$, and then invoking \eqref{eq:common} once to remove all floors simultaneously, establishes \eqref{eq:prefixlimit}.
 \end{proof}

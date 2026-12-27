@@ -1,202 +1,165 @@
 % !TeX root = ../random-sat-condensation.tex
 \section{Solution Clusters and Their Signed Cores}\label{sec:geometry}
-This appendix studies the structure of the solution space in a constant-width interval around the asymptotic condensation density.
-For a given formula $F$, write $Z=Z(F)$ and, when $Z>0$, let $\mu$ denote the uniform distribution over the satisfying assignments of $F$.
-The parameters $b,D,q$ used in the analysis of clusters are local to these appendices.
-Unless specified otherwise, put
+This appendix analyzes the structure of the solution space over a constant-width density interval around the asymptotic condensation threshold.
+For a formula $F$, write $Z=Z(F)$ and, when $Z>0$, let $\mu$ denote the uniform distribution on its satisfying assignments.
+We retain the overlap cutoff $q=10\sqrt p$ from \cref{sec:condensation} and introduce two parameters $b$ and $D$ for the cluster geometry.
+Unless specified otherwise, set
 \[
-    p=2^{-k},\quad x=2^k\log 2-c,\quad 0\le c\le 2,\quad M=\lfloor xn\rfloor,\quad \theta=k^{-3},\quad b=p^{3/4},\quad D=\lfloor k/100\rfloor .
+    p=2^{-k},\quad x=2^k\log 2-c,\quad 0\le c\le 2,\quad M=\lfloor xn\rfloor,\quad \theta=k^{-3},\quad b=p^{3/4},\quad D=\lfloor k/100\rfloor ,
 \]
-Here $k$ is sufficiently large and fixed before $n\to\infty$.
-All logarithms are natural.
-Set $q=10\sqrt p$.
-The interval of densities under consideration contains $x=2^k\log 2-\frac32\log 2+\delta$ for every fixed $0<\delta<\log 2-1/2$.
-For such an $x$, the formula is satisfiable with high probability for all sufficiently large $k$ by \cite{DSS} and the transfer argument in \cref{sec:barrier}.
-The structural results cover the entire range $0\le c\le 2$.
-Assertions quantified over solutions hold vacuously if $Z=0$.
+where $k$ is sufficiently large and fixed before $n\to\infty$, and all logarithms are natural.
+This density interval includes $x=2^k\log 2-\frac32\log 2+\delta$ for every fixed $0<\delta<\log 2-1/2$; for such $x$, satisfiability with high probability follows for sufficiently large $k$ from \cref{sec:model}.
+Our structural results hold throughout the entire range $0\le c\le 2$, with assertions quantified over satisfying assignments understood vacuously whenever $Z=0$.
 
-Each satisfying assignment determines a partial assignment, called its \emph{signed core}.
-With high probability, two solutions have the same signed core if and only if their Hamming distance is at most $\theta n$.
-Furthermore, given an arbitrary assignment within distance $\theta n/8$ of a solution, a polynomial-time procedure recovers the corresponding core.
-The reductions in \cref{sec:recover,sec:conditional} use this property to convert estimates of joint probabilities into candidate clusters.
+Each satisfying assignment determines a canonical partial assignment called its \emph{signed core}.
+With high probability, two solutions share the same signed core if and only if their Hamming distance is at most $\theta n$.
+Moreover, given any assignment within Hamming distance $\theta n/8$ of a solution, a deterministic polynomial-time procedure recovers the corresponding signed core exactly; the reductions in \cref{sec:recover,sec:conditional} exploit this decoder to convert estimates of joint probabilities into candidate clusters.
 
-\subsection{Two structural properties of the solution space}
+\subsection{Support counts and sparsity}
 Fix an assignment $\sigma$.
-A clause \emph{supports} variable $v$ under $\sigma$ if its unique true literal is the one corresponding to $v$.
-For $Y\subseteq[n]$, let $A_\sigma(Y)$ denote the number of clauses containing at least two variables in $Y$ and having all their true literals in $Y$.
-Write $d=\lfloor D/4\rfloor$.
-For $f_{\ann}=\log 2+x\log(1-p)$, the first moment bound gives
+A clause \emph{supports} a variable $v$ under $\sigma$ if its unique true literal is the literal on $v$.
+For any $Y\subseteq[n]$, let $A_\sigma(Y)$ denote the number of clauses that contain at least two variables of $Y$ and have all of their true literals inside $Y$.
+Set $d=\lfloor D/4\rfloor$.
+Writing $f_{\ann}=\log 2+x\log(1-p)$, the first moment bound gives
 \[
     \bbE Z=2^n(1-p)^M\le 2\exp(n f_{\ann}),\qquad f_{\ann}\le 2p.
 \]
 
 \begin{lemma}\label{le:sparse}
-    With high probability every solution $\sigma$ simultaneously satisfies
+    With high probability, every solution $\sigma$ simultaneously satisfies
     \[
         A_\sigma(Y)\le d|Y|\quad(1\le |Y|\le\theta n),\qquad |\{v:\ v\text{ has fewer than }2D\text{ supports}\}|\le bn/4 .
     \]
 \end{lemma}
 \begin{proof}
-    Set $y_0=10^5p/k^2$.
-    Consider first the bound on $A_\sigma(Y)$.
-    For $1\le s=yn\le y_0n$, it suffices to consider the variable sets of the clauses.
-    For any fixed $Y$ of size $s$, a given clause intersects $Y$ at least twice with probability at most $k^2y^2$.
-    By taking a union bound over $Y$ and the indices of $ds$ clauses, the probability of a violation at size $s$ is at most
+    Set $y_0=10^5p/k^2$, and consider first the bound on $A_\sigma(Y)$.
+    For $1\le s=yn\le y_0n$, it suffices to bound the number of clauses intersecting $Y$ in at least two variables, ignoring literal signs.
+    For any fixed $Y$ of size $s$, a random clause intersects $Y$ at least twice with probability at most $k^2y^2$.
+    Taking a union bound over all $Y$ of size $s$ and all choices of $ds$ clause indices, the probability of a violation at size $s$ is at most
     \begin{align*}
         \binom ns \binom M{ds} (k^2y^2)^{ds} &\le \left(\frac e y\left(\frac{e k^2 y}{dp}\right)^d\right)^s .
     \end{align*}
-    At $y=y_0$, the logarithm of the base on the right is at most $k\log 2+O(\log k)+d\log(e10^5/d)<-k$ for sufficiently large $k$.
-    For $y<y_0$, this base gains an additional factor $(y/y_0)^{d-1}$.
-    Hence the sum over $s\le\sqrt n$ is $o(1)$ and the sum over $\sqrt n<s\le y_0n$ is at most $\sum_{s>\sqrt n}e^{-ks}=o(1)$.
+    At $y=y_0$, the logarithm of the base on the right-hand side is at most $k\log 2+O(\log k)+d\log(e\cdot 10^5/d)<-k$ for sufficiently large $k$.
+    For $y<y_0$, this base acquires an additional factor of $(y/y_0)^{d-1}$.
+    Consequently, the sum of failure probabilities over $1\le s\le\sqrt n$ is $o(1)$, and the sum over $\sqrt n<s\le y_0n$ is at most $\sum_{s>\sqrt n}e^{-ks}=o(1)$.
 
-    For $y_0<y\le\theta$, fix $\sigma$ and condition on $\sigma\models F$.
-    Under this planted distribution, the variable sets of the clauses retain their original law.
-    Given the variable sets, the sets of true positions are independent and uniform over the nonempty subsets of $[k]$.
-    For a fixed $Y$ the probability of counting a particular clause is at most
+    For $y_0<y\le\theta$, fix $\sigma$ and condition on the event $\sigma\models F$.
+    Under this planted distribution, the variable sets of the clauses retain their original independent uniform law, while conditional on the variable sets, the sets of true positions are independent and uniform over all nonempty subsets of $[k]$.
+    For a fixed $Y$ of size $yn$ with $y\le\theta$, the probability that a clause contributes to $A_\sigma(Y)$ is at most
     \[
-        \frac p{1-p}\sum_{j=2}^k \binom{k}{j} y^j (2^j-1) \le 10p k^2y^2\qquad(y\le\theta).
+        \frac p{1-p}\sum_{j=2}^k \binom{k}{j} y^j (2^j-1) \le 10p k^2y^2,
     \]
-    Indeed, the probability that any specified $j$ positions fall in $Y$ is at most $y^j$ by sampling without replacement.
-    Consequently, in the planted distribution, the probability that some $Y$ of size $s$ violates the desired bound is at most
+    since by sampling without replacement, any specified $j$ positions fall inside $Y$ with probability at most $y^j$.
+    In the planted distribution, a union bound over $Y$ and $ds$ clauses therefore bounds the violation probability at size $s=yn$ by
     \[
-        \left(\frac e y\left(\frac{10e k^2 y}{d}\right)^d\right)^s \le \exp(-nd\, y\log(1/y)/2),
+        \left(\frac e y\left(\frac{10e k^2 y}{d}\right)^d\right)^s \le \exp\bigl(-nd\, y\log(1/y)/2\bigr),
     \]
-    where the last inequality follows from $d\ge k/500$ and $\log(1/y)\ge3\log k$ for sufficiently large $k$.
-    Monotonicity of $y\log(1/y)$ in this range gives $d y\log(1/y)/2\ge d y_0\log(1/y_0)/2>10p$.
-    By summing over $s$ and over all assignments, the failure probability in the original formula distribution is at most $n e^{-10pn}\bbE Z=o(1)$.
-    This also explains the need for a separate argument for small $Y$, where the factor $\bbE Z$ can be too large.
+    where the final inequality follows from $d\ge k/500$ and $\log(1/y)\ge 3\log k$ for sufficiently large $k$.
+    By monotonicity of $y\log(1/y)$ on $(0,\theta]$, we have $d y\log(1/y)/2\ge d y_0\log(1/y_0)/2>10p$.
+    Summing over $s$ and over all $2^n$ assignments bounds the failure probability in the original formula distribution by $n e^{-10pn}\bbE Z=o(1)$.
+    (This also explains why small sets $Y$ require a separate unsigned argument, as the factor $\bbE Z$ would otherwise dominate.)
 
-    Next consider the number of variables having fewer than $2D$ supports.
-    In the planted distribution, first take the number of clauses to be Poisson of mean $M$.
-    The individual support counts are independent Poisson variables by thinning, of mean $u=Mkp/\bigl(n(1-p)\bigr)$.
+    Next, consider the number of variables having fewer than $2D$ supports under $\sigma$.
+    In the planted distribution, temporarily replace the clause count $M$ by a Poisson random variable of mean $M$.
+    By Poisson thinning, the support counts at the $n$ variables are independent Poisson random variables of mean $u=Mkp/\bigl(n(1-p)\bigr)$.
     By the Chernoff bound, for sufficiently large $k$ and then sufficiently large $n$,
     \[
         \Prb(\Poi(u)<2D)\le \exp\bigl(-u+2D+2D\log(u/(2D))\bigr) \le p^{0.83},
     \]
-    since $\log 2-0.02-0.02\log((\log 2)/0.02)>0.83\log 2$.
-    By a binomial tail bound, the probability of having more than $bn/4$ such variables is at most $(4e p^{0.83}/b)^{bn/4}$.
-    Since conditioning the Poisson variable to be $M$ incurs a factor $O_k(\sqrt n)$, the required probability is bounded by
+    because $\log 2-0.02-0.02\log((\log 2)/0.02)>0.83\log 2$.
+    By a standard binomial tail bound, the probability that more than $bn/4$ variables have fewer than $2D$ supports is at most $(4e p^{0.83}/b)^{bn/4}$.
+    Conditioning the Poisson clause count back to $M$ incurs a factor of at most $O_k(\sqrt n)$, so summing over all assignments bounds the failure probability in the original model by
     \[
         O_k(\sqrt n)\bbE Z\left(4e p^{0.83}/b\right)^{bn/4}=o(1).
     \]
-    This argument uses independence of the support counts only before conditioning on the number of clauses.
-\end{proof}
-
-\begin{lemma}\label{le:far}
-    For all sufficiently large $n$, except with probability $e^{-pn}$, every two solutions at Hamming distance greater than $\theta n$ satisfy $|R|\le q$, where $R=n^{-1}\sum_v\sigma_v\tau_v$.
-\end{lemma}
-\begin{proof}
-    For $u\in\{0,1/n,\ldots,1\}$, let $N_u$ count ordered pairs $(\sigma,\tau)$ of solutions agreeing on exactly $un$ variables.
-    Then $R=2u-1$.
-    A clause is violated by both assignments only when its variables are chosen from the agreement set and its forbidden pattern matches $\sigma$.
-    Consequently,
-    \begin{align*}
-        \bbE N_u &\le 2^n\binom n{un}(1-2p+pu^k)^M \le O(1)\exp(n\Psi(u)),\\
-        \Psi(u)&=2f_{\ann}+H(u)-\log 2+ x\log\frac{1-2p+pu^k}{(1-p)^2}.
-    \end{align*}
-    Here $H$ is binary entropy.
-    To bound $\Psi(u)$, consider three cases.
-    \begin{itemize}
-        \item If $u\le1/2+1/k$ and $|R|>q$, the last term in $\Psi(u)$ is at most $2e^2p$, whereas $\log 2-H(u)\ge R^2/2>50p$.
-        \item If $1/2+1/k<u\le1-1/\sqrt{k}$, the last term is at most $2e^{-\sqrt k}$ and $\log 2-H(u)\ge2/k^2$.
-        \item If $\theta\le y=1-u\le1/\sqrt k$, then
-            \begin{align*}
-                \Psi(1-y) &= f_{\ann}+H(y)+x\log\left(1-\frac{p(1-(1-y)^k)}{1-p}\right)\\
-                &\le 2p+y(1+3\log k)-0.4\min(ky,1),
-            \end{align*}
-            by the inequality $1-(1-y)^k\ge(1-e^{-1})\min(ky,1)$.
-    \end{itemize}
-    For sufficiently large $k$, in all three cases $\Psi(u)\le-2p$.
-    Taking a union bound over the at most $n+1$ choices of $u$ proves the lemma.
+    Notice that independence of the support counts is used only before conditioning on the total number of clauses.
 \end{proof}
 
 \subsection{Canonical cores and a robust decoder}
-For any assignment $\eta$, a set of variables is \emph{internally supported} if each of its variables has at least $D$ supporting clauses under $\eta$ whose variables all belong to the set.
-Starting with $[n]$, repeatedly remove a variable having fewer than $D$ such clauses in the current set.
-Every internally supported set survives each removal.
-Thus the procedure terminates at the unique largest internally supported set, independently of the removal order.
-Write $K(\eta)$ for this set together with its signs under $\eta$, and use the same notation for the underlying variable set when there is no ambiguity.
-A \emph{cluster} is a nonempty fiber of $\sigma\mapsto K(\sigma)$ on satisfying assignments.
-This definition does not require connectivity by single-variable flips.
+For any assignment $\eta$, a subset of variables is called \emph{internally supported} under $\eta$ if every variable in the subset has at least $D$ supporting clauses under $\eta$ whose variables all belong to the subset.
+Starting from $[n]$, repeatedly delete any variable that has fewer than $D$ such supporting clauses inside the current set.
+Because every internally supported subset survives every deletion step, this peeling process terminates at the unique largest internally supported subset, independently of the order of deletions.
+We denote this subset together with its spin values under $\eta$ by $K(\eta)$, using the same symbol for the underlying variable set when no ambiguity arises.
+A \emph{cluster} is defined as a nonempty fiber of the map $\sigma\mapsto K(\sigma)$ restricted to satisfying assignments; note that this definition does not require connectivity under single-variable flips.
 
 \begin{theorem}[Signed cores and decoding]\label{th:core}
-    On the events in \cref{le:sparse,le:far}, for all large $n$, the following assertions hold simultaneously.
+    On the intersection of the events in \cref{le:sparse,le:far}, for all sufficiently large $n$, the following assertions hold simultaneously.
     \begin{enumerate}[label=(\roman*)]
-        \item Each solution has at least $(1-b)n$ variables in its core.
-            Two solutions have identical signed cores if and only if their distance is at most $\theta n$.
+        \item Every solution has at least $(1-b)n$ variables in its core.
+            Two solutions have identical signed cores if and only if their Hamming distance is at most $\theta n$.
             Every solution extending a signed solution core lies in its fiber.
-            Each fiber has diameter at most $bn$, and different fibers have absolute overlap at most $q$.
-        \item Given any $\eta$ at distance at most $\theta n/8$ from a solution $\sigma$, a deterministic polynomial-time algorithm recovers $K(\sigma)$ exactly, without knowing $\sigma$ or any of the erroneous locations.
+            Each fiber has diameter at most $bn$, and any two solutions in different fibers have absolute overlap at most $q$.
+        \item Given any assignment $\eta$ at Hamming distance at most $\theta n/8$ from a solution $\sigma$, a deterministic polynomial-time algorithm recovers $K(\sigma)$ exactly, without knowledge of $\sigma$ or of the erroneous coordinates.
     \end{enumerate}
 \end{theorem}
 \begin{proof}
-    The same sparsity estimate gives both the size bound and a procedure for recovering the signed core.
+    Both the core size bound and the correctness of the decoding algorithm follow from the sparsity estimate in \cref{le:sparse}.
 
     \paragraph{Size of a core.}
-    Fix a solution $\sigma$ and consider any prefix $Y$ of the deletion order with $|Y|\le\theta n$.
-    Each deleted variable initially having at least $2D$ supports lost at least $D$ to previous deletions.
-    Each lost clause has another deleted variable, and a supporting clause has a unique supported variable.
-    Thus
+    Fix a solution $\sigma$, and consider any prefix $Y$ of the peeling deletion order satisfying $|Y|\le\theta n$.
+    Every deleted variable in $Y$ that initially had at least $2D$ supports must have lost at least $D$ of them to earlier deletions in $Y$.
+    Each such lost clause contains another variable in $Y$, and every supporting clause has a unique supported variable.
+    Hence,
     \[
-        |Y|\le bn/4+A_\sigma(Y)/D\le bn/4+|Y|/4 .
+        |Y|\le bn/4+A_\sigma(Y)/D\le bn/4+|Y|/4,
     \]
-    The process cannot reach $\lfloor\theta n\rfloor$ deletions, and the final complement has size at most $bn/3$.
+    which rearranges to $|Y|\le bn/3<\theta n$.
+    Therefore, the peeling process cannot reach $\lfloor\theta n\rfloor$ deletions, and the final deleted set $[n]\setminus K(\sigma)$ has size at most $bn/3\le bn$.
 
     \paragraph{Identification of the clusters.}
-    Suppose that $\tau$ is another solution at Hamming distance at most $\theta n$ from $\sigma$.
-    Let $Y$ be the set of variables of $K(\sigma)$ on which $\sigma$ and $\tau$ disagree.
-    Every internal support of such a variable must contain another disagreement to be satisfied by $\tau$.
-    As $|Y|\le \theta n$, the sparsity estimate gives
+    Suppose $\tau$ is another solution at Hamming distance at most $\theta n$ from $\sigma$, and let $Y$ be the set of variables in $K(\sigma)$ on which $\sigma$ and $\tau$ disagree.
+    Every internal $\sigma$-support of a variable in $Y$ must contain another disagreement in $Y$ in order to be satisfied by $\tau$, and its unique $\sigma$-true literal lies in $Y$.
+    Since $|Y|\le\theta n$, the sparsity estimate yields
     \[
         D|Y|\le A_\sigma(Y)\le d|Y|,
     \]
-    and hence $Y=\varnothing$ as $d<D$.
-    Thus $K(\sigma)$ is internally supported under $\tau$ with the same signs, so $K(\sigma)\subseteq K(\tau)$.
-    Exchanging $\sigma$ and $\tau$ gives equality.
-    Agreement on the core gives distance at most $bn$, proving all of (i) with \cref{le:far}.
+    which forces $Y=\varnothing$ because $d<D$.
+    Thus $K(\sigma)$ is internally supported under $\tau$ with identical signs, so $K(\sigma)\subseteq K(\tau)$; reversing the roles of $\sigma$ and $\tau$ gives $K(\sigma)=K(\tau)$.
+    Conversely, any solution $\tau$ extending the signed core $K(\sigma)$ agrees with $\sigma$ on at least $(1-b)n$ variables and therefore satisfies $d_H(\sigma,\tau)\le bn<\theta n$, which implies $K(\tau)=K(\sigma)$.
+    In particular, every fiber has diameter at most $bn$, while solutions in distinct fibers lie at Hamming distance greater than $\theta n$ and hence have absolute overlap at most $q$ by \cref{le:far}.
+    This proves all assertions in~\textup{(i)}.
 
     \paragraph{Recovery from an approximate assignment.}
-    For (ii), consider the following procedure on input $\eta$.
+    For~\textup{(ii)}, apply the following deterministic polynomial-time procedure to the input assignment $\eta$:
     \begin{enumerate}[label=\arabic*.]
-        \item Compute $G=K(\eta)$ and assign the variables in $G$ according to $\eta$.
-        \item Apply unit propagation until no further variable can be fixed.
-        \item Set every unassigned variable to $+1$ and output the signed core of the resulting complete assignment.
+        \item Compute $G=K(\eta)$ and assign all variables in $G$ according to $\eta$.
+        \item Perform unit propagation until no further variables are forced (declaring failure if a unit conflict occurs).
+        \item Set every remaining unassigned variable to $+1$, and output the signed core of the resulting complete assignment.
     \end{enumerate}
-    Every step takes polynomial time.
-    A unit conflict can be treated as a failure.
-    To verify that the procedure succeeds under the assumption of (ii), let $E$ be the set of variables on which $\eta$ and $\sigma$ disagree.
-    If $Y=E\cap G$ is nonempty, every internal $\eta$-support of a variable in $Y$ must be made true by $\sigma$ at another variable in $Y$.
-    All its $\sigma$-true literals are in $Y$ because it is internal to $G$.
-    Thus $D|Y|\le A_\sigma(Y)$, a contradiction.
-    Now $G$ is correctly signed and contained in $K(\sigma)$.
 
-    To see that $G$ is large, delete $E$ first in an auxiliary process, then peel using only correct variables.
-    For the deleted set $Y$ including $E$, the same loss argument gives
+    To verify correctness under the hypothesis of~\textup{(ii)}, let $E$ be the set of variables on which $\eta$ and $\sigma$ disagree, so that $|E|\le\theta n/8$.
+    Put $Y=E\cap G$.
+    Every internal $\eta$-support of a variable in $Y$ has all its other literals $\eta$-false and lying in $G$; since $\sigma$ satisfies the clause and agrees with $\eta$ on $G\setminus Y$, every $\sigma$-true literal of this clause must lie in $Y$ (and there must be at least one besides the supported variable).
+    Hence $D|Y|\le A_\sigma(Y)\le d|Y|$ because $|Y|\le|E|<\theta n$, which forces $Y=\varnothing$.
+    Therefore $G$ is correctly signed relative to $\sigma$ and satisfies $G\subseteq K(\sigma)$.
+
+    To show that $G$ is large, consider an auxiliary peeling process that first deletes all variables in $E$ and then repeatedly peels variables with fewer than $D$ remaining supports under $\sigma$.
+    For any deleted prefix $Y\supseteq E$ with $|Y|\le\theta n$, the same support-loss counting argument gives
     \[
-        |Y|\le |E|+bn/4+|Y|/4\qquad (|Y|\le\theta n).
+        |Y|\le |E|+bn/4+A_\sigma(Y)/D\le |E|+bn/4+|Y|/4,
     \]
-    The auxiliary process cannot reach $\lfloor\theta n/2\rfloor$ deletions.
-    Its survivors are internally supported for $\eta$ and hence lie in $G$.
+    so $|Y|\le\frac43(|E|+bn/4)<\lfloor\theta n/2\rfloor$.
+    Hence the auxiliary process terminates with fewer than $\theta n/2$ deletions.
+    Because $\eta$ and $\sigma$ agree outside $E$, the surviving set is internally supported under $\eta$ and is therefore contained in $G$.
 
-    Starting with $G$, propagate unit clauses to exhaustion.
-    All fixed values agree with $\sigma$ by induction.
-    If $Y$ is the part of $K(\sigma)$ still missing, then $|Y|<\theta n$.
-    Each of its internal supports must contain another missing variable, since otherwise it would force the supported variable.
-    This again implies $D|Y|\le A_\sigma(Y)$, so $Y$ is empty.
-    After assigning the remaining variables as in the third step, recompute the signed core.
-    It contains $K(\sigma)$, and the first error argument, now with at most $bn$ errors, gives the reverse inclusion with correct signs.
+    Next, starting from the partial assignment on $G$, propagate unit clauses to exhaustion.
+    Since $G$ agrees with the solution $\sigma$, an induction on the propagation steps shows that no conflict occurs and every forced value agrees with $\sigma$.
+    Let $Y$ be the subset of $K(\sigma)$ remaining unassigned at termination; then $|Y|\le |K(\sigma)\setminus G|<\theta n/2<\theta n$.
+    Every internal $\sigma$-support of a variable in $Y$ must contain at least one other variable of $Y$, since otherwise all its remaining literals would already be fixed to false and it would force the supported variable.
+    This again yields $D|Y|\le A_\sigma(Y)\le d|Y|$, so $Y=\varnothing$ and all of $K(\sigma)$ is fixed with its exact signs.
+
+    Finally, let $\tilde\eta$ be the complete assignment produced in Step~3 by setting the remaining unassigned variables (at most $bn$ in number, all outside $K(\sigma)$) to $+1$.
+    Since $\tilde\eta$ agrees with $\sigma$ on $K(\sigma)$, we have $K(\sigma)\subseteq K(\tilde\eta)$.
+    Conversely, $\tilde\eta$ disagrees with $\sigma$ on at most $bn<\theta n$ variables, so applying the first error argument to $\tilde\eta$ shows that $K(\tilde\eta)$ agrees with $\sigma$ everywhere and hence satisfies $K(\tilde\eta)\subseteq K(\sigma)$.
+    Thus $K(\tilde\eta)=K(\sigma)$, completing the proof.
 \end{proof}
 
 \paragraph{Verification of candidates.}
-A decoding procedure applied to an arbitrary assignment can produce a candidate that has no extension.
-Discard any trial that encounters a unit propagation conflict.
-Otherwise, check that the resulting signed set $G$ is internally supported and satisfies $|G|\ge(1-b)n$.
-Assign the variables in $G$ according to their prescribed values, delete the satisfied clauses and keep all remaining constraints.
-The resulting formula is the \emph{residual formula} of $G$.
+When applied to an arbitrary assignment, the decoding procedure may produce a candidate partial assignment that admits no satisfying extension.
+We discard any trial that encounters a unit propagation conflict; otherwise, we verify that the output signed set $G$ is internally supported and satisfies $|G|\ge(1-b)n$.
+Assigning the variables of $G$ to their prescribed values, removing all satisfied clauses, and retaining the remaining constraints produces the \emph{residual formula} of $G$.
 
-Suppose that the residual formula has a satisfying assignment, and let $\tau$ be its extension to $F$.
-By maximality, $G\subseteq K(\tau)$ with the same signs.
-Every satisfying extension of $G$ differs from $\tau$ on at most $bn$ variables, so by \cref{th:core} it belongs to the cluster of $\tau$.
-Conversely, every solution in that cluster extends $G$.
-Thus the residual count is precisely the size of one cluster, even if the candidate $G$ was a proper subset of its core.
-Use $K(\tau)$ to identify and remove duplicate clusters.
+If this residual formula is satisfiable, let $\tau$ be the resulting extension to a full solution of $F$.
+By maximality of the core, $G\subseteq K(\tau)$ with matching signs.
+Moreover, every satisfying extension of $G$ differs from $\tau$ on at most $bn$ variables and therefore lies in the cluster of $\tau$ by \cref{th:core}; conversely, every solution in that cluster extends $K(\tau)$ and hence extends $G$.
+Consequently, the solution count of the residual formula equals the exact size of a single cluster even when $G$ is a proper subset of $K(\tau)$, and recomputing $K(\tau)$ allows us to identify and deduplicate repeated clusters.

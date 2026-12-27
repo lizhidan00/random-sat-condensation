@@ -3,12 +3,12 @@
 
 Recall that $K_F(\sigma)$ counts the satisfying assignments of $F$ at Hamming distance at most $\theta n$ from $\sigma$, where $\theta=k^{-3}$.
 The main difficulty in proving \eqref{eq:ball} is that the variables on which a nearby solution differs from $\sigma$ need not belong to $W_t$.
-The first step is to show that, for all but a small number of assignments $\sigma$, few such variables can lie outside $W_t$.
-The second step bounds the effect of these variables on the number of solutions of the residual formula.
+Our first step is to show that, for all but a small number of satisfying assignments $\sigma$, few such variables can lie outside $W_t$.
+The second step then bounds the effect of these exterior variables on the number of solutions of the residual formula.
 
 \subsection{Sparsity of supports}
 
-For $Y\subseteq[n]$, let $N_\sigma(Y)$ be the number of clauses supporting a variable in $Y$ and containing at least one other variable in $Y$.
+Given a formula $F$, a satisfying assignment $\sigma$, and a subset $Y\subseteq[n]$, let $N_\sigma(Y)$ denote the number of clauses of $F$ that support a variable in $Y$ and contain at least one other variable in $Y$.
 The application below requires the following estimate for every fixed $\tau>0$, including arbitrarily small $\tau$ at a given $k$.
 
 \begin{lemma}\label{lem:internal-support}
@@ -19,58 +19,59 @@ The application below requires the following estimate for every fixed $\tau>0$, 
     \end{equation}
 \end{lemma}
 \begin{proof}
-    Fix $|Y|=yn$.
-    Consider two cases according to the size of $Y$.
+    Write $|Y|=yn$, where $yn$ is an integer with $\tau n\le yn\le\theta n=k^{-3}n$.
+    Violating \eqref{eq:sparse} means that $N_\sigma(Y)>12|Y|$, so at least $12yn$ clauses of $F_m$ contribute to $N_\sigma(Y)$; note that $m=xn\ge x_-n\ge 12\theta n\ge 12yn$ for sufficiently large $k$.
+    We split the range $[\tau,k^{-3}]$ at $p^{3/2}$, treating Case~1 as vacuous if $\tau>p^{3/2}$.
+    Throughout the proof, $C,C',C''>0$ denote absolute constants, which may differ between the two cases.
 
     \paragraph{Case 1. $\tau\le y\le p^{3/2}$.}
-    Ignore the literal signs.
-    A random clause contains at least two variables of a fixed $Y$ with probability at most $Ck^2y^2$.
-    By the union bound over $Y$ and $12yn$ clause indices, the probability of finding such a set with at least $12yn$ of these clauses is at most
+    Ignoring literal signs, a random clause contains at least two variables of a fixed set $Y$ with probability at most $Ck^2y^2$.
+    By a union bound over all $\binom{n}{yn}$ choices of $Y$ and all $\binom{m}{12yn}$ choices of $12yn$ clause indices, the probability that some set $Y$ of size $yn$ meets at least $12yn$ such clauses is at most
     \[
-        \binom{n}{yn}\binom{m}{12yn}(Ck^2y^2)^{12yn} \le \left(\frac{e}{y}\left(\frac{C'k^2y}{p}\right)^{12}\right)^{yn}.
+        \binom{n}{yn}\binom{m}{12yn}(Ck^2y^2)^{12yn} \le \left(\frac{e}{y}\left(\frac{C'k^2y}{p}\right)^{12}\right)^{yn},
     \]
-    The base of the power on the right is at most $C''k^{24}p^{9/2}<1/2$.
-    Since $y\ge\tau$, summing over the possible sizes gives an exponentially small probability.
-    This bound holds simultaneously for all assignments.
+    where we used $m/n=x\le x_+<1/p$.
+    Since $y\le p^{3/2}$, the base of the power on the right-hand side is at most $C''k^{24}p^{9/2}<1/2$ for sufficiently large $k$.
+    Because $yn\ge\tau n$, summing over the at most $n$ possible sizes in this range yields an exponentially small failure probability, and because literal signs were ignored, this bound holds simultaneously for all assignments.
 
-    \paragraph{Case 2. $p^{3/2}\le y\le k^{-3}$.}
-    Fix an assignment $\sigma$ and condition on $\sigma$ satisfying $F_m$.
-    The clauses remain independent, and the probability of a specified truth pattern with exactly one true literal is $p/(1-p)$.
-    A union bound over the positions of this literal and another variable in $Y$ shows that a clause contributes to $N_\sigma(Y)$ with probability at most $Ck^2py^2$.
-    The same union bound now gives
+    \paragraph{Case 2. $\max(\tau,p^{3/2})\le y\le k^{-3}$.}
+    Fix an assignment $\sigma$ and condition on $\sigma\in\Sol(F_m)$.
+    The clauses remain independent, and conditional on satisfying $\sigma$, any specified truth pattern with exactly one true literal occurs with probability $p/(1-p)$.
+    A union bound over the $k$ possible positions of this unique true literal in $Y$ and the $k-1$ remaining positions for a second variable in $Y$ shows that each clause contributes to $N_\sigma(Y)$ with probability at most $Ck^2py^2$.
+    Applying the same union bound over $Y$ and $12yn$ clause indices now gives
     \[
-        \binom{n}{yn}\binom{m}{12yn}(Ck^2py^2)^{12yn} \le \left(\frac{e}{y}(C'k^2y)^{12}\right)^{yn} \le (C''k^{-9})^{yn}.
+        \binom{n}{yn}\binom{m}{12yn}(Ck^2py^2)^{12yn} \le \left(\frac{e}{y}(C'k^2y)^{12}\right)^{yn} \le (C''k^{-9})^{yn},
     \]
-    Summing over the possible sizes and then over $\sigma$, the expected number of solutions violating \eqref{eq:sparse} in this range is at most
+    using $xp\le\log 2$ and $y\le k^{-3}$.
+    Summing over the at most $n$ possible sizes $yn\ge p^{3/2}n$ and then over all $2^n$ assignments $\sigma$, we find that for sufficiently large $k$ and $n$, the expected number of solutions violating \eqref{eq:sparse} in this range is at most
     \[
         2^n(1-p)^m\exp(-c_0np^{3/2}\log k) =\exp\big(n(f_{\ann}(x)-c_0p^{3/2}\log k)\big)
     \]
-    for some absolute $c_0>0$.
-    By \eqref{eq:tree}, $f_{\ann}(x)-B(x)=O(k^3p^2)=o_k(p^{3/2}\log k)$.
-    Markov's inequality completes the proof.
+    for some absolute constant $c_0>0$.
+    Since $f_{\ann}(x)-B(x)=O(k^3p^2)=o_k(p^{3/2}\log k)$ by \eqref{eq:tree}, applying Markov's inequality and taking a union bound with Case~1 completes the proof.
 \end{proof}
 
-The following bound on the number of clauses incident to a small set of variables also applies in \cref{sec:conclude}.
+The following bound on the number of clauses incident to a small set of variables will also be used in \cref{sec:conclude}.
 
 \begin{lemma}\label{lem:few-touched}
     For every fixed $\omega>0$ and sufficiently small fixed $\tau>0$, for all sufficiently large $n$, with exponentially high probability, every set of at most $\tau n$ variables meets at most $\omega n$ clauses of $F_m$, uniformly for $m/n\le x_+$.
 \end{lemma}
 \begin{proof}
-    Enlarge the set of variables to size $\lceil\tau n\rceil$.
-    A fresh clause meets this set with probability at most $2k\tau$ for large $n$.
-    Thus the failure probability is bounded by
+    If $m<\lceil\omega n\rceil$, then the failure event is empty.
+    Otherwise, enlarge any violating set of variables to size $\lceil\tau n\rceil$.
+    For sufficiently large $n$, we have $\lceil\tau n\rceil\le 2\tau n$, so by a union bound over the $k$ variable positions, a fresh clause meets this set with probability at most $k\lceil\tau n\rceil/n\le 2k\tau$.
+    Consequently, a union bound over the variable sets and clause indices bounds the failure probability by
     \[
         \binom{n}{\lceil\tau n\rceil} \binom{m}{\lceil\omega n\rceil}(2k\tau)^{\lceil\omega n\rceil} \le \exp\Biggl(n\biggl(H_2(\tau)+ \omega\log\frac{2ek\tau}{p\omega}+o_n(1)\biggr)\Biggr),
     \]
-    where $H_2$ is the binary entropy.
-    The exponent is negative for sufficiently small $\tau$.
-    If $m<\lceil\omega n\rceil$, the event is empty.
+    using $m/n\le x_+<1/p$.
+    The exponent is strictly negative for sufficiently small $\tau>0$, which gives the desired bound.
 \end{proof}
 
 \subsection{Comparison with the residual formula}
 
 Fix $\sigma\in\Sol(F)$ and form $W_t$ according to \eqref{eq:peel}.
-For an integer $M\ge1$, let
+For an integer $M\ge1$, define
 \[
     H_t=\sum_{v=1}^n h_v^{(M)}(W_t),\qquad \Bbig_t=\#\{v\in W_t:\text{the component of }v\text{ has size }>M\}.
 \]
@@ -84,65 +85,65 @@ For an integer $M\ge1$, let
     The upper bound holds without the assumption $|W_t|\le\theta n$.
 \end{lemma}
 \begin{proof}
-    For the lower bound, choose a satisfying assignment independently on each residual component of size at most $M$, keeping every other variable at its value in $\sigma$.
-    This gives $e^{H_t}$ solutions, each differing from $\sigma$ on at most $|W_t|\le\theta n$ variables.
+    For the lower bound, choose a satisfying assignment independently on each residual component of $W_t$ of size at most $M$, while keeping every other variable fixed at its value in $\sigma$.
+    Every clause of $F$ either has a true literal outside these small components or induces a residual clause contained in a single small component, so every resulting assignment satisfies $F$.
+    This produces $e^{H_t}$ distinct solutions, each differing from $\sigma$ only on $W_t$ and hence on at most $|W_t|\le\theta n$ variables.
 
-    For the upper bound, let $U$ be the set of variables on which an arbitrary solution in the ball differs from $\sigma$.
-    Write $Y_j=U\setminus W_j$.
-    Each $v\in Y_{j+1}$ has at least $D_0+1=25$ supports whose other variables lie outside $W_j$.
-    Each such clause must contain another variable in $U$, since otherwise it would become unsatisfied after flipping $U$.
-    This other variable belongs to $Y_j$.
-    Each clause supports at most one variable.
-    Hence
+    For the upper bound, let $U$ be the set of variables on which an arbitrary solution in the Hamming ball differs from $\sigma$, and write $Y_j=U\setminus W_j$ for each $j\ge0$.
+    Since $W_j\subseteq W_{j+1}$, the sets $Y_j$ are decreasing ($Y_{j+1}\subseteq Y_j$) and satisfy $|Y_j|\le|U|\le\theta n$.
+    By \eqref{eq:peel}, each variable $v\in Y_{j+1}$ has at least $D_0+1=25$ supports whose other variables lie outside $W_j$.
+    Each such supporting clause must contain at least one other variable in $U$, since otherwise flipping $U$ would falsify its unique true literal and leave the clause unsatisfied; moreover, this other variable must lie in $U\setminus W_j=Y_j$.
+    Because $v\in Y_{j+1}\subseteq Y_j$ and each clause supports at most one variable, all of these clauses are distinct and contribute to $N_\sigma(Y_j)$.
+    Applying \eqref{eq:sparse} therefore gives
     \[
         25|Y_{j+1}|\le N_\sigma(Y_j)\le 12|Y_j| \qquad\text{whenever }|Y_j|\ge\tau n.
     \]
-    Here $|Y_j|\le|U|\le\theta n$ and the last inequality follows from \eqref{eq:sparse}.
-    Since the sets $Y_j$ are decreasing, iteration gives
+    Since the sequence $|Y_j|$ is nonincreasing and $|Y_0|=|U|\le\theta n$, iterating this bound yields
     \begin{equation}\label{eq:outside}
         |U\setminus W_t|\le n\max(\tau,2^{-t}\theta).
     \end{equation}
 
-    Hence there are at most $\sum_{j\le\tau n}\binom nj\le e^{nH_2(\tau)}$ choices of the exterior flips $Y=U\setminus W_t$.
-    Fix one such $Y$.
-    Drop every residual clause whose original clause meets $Y$ and ignore all new constraints caused by the exterior flips.
-    Each dropped clause belongs to a single original residual component.
-    Thus at most $\omega n$ components of size at most $M$ are affected, and allowing arbitrary assignments on each of them increases the count by a factor at most $2^M$ per component.
-    Allowing all assignments on the larger components contributes at most $2^{\Bbig_t}$.
-    Multiplying these bounds proves the upper bound in \eqref{eq:sand}.
+    Because $2^{-t}\theta\le\tau<1/2$, there are at most $\sum_{j\le\tau n}\binom nj\le e^{nH_2(\tau)}$ choices for the set $Y=U\setminus W_t$ of exterior flips.
+    Fix one such set $Y$.
+    For any residual clause on $W_t$, all exterior literals of its original clause are false under $\sigma$.
+    If that original clause avoids $Y$, then its exterior literals remain false after flipping $Y$, so the residual clause remains a necessary constraint on the restriction to $W_t$.
+    Hence dropping every residual clause whose original clause meets $Y$, while ignoring all newly activated exterior constraints on $W_t$, can only increase the number of valid assignments on $W_t$.
+    Furthermore, the original clause of each dropped residual clause has at least one true literal in $W_t$ under $\sigma$, and all of its variables in $W_t$ are pairwise adjacent in the residual graph; thus each dropped residual clause lies entirely within a single original residual component.
+    Since $|Y|\le\tau n$ meets at most $\omega n$ clauses of $F$, at most $\omega n$ original residual components of size at most $M$ are affected.
+    Each affected component $C$ originally contributed a factor $Z_C\ge 1$ (since $\sigma|_C$ satisfies it) to $e^{H_t}=\prod_{|C|\le M}Z_C$, so replacing $Z_C$ by $2^{|C|}\le 2^M Z_C$ multiplies $e^{H_t}$ by at most $2^M$ per affected component.
+    Allowing all $2^{\Bbig_t}$ assignments on the residual components of size larger than $M$, and multiplying over the at most $e^{nH_2(\tau)}$ choices of $Y$, establishes the upper bound in \eqref{eq:sand}.
 \end{proof}
 
 \subsection{Proof of the Hamming ball estimate}
 
 \begin{proof}[Proof of \eqref{eq:ball}]
-    Fix $\eps>0$ and $x_0\in I$.
-    It suffices to prove the estimate uniformly in a neighborhood of $x_0$.
+    Fix $\eps>0$ and $x_0\in I$; by compactness, it suffices to prove the estimate uniformly in a neighborhood of $x_0$.
+    Without loss of generality, assume that $\eps<\theta$.
     Choose $M$ sufficiently large so that $2b_0/M<\eps/16$, and then choose $\omega>0$ with $M\omega<\eps/8$.
-    Take $\tau\in(0,\theta)$ small enough for \cref{lem:few-touched} and $H_2(\tau)<\eps/8$.
-    Finally, choose $t$ so that
+    Take $\tau\in(0,\theta)$ small enough to satisfy \cref{lem:few-touched} as well as $H_2(\tau)<\eps/8$.
+    Finally, choose $t$ large enough that
     \[
         2^{-t}\theta\le\tau,\qquad \big|\bbE_{\cT_{x_0}}h_o^{(M)}(W_t)-\su(x_0)\big|<\eps/8.
     \]
-    The second condition follows from the stabilization in \eqref{eq:localapprox}, since the limiting truncation error at this fixed $M$ is at most $2b_0\log 2/M$.
+    The second inequality is achievable by the stabilization in \eqref{eq:localapprox}, because the limiting truncation error at this fixed $M$ is at most $(2b_0\log 2)/M<\eps/16$.
 
-    Apply \cref{pr:local} to the three functions at the root given by
+    We apply \cref{pr:local} to the three rooted observables
     \[
         \ii_{\{o\in W_t\}},\qquad \ii_{\{o\in W_t,\ |C_o|>M\}},\qquad h_o^{(M)}(W_t),
     \]
-    where $C_o$ denotes the residual component of $o$.
-    All three functions have radius at most $t+M+2$.
-    Indeed, the component exploration can stop after finding $M+1$ variables, and one additional generation reveals all clauses incident to a small component.
-    The tree means are continuous in $x$ by \cref{sec:bethe}.
-    To see this, first truncate the number of variables in the fixed-depth tree.
-    On each remaining signed tree the conditional probabilities are continuous functions of the boundary probabilities in the open cube.
-    The truncation error goes to zero uniformly on $I$.
+    where $C_o$ denotes the residual component of $o$ in $W_t$.
+    Each observable $\phi$ satisfies $|\phi|\le 1$, since $0\le h_o^{(M)}(W_t)\le\log 2<1$, and has radius at most $t+M<t+M+2$: indeed, exploring the residual component of $o$ stops after discovering at most $M+1$ variables (reaching variable distance at most $M$ via clauses incident to components of size at most $M$), and testing membership in $W_t$ for each discovered variable uses at most $t$ additional generations.
+    To verify that the tree expectations of all three observables are continuous in $x\in I$, first truncate the number of variables in the fixed-depth tree at a large cutoff $K$.
+    Because the offspring rate is bounded on $I$ and $|\phi|\le 1$, the truncation error tends to zero uniformly on $I$ as $K\to\infty$.
+    For each of the finitely many finite signed trees $T$ of size at most $K$, the probability of $T$ varies continuously in $x\in I$.
+    Moreover, every finite $k$-SAT tree with $k\ge 2$ is satisfiable, so its partition function is strictly positive on $(0,1)^{L(T)}$, where $L(T)$ denotes the set of boundary variables of $T$; hence the conditional expectation of $\phi$ given $T$ is a bounded continuous function of the boundary probabilities in $(0,1)^{L(T)}$.
+    Since $\mu_x$ is supported on $(0,1)$ by \eqref{eq:tree} and varies weakly continuously in $x$ by \eqref{eq:bp-continuity}, each tree expectation is continuous on $I$.
 
-    By \cref{lem:small-tree-component}, the first two means are bounded by $b_0<\theta/2$ and $2b_0/M$, respectively.
-    Together with the continuity of $\su$ from \cref{pr:slope}, these bounds imply that throughout a sufficiently small neighborhood of $x_0$, with exponentially high probability, all but at most $e^{n(B(x)-b)}$ solutions satisfy
+    By \cref{lem:small-tree-component}, the first two tree means are bounded uniformly on $I$ by $b_0<\theta/2$ and $2b_0/M$, respectively.
+    Combining this with the continuity of $\bbE_{\cT_x}h_o^{(M)}(W_t)$ and the continuity of $\su$ from \cref{pr:slope}, we apply \cref{pr:local} with tolerance $\eps/8$ (noting $\eps/8<\theta/2$) to find a neighborhood of $x_0$ and a constant $b>0$ such that, throughout this neighborhood and with exponentially high probability, all but at most $e^{n(B(x)-b)}$ solutions satisfy
     \[
-        |W_t|\le\theta n,\qquad \Bbig_t/n\le 2b_0/M+\eps/8,\qquad |H_t/n-\su(x)|\le\eps/3
+        |W_t|\le\theta n,\qquad \Bbig_t/n\le 2b_0/M+\eps/8,\qquad |H_t/n-\su(x)|\le\eps/3.
     \]
-    for some $b>0$.
-    Combining \cref{lem:internal-support,lem:few-touched} and \cref{lem:ball-comparison} proves the desired estimate on this neighborhood, decreasing $b$ to absorb the finite union of exceptional sets.
-    A finite subcover of $I$ gives the uniform statement.
+    Combining this with \cref{lem:internal-support,lem:few-touched,lem:ball-comparison} establishes the desired estimate on this neighborhood, after decreasing $b$ to absorb the finite union of exceptional sets.
+    Extracting a finite subcover of $I$ yields the uniform statement.
 \end{proof}

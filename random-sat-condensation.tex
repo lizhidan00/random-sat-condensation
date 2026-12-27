@@ -4,7 +4,7 @@
 \usepackage{fullpage}
 
 % Mathematics, lists, algorithms, and figures
-\usepackage{mathtools,amssymb,amsthm,thmtools,bbm,fixdif}
+\usepackage{mathtools,amssymb,amsthm,thmtools,dsfont,fixdif}
 \usepackage{enumitem}
 \usepackage[linesnumbered,boxed,ruled,vlined]{algorithm2e}
 \usepackage{microtype}
@@ -26,6 +26,21 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
+% Keep a theorem's PDF destination with its heading across a page break.
+% With cleveref, hyperref skips its usual deferred anchor for amsthm.
+\makeatletter
+\@ifundefined{Hy@theorem@refstepcounter}{}{%
+    \addtotheorempreheadhook{%
+        \let\paper@savedcounter\cref@old@refstepcounter
+        \let\paper@savednoarg\refstepcounter@noarg
+        \let\cref@old@refstepcounter\Hy@theorem@refstepcounter
+        \let\refstepcounter@noarg\Hy@theorem@refstepcounter}%
+    \addtotheorempostheadhook{%
+        \let\cref@old@refstepcounter\paper@savedcounter
+        \let\refstepcounter@noarg\paper@savednoarg}%
+}
+\makeatother
+
 \crefname{equation}{Eq.}{Eqs.}
 \crefname{algorithm}{Algorithm}{Algorithms}
 \crefname{question}{Question}{Questions}
@@ -44,7 +59,7 @@
 
 % Probability laws and counting measures
 \newcommand{\Prb}{\bbP}
-\newcommand{\ii}{\mathbbm{1}}
+\newcommand{\ii}{\mathds{1}}
 \newcommand{\one}{\ii}
 \DeclareMathOperator{\Bin}{Bin}
 \DeclareMathOperator{\Poi}{Pois}
@@ -67,7 +82,7 @@
 \newcommand{\alphaCond}{\alpha_{\mathrm{cond}}}
 \newcommand{\alphaSAT}{\alpha_{\mathrm{SAT}}}
 
-% Formulae and marked trees
+% Formulas and marked trees
 \DeclareMathOperator{\parent}{parent}
 \DeclareMathOperator{\children}{children}
 \newcommand{\BP}{\mathsf{BP}}
@@ -119,7 +134,7 @@
 % \renewcommand*{\l@section}{\addvspace{.55em}\@dottedtocline{1}{0em}{2em}}
 % \makeatother
 \hypersetup{
-    pdftitle={Counting Random $k$-SAT Below Condensation},
+    pdftitle={Condensation and Counting in Random k-SAT},
     pdfauthor={Kun He, Zhidan Li, Kuan Yang},
     bookmarksnumbered=true,
     bookmarksdepth=2,
@@ -128,7 +143,7 @@
     urlcolor=blue!70!black
 }
 
-\title{Counting Random $k$-SAT Below Condensation}
+\title{Condensation and Counting in Random $k$-SAT}
 \author{
     Kun He\textsuperscript{1}
     \quad
@@ -143,28 +158,24 @@
 \maketitle
 
 \begin{abstract}
-    This paper studies the approximate counting problem for random $k$-SAT.
-    Let $Z(F)$ denote the number of satisfying assignments of a random $k$-SAT formula $F$ with $n$ variables and $\lfloor\alpha n\rfloor$ clauses.
-    Belief propagation on a Poisson tree with free boundary conditions gives the Bethe prediction $B_k(\alpha)$ for the free entropy $n^{-1}\log Z(F)$.
-    The Bethe threshold $\alphaBethe(k)$ is the infimum of the densities $\alpha$ for which there exists a constant $c>0$ such that $n^{-1}\log Z(F)\le B_k(\alpha)-c$ with high probability.
-    For sufficiently large $k$, this threshold is characterized by the equality of $B_k(\alpha)$ and the local entropy of a solution.
-    The local entropy is the analogous tree prediction when the count is restricted to solutions within Hamming distance $n/k^3$ of that solution.
-    As $k\to\infty$,
+    For every sufficiently large fixed $k$, we determine the condensation threshold $\alphaCond(k)$ of random $k$-SAT and give a deterministic polynomial-time algorithm for approximately counting solutions at every fixed clause density below it.
+
+    We define condensation by the onset of a nonvanishing probability, averaged over the random formula, that two independent uniform solutions lie within Hamming distance $n/k^3$ of each other.
+    We prove that $\alphaCond(k)$ coincides with the Bethe threshold $\alphaBethe(k)$, defined as the infimum of densities at which the normalized log count falls below the Bethe prediction by a positive constant with high probability.
+    Both thresholds equal the unique crossing $x_\dagger(k)$ of the tree predictions for the free entropy of the full formula and the local entropy of a Hamming ball around a uniform solution, yielding
     \[
-        \alphaBethe(k)=2^k\log 2-\frac32\log 2+o_k(1).
+        \alphaCond(k)=\alphaBethe(k)=x_\dagger(k)=2^k\log 2-\frac32\log 2+o_k(1).
     \]
+    Moreover, the same threshold characterizes the onset of nonvanishing two-point correlations, deviations of the overlap from its replica-symmetric prediction, and the failure of local weak convergence to the marked belief propagation tree.
 
-    For every sufficiently large fixed $k$ and every fixed density $0\le\alpha<\alphaBethe(k)$, a deterministic algorithm approximates $Z(F)$ in time $(n/\eps)^{O_{k,\alpha}(1)}$.
-    With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all prefixes of $F$ and all $0<\eps\le 1/2$.
-    For any fixed $\delta>0$ and all sufficiently large $k$, this improves the density bound of Chen, Lonkar, Wang, Yang, and Yin (STOC 2025) from $2^k/{\poly\left(k\right)}$ to $2^k\log 2-\frac32\log 2-\delta$.
+    For every fixed $0\le\alpha<\alphaCond(k)$, given a formula $F$ on $n$ variables with $\lfloor\alpha n\rfloor$ independent random clauses and a binary integer precision parameter $j=\lceil\log_2(1/\eps)\rceil\ge 1$ (targeting relative error $2^{-j}\le\eps\le 1/2$), our algorithm approximates the number of solutions in $(n/\eps)^{O_{k,\alpha}(1)}$ bit operations.
+    With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all clause prefixes of $F$ and all $0<\eps\le 1/2$.
+    This extends polynomial-time approximate counting well beyond the reconstruction threshold, into a regime where no efficient algorithm is known for finding even a single solution.
 
-    The algorithm adds clauses one at a time, using a projected recursion for joint spin moments to estimate the fraction of current solutions satisfying each new clause.
-    The error analysis exploits cancellation from independent literal signs and an exponential bound on the number of solution pairs with atypical overlap.
-    This bound holds uniformly after deleting any sufficiently small fraction of variables and requires no prior lower bound on the solution count.
-
-    Consider $\alpha=2^k\log 2-\frac32\log 2+\delta$ just above the Bethe threshold, with fixed $0<\delta<\log 2-1/2$ and sufficiently large $k$.
-    For each fixed $0<\eps\le1/2$, with high probability $F$ is satisfiable but the fixed-cutoff projected recursion tracks the Bethe prediction and fails to give a relative $\eps$-approximation (while the certificate search of the uniform algorithm also eventually fails).
-    For each $0<\eta<1$, $O_{k,\delta,\eta}(1)$ Hamming clusters cover at least $(1-\eta)Z(F)$ solutions with probability at least $1-\eta$.
+    Both results rest on a recursion for joint spin moments.
+    Below the entropy crossing, we bound the number of solution pairs with atypical overlap uniformly over all clause prefixes and all deletions of a small linear number of variables.
+    Combined with cancellation over independent literal signs, this bound controls the error of a projected version of the recursion that estimates the fraction of solutions satisfying each successive clause.
+    Between the crossing and the satisfiability threshold, the same recursion shows that a vanishing close-pair probability would force local convergence to the marked tree, contradicting the free entropy upper bound.
 \end{abstract}
 
 \vfill
@@ -203,12 +214,13 @@
 \input{section/counting}
 \input{section/cutoff}
 \input{section/barrier}
+\input{section/condensation}
 
 \section*{AI Methodology}
-The proof and analysis of this paper are developed by large language models.
-ChatGPT Dot proposed a possible improvement on approximate counting for random $k$-SAT solutions, and ChatGPT 6.3 Astra Pro then develops main results of this paper.
-The three authors claimed no credit on any result presented above but guided ChatGPT 6.3 Astra with the harness Codex to write this paper for better understanding the field of approximate counting and random SAT formulae under the prediction of statistic physics.
-Moreover, the authors take full responsibility of this work.
+The proofs and analysis of this paper were developed by large language models.
+ChatGPT Dot proposed a potential improvement for approximate counting of random $k$-SAT solutions, and ChatGPT 6.3 Astra Pro then developed the main results of this paper.
+The three authors claim no credit for the results presented above, and guided ChatGPT 6.3 Astra using the Codex harness to write this paper in order to better understand approximate counting and random SAT formulas under the predictions of statistical physics.
+Nevertheless, the authors take full responsibility for this work.
 
 \clearpage
 \phantomsection

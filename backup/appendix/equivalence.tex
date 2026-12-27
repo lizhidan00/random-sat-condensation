@@ -1,0 +1,99 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Cluster Masses and Strong Condensation}\label{sec:equivalence}
+
+\Cref{th:condensation} locates the onset of a nonvanishing probability of a close pair.
+We translate this result into statements about the masses of signed cores and compare it with the stronger requirement that finitely many clusters carry nearly all the mass.
+
+\subsection{Cluster masses near the crossing}
+
+We use the conventions for $\mu_F$, $\langle\cdot\rangle_F$ and $g(n,m)$ of \cref{sec:condensation}.
+Recall $J=[x_+-2,x_+]$ and $b=p^{3/4}$.
+Let $w_G$ be the mass of a fiber of the signed core map of \cref{sec:geometry}, and let $w_{(1)}\ge w_{(2)}\ge\cdots$ be these masses in decreasing order, padded with zeros.
+All masses are zero on unsatisfiable formulas.
+For $m/n\in J$, \cref{th:core} gives, with high probability,
+\begin{equation}\label{eqv:eq:fibers}
+    w_{(1)}^2\le \sum_G w_G^2
+    =\mu_{F_m}^{\otimes2}\{d_H(\sigma,\tau)\le\theta n\}\le w_{(1)} .
+\end{equation}
+Indeed, two solutions are close exactly when they have the same signed core.
+The estimates in the proofs of \cref{le:sparse,le:far} are uniform on $J$, so this also applies to sequences with $m/n$ varying in $J$.
+
+\begin{theorem}[Cluster masses above the crossing]\label{eqv:th:main}
+    Fix a sufficiently large $k$ and $x_\dagger<x<\alphaSAT(k)$.
+    For every deterministic sequence $m/n\to x$,
+    \[
+        \liminf_n\bbE\sum_G w_G^2>0,\qquad \liminf_n\bbE w_{(1)}>0 .
+    \]
+    Both conclusions also hold for a Poisson number of clauses of mean $xn$.
+\end{theorem}
+\begin{proof}
+    Since $x$ lies in the interior of $J$, \eqref{eqv:eq:fibers} gives
+    $\bbE\sum_G w_G^2=g(n,m)+o(1)$.
+    By \cref{th:condensation} the right-hand side has positive lower limit, and $\sum_G w_G^2\le w_{(1)}$.
+
+    The positive lower bound on $g(n,m)$ is uniform on any compact subinterval $J'\subset(x_\dagger,\alphaSAT(k))$.
+    Otherwise there would be $n_i\to\infty$ and $m_i/n_i\in J'$ with $g(n_i,m_i)\to0$.
+    Passing to a subsequence on which $m_i/n_i$ converges would contradict \cref{th:condensation}.
+    For a Poisson clause count of mean $xn$, choose $J'$ containing $x$ in its interior.
+    With high probability the density lies in $J'$, so conditioning on the count and using \eqref{eqv:eq:fibers} gives the two Poisson assertions.
+\end{proof}
+
+\subsection{Cluster masses below the crossing}
+
+The interval $I=[x_-,x_+]$ in \cref{th:condensation} is wider than the interval $J$ in \eqref{eqv:eq:fibers}.
+To state the weight criteria on all of $I$, we need a large signed core for a typical solution below the crossing.
+The following argument supplies this without requiring the conclusion of \cref{th:core} for every solution on $I$.
+
+\begin{lemma}\label{eqv:lem:typical-core}
+    Fix $x\in I$ with $x<x_\dagger$ and $m=\lfloor xn\rfloor$.
+    Then $\bbE\sum_G w_G^2\to0$ and $\bbE w_{(1)}\to0$.
+\end{lemma}
+\begin{proof}
+    Use $D=\lfloor k/100\rfloor$, $d=\lfloor D/4\rfloor$ and $y_0=10^5p/k^2$ from \cref{le:sparse}.
+    The unsigned bound for $1\le |Y|\le y_0n$ in its proof holds with high probability for every $m\le n/p$.
+    Let $X$ count solutions violating either the bound $A_\sigma(Y)\le d|Y|$ for some $y_0n<|Y|\le\theta n$ or the bound $bn/4$ on the number of variables with fewer than $2D$ supports.
+
+    The two planted estimates in the proof of \cref{le:sparse} give $\bbE X\le e^{-c pn}\bbE Z(F_m)$ for some absolute $c>0$.
+    Indeed the first estimate uses only $m\le n/p$ and gives at most $n e^{-10pn}$ per planted solution.
+    For the second, the mean support count in the Poisson experiment is
+    \[
+        \frac{mkp}{n(1-p)}=k\log2+O(1/k)+o_n(1)
+    \]
+    throughout $I$.
+    Hence the probability of fewer than $2D$ supports is still at most $p^{0.83}$, and the planted failure bound after conditioning on the count is $O_k(\sqrt n)(4e p^{0.83}/b)^{bn/4}$.
+    Both estimates give the claimed loss for large $k$.
+
+    Since $f_{\ann}(m/n)-B(m/n)=O(k^3p^2)=o_k(p)$, Markov's inequality gives $X\le\exp(n(B(m/n)-cp/2))$ with high probability for sufficiently large $k$.
+    By \cref{pr:bootstrap} and continuity of $B$, $Z(F_m)\ge\exp(n(B(m/n)-cp/4))$ with high probability.
+    On the unsigned event, the peeling argument of \cref{th:core} gives a core of size at least $(1-b)n$ for every solution outside the $X$ exceptions.
+    Thus the mass $u_F$ of solutions with a smaller core tends to zero in probability.
+    Two solutions sharing a core of size at least $(1-b)n$ differ in at most $bn<\theta n$ positions, so
+    \[
+        w_{(1)}^2\le\sum_G w_G^2
+        \le \mu_{F_m}^{\otimes2}\{d_H\le\theta n\}+u_F^2.
+    \]
+    The result follows by boundedness and \cref{th:condensation}.
+\end{proof}
+
+Consequently the two weight criteria give the same threshold on $I$.
+With $m=\lfloor xn\rfloor$, \cref{eqv:th:main,eqv:lem:typical-core} give
+\[
+    \alphaCond(k)
+    =\inf\left\{x\in I:\limsup_n\bbE\sum_G w_G^2>0\right\}
+    =\inf\left\{x\in I:\limsup_n\bbE w_{(1)}>0\right\}.
+\]
+
+\begin{remark}[Strong mass concentration]
+    Let $\alpha_{\rm strong}(k)$ be the infimum of those $x\in I$ for which, for each $0<\eps<1$, some finite $K=K(k,x,\eps)$ satisfies
+    \[
+        \liminf_{n\to\infty}\Prb\left(\sum_{r=1}^K w_{(r)}(F_{\lfloor xn\rfloor})\ge1-\eps\right)\ge1-\eps .
+    \]
+    For every fixed $K$ the sum is at most $K w_{(1)}$, so \cref{eqv:lem:typical-core} rules out this property below $x_\dagger$.
+    Conversely, \cref{mass:cor:cover,th:core} give the property at $2^k\log2-\frac32\log2+\delta$ for each fixed $0<\delta<\log2-1/2$ and all sufficiently large $k$ depending on $\delta$.
+    Together with \cref{th:condensation} this yields
+    \[
+        \alphaCond(k)=x_\dagger(k)\le\alpha_{\rm strong}(k)\le x_\dagger(k)+o_k(1).
+    \]
+    Whether $\alpha_{\rm strong}(k)=x_\dagger(k)$ for each sufficiently large fixed $k$ remains open.
+    A positive expected probability of a close pair allows a positive fraction of the mass to remain spread over small clusters.
+\end{remark}

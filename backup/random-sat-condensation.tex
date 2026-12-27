@@ -1,0 +1,246 @@
+% !LW recipe = latexmk
+\documentclass[letterpaper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+
+% Mathematics, lists, algorithms, and figures
+\usepackage{mathtools,amssymb,amsthm,thmtools,bbm,fixdif}
+\usepackage{enumitem}
+\usepackage[linesnumbered,boxed,ruled,vlined]{algorithm2e}
+\usepackage{microtype}
+\usepackage{xcolor,tikz,caption}
+
+% Citations and cross-references
+\usepackage[numbers]{natbib}
+\usepackage[pdfencoding=auto,pagebackref,colorlinks]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+% Theorem environments share a counter within each section.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Keep a theorem's PDF destination with its heading across a page break.
+% With cleveref, hyperref skips its usual deferred anchor for amsthm.
+\makeatletter
+\@ifundefined{Hy@theorem@refstepcounter}{}{%
+    \addtotheorempreheadhook{%
+        \let\paper@savedcounter\cref@old@refstepcounter
+        \let\paper@savednoarg\refstepcounter@noarg
+        \let\cref@old@refstepcounter\Hy@theorem@refstepcounter
+        \let\refstepcounter@noarg\Hy@theorem@refstepcounter}%
+    \addtotheorempostheadhook{%
+        \let\cref@old@refstepcounter\paper@savedcounter
+        \let\refstepcounter@noarg\paper@savednoarg}%
+}
+\makeatother
+
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\crefname{question}{Question}{Questions}
+
+% Mathematical symbols
+\newcommand{\bbE}{\ensuremath{\mathbb{E}}}
+\newcommand{\bbP}{\ensuremath{\mathbb{P}}}
+\newcommand{\calB}{\ensuremath{\mathcal{B}}}
+\newcommand{\calE}{\ensuremath{\mathcal{E}}}
+\newcommand{\calM}{\ensuremath{\mathcal{M}}}
+\newcommand{\calT}{\ensuremath{\mathcal{T}}}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\dist}{\ensuremath{\mathrm{dist}}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\poly}{poly}
+
+% Probability laws and counting measures
+\newcommand{\Prb}{\bbP}
+\newcommand{\ii}{\mathbbm{1}}
+\newcommand{\one}{\ii}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Poi}{Pois}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\Sol}{Sol}
+\newcommand{\satdiff}{\mathrm{d}}
+\newcommand{\Wass}{\mathsf{W}}
+\newcommand{\poiModel}{\mathrm{Poi}}
+\newcommand{\planted}{\mathrm{pl}}
+\newcommand{\prodLaw}{\mathrm{prod}}
+\newcommand{\signs}{\mathrm{signs}}
+\newcommand{\pairs}{\mathrm{pairs}}
+
+% Density thresholds
+\newcommand{\alphaBethe}{\alpha_{\mathrm{B}}}
+\newcommand{\alphaUniq}{\alpha_{\mathrm{uniq}}}
+\newcommand{\alphaClust}{\alpha_{\mathrm{clust}}}
+\newcommand{\alphaCond}{\alpha_{\mathrm{cond}}}
+\newcommand{\alphaSAT}{\alpha_{\mathrm{SAT}}}
+
+% Formulae and marked trees
+\DeclareMathOperator{\parent}{parent}
+\DeclareMathOperator{\children}{children}
+\newcommand{\BP}{\mathsf{BP}}
+\newcommand{\cM}{\calM}
+\newcommand{\cT}{\calT}
+\newcommand{\cB}{\calB}
+\newcommand{\cE}{\calE}
+\newcommand{\del}{\mathbin{\ominus}}
+\newcommand{\su}{s_{\mathrm{loc}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\sig}{\sigma}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\ann}{\mathrm{ann}}
+\newcommand{\Bbig}{B^{\mathrm{big}}}
+\newcommand{\Zbulk}{Z^{\mathrm{bulk}}}
+\newcommand{\Zfields}{Z^{\mathrm{fields}}}
+\newcommand{\sTan}{s_{\mathrm{tan}}}
+\newcommand{\muUns}{\mu_{\mathrm{uns}}}
+\newcommand{\nRem}{n_{\mathrm{rem}}}
+
+% Counting algorithms
+\newcommand{\Moments}{\mathsf{Moments}}
+\newcommand{\Count}{\mathsf{Count}}
+\DeclareMathOperator{\Clip}{clip}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\Bint}{B_{\mathrm{int}}}
+
+% Matrices and norms
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\transpose}{\mathsf{T}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm{F}}
+
+% Labels in estimates and summation conditions
+\newcommand{\cutoff}{\mathrm{cutoff}}
+\newcommand{\verified}{\mathrm{verified}}
+\newcommand{\distinct}{\mathrm{distinct}}
+\newcommand{\mean}{\mathrm{mean}}
+
+\setlength{\marginparwidth}{2cm}
+\numberwithin{equation}{section}
+% \renewcommand*{\theHtheorem}{\theHsection.\arabic{theorem}}
+\allowdisplaybreaks[2]
+% \raggedbottom
+% \setlength{\emergencystretch}{1.5em}
+% \setcounter{tocdepth}{1}
+% \makeatletter
+% \renewcommand*{\l@section}{\addvspace{.55em}\@dottedtocline{1}{0em}{2em}}
+% \makeatother
+\hypersetup{
+    pdftitle={Condensation and Counting in Random k-SAT},
+    pdfauthor={Kun He, Zhidan Li, Kuan Yang},
+    bookmarksnumbered=true,
+    bookmarksdepth=2,
+    citecolor=green!42!black,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\title{Condensation and Counting in Random $k$-SAT}
+\author{
+    Kun He\textsuperscript{1}
+    \quad
+    Zhidan Li\textsuperscript{2}
+    \quad
+    Kuan Yang\textsuperscript{2}
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    For every sufficiently large fixed $k$, we determine the condensation threshold of random $k$-SAT and give a deterministic polynomial-time algorithm for approximately counting solutions at every fixed density below it.
+
+    We define condensation by the onset of a nonvanishing probability, averaged over the formula, that two independent uniform solutions lie within Hamming distance $n/k^3$ of each other.
+    We prove that the condensation threshold equals the Bethe threshold $\alphaBethe(k)$, the infimum of densities at which the normalized log count falls below the Bethe prediction by a positive constant with high probability.
+    Both equal the crossing $x_\dagger(k)$ of the tree predictions for the free entropy of the whole formula and the local entropy of a Hamming ball around a solution.
+    \[
+        \alphaCond(k)=\alphaBethe(k)=x_\dagger(k)=2^k\log 2-\frac32\log 2+o_k(1).
+    \]
+    We obtain the same threshold from two-point correlations, deviations of the overlap from its predicted value, and failure of local convergence to the marked belief propagation tree.
+
+    For $0\le\alpha<\alphaCond(k)$, the algorithm approximates the number of solutions of a formula $F$ on $n$ variables with $\lfloor\alpha n\rfloor$ independent random clauses in $(n/\eps)^{O_{k,\alpha}(1)}$ bit operations.
+    With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all prefixes of $F$ and all $0<\eps\le1/2$.
+    This extends the counting guarantee well beyond the reconstruction threshold, into a regime where no efficient algorithm is known for finding a single solution.
+
+    A recursion for joint spin moments connects the two results.
+    Below the entropy crossing, we bound the number of solution pairs with atypical overlap uniformly over clause prefixes and small sets of deleted variables.
+    This bound and cancellation over independent literal signs control the error of a projected version of the recursion that estimates the fraction of solutions satisfying each successive clause.
+    Between the crossing and the satisfiability threshold, we use the recursion to show that a vanishing close-pair probability would force local convergence to the tree, contradicting the entropy bounds.
+\end{abstract}
+
+\vfill
+\begingroup
+    \fontsize{8}{11}\selectfont
+    \renewcommand{\ttdefault}{lmtt}
+    \hypersetup{urlcolor=black}
+    \setlength{\parindent}{0pt}
+    \frenchspacing
+    \microtypesetup{protrusion=false}
+    \hrule width .4\textwidth
+    \vspace{.35em}
+    \textsuperscript{1}\,DEKE Lab, Renmin University of China, Beijing, China.
+    Email: \href{mailto:hekun2023@ruc.edu.cn}{\texttt{hekun2023@ruc.edu.cn}}.
+    \par
+    \textsuperscript{2}\,School of Computer Science, Shanghai Jiao Tong University, Shanghai, China.
+    Emails: \texttt{\{\href{mailto:yueEnTeRnAL@sjtu.edu.cn}{yueEnTeRnAL},\,\href{mailto:kuan.yang@sjtu.edu.cn}{kuan.yang}\}@sjtu.edu.cn}.
+    \par
+\endgroup
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{section/introduction}
+\input{section/preliminaries}
+\input{section/probes}
+\input{section/tree}
+\input{section/stability}
+\input{section/comparison}
+\input{section/exceptional-pairs}
+\input{section/bootstrap}
+\input{section/location}
+\input{section/deletion-paths}
+\input{section/moments}
+\input{section/counting}
+\input{section/cutoff}
+\input{section/barrier}
+\input{section/condensation}
+
+\section*{AI Methodology}
+The proof and analysis of this paper are developed by large language models.
+ChatGPT Dot proposed a possible improvement on approximate counting for random $k$-SAT solutions, and ChatGPT 6.3 Astra Pro then develops main results of this paper.
+The three authors claimed no credit on any result presented above but guided ChatGPT 6.3 Astra with the harness Codex to write this paper for better understanding the field of approximate counting and random SAT formulae under the prediction of statistic physics.
+Moreover, the authors take full responsibility of this work.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{alpha}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\input{appendix/rates}
+\input{appendix/conditioning}
+\input{appendix/unicyclic}
+\input{appendix/cores}
+\input{appendix/mass}
+\input{appendix/sensitivity}
+\input{appendix/residual}
+\input{appendix/recovery}
+\input{appendix/spectrum}
+\input{appendix/conditional}
+\input{appendix/discussion}
+\input{appendix/equivalence}
+
+\end{document}

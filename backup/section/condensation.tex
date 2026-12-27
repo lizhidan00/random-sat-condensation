@@ -1,0 +1,506 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{The Condensation Threshold}\label{sec:condensation}
+
+We identify the entropy crossing $x_\dagger$ with the condensation threshold, completing the proof of \cref{th:condensation}.
+Applying this identity to the counting guarantee of \cref{pr:count-below-crossing} will then give \cref{th:counter}.
+Below $x_\dagger$ the exceptional-pair bound already controls the probability of a close pair.
+For $x_\dagger<x<\alphaSAT(k)$ we show that if this probability vanished along a subsequence, the neighborhood of a uniform solution would converge to the marked BP tree.
+Since $\su(x)>B(x)$, we can then find a bounded local observable whose tree expectation exceeds $B(x)$ although its spatial average on every solution is bounded by the free entropy.
+In \cref{sec:correlations} we use the resulting lower bound on the close-pair probability to control overlap fluctuations and study two-point correlations through the loss of solutions when we add one clause.
+
+Fix a sufficiently large $k$ and put $J=[x_+-2,x_+]$ and $q=10\sqrt p$.
+By \cref{pr:location} and the expansion of $\alphaSAT(k)$~\cite{DSS},
+\[
+    x_+-2<x_\dagger<\alphaSAT(k)<x_+.
+\]
+For a formula $F$ on $n$ variables, write $\mu_F$ for the uniform solution measure, taking the zero measure if $Z(F)=0$.
+Write $\langle\cdot\rangle_F$ for integration against $\mu_F$.
+For $F_m=F(k,n,m)$, the function in \eqref{eq:condensation} is
+\[
+    g(n,m)=\bbE\left[\mu_{F_m}^{\otimes 2}\{d_H(\sigma,\tau)\le\theta n\}\right].
+\]
+We work with deterministic clause counts and allow subsequences of sizes throughout.
+By \cref{sec:model}, if $m/n\to x<\alphaSAT(k)$ then $F_m$ is satisfiable with high probability, also after any fixed changes in the numbers of variables and clauses.
+
+\subsection{Close pairs below the crossing and local convergence}
+
+Suppose $m/n\to x<x_\dagger$ and choose $x<a<x_\dagger$.
+Eventually $m\le\lfloor an\rfloor$.
+Let $g_0>0$ denote the slack in \cref{pr:bootstrap} at $a$.
+A close pair has overlap at least $1-2\theta>\theta$, so \eqref{eq:goal} and \cref{pr:bootstrap} give, with probability $1-O_{k,a}(1/n)$,
+\begin{equation}\label{eq:close-below}
+    \mu_{F_m}^{\otimes2}\{d_H\le\theta n\}
+    \le\frac{\cE_\theta(F_m)}{Z(F_m)^2}
+    \le\frac{\exp(2nB(m/n)-8g_0n)}{\exp(2nB(m/n)-g_0n)}=e^{-7g_0n}.
+\end{equation}
+Averaging over the formula gives $g(n,m)\to0$.
+
+\paragraph{The marked tree.}
+To study densities above the crossing we use the marked tree $\cT_x$ of \cref{sec:marked}.
+For a sequence $m/n\to x$, local weak convergence to $\cT_x$ means that for every fixed radius and bounded relabeling-invariant marked observable $\phi$ of that radius,
+\begin{equation}\label{eqv:eq:local}
+    \bbE\langle\phi_1(F_m,\sigma)\rangle_{F_m}\longrightarrow\cT_x\phi .
+\end{equation}
+By exchangeability, label $1$ can be replaced by a uniformly chosen root.
+
+Write $y_{H,L}(S)=\prod_{v\in S}b_{H,L}(v)$ for the free BP product of \cref{sec:fixed}.
+For a sequence of random formulas $H$ with variable count tending to infinity, we will use the following moment estimate for every prescribed set $S$ of fixed size.
+\begin{equation}\label{eqv:eq:below-single}
+    \lim_{h\to\infty}\limsup_{n\to\infty}
+    \bbE\left[\ii_{\{Z(H)>0\}}\bigl(m_H(S)-y_{H,32h}(S)\bigr)^2\right]=0 .
+\end{equation}
+Here and below an integrand containing a true moment is taken to be zero off the satisfiable event when multiplied by its indicator.
+
+\begin{lemma}\label{lem:exterior-moments}
+    Suppose $m/n\to x<\alphaSAT(k)$.
+    Assume that for every fixed $j\ge1$ and $d\ge0$, the formula $H=F(k,n-j,m-d)$ satisfies \eqref{eqv:eq:below-single} along the sizes with $m\ge d$.
+    Then \eqref{eqv:eq:local} holds.
+\end{lemma}
+\begin{proof}
+    Expose the signed radius-$R$ neighborhood of label $1$, as in \cref{sec:marked}, with $R\ge1$ fixed.
+    Its distribution converges to that of the depth-$R$ signed Poisson tree at density $x$ by the exploration in \cref{sec:fixed}.
+    Fix a finite tree type $T$ with $j$ interior variables, $d$ clauses and boundary $\partial T$.
+    Conditional on the labeled exploration, including the exposed clause indices, every unexposed clause independently avoids the interior variables.
+    After relabeling, the remaining formula therefore has exactly the law of $H$ above, with the boundary labels prescribed.
+    This conditioning uses no spins or satisfiability test.
+
+    On $Z(H)>0$ let $\nu_H$ be its joint boundary marginal, and let $\nu_{H,L}$ be the product law with the boundary BP spin means at depth $L$.
+    Walsh--Parseval and Cauchy--Schwarz give
+    \[
+        d_{\rm TV}(\nu_H,\nu_{H,L})^2
+        \le\frac14\sum_{S\subseteq\partial T}
+           \bigl(m_H(S)-y_{H,L}(S)\bigr)^2.
+    \]
+    Use any probability vector for $\nu_H$ on $Z(H)=0$.
+    For fixed $L$, the boundary BP means converge jointly in law to independent tree means with probabilities of spin $+1$ distributed as $\mu_{x,L}$.
+    This follows from the same fixed-depth exploration on $H$.
+    By \eqref{eqv:eq:below-single} and \cref{lem:tree-input}, $\nu_H$ thus converges in distribution to the random product law $\nu_Q$ with independent probabilities $Q_w\sim\mu_x$, $w\in\partial T$.
+    Indeed, test against a bounded Lipschitz function of the probability vector, first letting $n\to\infty$ at $L=32h$ and then $h\to\infty$.
+
+    For a boundary law $\nu$, put
+    \[
+        Z_T(\nu)=\sum_{\eta\models T}\nu(\eta_{\partial T}),\qquad
+        \Psi_T(\nu)=\frac{\sum_{\eta\models T}\phi(T,\eta)\nu(\eta_{\partial T})}{Z_T(\nu)},
+    \]
+    with the quotient set to zero if the denominator vanishes.
+    The conditional spin average on the original neighborhood is exactly $\ii_{\{Z(H)>0\}}\Psi_T(\nu_H)$, by counting exterior extensions.
+    A finite clause tree has a satisfying assignment, and $0<Q_w<1$ almost surely.
+    Consequently $Z_T(\nu_Q)>0$ almost surely and $\Psi_T$ is continuous at the limiting law almost surely.
+    Boundedness gives convergence of the expectation to $\bbE\Psi_T(\nu_Q)$ for each type of positive limiting probability.
+    Truncating the neighborhood size first leaves only finitely many types, and the discarded probability tends to zero as the cutoff grows.
+    Summing over types gives \eqref{eqv:eq:local}, with the boundary probabilities drawn before normalization as required by $\cT_x$.
+\end{proof}
+
+\subsection{Overlap and the extension of close pairs}
+
+We first rule out large absolute overlap among distant solutions throughout $J$.
+This first moment estimate will also be used to study the geometry of clusters.
+
+\begin{lemma}\label{le:far}
+    Uniformly for $x\in J$ and all sufficiently large $n$, with probability at least $1-e^{-pn}$ every pair of solutions of $F_{\lfloor xn\rfloor}$ at Hamming distance greater than $\theta n$ satisfies $|R|\le q$.
+\end{lemma}
+\begin{proof}
+    Put $M=\lfloor xn\rfloor$ and $f_{\ann}=f_{\ann}(x)=\log2+x\log(1-p)\le 2p$.
+    For $u\in\{0,1/n,\ldots,1\}$, let $N_u$ count ordered pairs $(\sigma,\tau)$ of solutions agreeing on exactly $un$ variables.
+    Then $R=2u-1$.
+    A clause is violated by both assignments only when its variables are chosen from the agreement set and its forbidden pattern matches $\sigma$.
+    Consequently,
+    \begin{align*}
+        \bbE N_u &\le 2^n\binom n{un}(1-2p+pu^k)^M \le O(1)\exp(n\Psi(u)),\\
+        \Psi(u)&=2f_{\ann}+H_2(u)-\log 2+ x\log\frac{1-2p+pu^k}{(1-p)^2}.
+    \end{align*}
+    To bound $\Psi(u)$, consider three cases.
+    \begin{itemize}
+        \item If $u\le1/2+1/k$ and $|R|>q$, the last term in $\Psi(u)$ is at most $2e^2p$, whereas $\log 2-H_2(u)\ge R^2/2>50p$.
+        \item If $1/2+1/k<u\le1-1/\sqrt{k}$, the last term is at most $2e^{-\sqrt k}$ and $\log 2-H_2(u)\ge2/k^2$.
+        \item If $\theta\le y=1-u\le1/\sqrt k$, then
+            \begin{align*}
+                \Psi(1-y) &= f_{\ann}+H_2(y)+x\log\left(1-\frac{p(1-(1-y)^k)}{1-p}\right)\\
+                &\le 2p+y(1+3\log k)-0.4\min(ky,1),
+            \end{align*}
+            by the inequality $1-(1-y)^k\ge(1-e^{-1})\min(ky,1)$.
+    \end{itemize}
+    For sufficiently large $k$, in all three cases $\Psi(u)\le-2p$.
+    Taking a union bound over the at most $n+1$ choices of $u$ proves the lemma.
+\end{proof}
+
+\paragraph{Deleting a fixed set of variables.}
+Fix $x_\dagger<x<\alphaSAT(k)$.
+To derive a contradiction, consider a sequence, possibly along a subsequence of sizes, such that
+\begin{equation}\label{eqv:eq:small}
+    n\to\infty,\qquad m/n\to x,\qquad g(n,m)\to0 .
+\end{equation}
+The following observation lets us use the same assumption at every fixed depth of the moment recursion.
+
+\begin{lemma}\label{eqv:lem:extend}
+    If \eqref{eqv:eq:small} holds, then $g(n-j,m-d)\to0$ for every fixed pair of integers $j\ge1$, $d\ge0$.
+    Moreover, for $H=F(k,n-j,m-d)$, including $(j,d)=(0,0)$,
+    \begin{equation}\label{eqv:eq:small-overlap}
+        \bbE\mu_H^{\otimes2}\{|R|>q\}\longrightarrow0 .
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Fix $j\ge1$ and a prescribed set $U$ of $j$ variables.
+    The number $D$ of clauses meeting $U$ satisfies
+    \[
+        D\sim\Bin\left(m,1-\frac{(n-j)_k}{(n)_k}\right),\qquad
+        \Prb(D=d)\longrightarrow e^{-kxj}\frac{(kxj)^d}{d!}>0.
+    \]
+    Condition on the $d$ hit indices and the variable sets of the hit clauses.
+    The remaining clauses form an independent copy of $H$.
+    Fix an assignment on $U$ and select the least-indexed variable in $U$ in each hit clause.
+    With probability $2^{-d}$, independently of $H$, all selected literals are true under this assignment.
+    On this event every solution of $H$ extends to a solution of $F_m$ by the same assignment on $U$.
+    This embeds all close pairs injectively and preserves their distances, which are at most $\theta(n-j)\le\theta n$.
+    Since $Z(F_m)\le 2^j Z(H)$, averaging gives
+    \begin{equation}\label{eqv:eq:extend}
+        g(n,m)\ge \Prb(D=d)\,2^{-d}4^{-j}\,g(n-j,m-d).
+    \end{equation}
+    If $Z(H)=0$, both pair masses vanish.
+    The coefficient in \eqref{eqv:eq:extend} has a positive limit for each fixed $j,d$, proving the first assertion.
+    For all these shifts and for $(j,d)=(0,0)$, the density $(m-d)/(n-j)$ eventually lies in $J$.
+    By \cref{le:far} the expected mass in \eqref{eqv:eq:small-overlap} is therefore at most $g(n-j,m-d)+o(1)$.
+\end{proof}
+
+\subsection{BP moment approximation from vanishing close-pair probability}
+
+The proof of \cref{lem:single} used lower bounds on the true denominators below $x_\dagger$.
+Here we use the BP denominators of \cref{sec:barrier}.
+This change puts a true moment in the denominator error term, so we first bound the mean square of the true moments on a layer of the reservoir.
+
+\paragraph{A layer estimate.}
+Fix integers $h\ge1$, $r\ge r_0-h+1$ with $r_0=10^6 k^2h$, and $1\le t\le r$.
+Let $G$ follow any sequence satisfying \eqref{eqv:eq:small}, and let $R$ be a prescribed reservoir of size $r$.
+Choose $v$ uniformly in $R$ and $T$ uniformly among the $(t-1)$-subsets of $R\setminus\{v\}$.
+Put $\lambda=1/8$.
+On $Z(G)>0$ define $A=\bbE_T m_G(T\cup\{v\})^2$ with $G,R,v$ fixed.
+We claim that
+\begin{equation}\label{eqv:eq:goodlayer}
+    \limsup_n\Prb\bigl(Z(G)>0,\ A>\lambda^{t-1}\bigr)\le e^{-k^2h/256}.
+\end{equation}
+By permutation symmetry we may first sample $G$ and then take $v$ uniform among its sites and $R\setminus\{v\}$ a uniform set of $s=r-1$ other sites.
+Write $l=t-1$.
+For $l=0$ the claim is immediate.
+For $l\ge kh$, comparison with sampling $l+1$ sites with replacement gives
+\[
+    \bbE\bigl[\ii_{\{Z(G)>0\}}A\bigr]
+    \le q^{l+1}+\bbE\mu_G^{\otimes2}\{|R(\sigma,\tau)|>q\}+O(r^2/n).
+\]
+By \eqref{eqv:eq:small-overlap} and Markov's inequality the limiting upper bound on the failure probability is at most $(q/\lambda)^l\le 2^{-k^2h/4}$ for large $k$.
+
+For $1\le l<kh$, we have $l\le10^{-4}s$.
+For two independent solutions put $z_u=\sigma_u\tau_u$ and let $K_l$ be the average of $\prod_{u\in T}z_u$ over $T$.
+Then $A=\bbE_{\mu_G^{\otimes2}}[z_vK_l]$.
+By the deterministic recurrence in the proof of \cref{lem:layers}, $|K_l|\le16^{-l}\le\lambda^l/2$ whenever the absolute mean of the $s$ sampled signs is at most $1/32$.
+For a pair with $|R(\sigma,\tau)|\le q$, the absolute mean after omitting $v$ is at most $1/64$ for large $k,n$.
+Hoeffding's inequality for sampling without replacement bounds the probability of exceeding $1/32$ by $2e^{-s/8192}$.
+Averaging the exceptional pair mass and using Markov's inequality at $\lambda^l/2$ yields
+\[
+    \Prb\bigl(Z(G)>0,\ A>\lambda^l\bigr)
+    \le 2\lambda^{-l}\left(2e^{-s/8192}+\bbE\mu_G^{\otimes2}\{|R(\sigma,\tau)|>q\}\right).
+\]
+Now use \eqref{eqv:eq:small-overlap} at fixed $r,t,h$ and $s\ge 9\cdot10^5 k^2h$ to obtain \eqref{eqv:eq:goodlayer}.
+
+\begin{lemma}\label{eqv:lem:bp-moments}
+    For every sequence satisfying \eqref{eqv:eq:small}, the moment comparison \eqref{eqv:eq:below-single} holds for $H=F(k,n,m)$.
+\end{lemma}
+\begin{proof}
+    Fix $h\ge1$, $L=32h$ and $r_0=10^6k^2h$.
+    For each $0\le a\le h$ use the weight $W_a(G,R)$ from \eqref{bar:eq:path}, computed with the depth-$L$ BP products.
+    Thus $W_0=1$ and $0\le W_a\le1$.
+    For every sequence in \eqref{eqv:eq:small}, every fixed $r\ge r_0-(h-a)$ and $0\le t\le r$, take prescribed $S\subseteq R$ with $|S|=t$, $|R|=r$ and set
+    \[
+        E_a(n,m;r,t)=\bbE\left[\ii_{\{Z(G)>0\}}W_a(G,R)^2
+        \bigl(m_G(S)-y_{G,L}(S)\bigr)^2\right],\qquad G=F(k,n,m).
+    \]
+    The expectation depends only on the sizes of the nested sets and is at most four.
+    We prove by induction on $a$ that
+    \begin{equation}\label{eqv:eq:ind}
+        \limsup_n E_a(n,m;r,t)\le4\lambda^t e^{-ka/3}+C_k e^{4ka}\zeta,\qquad
+        \zeta=e^{-k^2h/256}+e^{-kL/4}.
+    \end{equation}
+    The constant $C_k$ is independent of $h,r,t$ and the sequence.
+    All limits in the induction are taken at fixed $h,r,t$.
+
+    \paragraph{Base case.}
+    For $t\ge1$, averaging over a uniform $t$-subset and comparing with sampling with replacement bounds the expected squared true moment by
+    \[
+        q^t+\bbE\mu_G^{\otimes2}\{|R(\sigma,\tau)|>q\}+O(t^2/n).
+    \]
+    The expected squared BP product has upper limit at most $(4k^2p)^t$ by the independent tree coupling and \eqref{eq:tree}.
+    Since $q,4k^2p\le\lambda$, \eqref{eqv:eq:small-overlap} proves \eqref{eqv:eq:ind} for $a=0$.
+    The empty coordinate has zero error at every depth.
+
+    \paragraph{A single update.}
+    For $a,t\ge1$, average over $v,T$ as in \eqref{eqv:eq:goodlayer}, so $S=T\cup\{v\}$ is uniform on its layer.
+    Delete the star of $v$, writing $D$ for its degree, $G'=G\del v$ and $R'$ for the child reservoir of \cref{sec:fixed}.
+    Write $D_v,N_v(T)$ for the Walsh sums \eqref{eq:staralg} evaluated with true child moments and $D_v^*,N_v^*(T)$ for the sums evaluated with the child BP products.
+    Define $H_L(T)=N_v^*(T)-D_v^*y_{G,L}(S)$.
+    On $Z(G)>0$, the child is satisfiable and $N_v(T)=D_v m_G(S)$, giving
+    \begin{equation}\label{eqv:eq:dual}
+        D_v^*\bigl(m_G(S)-y_{G,L}(S)\bigr)
+        =N_v(T)-N_v^*(T)-(D_v-D_v^*)m_G(S)+H_L(T).
+    \end{equation}
+    Put $W'=W_{a-1}(G',R')$.
+    By definition $W_a\le D_v^*W'$, so the estimate below also applies when $D_v^*=0$.
+    On a good layer, square \eqref{eqv:eq:dual} using the three-term square bound and average over $T$ first.
+    The term containing $m_G(S)^2$ then costs at most $3(W')^2\lambda^{t-1}(D_v-D_v^*)^2$, since $D_v,D_v^*,W'$ are common to the layer.
+    On a bad layer use the bound four on the original weighted error.
+
+    Write $e'(B)=m_{G'}(B)-y_{G',L}(B)$ on $Z(G')>0$ and set $e'(B)=0$ otherwise.
+    On $Z(G)>0$, the differences $N_v(T)-N_v^*(T)$ and $D_v-D_v^*$ are the Walsh sums in \eqref{eq:staralg} with input $e'$.
+    Both parent satisfiability and the good-layer event can depend on the removed signs.
+    We therefore square the sums and drop both indicators from the nonnegative terms before averaging over any signs.
+
+    Let $\mathcal F$ record $R,v,T$, the incident clause indices and the unsigned star.
+    Conditional on $\mathcal F$ and $G'$, the removed incidence signs are independent and fair, while $W'$ and $e'$ are fixed.
+    Thus distinct Walsh patterns are orthogonal even when they give the same child query.
+    Next condition only on $\mathcal F$.
+    Each missed clause was tested only for avoidance of $v$, so $G'$ has law $F(k,n-1,m-D)$.
+    The reservoir $R'$ and each query $A_I$ in \eqref{eq:masteralg} are fixed by $\mathcal F$.
+    Hence, with $r'=|R'|$, permutation symmetry gives
+    \[
+        \bbE\bigl[(W')^2 e'(A_I)^2\mid\mathcal F\bigr]
+        =E_{a-1}(n-1,m-D;r',|A_I|).
+    \]
+    Combining the bounds with the coefficients $b_I$ of \eqref{eq:masteralg}, we obtain
+    \begin{align}
+        E_a(n,m;r,t)
+        &\le4\Prb\bigl(Z(G)>0,\ A>\lambda^{t-1}\bigr)+3\bbE H_L(T)^2\nonumber\\
+        &\quad+3\bbE\sum_{I\ne\varnothing} b_I c_I^2
+            E_{a-1}(n-1,m-D;r',|A_I|).
+        \label{eqv:eq:step}
+    \end{align}
+    Here the empty pattern has zero child error.
+    The unconditional fixed-depth comparison in \cref{sec:fixed} gives $\limsup_n\bbE H_L(T)^2\le C'_k e^{-kL/4}$.
+    Indeed, on disjoint trees the discrepancy is the change in the pivot BP mean from depth $L$ to $L+1$ times $D_v^*y_{G,L}(T)$.
+    Use \eqref{eq:tree-contract} and Cauchy--Schwarz there, and $|H_L(T)|\le2(1-p)^{-D}$ with the uniform exponential degree moment on coupling failure.
+
+    \paragraph{Applying the induction hypothesis.}
+    First restrict the last term of \eqref{eqv:eq:step} to $D\le d_*$ for a fixed integer $d_*$.
+    For every fixed $D=d\le d_*$ the child sizes $(n-1,m-d)$ satisfy \eqref{eqv:eq:small} by \cref{eqv:lem:extend}.
+    At bounded $D$, collisions among fresh sites or with $R\setminus\{v\}$ have probability $O_{k,r,d_*}(1/n)$.
+    Without collisions $r'=r-1+(k-1)D$ is in the child range and a pattern selecting $l(I)$ nonpivot positions satisfies
+    \[
+        b_I\lambda^{|A_I|}=\lambda^{t-1+l(I)}\le\lambda^{t-1}4^{-l(I)}.
+    \]
+    Only finitely many child sizes occur at this cutoff, so we may take upper limits using \eqref{eqv:eq:ind} for each of them.
+    The omitted contribution is at most $12\bbE[\ii_{\{D>d_*\}}(1-p)^{-D}]$, since $\sum_I c_I^2=(1-p)^{-D}$.
+    It tends to zero uniformly in large $n$ as $d_*\to\infty$ by the exponential moments of $D\sim\Bin(m,k/n)$.
+
+    For the limiting degree $\Poi(kx)$ the pattern estimates in \cref{sec:fixed} give
+    \[
+        \bbE\sum_{I\ne\varnothing} c_I^2 4^{-l(I)}\le e^{-0.42k},
+        \qquad \bbE(1-p)^{-D}\le e^{3k}.
+    \]
+    Thus \eqref{eqv:eq:goodlayer} and \eqref{eqv:eq:step} yield
+    \[
+        \limsup_n E_a(n,m;r,t)
+        \le 12\lambda^{t-1}e^{-k(a-1)/3-0.42k}
+        +3C_k e^{4k(a-1)+3k}\zeta+(4+3C'_k)\zeta .
+    \]
+    Since $3e^{-(0.42-1/3)k}\le\lambda$ and $3e^{-k}\le1/2$ for large $k$, taking $C_k\ge2(4+3C'_k)$ proves \eqref{eqv:eq:ind}.
+
+    \paragraph{Removing the BP path weight.}
+    Pad $S$ to a prescribed $R_0$ of size $r_0$ for all sufficiently large $h$.
+    We use the forest argument in the proof of \cref{bar:lem:weight} with $h$ deletion steps and $L=32h$.
+    For clarity, at each fixed $h$ the coupling through $L+h+1$ generations has failure probability $o_n(1)$.
+    In \eqref{bar:eq:gen}, with $z=e^{-2k}$ and inverse moment order $160$, the expected sum of the bounds \eqref{bar:eq:charge} over all ancestor-closed sets of size at most $h$ is at most
+    \[
+        z^{-h}(1+2^{161}z)^{r_0}\le e^{3kh}.
+    \]
+    Markov's inequality gives a lower bound $e^{-kh/20}$ for all infinite-depth products except with probability $e^{-5kh}$.
+    The probability of a log-denominator error larger than one anywhere in the first $h$ levels is at most $C''_k r_0 e^{kh-kL/2}=C''_k r_0 e^{-15kh}$.
+    Since $k/20+1\le k/16$, for all sufficiently large $h$ we obtain
+    \[
+        \limsup_n\Prb(W_h(G,R_0)<e^{-kh/16})\le e^{-4kh}.
+    \]
+    On $\{W_h<e^{-kh/16}\}$ use the squared error bound four.
+    On the complement the unweighted squared error is at most $e^{kh/8}$ times the weighted squared error in \eqref{eqv:eq:ind} at $a=h$.
+    The unweighted upper limit is at most
+    \[
+        4e^{-4kh}+4\lambda^{|S|}e^{-5kh/24}
+        +C_k e^{33kh/8}\bigl(e^{-k^2h/256}+e^{-8kh}\bigr).
+    \]
+    This tends to zero as $h\to\infty$ for sufficiently large fixed $k$, proving \eqref{eqv:eq:below-single}.
+\end{proof}
+
+\subsection{Geometric condensation above the crossing}
+
+\begin{proposition}\label{eqv:pr:local-contradiction}
+    For every $x_\dagger<x<\alphaSAT(k)$ and every sequence $m/n\to x$, local convergence \eqref{eqv:eq:local} fails and $\liminf_n g(n,m)>0$.
+\end{proposition}
+\begin{proof}
+    By \cref{lem:cross}, $\su(x)>B(x)$.
+    By \eqref{eq:localapprox}, there are fixed $M,t$ such that the bounded local observable $\phi=h_o^{(M)}(W_t)$ satisfies $\cT_x\phi>B(x)$.
+    For any solution $\sigma$ of any formula $F$, keep the spins outside $W_t$ and in its residual components of size greater than $M$ fixed to $\sigma$.
+    Choosing a satisfying assignment independently on every small residual component gives $\exp(\sum_v\phi_v(F,\sigma))$ distinct solutions.
+    In particular,
+    \[
+        \frac1n\sum_v\phi_v(F,\sigma)\le\frac1n\log Z(F).
+    \]
+    Since $m/n\to x$, the total-count bound \eqref{eq:upper} and continuity of $B$ give, by exchangeability and $0\le\phi\le\log2$,
+    \begin{equation}\label{eqv:eq:det-upper}
+        \limsup_n\bbE\langle\phi_1(F_m,\sigma)\rangle_{F_m}
+        \le B(x)<\cT_x\phi .
+    \end{equation}
+    Indeed, for any fixed $\eps>0$, the event $0<Z(F_m)\le\exp(n(B(m/n)+\eps))$ has probability $1-o(1)$ by \cref{sec:model} and \eqref{eq:upper}.
+    Its complement contributes at most $o(1)$ to the expected observable, and we may let $\eps\downarrow0$.
+
+    If the asserted lower limit were zero, pass to a subsequence satisfying \eqref{eqv:eq:small}.
+    By \cref{eqv:lem:extend}, every fixed shift $(n-j,m-d)$ with $j\ge1$ and $d\ge0$ satisfies \eqref{eqv:eq:small} along this subsequence.
+    Apply \cref{eqv:lem:bp-moments} to each such sequence.
+    By \cref{lem:exterior-moments}, \eqref{eqv:eq:local} holds along the subsequence, contradicting \eqref{eqv:eq:det-upper}.
+\end{proof}
+
+\subsection{Overlap fluctuations and two-point correlations}\label{sec:correlations}
+
+\begin{lemma}\label{eqv:lem:below}
+    For every deterministic sequence $m/n\to x$ with $0\le x<x_\dagger$, local convergence \eqref{eqv:eq:local} holds and $\bbE\Xi(F_m),\bbE V_x(F_m)\to0$.
+\end{lemma}
+\begin{proof}
+    Choose $x<a<x_\dagger$.
+    For each fixed $j,d\ge0$ we have $m-d\le \lfloor a(n-j)\rfloor$ eventually whenever $m\ge d$.
+    Thus \cref{pr:bootstrap,lem:single} give \eqref{eqv:eq:below-single} for the original formula and every smaller formula needed in the exploration.
+    When $x=0$ the only tree type of positive limiting probability is the isolated root, which uses $d=0$.
+    Now \cref{lem:exterior-moments} gives \eqref{eqv:eq:local}.
+
+    By permutation symmetry the off-diagonal contribution to $\bbE\Xi(F_m)$ is bounded by the expected squared covariance at labels $1,2$.
+    This tends to zero by \eqref{eqv:eq:below-single} for $\{1\},\{2\},\{1,2\}$ and the product identity for $y_{F_m,L}$.
+    The diagonal contributes at most $1/n$.
+    On $Z(F_m)>0$ the exact expansion is
+    \[
+        V_x(F_m)=\frac1n+\frac1{n^2}\sum_{u\ne v}m_{F_m}(\{u,v\})^2
+        -\frac{2q_{\rm RS}(x)}n\sum_v m_{F_m}(\{v\})^2+q_{\rm RS}(x)^2 .
+    \]
+    The diagonal here uses $\sigma_v^2=1$.
+    By the same moment comparison and the independent tree limit, the expected squared singleton and distinct-pair moments, taken as zero on unsatisfiable inputs, converge to $q_{\rm RS}(x)$ and $q_{\rm RS}(x)^2$, respectively.
+    Since satisfiability holds with high probability, $\bbE V_x(F_m)\to0$.
+\end{proof}
+
+Above the crossing, the overlap conclusion follows directly from the close-pair probability.
+Indeed, by symmetry and \cref{lem:tree-input}, $q_{\rm RS}(x)=4\Var_{\mu_x}(Q)\le4k^2p\le1/4$.
+A close pair has $R\ge1-2\theta\ge3/4$, whence
+\begin{equation}\label{eq:overlap-from-close}
+    \bbE V_x(F_m)\ge g(n,m)/4.
+\end{equation}
+For two-point correlations there is an additional difficulty.
+If almost all the mass lies in one small ball, the overlap may be large even when the covariances are small.
+We study the effect of a fresh clause on such a ball.
+
+\begin{lemma}\label{lem:ball-agreement}
+    Uniformly for $m/n\in J$, with high probability the following holds for every solution $\tau$ of $F_m$.
+    All solutions in
+    \[
+        C(\tau)=\{\sigma\in\Sol(F_m):d_H(\sigma,\tau)\le\theta n\}
+    \]
+    agree with $\tau$ on a common set of more than $(1-\theta)n$ variables.
+    In particular, the distinct balls $C(\tau)$ partition the solution space.
+\end{lemma}
+\begin{proof}
+    Fix an assignment $\tau$ and a set $Y$ of size $yn$ with $\theta\le y\le 2\theta$.
+    A clause that supports a variable of $Y$ under $\tau$ and has all its other variables outside $Y$ occurs with probability
+    \[
+        kpy\,\frac{(n-|Y|)_{k-1}}{(n-1)_{k-1}}\ge kpy/2
+    \]
+    for sufficiently large $k,n$.
+    This event is disjoint from violation of the clause by $\tau$.
+    Thus the expected number of pairs $(\tau,Y)$ of this size for which $\tau$ is a solution and there is no such clause is at most
+    \[
+        2^n\binom n{yn}(1-p-kpy/2)^m
+        \le \exp\bigl(n(2p+H_2(y)-0.3ky)\bigr).
+    \]
+    Here $f_{\ann}(m/n)\le 2p$ and $mp/n\ge0.6$ on $J$.
+    Since $H_2(y)\le y(1+3\log k)$ and $y\ge k^{-3}$, the exponent is at most $-nky/5$ for large $k$.
+    Summing over the possible sizes rules out all such pairs with high probability.
+
+    On this event, fix a solution $\tau$ and take the union of the disagreement sets
+    $\{v:\sigma_v\ne\tau_v\}$ over $\sigma\in C(\tau)$, adding one set at a time.
+    If the union ever reaches size $\theta n$, the first such union $Y$ has size at most $2\theta n$.
+    Some clause then supports a variable $v\in Y$ under $\tau$ and meets $Y$ only at $v$.
+    One of the solutions used to form $Y$ flips $v$ and agrees with $\tau$ everywhere outside $Y$, so it violates this clause.
+    This contradiction proves the common agreement claim.
+    Any two solutions close to $\tau$ therefore differ on fewer than $\theta n$ variables, proving transitivity of closeness.
+\end{proof}
+
+\begin{proposition}\label{pr:correlations-ae}
+    For Lebesgue-almost every $x\in(x_\dagger,\alphaSAT(k))$,
+    $\limsup_n\bbE\Xi(F_{\lfloor xn\rfloor})>0$.
+\end{proposition}
+\begin{proof}
+    Couple all formulas by one list of independent clauses and set
+    \[
+        Q_i=\log\max\{Z(F_i),1\},\qquad
+        D_n(x)=\bbE[Q_{\lfloor xn\rfloor}-Q_{\lfloor xn\rfloor+1}].
+    \]
+    These functions are nonnegative. Each index occurs on an interval of length $1/n$, so telescoping gives
+    \begin{equation}\label{eq:integrated-drop}
+        \int_{x_\dagger}^{\alphaSAT(k)}D_n(x)\,\satdiff x
+        \le \frac1n\sum_{i\ge0}\bbE[Q_i-Q_{i+1}]\le\log2 .
+    \end{equation}
+
+    Fix $x_\dagger<x<\alphaSAT(k)$, put $m=\lfloor xn\rfloor$ and suppose that $\bbE\Xi(F_m)\to0$.
+    Let $\mathcal H$ be the event that $F_m$ is satisfiable and satisfies the conclusions of \cref{le:far,lem:ball-agreement}.
+    Since $x$ lies in the interior of $J$, $\Prb(\mathcal H)=1-o(1)$ by \cref{sec:model} and these two lemmas.
+    On $\mathcal H$ choose a largest ball $C(\tau)$ using only $F_m$ and put $w=\mu_{F_m}(C(\tau))$.
+    Set $w=0$ otherwise.
+    On $\mathcal H$, conditional on the formula and the first solution, the probability that a second solution is close is at most $w$.
+    Thus by \cref{eqv:pr:local-contradiction}
+    \[
+        \liminf_n\bbE w\ge\liminf_n g(n,m)=:c_x>0 .
+    \]
+
+    On $\mathcal H$ let $V=\Cov_{\mu_{F_m}}(\sigma)$.
+    By the Frobenius Cauchy--Schwarz inequality and the law of total variance,
+    \[
+        \sqrt{\Xi(F_m)}
+        =\frac{\|V\|_{\Frob}}n
+        \ge\frac{\tau^{\transpose}V\tau}{n^2}
+        =\Var_{\mu_{F_m}}(R(\sigma,\tau))
+        \ge w(1-w)(1-2\theta-q)^2 .
+    \]
+    Indeed, the overlap with $\tau$ is at least $1-2\theta$ inside the ball and at most $q$ outside it.
+    Hence $\bbE[w(1-w)]\to0$.
+    For every fixed $0<\eps<1/2$, using $w\le\ii_{\{w\ge1-\eps\}}+w(1-w)/\eps$ gives
+    \[
+        \liminf_n\Prb(w\ge1-\eps)\ge c_x .
+    \]
+
+    When $w\ge1-\eps$, the next clause eliminates the whole ball if its variables lie in the common agreement set of \cref{lem:ball-agreement} and its literals are all false there.
+    Conditional on $F_m$, this happens with probability at least
+    $p(\lfloor(1-\theta)n\rfloor)_k/(n)_k\ge p/2$ for large $k,n$.
+    Then $Z(F_{m+1})\le\eps Z(F_m)$.
+    If $Z(F_{m+1})>0$, this implies $Q_m-Q_{m+1}\ge\log(1/\eps)$.
+    Since $\Prb(Z(F_{m+1})=0)=o(1)$ by \cref{sec:model} and the drop is always nonnegative, we obtain
+    \[
+        \liminf_n D_n(x)\ge (pc_x/2)\log(1/\eps).
+    \]
+    Letting $\eps\downarrow0$ shows that $\liminf_n D_n(x)=+\infty$ at every $x$ in this interval where $\bbE\Xi(F_{\lfloor xn\rfloor})\to0$.
+    By Fatou's lemma and \eqref{eq:integrated-drop},
+    \[
+        \int_{x_\dagger}^{\alphaSAT(k)}\liminf_n D_n(x)\,\satdiff x\le\log2.
+    \]
+    The exceptional densities thus form a null set, which proves the assertion by nonnegativity of $\Xi$.
+\end{proof}
+
+\subsection{Proofs of the main theorems on condensation and counting}
+
+\begin{proof}[Proof of \cref{th:condensation}]
+    By \cref{lem:cross}, $B(x)=\su(x)$ has a unique solution $x_\dagger$ in $I$, with $x_-<x_\dagger<x_+$.
+    The free entropy conclusions of \cref{th:structure} exclude all $0\le x<x_\dagger$ from $\mathcal D_k$ and include all $x\in(x_\dagger,x_+]$.
+    Hence $\alphaBethe(k)=x_\dagger$, and \cref{pr:location} gives the stated expansion.
+
+    The bound \eqref{eq:close-below} and \cref{eqv:lem:below} give part~\textup{(i)}.
+    \Cref{eqv:pr:local-contradiction} and \eqref{eq:overlap-from-close} give part~\textup{(ii)}, and \cref{pr:correlations-ae} gives part~\textup{(iii)}.
+
+    Taking $m=\lfloor xn\rfloor$, part~\textup{(i)} bounds all four thresholds $\alphaCond,\alpha_{\rm RS},\alpha_{\rm ov},\alpha_{\rm loc}$ from below by $x_\dagger$.
+    Part~\textup{(ii)} gives the reverse bound for $\alphaCond,\alpha_{\rm ov},\alpha_{\rm loc}$ since $x_\dagger<\alphaSAT(k)<x_+$.
+    For $\alpha_{\rm RS}$, part~\textup{(iii)} supplies a density with positive upper limit in every interval $(x_\dagger,x_\dagger+\delta)\subseteq(x_\dagger,\alphaSAT(k))$.
+    Thus its infimum is also $x_\dagger$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:counter}]
+    Fix $0\le a<\alphaCond(k)$.
+    By \cref{th:condensation}, $a<x_\dagger$.
+    The deterministic algorithm of \cref{pr:count-below-crossing} therefore has the stated running time and succeeds simultaneously for all the prescribed prefixes and accuracies.
+\end{proof}

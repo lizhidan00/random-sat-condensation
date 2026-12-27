@@ -1,56 +1,47 @@
 % !TeX root = ../random-sat-condensation.tex
 \section{The Free Entropy Below the Crossing}\label{sec:bridge}
 
-This section establishes the equality $\alphaBethe=x_\dagger$.
-The main difficulty in applying \eqref{eq:goal} is that it bounds the \emph{number} of exceptional pairs.
-Bounding the probability that two independent uniform solutions form such a pair also requires a lower bound on the number of solutions.
-The proof obtains this bound by adding the clauses one at a time.
+We complete the proof of \cref{th:structure} by showing that the free entropy converges to the Bethe prediction below $x_\dagger$; together with \cref{lem:loss-above-crossing}, this establishes $\alphaBethe(k)=x_\dagger$.
+The main difficulty in applying \eqref{eq:goal} is that it bounds the \emph{number} of exceptional pairs, whereas bounding the probability that two independent uniform solutions form such a pair also requires a lower bound on the number of solutions.
+We obtain this lower bound by adding the clauses one at a time.
 
 Fix $0\le a<x_\dagger$ and $m=\lfloor an\rfloor$.
-By \cref{lem:cross} and the monotonicity of $B$, decrease $g$ in \eqref{eq:goal} if necessary so that $g<B(a)/4$.
-Recall that $\cB_i=e^{nB(i/n)}$ and $L_i=\cB_i e^{-gn}$.
+By \cref{lem:cross} and the strict monotonicity of $B$ from \eqref{eq:tree}, we have $B(a)>B(x_\dagger)=\su(x_\dagger)\ge 0$.
+We may therefore decrease $g>0$ in \eqref{eq:goal} if necessary so that $g<B(a)/4$, which guarantees that $L_i=\cB_i e^{-gn}\ge e^{3gn}\ge 1$ for every $0\le i\le m$, where $\cB_i=e^{nB(i/n)}$.
 For $0\le i\le m$, define
 \[
     Q_i^f=\log\max(Z(F_i),L_i) \qquad\text{and}\qquad T_i=Q_i^f-Q_{i+1}^f\quad (i<m).
 \]
-Since $Z(F_i)$ and $L_i$ are both nonincreasing in $i$, it follows that $T_i\ge0$.
-Moreover, $0\le\log(L_i/L_{i+1})\le\|B'\|_\infty$.
+Since $Z(F_i)$ and $L_i$ are both nonincreasing in $i$, we have $T_i\ge0$, and furthermore $0\le\log(L_i/L_{i+1})\le\|B'\|_\infty$ (taking the supremum over $[0,x_+]$).
 The following proposition is the main result of this section.
 \begin{proposition}\label{pr:bootstrap}
     For each fixed $0\le a<x_\dagger$ and $m=\lfloor an\rfloor$,
     \[
         \max_{j\le m}|\bbE Q_j^f-nB(j/n)|=o(n),\qquad \Prb(\forall j\le m:\ Z(F_j)\ge\cB_j e^{-gn/2})=1-O_{k,a}(1/n).
     \]
-    In particular $n^{-1}\log Z(F_m)\to B(a)$ in probability and $\alphaBethe=x_\dagger$.
+    In particular, $n^{-1}\log Z(F_m)\to B(a)$ in probability and $\alphaBethe(k)=x_\dagger$.
 \end{proposition}
 
-Assume $m\ge1$, since the case of an empty formula is immediate.
-The proof has two steps.
-The first bounds the second moment of $T_i$ uniformly in $i$ without assuming a lower bound on $Z(F_i)$.
-The second shows that whenever the floor is inactive with sufficiently high probability at a single prefix, the expected increment is close to the corresponding increment of $-nB$.
-Both estimates apply up to the first deterministic index at which $\bbE Q_i^f$ might deviate from $nB(i/n)$.
+We assume $m\ge1$, since the case of an empty formula is immediate.
+The proof proceeds in two steps.
+First, we bound the second moment of $T_i$ uniformly in $i$ without assuming a lower bound on $Z(F_i)$.
+Second, we show that whenever the floor is inactive with sufficiently high probability at a single prefix, the expected increment is close to the corresponding increment of $-nB$.
+Both estimates apply up to the first deterministic index at which $\bbE Q_i^f$ might deviate significantly from $nB(i/n)$.
 
 \subsection{A truncated negative moment estimate}\label{sec:shortqueue}
 
-The same estimate will apply twice, with a polynomial truncation here and an exponential truncation in \cref{sec:long}.
-Let
+The following estimate will be applied twice: with a polynomial truncation here and with an exponential truncation in \cref{sec:long}.
+Set
 \[
     s=128,\qquad A=s+0.001,\qquad b=\lfloor k/2\rfloor .
 \]
-Fix the reference index $i$.
-Let $G$ consist of a deterministic number of independent random $k$-clauses, at most $m$, on $N=n-j$ variables.
-Call $G$ the \emph{bulk}.
-Independently of $G$, sample a list $\mathcal Q$ of independent random clauses of prescribed lengths in $[b,k]$.
-Call $\mathcal Q$ the \emph{queue}.
-Each clause of length $l$ uses a uniform $l$-subset of the $N$ variables and independent fair signs.
-For the analysis, order the positions of each clause independently and uniformly at random.
-Write
+Fix the reference index $i$, and let $G$ consist of a deterministic number (at most $m$) of independent random $k$-clauses on $N=n-j$ variables; we call $G$ the \emph{bulk}.
+Independently of $G$, sample a list $\mathcal Q$ of independent random clauses of prescribed lengths in $[b,k]$, called the \emph{queue}, where each clause of length $l$ chooses a uniform $l$-subset of the $N$ variables and independent fair signs.
+For the analysis, order the variable positions of each clause independently and uniformly at random, and write
 \[
     w(\mathcal Q)=\sum_{c\in\mathcal Q}2^{-|\partial c|}.
 \]
-The two events in the following estimate play different roles.
-The hereditary event $\mathcal P_j(G)$ from \cref{sec:conclude} depends only on the bulk.
-The expansion event $\mathcal H_j(G\cup\mathcal Q)$ requires that every indexed subfamily $A'$ of at most $q_n$ clauses in the combined list satisfy
+The two events in the estimate below play distinct roles: the hereditary event $\mathcal P_j(G)$ from \cref{sec:conclude} depends only on the bulk, whereas the expansion event $\mathcal H_j(G\cup\mathcal Q)$ requires that every indexed subfamily $A'$ of at most $q_n$ clauses in the combined list satisfy
 \begin{equation}\label{eq:queue-expansion}
     |N(A')|\ge \max(b|A'|,(k-2)|A'|-j), \qquad N(A')=\bigcup_{c\in A'}\partial c .
 \end{equation}
@@ -64,101 +55,105 @@ The expansion event $\mathcal H_j(G\cup\mathcal Q)$ requires that every indexed 
     \[
         X=\min\left(M_*, \left(\frac{Z(G)}{\max(Z(G\cup\mathcal Q),L_i)}\right)^s\right).
     \]
-    For all sufficiently large $k$ and all sufficiently large $n$, the following bound holds uniformly over the number of clauses in $G$ and the lengths in $\mathcal Q$.
+    For all sufficiently large $k$ and all sufficiently large $n$, the following bound holds uniformly over the number of clauses in $G$ and the lengths in $\mathcal Q$:
     \begin{equation}\label{eq:shortqueue}
         \bbE\big(\ii_{\mathcal P_j(G)}\ii_{\mathcal H_j(G\cup\mathcal Q)}X\big) \le K_j e^{Aw(\mathcal Q)} .
     \end{equation}
 \end{lemma}
 \begin{proof}
-    The proof proceeds by backward induction on $j$ and, for each fixed $j$, by induction on $|\mathcal Q|$.
-    The claim follows from $X\le M_*$ if $j=J$ or $|\mathcal Q|\ge n/4$, since in the latter case $Aw(\mathcal Q)\ge Apn/4$.
-    If $\mathcal Q=\varnothing$, then $X\le1$.
-    It remains to consider $j<J$ and $0<|\mathcal Q|<n/4$.
+    We proceed by backward induction on $j$ and, for each fixed $j$, by induction on $|\mathcal Q|$.
+    If $j=J$, then $X\le M_*\le K_J e^{Aw(\mathcal Q)}$; if $|\mathcal Q|\ge n/4$, then $Aw(\mathcal Q)\ge Apn/4\ge\log M_*$, so again $X\le M_*\le e^{Aw(\mathcal Q)}\le K_j e^{Aw(\mathcal Q)}$.
+    If $\mathcal Q=\varnothing$, then $X\le 1\le K_j$.
+    It therefore suffices to consider $j<J$ and $0<|\mathcal Q|<n/4$.
 
     \paragraph{Pinning a variable.}
-    Let $c$ be the last clause in the queue.
-    The first step is to show that on $\mathcal H_j$ there exists a variable of $c$ whose pinning satisfies $c$ and preserves $\mathcal H_{j+1}$ after simplification.
-    Call a subfamily $A'$ of the remaining clauses \emph{tight} if $|A'|\le q_n$ and $|N(A')|=b|A'|$.
-    By \eqref{eq:queue-expansion}, every tight family has size at most $j/(k-2-b)$.
-    For two tight families $A_1,A_2$, the expansion condition therefore applies to their union.
-    By submodularity,
+    Let $c$ be the last clause in the queue, and write $\mathcal Q^-=\mathcal Q\setminus\{c\}$.
+    We first show that on $\mathcal H_j(G\cup\mathcal Q)$ there exists a variable of $c$ whose pinning satisfies $c$, keeps all surviving clause lengths in $[b,k]$, and preserves $\mathcal H_{j+1}$ after simplification.
+    Call a subfamily $A'\subseteq G\cup\mathcal Q^-$ \emph{tight} if $|A'|\le q_n$ and $|N(A')|=b|A'|$.
+    By \eqref{eq:queue-expansion}, every tight family satisfies $b|A'|\ge(k-2)|A'|-j$, and hence $|A'|\le j/(k-2-b)$.
+    For any two tight families $A_1,A_2$, we therefore have
     \[
-        b(|A_1|+|A_2|)\ge |N(A_1\cup A_2)|+|N(A_1\cap A_2)| \ge b(|A_1\cup A_2|+|A_1\cap A_2|).
+        |A_1\cup A_2|\le |A_1|+|A_2|\le \frac{2j}{k-2-b}<\frac{2J}{k-2-b}<q_n,
     \]
-    Both inequalities are equalities.
-    Hence the union of all tight families is tight.
-    Adding $c$ to this union introduces at least $b$ new variables.
-    Pinning any one of them leaves every tight neighborhood unchanged.
-    All other families have slack at least one in the first bound of \eqref{eq:queue-expansion}, and the second bound decreases by one when $j$ increases to $j+1$.
-    Removing satisfied clauses preserves both bounds.
+    so \eqref{eq:queue-expansion} applies to both $A_1\cup A_2$ and $A_1\cap A_2$.
+    By submodularity of $|N(\cdot)|$,
+    \[
+        b(|A_1|+|A_2|)\ge |N(A_1\cup A_2)|+|N(A_1\cap A_2)| \ge b(|A_1\cup A_2|+|A_1\cap A_2|)=b(|A_1|+|A_2|).
+    \]
+    Both inequalities must be equalities, so $A_1\cup A_2$ is tight.
+    Taking the union of all tight subfamilies yields a unique maximum tight subfamily $A_*\subseteq G\cup\mathcal Q^-$ with $|A_*|\le j/(k-2-b)$.
+    Since $|A_*\cup\{c\}|\le\frac{j}{k-2-b}+1\le\frac{2J}{k-2-b}+1\le q_n$, applying \eqref{eq:queue-expansion} to $A_*\cup\{c\}$ shows that adding $c$ to $A_*$ introduces at least $b$ new variables outside $N(A_*)$.
+    Pick any variable $v\in\partial c\setminus N(A_*)$ and pin it to satisfy $c$.
+    Every clause $f\in G\cup\mathcal Q^-$ of length $b$ forms a tight singleton family $\{f\}$ (since $|\{f\}|=1\le q_n$ and $|N(\{f\})|=b$), so $\{f\}\subseteq A_*$ and hence $v\notin\partial f$; thus no clause of length $b$ is shortened, while every shortened bulk clause has length $k-1\ge b$.
+    Moreover, pulling any surviving subfamily of the simplified formula back by clause index (so duplicate shortened clauses remain distinct), pinning $v$ leaves every tight neighborhood unchanged, while every nontight subfamily of size at most $q_n$ has slack at least one in the first bound of \eqref{eq:queue-expansion}, and the second bound decreases by one when $j$ increases to $j+1$.
+    Removing satisfied clauses can only preserve both bounds, so $\mathcal H_{j+1}$ holds for the simplified formula.
 
     \paragraph{Adding a clause.}
-    Take the last queued clause $c$ of length $l$.
-    Use a superscript $-$ for quantities before adding it.
-    Given $(G,\mathcal Q^-)$, if $Z^-=Z(G\cup\mathcal Q^-)<L_i$ then $X=X^-$.
-    Otherwise let $Y$ be the probability under these $Z^-$ solutions of violating $c$.
-    On $\mathcal P_j$, before testing any expansion involving $c$,
+    Let $l$ be the length of the last queued clause $c$, and use a superscript $-$ for quantities before adding $c$.
+    Conditional on $(G,\mathcal Q^-)$, if $Z^-=Z(G\cup\mathcal Q^-)<L_i$, then $Z(G\cup\mathcal Q)\le Z^-<L_i$ and hence $X=X^-$.
+    Otherwise, let $Y$ be the fraction of the $Z^-$ solutions that violate $c$.
+    On $\mathcal P_j(G)$, before testing any expansion conditions involving $c$, we have
     \[
-        \bbE_cY=2^{-l},\qquad \bbE_cY^2\le 2^{-l}\Bigl(\bigl((1+\theta)/2\bigr)^l+e^{-6gn}\Bigr).
+        \bbE_c Y=2^{-l},\qquad \bbE_c Y^2\le 2^{-l}\Bigl(\bigl((1+\theta)/2\bigr)^l+e^{-6gn}\Bigr).
     \]
-    To see the second inequality, sample two independent solutions before adding $c$.
-    Except with probability $e^{-6gn}$, the solutions agree on at most $(1+\theta)N/2$ variables by $\mathcal P_j$ and $Z^-\ge L_i$.
-    For both solutions to violate $c$, all its variables must be chosen among the agreements and all its signs are then determined.
-    Sampling without replacement gives the desired bound.
-    On $Y\le1-\theta$ use
+    To verify the second inequality, sample two independent uniform solutions of $G\cup\mathcal Q^-$.
+    By $\mathcal P_j(G)$ and $Z^-\ge L_i$, except with probability at most $e^{-6gn}$, the two solutions agree on at most $(1+\theta)N/2$ variables.
+    For both solutions to violate $c$, all $l$ variables of $c$ must fall in the agreement set and all $l$ signs are then uniquely determined; sampling without replacement yields the stated bound.
+    On the event $Y\le 1-\theta$, since $Z(G\cup\mathcal Q)=Z^-(1-Y)$ and $Z^-\ge L_i$, we have $\max(Z(G\cup\mathcal Q),L_i)\ge\max(Z^-,L_i)(1-Y)$, and since $(1-Y)^{-s}\ge 1$, capping both sides at $M_*$ gives
     \[
-        X\le X^-(1-Y)^{-s} \le X^-\big(1+sY+\tfrac12s(s+1)\theta^{-s-2}Y^2\big).
+        X\le X^-(1-Y)^{-s} \le X^-\big(1+sY+\tfrac12 s(s+1)\theta^{-s-2}Y^2\big),
     \]
-    Now discard the expansion tests involving $c$ and take the expectation with respect to $c$.
-    Since $l\ge b$ and $\theta^{-s-2}$ is polynomial in $k$, the induction hypothesis for $\mathcal Q^-$ bounds the contribution, including the case $Z^-<L_i$, by
+    where the second inequality follows from Taylor's theorem on $[0,1-\theta]$.
+    Dropping the expansion tests involving $c$ and taking the expectation over $c$, we use $l\ge b$ and the fact that $\theta^{-s-2}$ is polynomial in $k$ together with the induction hypothesis for $\mathcal Q^-$ to bound the total contribution (including the case $Z^-<L_i$) by
     \[
         \big(1+(s+10^{-4})2^{-l}\big)K_j e^{Aw(\mathcal Q^-)}.
     \]
 
     \paragraph{The case $Y>1-\theta$.}
     Call a literal \emph{rare} if its probability of being true under the uniform distribution on the $Z^-$ solutions is less than $\theta$.
-    In this case all the literals of $c$ are rare.
-    On $\mathcal P_j$ and $Z^-\ge L_i$, the expected overlap of two independent solutions is at most $\theta+e^{-6gn}$.
-    Writing $\langle\cdot\rangle$ for expectation under this uniform distribution, this bound reads
+    When $Y>1-\theta$, every literal $\ell$ of $c$ satisfies $\Prb(\ell\text{ is true})\le\Prb(c\text{ is satisfied})=1-Y<\theta$, so all literals of $c$ are rare.
+    On $\mathcal P_j(G)$ and $Z^-\ge L_i$, the expected overlap of two independent uniform solutions is at most $\theta+e^{-6gn}$; writing $\langle\cdot\rangle$ for expectation under this uniform distribution, this bound reads
     \[
         \frac1N\sum_v\langle\sigma_v\rangle^2\le\theta+e^{-6gn}.
     \]
-    A variable admitting a rare sign contributes at least $(1-2\theta)^2$ to the sum, so there are at most $2\theta N$ such variables.
-    Each admits at most one rare sign.
+    Every variable admitting a rare sign contributes at least $(1-2\theta)^2$ to the sum, so at most $2\theta N$ variables admit a rare sign (for large $k$ and $n$), and each admits at most one.
 
-    For every fixed slot $t$ in $c$, pin its site to satisfy $c$.
-    Let $G'_t$ omit that site and all incident bulk clauses.
-    Append the surviving shortened bulk clauses to the simplified old queue, excluding $c$, to get $\mathcal Q'_t$.
-    Write $X_t^*$ for the child capped quantity times both child tests, set to zero on invalid lengths.
-    A permissible slot exists by the pinning rule and pair inheritance.
-    For that slot the new numerator is at least half the old numerator, and every child solution extends to a parent solution.
-    Thus the exceptional integrand is bounded by
+    For each fixed slot $t\in\{1,\ldots,l\}$ of $c$, let $v_t$ be its variable and pin $v_t$ to satisfy $c$.
+    Let $G'_t=G\del v_t$ omit $v_t$ and all incident bulk clauses, and form $\mathcal Q'_t$ by appending the surviving shortened bulk clauses to the simplified old queue (excluding $c$).
+    Write $X_t^*$ for the child capped quantity multiplied by both child indicators $\ii_{\mathcal P_{j+1}(G'_t)}\ii_{\mathcal H_{j+1}(G'_t\cup\mathcal Q'_t)}$, set to zero if any clause in $\mathcal Q'_t$ has invalid length outside $[b,k]$.
+    By the pinning argument above and the hereditary property of $\mathcal P_j$, there exists a permissible slot $t$ for which both child tests and valid lengths hold.
+    For that slot, restricting solutions of $G$ to $V(G)\setminus\{v_t\}$ produces solutions of $G'_t$ and is at most $2$-to-$1$, so $Z(G'_t)\ge Z(G)/2$; meanwhile, extending each solution of $G'_t\cup\mathcal Q'_t$ by the pinned value of $v_t$ gives a solution of $G\cup\mathcal Q$, so $Z(G'_t\cup\mathcal Q'_t)\le Z(G\cup\mathcal Q)$.
+    Because $\min(M_*,2^s u)\le 2^s\min(M_*,u)$ for every $u\ge 0$, the integrand on $Y>1-\theta$ is bounded by
     \[
-        2^s\ii_{\mathcal P_j}\ii_{\{Z^-\ge L_i\}} \sum_{t=1}^l X_t^* \ii_{\{\text{all other slots of }c\text{ are rare}\}} .
+        2^s\ii_{\mathcal P_j(G)}\ii_{\{Z^-\ge L_i\}} \sum_{t=1}^l X_t^* \ii_{\{\text{all other slots of }c\text{ are rare}\}} ,
     \]
-    The point of summing over all $l$ positions is that a permissible position may depend on the entire clause.
-    For a \emph{fixed} position $t$, condition on $(G,\mathcal Q^-)$ and the signed variable at $t$.
-    Then $X_t^*$ is determined.
-    On the two events outside the sum, each of the remaining positions has conditional probability at most $\theta N/(N-l)\le3\theta/2$ of being rare, even after exposing the preceding positions.
-    The two indicators can now be removed.
-    By symmetry, the contribution is at most $2^sl(3\theta/2)^{l-1}\bbE X_1^*$.
+    where summing over all $l$ slots avoids conditioning on the choice of a permissible slot, which may depend on the entire clause $c$.
+    For a \emph{fixed} slot $t$, condition on $(G,\mathcal Q^-)$ and the signed variable at slot $t$, which determines $X_t^*$.
+    Reveal the remaining $l-1$ slots sequentially.
+    At each step, the next slot selects a variable uniformly from at least $N-l$ unexposed variables and independently chooses a fair sign; hence, on $\mathcal P_j(G)\cap\{Z^-\ge L_i\}$, since at most $2\theta N$ variables admit a rare sign and each admits at most one, the conditional probability that this slot receives a rare literal is at most
+    \[
+        \frac{2\theta N}{N-l}\cdot\frac{1}{2}=\frac{\theta N}{N-l}\le\frac{3}{2}\theta.
+    \]
+    Dropping the two indicators outside the sum and using symmetry across the $l$ slots bounds the contribution of $Y>1-\theta$ by $2^s l(3\theta/2)^{l-1}\bbE X_1^*$.
 
     \paragraph{The law after pinning.}
-    To evaluate this last expectation start afresh with the designated signed site, independent of the old formula.
-    Expose the hit indicator of each old clause and its sign there on a hit.
-    Conditional on this history, all remaining variable sets are independent uniform subsets of the prescribed new sizes and all their signs are fair.
-    The bulk count and surviving queue lengths are fixed.
-    No parent test, permissibility choice or child test enters this conditioning.
-    Apply the induction at $j+1$.
-    Charge $2p$ for every bulk hit and $2^{-b}$ for the increase at every old queue hit, even on discarded clauses.
-    Conditional on the site the hit indicators are independent, so
+    To evaluate $\bbE X_1^*$, start afresh with the designated signed variable at slot $1$, independent of $(G,\mathcal Q^-)$, and expose the indicator of whether each old clause contains this variable together with its sign there on a hit.
+    Conditional on this history, all remaining variable sets are independent uniform subsets of their prescribed new sizes and all their signs are fair, with the bulk clause count and surviving queue lengths fixed; no parent test, permissibility choice, or child test enters this conditioning.
+    Applying the induction hypothesis at $j+1$, note that each bulk clause hits the designated variable with probability $k/N$ and, conditional on hitting it, survives as a shortened $(k-1)$-clause only if its literal there is falsified by the pinned spin (which occurs with probability $1/2$; otherwise it is satisfied and deleted, adding nothing to $w(\mathcal Q'_1)$).
+    We therefore charge $2p$ to $w(\mathcal Q'_1)$ for each surviving bulk hit (occurring independently with probability $k/(2N)$), and conservatively charge $2^{-b}$ for the weight increase at every old queue hit (even on discarded clauses).
+    Conditional on the designated signed variable, these events are independent across clauses, so
     \begin{align*}
-        \bbE X_1^* &\le K_{j+1}e^{Aw(\mathcal Q^-)} \exp\!\left(\frac{mk}{N}(e^{2Ap}-1) +\frac{|\mathcal Q^-|k}{N}(e^{A2^{-b}}-1)\right)\\
-        &\le K_{j+1}e^{Aw(\mathcal Q^-)+500k},
+        \bbE X_1^* &\le K_{j+1}e^{Aw(\mathcal Q^-)} \exp\!\left(\frac{mk}{2N}(e^{2Ap}-1) +\frac{|\mathcal Q^-|k}{N}(e^{A2^{-b}}-1)\right)\\
+        &\le K_{j+1}e^{Aw(\mathcal Q^-)+100k}
     \end{align*}
-    where the last inequality uses $m\le n/p$, $N\ge0.9n$ and $|\mathcal Q^-|\le n/4$.
-    As $K_{j+1}/K_j\le e$, the exceptional cost divided by $K_je^{Aw(\mathcal Q^-)}2^{-l}$ is at most $2^{s+1}l(3\theta)^{l-1}e^{500k+1}<10^{-4}$ for large $k$.
-    Adding the two contributions and using $1+(s+2\cdot10^{-4})2^{-l}\le \exp(A2^{-l})$ proves the lemma.
+    for all sufficiently large $k$, where the second inequality uses $m\le(\log 2)n/p$ (as $a<x_\dagger<x_+$), $N\ge 0.9n$, and $|\mathcal Q^-|\le n/4$, giving exponent coefficient $(\log 2)(e^{2Ap}-1)/(1.8p)+(e^{A2^{-b}}-1)/3.6\to (2A\log 2)/1.8<99$.
+    Since $K_{j+1}/K_j\le e$, the exceptional cost divided by $K_je^{Aw(\mathcal Q^-)}2^{-l}$ is at most $F_k(l)=2^{s+1}l(3\theta)^{l-1}e^{100k+1}$.
+    Because $F_k(l+1)/F_k(l)\le 6k^{-3}<1$ for large $k$, the maximum over $l\in[b,k]$ is attained at $l=b=\lfloor k/2\rfloor$, where
+    \[
+        \log F_k(b)=k\left(100+\tfrac{1}{2}\log 3-\tfrac{3}{2}\log k\right)+O(\log k)\longrightarrow-\infty
+    \]
+    as $k\to\infty$, and hence $F_k(l)<10^{-4}$ for all sufficiently large $k$.
+    Adding the two contributions and using $1+(s+2\cdot10^{-4})2^{-l}\le \exp(A2^{-l})$ completes the induction.
 \end{proof}
 
 \paragraph{Application to one additional clause.}
@@ -166,64 +161,58 @@ For the remainder of this section, take
 \[
     J=\lceil16\log n\rceil,\qquad q_n=\lceil(\log n)^2\rceil,\qquad M_*=n^8 .
 \]
-These choices satisfy the hypotheses of \cref{lem:shortqueue} for all sufficiently large $n$.
-In particular, $K_0\le2$.
-For an ordinary formula on $n$ variables with at most $m$ clauses, $\Prb(\mathcal H_0^c)=O_k(n^{-3})$.
-Indeed, two clauses violating \eqref{eq:queue-expansion} must share at least five variables, which has probability $O_k(n^{-5})$ for a fixed pair.
+These choices satisfy the hypotheses of \cref{lem:shortqueue} for all sufficiently large $n$, and in particular $K_0\le 2$.
+For an ordinary formula on $n$ variables with at most $m$ clauses, we have $\Prb(\mathcal H_0^c)=O_k(n^{-3})$.
+Indeed, two clauses violating \eqref{eq:queue-expansion} must share at least five variables, which occurs with probability $O_k(n^{-5})$ for a fixed pair and hence $O_k(n^{-3})$ after a union bound over at most $\binom{m}{2}$ pairs.
 For each $3\le l\le q_n$, a union bound gives
 \begin{equation}\label{eq:expansion-union}
-    \binom ml\binom n{(k-2)l}\left(\frac{(k-2)l}{n}\right)^{kl} \le (C_k l/n)^l,\qquad C_k=e^{k+1}2^k k^2 .
+    \binom ml\binom n{(k-2)l}\left(\frac{(k-2)l}{n}\right)^{kl} \le (C_k l/n)^l,\qquad C_k=e^{k+1}2^k k^2 ,
 \end{equation}
-The ratio of consecutive upper bounds is at most $eC_k(l+1)/n$.
+and the ratio of consecutive upper bounds is at most $eC_k(l+1)/n$.
 
 \begin{lemma}\label{lem:logmoment}
-    Uniformly in deterministic $i<m$, $\bbE T_i^2=O_{k,a}(1)$ and $\Var Q_j^f=O_{k,a}(n)$ for every $j\le m$.
+    Uniformly in deterministic $i<m$, we have $\bbE T_i^2=O_{k,a}(1)$ and $\Var Q_j^f=O_{k,a}(n)$ for every $j\le m$.
 \end{lemma}
 \begin{proof}
-    Put $V_i=\bigl(\log(Z(F_i)/\max(Z(F_{i+1}),L_i))\bigr)_+$, taking zero at a zero numerator.
-    Then $0\le T_i\le V_i+\|B'\|_\infty$ even below the floor.
-    For $0<t\le4\log n/s$ the event $V_i>t$ forces $X>e^{st}$ for the queue of one fresh clause.
-    Thus
+    Set $V_i=\bigl(\log(Z(F_i)/\max(Z(F_{i+1}),L_i))\bigr)_+$, interpreting the value as zero when $Z(F_i)=0$.
+    We claim that $0\le T_i\le V_i+\|B'\|_\infty$.
+    Indeed, if $Z(F_i)\le L_i$, then $Q_i^f=\log L_i$ and $Q_{i+1}^f\ge\log L_{i+1}$, so $T_i\le\log(L_i/L_{i+1})\le\|B'\|_\infty$; if $Z(F_i)>L_i$, then $L_{i+1}\le L_i$ implies $\max(Z(F_{i+1}),L_{i+1})\ge\frac{L_{i+1}}{L_i}\max(Z(F_{i+1}),L_i)$, and taking logarithms again yields $T_i\le V_i+\log(L_i/L_{i+1})\le V_i+\|B'\|_\infty$.
+    For $0<t\le t_0\defeq 4\log n/s$, the event $V_i>t$ implies $X>e^{st}$ for the queue consisting of one fresh clause (since $e^{st}\le n^4<M_*$).
+    By \eqref{eq:goal}, expansion for $F_{i+1}$, and \cref{lem:shortqueue} together with Markov's inequality, we obtain
     \[
-        \Prb(V_i>t)\le2 e^{Ap-st}+O_k(n^{-3})+e^{-cn}
+        \Prb(V_i>t)\le 2 e^{Ap-st}+O_k(n^{-3})+e^{-cn}.
     \]
-    by \eqref{eq:goal}, expansion for the enlarged prefix and \Cref{lem:shortqueue}.
-    Integrating $2t\Prb(V_i>t)$ up to $t_0=4\log n/s$ gives a bounded contribution.
-    Above $t_0$, the contribution is at most $(n\log2)^2\Prb(V_i>t_0)=O_k(n^{-1})$, since $L_i\ge1$.
+    Integrating $2t\,\Prb(V_i>t)$ up to $t_0$ yields an $O_k(1)$ contribution, while above $t_0$ the bound $V_i\le n\log 2$ (from $L_i\ge 1$) gives a contribution of at most $(n\log 2)^2\Prb(V_i>t_0)=O_{k,a}(n^{-1})$.
+    Hence $\bbE T_i^2=O_{k,a}(1)$.
 
-    To bound the variance, let $Q_j^{f,(l)}$ be obtained from $Q_j^f$ by resampling the $l$-th clause.
-    Deleting this clause from the original and the resampled lists gives the same $(j-1)$-clause formula.
-    Subtracting each floored logarithm from the floored logarithm of this common formula gives two random variables with the same marginal law as $T_{j-1}$.
-    Thus, for $j\ge1$, the Efron--Stein inequality yields
+    To bound the variance, the case $j=0$ is immediate.
+    For $j\ge 1$, let $Q_j^{f,(l)}$ be obtained from $Q_j^f$ by resampling the $l$-th clause independently.
+    Deleting the $l$-th clause from both the original and the resampled lists yields the same $(j-1)$-clause formula; subtracting $Q_j^f$ and $Q_j^{f,(l)}$ from the floored logarithm of this common formula (with floor $L_{j-1}$) produces two random variables each having the marginal law of $T_{j-1}$.
+    Therefore, the Efron--Stein inequality gives
     \[
-        \Var Q_j^f \le \frac12\sum_{l=1}^j \bbE\big((Q_j^f-Q_j^{f,(l)})^2\big) \le 2j\,\bbE T_{j-1}^2 .
+        \Var Q_j^f \le \frac12\sum_{l=1}^j \bbE\big((Q_j^f-Q_j^{f,(l)})^2\big) \le 2j\,\bbE T_{j-1}^2 = O_{k,a}(n). \qedhere
     \]
-    The claim for $j=0$ is immediate.
 \end{proof}
 
 \subsection{Products of the denominators along deletion paths}\label{sec:shortpath}
 
-The recursion starts with a prescribed set $R_0$ of $k^2h$ variables, called the \emph{reservoir}, and deletes at most $h$ variables.
-Each deleted variable belongs to $R_0$ or shares a clause with some previously deleted variable.
-Accordingly, let $\mathcal U$ consist of all $U\subseteq[n]$ of size at most $h$ such that every connected component of the variable adjacency graph induced by $U$ meets $R_0$.
-Call the sets in $\mathcal U$ \emph{reachable}.
-In particular $\varnothing\in\mathcal U$.
-Let $d_i(U)$ count clauses meeting $U$, and on satisfiable formulas set
+The recursion starts with a prescribed set $R_0$ of $k^2h$ variables, called the \emph{reservoir}, and deletes at most $h$ variables, where each deleted variable either belongs to $R_0$ or shares a clause with a previously deleted variable.
+Accordingly, let $\mathcal U$ consist of all subsets $U\subseteq[n]$ of size at most $h$ such that every connected component of the variable adjacency graph of $F_i$ induced by $U$ meets $R_0$, and call the sets in $\mathcal U$ \emph{reachable}; in particular, $\varnothing\in\mathcal U$.
+Let $d_i(U)$ count the clauses of $F_i$ meeting $U$, and on satisfiable formulas define
 \[
     D_i(U)=\frac{Z(F_i)} {2^{|U|}Z(F_i\del U)(1-p)^{d_i(U)}} .
 \]
-The factor $D_i(U)$ depends only on the set of deleted variables.
-It equals the product of the normalizing constants along any recursive path deleting precisely these variables.
+Notice that $D_i(U)$ depends only on the set $U$ of deleted variables and equals the product of the normalizing constants along any recursive path deleting precisely $U$.
 Let $\mathcal L_i$ denote the event that $\mathcal P_0(F_i)$ and $\mathcal H_0(F_i)$ hold and $Z(F_i)\ge\cB_i e^{-gn/2}$.
 
 \begin{lemma}\label{lem:deletion-set}
     Take $J,q_n,M_*$ as in \cref{lem:shortqueue}.
-    Let $K=k^2/p$, $1\le h\le\min(J,q_n-1,n/K)$ and $K_h\le2$.
+    Let $K=k^2/p$, $1\le h\le\min(J,q_n-1,n/K)$, and $K_h\le2$.
     For all sufficiently large $k$ and all sufficiently large $n$, and for any $d_*>0$ such that
     \[
         skh/16+2sp d_* \le \log M_*,
     \]
-    the following probability bound holds.
+    the following probability bound holds:
     \begin{equation}\label{eq:capped-path}
         \Prb\big(\mathcal L_i,\ \exists U\in\mathcal U: d_i(U)\le d_*,\ D_i(U)<e^{-kh/16}\big)\le e^{-4kh}.
     \end{equation}
@@ -233,165 +222,143 @@ Let $\mathcal L_i$ denote the event that $\mathcal P_0(F_i)$ and $\mathcal H_0(F
     \end{equation}
 \end{lemma}
 \begin{proof}
-    The proof first bounds the contribution of a fixed $U$, retaining its reachability indicator.
-    Independence of the clauses then makes it possible to sum the bounds over all reachable sets.
+    We first bound the contribution of a fixed set $U$ while retaining its reachability indicator, and then use independence across clauses to sum these bounds over all reachable sets.
 
     \paragraph{A fixed set of deleted variables.}
-    Fix $U$ of size $u\in[1,h]$.
-    Expose for each clause its slots hitting $U$, their site labels, and the signs in these slots only if there are at least three hits in the clause.
-    Reachability and $d=d_i(U)$ are now determined.
-    On $\mathcal H_0$, any $l\le q_n$ clauses with at least three hits have at least $(k-2)l-(k-3)l=l$ distinct sites in $U$.
-    There can be at most $u$ such clauses, by using $u+1$ if necessary.
-    Match them to distinct sites in $U$ by Hall's theorem and pin to satisfy them, fixing other sites of $U$ arbitrarily.
-    Choose the matching and all remaining spins using only the exposure.
-    If no matching exists, the event in \eqref{eq:capped-path} cannot occur for this $U$.
+    Fix $U\subseteq[n]$ of size $u\in[1,h]$.
+    For each clause of $F_i$, expose its slots hitting $U$, the variable labels in those slots, and the signs in those slots only if the clause hits $U$ at least three times; this exposure determines both the event $\{U\in\mathcal U\}$ and $d=d_i(U)$.
+    On $\mathcal H_0(F_i)$, any $l\le q_n$ clauses each hitting $U$ at least three times contain at least $(k-2)l-(k-3)l=l$ distinct variables in $U$.
+    In particular, there can be at most $u$ such clauses, since otherwise any $u+1\le q_n$ such clauses would contain at least $u+1$ distinct variables in $U$, contradicting $|U|=u$.
+    By Hall's marriage theorem, these clauses can be matched to distinct variables in $U$.
+    Using only the exposed data, choose such a matching, pin each matched variable to satisfy its matched clause, and fix all remaining variables of $U$ arbitrarily; if no matching exists, then the event in \eqref{eq:capped-path} cannot occur for this $U$.
 
-    For a clause hitting $U$ in $l=1,2$ positions, the probability that none of its pinned literals is true is $2^{-l}$.
-    These survival events are conditionally independent across clauses.
-    Given the exposure and these decisions, the survivors shortened by $l$ positions are a queue on an independent ordinary bulk $G=F_i\del U$.
-    On $\mathcal L_i$ the child pair test holds, and every retained subfamily of size $l'$ lost at most $\min(u,2l')$ sites.
-    This gives $\mathcal H_u$ since $k-4\ge b$.
-    Also $Z(F_i)\ge\max(Z(G\cup\mathcal Q),L_i)$.
-    Thus the event of a small ratio implies the child tests and
+    For each clause hitting $U$ in $l\in\{1,2\}$ positions, its signs at those positions remain unexposed and fair, so none of its pinned literals is true with probability $2^{-l}$, independently across clauses.
+    Conditional on the exposure and these survival decisions, the surviving clauses (shortened by $l$ positions) form a queue $\mathcal Q$ on an independent ordinary bulk $G=F_i\del U$.
+    On $\mathcal L_i$, the child event $\mathcal P_u(G)$ holds by inheritance, and every retained subfamily of size $l'\le q_n$ lost at most $\min(u,2l')$ variables, which gives $\mathcal H_u(G\cup\mathcal Q)$ because $k-4\ge b$.
+    Moreover, $Z(F_i)\ge\max(Z(G\cup\mathcal Q),L_i)$, since every solution of $G\cup\mathcal Q$ extends to a solution of $F_i$ and $Z(F_i)\ge L_i$ on $\mathcal L_i$.
+    Thus, on $\mathcal L_i\cap\{d\le d_*,\ D_i(U)<e^{-kh/16}\}$, both child tests hold and
     \[
-        X\ge e^{skh/16}2^{-su}(1-p)^{-sd} \qquad\text{whenever }d\le d_* .
+        X\ge e^{skh/16}2^{-su}(1-p)^{-sd},
     \]
-    Indeed, this inequality holds for the untruncated power by the definition of $D_i(U)$, and the logarithm of the right-hand side is at most $skh/16+2sp d_*\le \log M_*$.
-    Conditional on the exposure and survival decisions alone, \cref{lem:shortqueue} and Markov's inequality therefore give the upper bound
+    because this lower bound holds for the untruncated $s$-th power by definition of $D_i(U)$ and its logarithm is at most $skh/16+2sp d_*\le\log M_*$.
+    Conditional on the exposure and survival decisions alone (without conditioning on $\mathcal L_i$, while keeping the child indicators inside the expectation), \cref{lem:shortqueue} and Markov's inequality bound the conditional probability for this $U$ by
     \[
-        2e^{-skh/16}2^{su}(1-p)^{sd}e^{Aw(\mathcal Q)}
+        2e^{-skh/16}2^{su}(1-p)^{sd}e^{Aw(\mathcal Q)},
     \]
-    on the conditional probability for this $U$, since $K_u\le K_h\le2$.
-    In particular, the child tests remain in the integrand, and the estimate does not condition on $\mathcal L_i$.
-    Averaging over the survival decisions of a clause with $l=1,2$ hits gives the factor
+    using $K_u\le K_h\le 2$.
+    Averaging over the survival decision of a clause with $l\in\{1,2\}$ hits contributes the factor
     \[
-        (1-p)^s\bigl(1+2^{-l}(e^{A2^l p}-1)\bigr)\le e^{.002p},
+        (1-p)^s\bigl(1+2^{-l}(e^{A2^l p}-1)\bigr)\le e^{0.002p},
     \]
-    where the inequality follows from $A-s=0.001$ and Taylor's theorem.
-    Each clause with at least three hits contributes only $(1-p)^s$.
-    Since reachability was determined by the first exposure, dropping the restriction $d\le d_*$ in the resulting upper bound gives a contribution of at most
+    by $A-s=0.001$ and Taylor's theorem, whereas each clause with at least three hits contributes only $(1-p)^s\le 1$.
+    Since reachability was already determined by the first exposure, dropping the restriction $d\le d_*$ in the resulting upper bound yields a contribution from $U$ of at most
     \begin{equation}\label{eq:perU}
-        2e^{-skh/16}2^{su}\bbE(\ii_{\{U\in\mathcal U\}}e^{.002p d_i(U)}).
+        2e^{-skh/16}2^{su}\bbE\bigl(\ii_{\{U\in\mathcal U\}}e^{0.002p\, d_i(U)}\bigr).
     \end{equation}
 
     \paragraph{Summing over the reachable sets.}
-    Write $j=|U\cap R_0|$, $H_f=|\partial f\cap U|$ for clause index $f$.
-    A reachable nonempty set has $j\ge1$ and $\sum_f(H_f-1)_+\ge u-j$ by counting component mergers.
-    Set $z=n/(Ku)\ge1$, $v=ku/n$, so $zv=p/k$.
+    Write $j=|U\cap R_0|$ and $H_f=|\partial f\cap U|$ for each clause index $f$.
+    A reachable nonempty set $U$ satisfies $j\ge 1$ and $\sum_f(H_f-1)_+\ge u-j$, since each clause reduces the number of connected components in the induced graph on $U$ by at most $(H_f-1)_+$ and at most $j$ components remain.
+    Set $z=n/(Ku)\ge 1$ and $v=ku/n$, so that $zv=p/k\le 1$.
     The factorial moment bound $\Prb(H_f\ge l)\le\binom{k}{l}(u/n)^l\le v^l/l!$ implies
     \begin{align*}
-        \bbE(e^{c\ii_{\{H_f>0\}}}z^{(H_f-1)_+}) &\le 1+(e^c-1)v+e^c\sum_{l\ge2}\frac{v^l z^{l-1}}{l!}\\
+        \bbE\bigl(e^{c\ii_{\{H_f>0\}}}z^{(H_f-1)_+}\bigr) &\le 1+(e^c-1)v+e^c\sum_{l\ge2}\frac{v^l z^{l-1}}{l!}\\
         &\le 1+(e^c-1)v+e^c v^2z,
     \end{align*}
-    since $zv\le1$ and $\sum_{l\ge2}1/l!\le1$.
-    Multiply over indices and use $iv\le ku/p$, $iv^2z\le u$.
-    For $j\ge1$, this yields $\bbE(\ii_{\{U\in\mathcal U\}}e^{c d_i(U)})\le(Ku/n)^{u-j}e^{C(c)u}$.
-    Summing the power factor at fixed $u$ costs at most
+    since $zv\le 1$ and $\sum_{l\ge 2}1/l!\le 1$.
+    Multiplying over the $i$ independent clauses and using $iv\le ku/p$ and $iv^2z\le u$, we deduce that for $j\ge 1$,
     \[
-        \sum_{j=1}^u\binom{k^2h}{j}\binom{n-k^2h}{u-j}(Ku/n)^{u-j} \le (e k^2)^h K^h \sum_{l=0}^{u-1}u^l/l!\le (e k^2K)^h e^h .
+        \bbE\bigl(\ii_{\{U\in\mathcal U\}}e^{c d_i(U)}\bigr)\le(Ku/n)^{u-j}e^{C(c)u}.
     \]
-    This proves \eqref{eq:allU}.
-    At $c=.002p$ or $0$, its log is at most $2kh$ for large $k$, since $\log h\le h$ and the coefficient per $h$ is at most $(\log2+0.003)k+4\log k+O(1)$.
-    Summing \eqref{eq:perU} and observing that $D_i(\varnothing)=1$ gives $2e^{-skh/16+2kh}\le e^{-4kh}$, as desired.
+    Summing the factor $(Ku/n)^{u-j}$ over all $U$ of fixed size $u$ gives at most
+    \[
+        \sum_{j=1}^u\binom{k^2h}{j}\binom{n-k^2h}{u-j}(Ku/n)^{u-j} \le (e k^2)^h K^h \sum_{l=0}^{u-1}\frac{u^l}{l!}\le (e k^2K)^h e^h,
+    \]
+    where we used $\binom{k^2h}{j}\le (ek^2h/j)^j\le (ek^2)^h$ (as $j\mapsto (ek^2h/j)^j$ is increasing on $[1,h]$).
+    Multiplying by $2^{su}e^{C(c)u}\le e^{(s\log 2+C(c))h}$ and summing over $1\le u\le h$ establishes \eqref{eq:allU}.
+    At $c=0.002p$ or $c=0$, the logarithm of the right-hand side of \eqref{eq:allU} is at most $2kh$ for sufficiently large $k$, because $\log h\le h$ and the coefficient of $h$ is at most $(\log 2+0.003)k+4\log k+O(1)$.
+    Summing \eqref{eq:perU} over all nonempty $U$ and noting that $D_i(\varnothing)=1$ yields $2e^{-skh/16+2kh}\le e^{-4kh}$, proving \eqref{eq:capped-path}.
 \end{proof}
 
-For fixed $h$, take $M_*=n^8$, $d_*=\log n$, and $J,q_n$ as in the application to one clause.
-With probability $1-o_n(1)$ the maximum degree is at most $(\log n)/h$, by a binomial tail bound and a union bound over the $n$ variables.
-Consequently, $d_i(U)\le\log n$ for every $|U|\le h$ on this event.
-Applying \cref{lem:deletion-set} and a union bound gives, uniformly over deterministic $i$ and $R_0$,
+For fixed $h$, take $M_*=n^8$, $d_*=\log n$, and $J,q_n$ as in the one-clause application above.
+By a binomial tail bound and a union bound over all $n$ variables, the maximum variable degree is at most $(\log n)/h$ with probability $1-o_n(1)$, so $d_i(U)\le\log n$ for every $|U|\le h$ on this event.
+Applying \cref{lem:deletion-set} and a union bound therefore yields, uniformly over deterministic $i$ and $R_0$,
 \begin{equation}\label{eq:shortpath}
-    \Prb\big(\mathcal L_i,\ \exists U\text{ reachable},\ |U|\le h,\ D_i(U)<e^{-kh/16}\big) \le e^{-4kh}+o_n(1).
+    \Prb\big(\mathcal L_i,\ \exists U\text{ reachable},\ |U|\le h,\ D_i(U)<e^{-kh/16}\big) \le e^{-4kh}+o_n(1),
 \end{equation}
-Here the error term may depend on $h$.
+where the $o_n(1)$ term may depend on $h$.
 
 \subsection{Approximating joint moments at a fixed prefix}\label{sec:fixed}
 
-For a satisfiable formula $G$, let $m_G(S)$ be the mean of $\prod_{v\in S}\sigma_v$ over solutions.
-Write $b_{G,L}(v)$ for the spin mean after $L$ free BP rounds, starting from fair messages and using the update of \cref{sec:bethe} on directed edges excluding the recipient clause.
-At a site use all incoming factors.
-This defines numbers in $[-1,1]$ on every graph.
-Put $y_{G,L}(S)=\prod_{v\in S}b_{G,L}(v)$.
-The next lemma compares a joint moment with the product of the corresponding BP marginals.
-The labels can be prescribed arbitrarily before the formula is sampled.
-The only lower bound required on the number of solutions concerns the prefix under consideration.
+For a satisfiable formula $G$, recall that $m_G(S)$ denotes the mean of $\prod_{v\in S}\sigma_v$ over uniform solutions.
+Write $b_{G,L}(v)$ for the spin mean after $L$ free BP rounds, starting from fair messages $1/2\in(0,1)$ and applying the update of \cref{sec:bethe} on directed edges (excluding the recipient clause), while combining all incoming factors at a variable.
+Because starting from messages in $(0,1)$ keeps $W_0,W_1>0$ inductively at every round, this defines spin means $b_{G,L}(v)\in(-1,1)$ on every graph $G$.
+Set $y_{G,L}(S)=\prod_{v\in S}b_{G,L}(v)$.
+The next lemma compares a joint moment with the product of the corresponding BP marginals for an arbitrarily prescribed set $S$ of variables, requiring a lower bound on the number of solutions only at the prefix $i$ under consideration.
 
 \begin{lemma}\label{lem:single}
     For any deterministic sequence $i=i(n)\le m$ with $\Prb(Z(F_i)<\cB_i e^{-gn/2})=o(1)$ and any fixed number of distinct deterministic labels $S=S(n)$,
     \[
-        \limsup_{L\to\infty}\limsup_{n\to\infty} \bbE\left(\ii_{\{Z(F_i)>0\}} (m_{F_i}(S)-y_{F_i,L}(S))^2\right)=0 .
+        \limsup_{L\to\infty}\limsup_{n\to\infty} \bbE\left(\ii_{\{Z(F_i)>0\}} (m_{F_i}(S)-y_{F_i,L}(S))^2\right)=0 ,
     \]
-    The expectation is set to zero on the unsatisfiable event.
+    where the integrand is set to zero on the unsatisfiable event.
 \end{lemma}
 \begin{proof}
-    Introduce a weight that compensates for the denominators in the recursion.
-    The hypothesis on $Z(F_i)$ is needed only to remove this weight at the end of the proof.
+    We introduce a path weight that compensates for the normalizing denominators in the recursion; the hypothesis on $Z(F_i)$ is invoked only at the very end to remove this weight.
 
     \paragraph{The weighted error.}
-    Fix $h,L$ independently of $n$.
-    At remaining depth $a'\in[0,h]$ put $j=h-a'$, $N=n-j$.
-    Use an ordinary bulk $G$ of any deterministic count $m'\le i$ on $N$ sites.
-    The event $\mathcal G_{a'}(G)$ requires every further deletion of at most $a'$ sites, including none, to leave at least $L_i$ solutions and at most $\cB_i^2 e^{-8gn}$ exceptional pairs.
-    For $G'=G\del v$ it implies $\mathcal G_{a'-1}(G')$ at positive depth.
-    No high probability of these events on intermediate bulks is required.
+    Fix integers $h,L\ge 1$ independently of $n$, with $h$ large enough that $k^2h\ge|S|$.
+    At remaining depth $a'\in[0,h]$, put $j=h-a'$ and $N=n-j$, and consider an ordinary bulk $G$ of any deterministic clause count $m'\le i$ on $N$ variables.
+    Let $\mathcal G_{a'}(G)$ be the event that every further deletion of at most $a'$ variables (including none) leaves at least $L_i$ solutions and at most $\cB_i^2 e^{-8gn}$ exceptional pairs.
+    At positive depth, $\mathcal G_{a'}(G)$ implies $\mathcal G_{a'-1}(G\del v)$ for every variable $v$, and no high-probability guarantee is needed for these events on intermediate bulks.
 
-    For $v\in R$ let $D$ denote its degree, $R'=(R\setminus\{v\})\cup\bigcup_{c\ni v}(\partial c\setminus\{v\})$, and $D_v=Z(G)/(2Z(G')(1-p)^D)$ for satisfiable $G$.
-    Set $\mathcal W_0=1$ on satisfiable states and recursively set
+    For $v\in R$, let $D$ denote its degree in $G$, set $R'=(R\setminus\{v\})\cup\bigcup_{c\ni v}(\partial c\setminus\{v\})$, and let $D_v=Z(G)/(2Z(G\del v)(1-p)^D)$ whenever $G$ is satisfiable.
+    Define $\mathcal W_0=1$ on satisfiable formulas and recursively set
     \[
-        \mathcal W_{a'}(G,R)=\min\big(\{1\}\cup \{D_v \mathcal W_{a'-1}(G',R'):v\in R\}\big)
+        \mathcal W_{a'}(G,R)=\min\big(\{1\}\cup \{D_v \mathcal W_{a'-1}(G\del v,R'):v\in R\}\big)
     \]
-    there, taking zero on unsatisfiable states.
-    Each product on a stopping path from the root telescopes to $D_i(U)$, since each removed clause is charged once.
-    Every removed site either belongs to $R_0$ or was exposed by a previous removal.
-    The resulting $U$ is reachable.
+    on satisfiable formulas, taking $\mathcal W_{a'}=0$ on unsatisfiable formulas.
+    Along any stopping path starting from $(F_i,R_0)$ and deleting a set $U$ of variables, the product of the factors $D_v$ telescopes to $D_i(U)$ because each removed clause is charged exactly once; moreover, every removed variable either belongs to $R_0$ or was exposed by an earlier removal, so $U$ is reachable.
 
-    For any fixed $r\ge k^2h-(h-a')$ and $0\le t\le r$ consider
+    For any fixed $r\ge k^2h-(h-a')$ and $0\le t\le r$, define
     \[
-        E_{a'}^{m'}(r,t)=\bbE\left(\ii_{\mathcal G_{a'}}\mathcal W_{a'}(G,R)^2 (m_G(S)-y_{G,L}(S))^2\right),\quad |S|=t,\quad S\subseteq R,\quad |R|=r .
+        E_{a'}^{m'}(r,t)=\bbE\left(\ii_{\mathcal G_{a'}}\mathcal W_{a'}(G,R)^2 (m_G(S)-y_{G,L}(S))^2\right),\quad |S|=t,\quad S\subseteq R,\quad |R|=r ,
     \]
-    Use zero outside the event.
-    By permutation invariance each fixed pair has the same expectation as a uniform nested pair of these sizes.
-    Write $\overline E_{a'}(r,t)$ for $\limsup_{n\to\infty} \max_{m'\le i}E_{a'}^{m'}(r,t)$.
-    All errors are at most four, and $t=0$ has zero error.
-    Let $\lambda=1/8$.
-    The induction claim is that for all fixed $r,t$ in the indicated range,
+    with the integrand set to zero outside $\mathcal G_{a'}$.
+    By permutation invariance, every fixed nested pair $S\subseteq R$ of sizes $(t,r)$ yields the same expectation as a uniformly random nested pair of those sizes.
+    Write $\overline E_{a'}(r,t)=\limsup_{n\to\infty}\max_{m'\le i}E_{a'}^{m'}(r,t)$.
+    Observe that all squared errors are at most $4$ and that the $t=0$ coordinate has zero error.
+    Set $\lambda=1/8$.
+    We prove by induction on $a'\in[0,h]$ that, for all fixed $r,t$ in the stated range,
     \begin{equation}\label{eq:weighted}
-        \overline E_{a'}(r,t)\le 4\lambda^t e^{-ka'/3}+C_k e^{4ka'}\eta,\qquad \eta=e^{-k^2h/256}+e^{-kL/4}.
+        \overline E_{a'}(r,t)\le 4\lambda^t e^{-ka'/3}+C_k e^{4ka'}\eta,\qquad \eta=e^{-k^2h/256}+e^{-kL/4},
     \end{equation}
-    Here $C_k$ depends only on $k$.
-    The induction is on $a'$.
+    where $C_k$ depends only on $k$.
 
     \paragraph{Tree approximation and the base case.}
-    For fixed $r,L$, the neighborhoods of the $r$ sites through $L+1$ variable generations couple to independent signed Poisson trees of rate $km'/N$ with error $o_n(1)$ uniformly in $m'$.
-    Indeed truncate the number of explored sites and clauses at a fixed large number, using the uniform finite expected tree size at these depths.
-    After testing $u$ variables and exposing $d$ clause indices, the next fresh count is $\Bin(m'-d,k/(N-u))$ on the unexposed indices.
-    At fixed cutoff its distance to the stated Poisson law and the collision probability are $O_{k,\cutoff}(1/n)$.
-    Remove the cutoff after $n\to\infty$.
-    The pivot degree satisfies $\bbE e^{cD}\le\exp\bigl((2k/p)(e^c-1)\bigr)$ for every fixed $c>0$.
-    The tree moment and square contraction bounds of \cref{sec:bethe} hold also at rates up to $2k/p$.
+    For fixed $r$ and $L$, the neighborhoods of the $r$ variables of $R$ through $L+1$ variable generations couple to independent signed Poisson trees of rate $km'/N$ with error $o_n(1)$, uniformly in $m'\le i$.
+    Indeed, fix a large integer cutoff $M_0$ on the total number of explored variables and clauses, using the uniform finiteness of the expected tree size through depth $L+1$.
+    After testing $u$ variables and exposing $d$ clause indices, the number of fresh clauses meeting the next variable is $\Bin(m'-d,k/(N-u))$ on the unexposed indices, so at fixed cutoff $M_0$ both its total variation distance to the corresponding Poisson law and the probability of any variable collision are $O_{k,M_0}(1/n)$; sending $n\to\infty$ and then $M_0\to\infty$ removes the cutoff.
+    Furthermore, the pivot degree satisfies $\bbE e^{cD}\le\exp\bigl((2k/p)(e^c-1)\bigr)$ for every fixed $c>0$, and the tree moment and square contraction bounds of \cref{lem:tree-input} remain valid for densities up to $2/p$ (corresponding to rates up to $2k/p$).
 
-    On $\mathcal G_0$, let $\sigma,\tau$ be independent uniform solutions.
-    Averaging over a uniform $t$-subset $S$ gives, for $t\ge1$,
+    For the base case $a'=0$, let $\sigma,\tau$ be independent uniform solutions of $G$ on $\mathcal G_0$.
+    Averaging over a uniform $t$-subset $S$ ($t\ge 1$) and comparing sampling without replacement to sampling with replacement (where the probability of a repeated variable is at most $\binom{t}{2}/N$) yields
     \[
         \bbE_S m_G(S)^2 =\bbE_{\sigma,\tau}\Biggl(\biggl(\frac1N\sum_v\sigma_v\tau_v\biggr)^t\Biggr) +O(t^2/N) \le \theta^t+e^{-6gn}+O(t^2/N).
     \]
-    The first equality follows by replacing sampling without replacement by sampling with replacement.
-    The probability of drawing a repeated variable is at most $\binom{t}{2}/N$.
-    For the BP product, discard $\mathcal G_0$ and use the independent tree coupling.
-    Each squared spin mean has expectation at most $4k^2p<\lambda/2$ by \eqref{eq:tree}.
-    The inequality $(x-y)^2\le 2x^2+2y^2$ now implies $\overline E_0(r,t)\le4\lambda^t$.
+    For the BP product, discard $\mathcal G_0$ and apply the independent tree coupling together with \eqref{eq:tree}, which bounds the expectation of each squared spin mean by $4k^2p<\lambda/2$.
+    Using $(x-y)^2\le 2x^2+2y^2$ therefore yields $\overline E_0(r,t)\le 4\lambda^t$.
 
     \paragraph{Expansion at the pivot.}
-    At positive depth take $S$ uniform within fixed $R$, choose $v$ uniform in $S$ for $t\ge1$, and put $T=S\setminus\{v\}$.
-    Given $v$, $T$ is uniform on its layer in $R\setminus\{v\}$.
-    Let $s_{cu}$ be the falsifying spin for site $u$ in clause $c$.
-    Each pivot clause divided by $1-p$ has expansion
+    At positive depth $a'\ge 1$ and $t\ge 1$, take $S$ uniform of size $t$ within fixed $R$, pick $v$ uniformly in $S$, and set $T=S\setminus\{v\}$; conditional on $v$, the set $T$ is uniform among $(t-1)$-subsets of $R\setminus\{v\}$.
+    Let $s_{cu}$ denote the falsifying spin for variable $u$ in clause $c$.
+    Dividing the satisfaction indicator of each clause $c\ni v$ by $1-p$ yields the expansion
     \[
         1-\frac p{1-p}\sum_{\varnothing\ne C\subseteq\partial c} \prod_{u\in C}s_{cu}\sigma_u .
     \]
-    A pattern $I$ chooses a subset in each pivot clause.
-    Write $c_I$ for $(-p/(1-p))$ raised to the number of nonempty choices, $\chi_I$ for the selected sign product, $\pi_I$ for pivot parity and $B_I$ for the set of nonpivot labels selected an odd number of times.
-    The normalized product of the incident clause indicators has expectation $D_v$ under a uniform spin at $v$ independent of the uniform solution of $G'$.
-    Multiplying by $\sigma_v\prod_{u\in T}\sigma_u$ before taking this expectation selects exactly the patterns with odd pivot parity.
+    A pattern $I$ selects a subset $C\subseteq\partial c$ for each clause $c\ni v$.
+    Write $c_I$ for $(-p/(1-p))$ raised to the number of nonempty choices, $\chi_I$ for the product of the selected signs, $\pi_I\in\{0,1\}$ for the parity of the number of times $v$ is selected, and $B_I$ for the set of nonpivot variables selected an odd number of times.
+    Under a uniform spin at $v$ independent of a uniform solution of $G'=G\del v$, the normalized product of the incident clause indicators has expectation $D_v$, while multiplying by $\sigma_v\prod_{u\in T}\sigma_u$ before taking this expectation selects precisely the patterns with $\pi_I=1$.
     Hence, on $\mathcal G_{a'}$,
     \begin{align*}
         D_v&=\sum_{\pi_I=0}c_I\chi_I m_{G'}(B_I),\\
@@ -399,148 +366,130 @@ The only lower bound required on the number of solutions concerns the prefix und
     \end{align*}
 
     \paragraph{The error in one BP update.}
-    Use the child BP products in the same sums to obtain $D^*,N^*$.
-    With $y=y_{G,L}(T\cup\{v\})$ set $H_L=N^*-D^*y$.
-    On every graph $|H_L|\le2(1-p)^{-D}$ by the product measure interpretation.
-    On the disjoint trees the BP update gives
+    Replacing the true child moments by the child BP products $y_{G',L}$ in the same two sums defines $D^*$ and $N^*$.
+    With $y=y_{G,L}(T\cup\{v\})$, set $H_L=N^*-D^*y$.
+    Consider the product measure $\nu$ on $\{-1,+1\}^{V(G)}$ under which $v$ has a uniform spin and each $u\ne v$ has independent spin mean $b_{G',L}(u)$.
+    Then $D^*=(1-p)^{-D}\bbE_\nu\bigl[\prod_{c\ni v}\ii_{\{c\text{ satisfied}\}}\bigr]$ and $N^*=(1-p)^{-D}\bbE_\nu\bigl[\sigma_v(\prod_{u\in T}\sigma_u)\prod_{c\ni v}\ii_{\{c\text{ satisfied}\}}\bigr]$, so $0\le D^*\le(1-p)^{-D}$ and $|N^*|\le D^*$, which implies $|H_L|\le 2(1-p)^{-D}$ on every graph.
+    On the event that the depth-$(L+1)$ neighborhoods of the $r$ variables in $R$ are disjoint trees, the other roots in $T$ are unaffected by deleting $v$ and each child mean on $G'$ at a neighbor of $v$ is precisely the depth-$L$ directed BP message to the removed clause, so the BP update gives
     \[
         H_L=D^*(b_{G,L+1}(v)-b_{G,L}(v))\,y_{G,L}(T).
     \]
-    All the other old roots are unaffected, and each new child mean on the deleted graph is exactly the directed message to the removed clause.
-    Successive tree depths have squared mean difference at most $C_k e^{-kL/2}$ by the square contraction.
-    Cauchy--Schwarz, the degree moment, bounded spin means and the unconditional tree coupling give $\limsup_n\max_{m'\le i}\bbE H_L^2\le C_k e^{-kL/4}$.
-    Indeed, the fourth moment of $D^*$ is bounded by the degree exponential moment.
-    The fourth moment of the difference of two consecutive spin means is at most four times its second moment.
-    The coupling failure contributes $o_n(1)$ by the same degree bound.
+    By the square contraction bound of \cref{lem:tree-input}, successive tree depths satisfy $\bbE[(b_{G,L+1}(v)-b_{G,L}(v))^2]\le C_k e^{-kL/2}$, and since $|b_{G,L+1}(v)-b_{G,L}(v)|\le 2$, its fourth moment is at most four times its second moment.
+    Meanwhile, the fourth moment of $D^*$ is bounded via the exponential moment of $D$, and the tree-coupling failure contributes $o_n(1)$ by the same degree bound.
+    Applying the Cauchy--Schwarz inequality therefore yields $\limsup_{n\to\infty}\max_{m'\le i}\bbE H_L^2\le C_k e^{-kL/4}$.
 
     \paragraph{Averaging over the incidence signs.}
-    Call the layer bad if the average of the squared BP means on $R\setminus\{v\}$ exceeds $\lambda$.
-    By the independent tree comparison and Hoeffding its probability is at most $e^{-(r-1)/128}+o_n(1)$.
-    The contribution from these layers is at most four times their probability.
-    On a good layer the average of $y^2$ over $T$ is at most $\lambda^{t-1}$ by the elementary symmetric mean inequality.
-    On the parent event,
+    Call the layer $R\setminus\{v\}$ \emph{bad} if the average of $b_{G,L}(u)^2$ over $u\in R\setminus\{v\}$ exceeds $\lambda$.
+    By the independent tree coupling and Hoeffding's inequality (since each squared tree mean has expectation at most $\lambda/2$), a layer is bad with probability at most $e^{-(r-1)/128}+o_n(1)$, contributing at most $4e^{-(r-1)/128}+o_n(1)$ to $E_{a'}^{m'}(r,t)$.
+    On a good layer, the elementary symmetric mean inequality bounds the average of $y^2$ over $T$ by $\lambda^{t-1}$.
+    On the parent event $\mathcal G_{a'}$, we have
     \[
         D_v(m_G(T\cup\{v\})-y) =(N_v-N^*)-(D_v-D^*)y+H_L .
     \]
-    Let $\mathcal W'$ denote the child weight.
-    Since $\mathcal W_{a'}\le D_v\mathcal W'$, the square of the weighted error is bounded by
+    Writing $\mathcal W'=\mathcal W_{a'-1}(G',R')$ and using $\mathcal W_{a'}\le D_v\mathcal W'$, we bound the squared weighted error by
     \[
         3(\mathcal W')^2\big((N_v-N^*)^2+(D_v-D^*)^2y^2+H_L^2\big).
     \]
-    Conditional on $G,R,v$, the denominator difference and the good-layer event are independent of the choice of $T$.
-    Averaging first over $T$ therefore bounds the contribution of $y^2$ on a good layer by $\lambda^{t-1}$.
+    Conditional on $G$, $R$, and $v$, both $(D_v-D^*)^2$ and the good-layer event are independent of $T$, so averaging first over $T$ bounds the contribution of $y^2$ on a good layer by $\lambda^{t-1}$.
 
-    For all signs of the removed clauses extend each child error by zero off $\mathcal G_{a'-1}(G')$.
-    The two differences are sums of these errors on the parent event.
+    For every signing of the removed clauses, extend each child error $m_{G'}(A)-y_{G',L}(A)$ by zero outside $\mathcal G_{a'-1}(G')$, so that $N_v-N^*$ and $D_v-D^*$ equal the resulting pattern sums on $\mathcal G_{a'}$.
     Drop both the parent and good-layer indicators from the resulting nonnegative squared sums.
-    Conditional on $R,v,T$, the incident indices, their unsigned positions and $G'$, the removed signs are now independent and fair.
-    The child errors and weight are fixed.
-    Distinct patterns are orthogonal in these incidence signs even if labels repeat.
-    Next integrate $G'$ given just the other data, so the $m'-D$ missed clauses have their ordinary independent law on $N-1$ sites.
-    Each child query and reservoir is fixed at this stage.
+    Conditional on $R$, $v$, $T$, the incident clause indices, their unsigned variable positions, and $G'$, the child errors and $\mathcal W'$ are fixed while all signs of the removed clauses are independent and fair; distinct patterns are therefore orthogonal in these signs even when variable labels repeat.
+    Next, integrate over $G'$ conditional only on the remaining data: under this conditioning, the $m'-D$ missed clauses form an ordinary independent formula on $N-1$ variables, with $0\le m'-D\le i$ and $|R'|\ge r-1\ge k^2h-(h-(a'-1))$, while $R'$ and each query set $A_I$ are fixed.
     This bounds the two difference contributions together by
     \[
         3\,\bbE\sum_{I\ne\varnothing} b_I c_I^2 E_{a'-1}^{m'-D}(|R'|,|A_I|), \qquad (b_I,A_I)= \begin{cases}
-            (1,T\sym B_I)&\pi_I=1,\\
-            (\lambda^{t-1},B_I)&\pi_I=0 .
+            (1,T\sym B_I),&\pi_I=1,\\
+            (\lambda^{t-1},B_I),&\pi_I=0 .
         \end{cases}
     \]
-    The pattern selecting no slots has zero error.
-    No neighborhood, layer or parent test remains in the law of the child.
+    Here, the empty pattern has zero error, and no neighborhood, layer, or parent test remains in the law of the child.
 
     \paragraph{Closing the induction.}
     Fix a degree cutoff $d_*$.
-    On $D\le d_*$, collisions with old labels or among fresh labels have probability $O_{k,r,d_*}(1/n)$.
-    In the absence of collisions, $|R'|=r-1+(k-1)D$, and for $l$ selected nonpivot slots $b_I\lambda^{|A_I|}\le\lambda^{t-1}4^{-l}$.
-    With the cutoff only finitely many child sizes occur, so the inductive limsup bounds apply to all of them with $o_n(1)$ slack.
-    Beyond the cutoff use $E\le4$ and $\sum_I c_I^2=(1-p)^{-D}$.
-    The expected tail tends to zero uniformly by the degree moment.
-    Thus the nonnegative coefficient bounds extend to all degrees upon sending $d_*\to\infty$.
-    In detail, with $z_0=p/(1-p)$,
+    On the event $D\le d_*$, collisions with old labels in $R$ or among fresh labels occur with probability $O_{k,r,d_*}(1/n)$; in the absence of collisions, $|R'|=r-1+(k-1)D$ and every pattern $I$ with $l$ selected nonpivot slots satisfies $b_I\lambda^{|A_I|}\le\lambda^{t-1}4^{-l}$.
+    Since only finitely many child sizes occur when $D\le d_*$, the inductive $\limsup$ bounds apply to all of them with $o_n(1)$ slack.
+    Beyond the cutoff ($D>d_*$), we use $E_{a'-1}^{m'-D}\le 4$ and $\sum_I c_I^2=(1-p)^{-D}$, whose tail expectation tends to zero uniformly as $d_*\to\infty$ by the exponential moment of $D$.
+    Sending $n\to\infty$ and then $d_*\to\infty$ extends the coefficient bounds to all degrees.
+    Explicitly, with $z_0=p/(1-p)$,
     \[
-        \bbE\sum_{I\ne\varnothing}c_I^2\,4^{-l} =\bbE\bigl(1+z_0^2(2(5/4)^{k-1}-1)\bigr)^D-1\le e^{-.42k}, \qquad \bbE(1-p)^{-D}\le e^{3k}.
+        \bbE\sum_{I\ne\varnothing}c_I^2\,4^{-l} =\bbE\bigl(1+z_0^2(2(5/4)^{k-1}-1)\bigr)^D-1\le e^{-0.42k}, \qquad \bbE(1-p)^{-D}\le e^{3k},
     \]
-    The first bound follows from the degree moment and $\log(8/5)>0.42$.
-    Inserting the induction hypothesis thus gives
+    where the first estimate follows from the degree exponential moment and $\log(8/5)>0.42$.
+    Substituting the induction hypothesis therefore gives
     \[
-        \overline E_{a'}(r,t) \le 12\lambda^{t-1}e^{-k(a'-1)/3-0.42k} +3C_k e^{4k(a'-1)+3k}\eta+C'_k\eta.
+        \overline E_{a'}(r,t) \le 12\lambda^{t-1}e^{-k(a'-1)/3-0.42k} +3C_k e^{4k(a'-1)+3k}\eta+C'_k\eta,
     \]
-    Here the last term accounts for the BP update and the bad layers, using $r-1\ge (k^2-1)h$.
-    For sufficiently large $k$, $3e^{-(0.42-1/3)k}\le\lambda$ and $3e^{-k}\le1/2$.
-    Choosing $C_k\ge2C'_k$ proves \eqref{eq:weighted}.
+    where the final term absorbs both the BP update error and the bad-layer probability, using that $a'\ge 1$ gives $r-1\ge (k^2-1)h$ (and hence $e^{-(r-1)/128}\le e^{-k^2h/256}$ for large $k$).
+    For sufficiently large $k$, we have $3e^{-(0.42-1/3)k}\le\lambda$ and $3e^{-k}\le 1/2$, so choosing $C_k\ge 2C'_k$ proves \eqref{eq:weighted}.
 
     \paragraph{Removing the weight.}
-    Finally pad the original labels to a fixed $R_0$ of size $k^2h$.
-    Only now use the hypothesis of this lemma.
-    It gives $\Prb(\mathcal L_i^c)=o(1)$ by expansion and \eqref{eq:goal}.
-    For fixed $h$, eventually $h\le\rho n$ and $h\log2\le gn/2$, so $\mathcal L_i$ implies $\mathcal G_h$ by $Z(F_i\del U)\ge2^{-|U|}Z(F_i)$.
-    Remove the weight using \eqref{eq:shortpath}.
-    The limsup of the unweighted error is at most
+    Finally, pad the original label set $S$ to a fixed reservoir $R_0$ of size $k^2h$.
+    Only now do we invoke the hypothesis $\Prb(Z(F_i)<\cB_i e^{-gn/2})=o(1)$, which together with expansion and \eqref{eq:goal} gives $\Prb(\mathcal L_i^c)=o(1)$.
+    For fixed $h$, once $n$ is large enough that $h\le\rho n$ and $h\log 2\le gn/2$, the inequality $Z(F_i\del U)\ge 2^{-|U|}Z(F_i)$ ensures that $\mathcal L_i$ implies $\mathcal G_h$.
+    Removing the weight $\mathcal W_h$ via \eqref{eq:shortpath} bounds the $\limsup_{n\to\infty}$ of the unweighted mean squared error by
     \[
         4e^{-4kh}+e^{kh/8} \big(4\lambda^{|S|}e^{-kh/3}+C_k e^{4kh}\eta\big).
     \]
-    Set $h=\lfloor L/32\rfloor$ for each sufficiently large fixed $L$.
-    Then send $L$ to infinity.
-    Both additive exponents are negative for sufficiently large $k$, proving the assertion.
+    Setting $h=\lfloor L/32\rfloor$ for each sufficiently large fixed $L$ and then letting $L\to\infty$ makes all exponents strictly negative for sufficiently large $k$, completing the proof.
 \end{proof}
 
 \subsection{The first crossing of the expected logarithm}
 
 \begin{proof}[Proof of \cref{pr:bootstrap}]
-    Let $j_*$ be the first $j\le m$ with $\bbE Q_j^f<nB(j/n)-gn/8$, or $m+1$ if there is none.
-    It is deterministic and positive.
-    For $i<\min(j_*,m)$ the mean at $i$ is at least $nB(i/n)-gn/8$.
-    \Cref{lem:logmoment} gives $\bbE T_i\le C_{k,a}$ and $B$ decreases.
-    Hence even at $i+1=j_*$ the mean at $i+1$ is at least $nB((i+1)/n)-gn/8-C_{k,a}$.
-    Chebyshev at the two separate indices gives, uniformly for these $i$,
+    Let $j_*$ be the first index $j\le m$ satisfying $\bbE Q_j^f<nB(j/n)-gn/8$, or set $j_*=m+1$ if no such index exists; note that $j_*$ is deterministic and positive since $Q_0^f=n\log 2=nB(0)$.
+    For every $i<\min(j_*,m)$, we have $\bbE Q_i^f\ge nB(i/n)-gn/8$.
+    Since $\bbE T_i\le C_{k,a}$ by \cref{lem:logmoment} and $B$ is nonincreasing, we also obtain $\bbE Q_{i+1}^f\ge nB((i+1)/n)-gn/8-C_{k,a}$, even when $i+1=j_*$.
+    Because the threshold $\cB_l e^{-gn/2}$ exceeds the floor $L_l=\cB_l e^{-gn}$, applying Chebyshev's inequality separately at each of the two indices $l\in\{i,i+1\}$ with the variance bound of \cref{lem:logmoment} gives, uniformly for $i<\min(j_*,m)$,
     \[
         \Prb(Z(F_l)<\cB_l e^{-gn/2})=O_{k,a}(1/n) \qquad(l=i,i+1).
     \]
-    The threshold exceeds its floor.
-    This argument uses no simultaneous good event and only needs the single-prefix comparison at $i$.
+    Notice that this requires no simultaneous good event and relies only on the single-prefix comparison at $i$.
 
     \paragraph{The expected increment.}
-    Along any deterministic sequence of such $i$ with $i/n\to z$, condition on just the independent next clause $c$, with falsifying spins $s_{cv}$.
-    If $Z(F_i)>0$ its exact survival ratio is
+    Consider any subsequence $n_r\to\infty$ and any deterministic sequence of indices $i=i(n_r)<\min(j_*,m)$ such that $i/n_r\to z\in[0,a]$; note that \cref{lem:logmoment,lem:single} hold identically along any subsequence $n_r\to\infty$.
+    Condition on the independent $(i+1)$-st clause $c$, with falsifying spins $s_{cv}$.
+    Whenever $Z(F_i)>0$, its exact survival ratio is
     \[
-        1-p\sum_{S\subseteq\partial c} \left(\prod_{v\in S}s_{cv}\right)m_{F_i}(S).
+        1-p\sum_{S\subseteq\partial c} \left(\prod_{v\in S}s_{cv}\right)m_{F_i}(S),
     \]
-    Replacing these moments by their BP products gives
+    and replacing these moments by their BP products defines
     \[
         U_{i,L}=1-\prod_{v\in\partial c}\frac{1+s_{cv}b_{F_i,L}(v)}2 .
     \]
-    By Jensen's inequality, the squared difference is bounded by the average of the $2^k$ squared moment errors.
-    Since $c$ is independent of the prefix, \cref{lem:single} applies to each of these terms, uniformly over labels by permutation invariance.
-    This application of the lemma precedes any restriction to the two high-probability events above.
-    The true ratio equals $e^{-T_i}$ except with probability $O_{k,a}(1/n)$, where both $e^{-T_i}$ and $U_{i,L}$ remain in $[0,1]$.
-    Thus
+    By Jensen's inequality, the squared difference between the true ratio and $U_{i,L}$ is bounded by the average of the $2^k$ squared moment errors.
+    Because $c$ is independent of $F_i$, \cref{lem:single} applies to each of these $2^k$ terms uniformly over labels by permutation invariance (preceding any restriction to the two high-probability events above).
+    Since the true ratio equals $e^{-T_i}$ except with probability $O_{k,a}(1/n_r)$, and both $e^{-T_i}$ and $U_{i,L}$ lie in $[0,1]$, it follows that
     \[
-        \limsup_{L\to\infty}\limsup_n \bbE|e^{-T_i}-U_{i,L}|^2=0 .
+        \limsup_{L\to\infty}\limsup_{r\to\infty} \bbE|e^{-T_i}-U_{i,L}|^2=0 .
     \]
-    At fixed $L$ the independent tree coupling gives the limit for $U_{i,L}$, and the tree limit then gives $1-\prod_{j=1}^k Q_j$ with independent $Q_j\sim\mu_z$.
-    Testing bounded Lipschitz functions proves this weak limit for $e^{-T_i}$.
-    It is positive almost surely.
-    Taking the negative log and using uniform integrability from \Cref{lem:logmoment} gives $\bbE T_i\to-\ell_z$.
-    Since this conclusion holds along every subsequence for which $i/n$ converges, compactness and continuity of $\ell$ imply
+    At fixed $L$, the independent tree coupling gives the weak limit of $U_{i,L}$, and letting $L\to\infty$ yields $1-\prod_{j=1}^k Q_j$ with independent $Q_j\sim\mu_z$.
+    Testing against bounded Lipschitz functions shows that $e^{-T_i}$ converges in distribution to this same limit, which is strictly positive almost surely by \eqref{eq:tree}.
+    Taking negative logarithms and invoking uniform integrability from the uniform $L^2$ bound in \cref{lem:logmoment} gives $\bbE T_i\to-\ell_z$.
+    Since this holds along every subsequence for which $i/n$ converges, compactness of $[0,a]$ and continuity of $z\mapsto\ell_z$ imply
     \[
         \sup_{i<\min(j_*,m)}|\bbE T_i+\ell_{i/n}|=o(1).
     \]
 
     \paragraph{Ruling out a crossing.}
-    For $j\le\min(j_*,m)$, summing the expected increments gives, uniformly in $j$,
+    For every $j\le\min(j_*,m)$, summing the expected increments gives, uniformly in $j$,
     \[
-        \bbE Q_j^f=n\log2-\sum_{i=0}^{j-1}\bbE T_i =n\log2+\sum_{i=0}^{j-1}\ell_{i/n}+o(n)=nB(j/n)+o(n).
+        \bbE Q_j^f=n\log2-\sum_{i=0}^{j-1}\bbE T_i =n\log2+\sum_{i=0}^{j-1}\ell_{i/n}+o(n)=nB(j/n)+o(n),
     \]
-    The last equality follows from $B'=\ell$ and continuity.
-    In particular, the estimate includes $j_*$ itself whenever $j_*\le m$, contradicting the definition of $j_*$ for all sufficiently large $n$.
+    where the last equality follows from $B'=\ell$ and the continuity of $\ell$.
+    In particular, this estimate applies at $j_*$ itself whenever $j_*\le m$, contradicting the definition of $j_*$ for all sufficiently large $n$; hence $j_*=m+1$ for all large $n$.
 
-    Choose a fixed-size grid of indices containing $0,m$ with successive changes of $nB(j/n)$ at most $gn/4$, possible by bounded derivative.
-    Chebyshev and the mean estimate give $Q_j^f\ge nB(j/n)-gn/4$ simultaneously on the grid except with probability $O_{k,a}(1/n)$.
-    Grid counts exceed their floors.
-    Use the next grid point and monotonicity of the actual count for each intermediate index.
-    At $m$ the variance bound and inactivity give the claimed limit.
-    This excludes all densities below $x_\dagger$ from the strict-gap set.
-    \Cref{sec:conclude} includes every fixed density just above $x_\dagger$ in that set, proving equality of the infimum without a claim about the endpoint itself.
+    Now choose a fixed-size grid of indices containing $0$ and $m$ along which successive changes in $nB(j/n)$ are at most $gn/4$, which is possible because $\|B'\|_\infty<\infty$.
+    By Chebyshev's inequality, the mean estimate above, and \cref{lem:logmoment}, we have $Q_j^f\ge nB(j/n)-gn/4$ simultaneously at all grid points except with probability $O_{k,a}(1/n)$.
+    Because $nB(j/n)-gn/4>\log L_j$, on this event every grid count exceeds its floor and satisfies $Z(F_j)\ge\cB_j e^{-gn/4}$.
+    Passing from each intermediate index to the next grid point to its right and using monotonicity of $Z(F_j)$ then yields $Z(F_j)\ge\cB_j e^{-gn/2}$ simultaneously for all $j\le m$.
+    At $j=m$, the variance bound and the inactivity of the floor yield $n^{-1}\log Z(F_m)\to B(a)$ in probability.
+    This excludes all densities below $x_\dagger$ from $\mathcal D_k$, while \cref{lem:loss-above-crossing} shows $(x_\dagger,x_+]\subseteq\mathcal D_k$; thus $\alphaBethe(k)=\inf\mathcal D_k=x_\dagger$ regardless of whether $x_\dagger\in\mathcal D_k$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:structure}]
+    Let $x_\dagger$ be the unique crossing in $I$ given by \cref{lem:cross}.
+    For every fixed $0\le a<x_\dagger$, \cref{pr:bootstrap} establishes convergence of the free entropy to $B(a)$, while the simultaneous bound \eqref{eq:goal} was proved in \cref{sec:conclude} and \cref{lem:loss-above-crossing} gives $(x_\dagger,x_+]\subseteq\mathcal D_k$.
 \end{proof}
 
 \subsection{Dependence on the distance from the crossing}
@@ -553,42 +502,36 @@ The following proposition shows why the deletion budget and the exponent in the 
     \begin{equation}\label{eq:loss}
         8g+\frac{k r}{16}\ \le\ B(a)-\su(a).
     \end{equation}
-    In particular as $a\uparrow x_\dagger$ at fixed $k$, necessarily $g=O(p(x_\dagger-a))$ and $\rho=O(p(x_\dagger-a)/k)$.
-    No fixed positive gap works for the full list of prefixes up to or past $x_\dagger$, even without deletions.
-    With any positive deletion budget, even the single prefix at $x_\dagger$ fails the bound with $g=0$ with probability tending to one.
+    In particular, as $a\uparrow x_\dagger$ at fixed $k$, necessarily $g=O(p(x_\dagger-a))$ and $\rho=O(p(x_\dagger-a)/k)$.
+    No fixed positive gap works for the full list of prefixes up to or past $x_\dagger$, even without deletions, and with any positive deletion budget even the single prefix at $x_\dagger$ fails the bound with $g=0$ with probability tending to one.
 \end{proposition}
 \begin{proof}
-    For each fixed $z\in(x_-,x_\dagger)$ and every $\eps>0$, the following holds with probability tending to one.
+    We first show that for each fixed $z\in(x_-,x_\dagger)$ and every $\eps>0$, with probability tending to one:
     \[
         \cE_\theta(F_{\lfloor zn\rfloor})\ge \exp\bigl(n(B(z)+\su(z)-\eps)\bigr).
     \]
-    Indeed use \eqref{eq:ball} with tolerance $\eps/4$ first.
-    With its $b>0$ fixed, \cref{pr:bootstrap} and continuity give $Z\ge\exp\bigl(n(B(\lfloor zn\rfloor/n)-\min(b/2,\eps/4))\bigr)$ with high probability.
-    At least half of these roots are nonexceptional.
-    All their neighbors in the ball have overlap at least $1-2\theta>\theta$.
-    Ordered pairs are counted once by their first root.
+    Indeed, apply \eqref{eq:ball} with tolerance $\eps/4$ to obtain a constant $b>0$.
+    By \cref{pr:bootstrap} and continuity of $B$, with high probability $Z(F_{\lfloor zn\rfloor})\ge\exp\bigl(n(B(\lfloor zn\rfloor/n)-\min(b/2,\eps/4))\bigr)$.
+    For large $n$, at least half of these solutions lie outside the exceptional set of \eqref{eq:ball}, and every neighbor of a nonexceptional solution in its Hamming ball of radius $\theta n$ has overlap at least $1-2\theta>\theta$.
+    Counting each ordered pair by its first coordinate establishes the lower bound.
 
     Now also allow $a=x_\dagger$ provided $r>0$ and $y>x_-$.
-    Delete a deterministic set of $\lfloor rn\rfloor$ sites from $F_{\lfloor an\rfloor}$, leaving $N$ sites.
-    The surviving count $J$ is binomial with success probability $(N)_k/(n)_k$, so $J/N\to y$ in probability.
-    Conditional on $J$, the retained list is an ordinary independent formula on $N$ sites.
-    Realize it as the first $J$ clauses of a fresh sequence independent of $J$.
-    For fixed $y<z<x_\dagger$, with high probability $J\le\lfloor zN\rfloor$.
-    Adding clauses can only decrease the absolute pair count.
-    Applying the previous bound at $z$ and using continuity as $z\downarrow y$ gives, for every fixed $\eps>0$, a lower bound of $\exp\bigl(n((1-r)(B(y)+\su(y))-\eps)\bigr)$ on the deleted pair count with high probability.
+    Delete a deterministic set of $\lfloor rn\rfloor$ variables from $F_{\lfloor an\rfloor}$, leaving $N=n-\lfloor rn\rfloor$ variables.
+    The number $J$ of surviving clauses is binomial with success probability $(N)_k/(n)_k$, so $J/N\to y$ in probability.
+    Conditional on $J$, the retained list is an ordinary independent formula on $N$ variables, which can be realized as the first $J$ clauses of a fresh sequence independent of $J$.
+    For any fixed $z\in(y,x_\dagger)$, we have $J\le\lfloor zN\rfloor$ with high probability, and because adding clauses can only decrease the pair count $\cE_\theta$, applying the previous bound at $z$ and letting $z\downarrow y$ by continuity yields a lower bound of $\exp\bigl(n((1-r)(B(y)+\su(y))-\eps)\bigr)$ on the deleted pair count with high probability, for every fixed $\eps>0$.
 
     Write $P_0=B+\su$.
-    By the two slope bounds, $P_0(y)\ge P_0(a)+p(a-y)/2$.
-    The bounds $1-(1-r)^{k-1}\ge(k-1)r/2$, $pa>\log2-k^{-2}$ and $P_0(a)\le2\log2$ give
+    By the slope bounds in \eqref{eq:tree} and \cref{pr:slope}, we have $P_0(y)\ge P_0(a)+p(a-y)/2$.
+    Using $1-(1-r)^{k-1}\ge(k-1)r/2$, $pa>\log2-k^{-2}$, and $P_0(a)\le 2\log 2$, we obtain
     \[
         (1-r)P_0(y)\ge P_0(a)+ r\big((1-r)pa(k-1)/4-P_0(a)\big)\ge P_0(a)+kr/16
     \]
-    for large $k$.
-    Comparison with $2B(a)-8g$ proves \eqref{eq:loss} and, at the crossing, the stated violation for any sufficiently small fixed $r>0$.
-    For $a$ near the crossing there is a fixed $r_0>0$ admissible apart from the budget, so take $r=\min(\rho,r_0)$.
-    Since $|B'|=O(p)$ by \cref{sec:bethe}, the right side of \eqref{eq:loss} is $O(p(x_\dagger-a))$.
-    This forces $\rho<r_0$ eventually and gives both bounds.
-    Even with $r=0$, taking fixed prefixes approaching the crossing rules out a uniform positive gap.
-    These obstructions concern the specific normalization and simultaneous tests in \eqref{eq:goal}.
-    They give no computational lower bound.
+    for sufficiently large $k$.
+    Comparing this with $2B(a)-8g$ establishes \eqref{eq:loss} and, at $a=x_\dagger$, yields the stated violation with $g=0$ for any sufficiently small fixed $r>0$.
+    For $a$ near $x_\dagger$, there exists a fixed $r_0>0$ (depending only on $k$) that is admissible apart from the deletion budget, so we may take $r=\min(\rho,r_0)$.
+    Since $|B'|=O(p)$ by \cref{sec:bethe} and $|\su(a)-\su(x_\dagger)|\le\frac12 p(x_\dagger-a)$ by \cref{pr:slope}, the right-hand side of \eqref{eq:loss} is $O(p(x_\dagger-a))$.
+    As $a\uparrow x_\dagger$, this forces $\rho<r_0$ eventually and yields both $g=O(p(x_\dagger-a))$ and $\rho=O(p(x_\dagger-a)/k)$.
+    Even with $r=0$, letting fixed prefixes approach $x_\dagger$ rules out any uniform positive gap $g$.
+    Note that these obstructions concern only the specific normalization and simultaneous tests in \eqref{eq:goal}; they do not imply any computational lower bound.
 \end{proof}

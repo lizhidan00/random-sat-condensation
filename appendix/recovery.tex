@@ -1,149 +1,129 @@
 % !TeX root = ../random-sat-condensation.tex
 \section{Recovering Heavy Clusters from Pair Correlations}\label{sec:recover}
-Estimates of pair correlations suffice to recover the signed cores of clusters of constant mass.
-As a consequence, even a relative counter that succeeds with high probability at a single density can be used to produce a polynomial-size list of such cores.
+Throughout this appendix, we work in the density regime $x\in[2^k\log 2-2,2^k\log 2]$ of \cref{sec:geometry} with $k$ sufficiently large (so that $x\ge 1$ and the geometric event of \cref{th:core} holds with high probability).
+Accurate estimates of pair correlations suffice to recover the signed cores of all clusters carrying constant mass.
+As a consequence, even a relative counter that succeeds with high probability at a single fixed density can be converted into an algorithm producing a polynomial-size list containing all heavy cores.
 
 \subsection{From pair correlations to a list of signed cores}
-Write $\mu_G$ for the uniform distribution on a positive fiber, and let $\nu=\sum_G r_G\mu_G$ for arbitrary nonnegative weights of sum one.
-Define the uncentered matrix
+Write $\mu_G$ for the uniform distribution on a nonempty cluster $G$, and let $\nu=\sum_G r_G\mu_G$ be any convex combination of cluster measures with nonnegative weights summing to one.
+Define the uncentered normalized second-moment matrix
 \[
-    T=\frac1n\bbE_\nu(\sigma\sigma^{\transpose}),\qquad T\succeq0,\quad \tr T=1 .
+    T=\frac1n\bbE_\nu(\sigma\sigma^{\transpose}),\qquad T\succeq 0,\quad \tr T=1 .
 \]
-In particular, $r_G$ need not equal the fraction of all solutions in the cluster.
-The following proposition applies on the event in \cref{th:core}.
+In particular, the weights $r_G$ need not coincide with the uniform cluster masses $w_G$.
+The proposition below holds on the geometric event of \cref{th:core}.
 
 \begin{proposition}\label{pr:net}
-    Given a real symmetric matrix $\wh T$ with $\|\wh T-T\|_{\op}\le\gamma$, there is a deterministic polynomial-time algorithm that outputs a polynomial-size list containing the exact core of every cluster satisfying
+    Given a real symmetric matrix $\widehat T$ satisfying $\|\widehat T-T\|_{\op}\le\gamma$, there exists a deterministic polynomial-time algorithm that outputs a polynomial-size list containing the exact signed core of every cluster with
     \begin{equation}\label{eq:spectral}
         \frac{1/(d_0+1)+2\gamma+1/n}{r_G}+4b <\theta/32,\qquad d_0=\left\lfloor\frac{\log n}{\log\log n}\right\rfloor .
     \end{equation}
-    This holds on the geometric event for all sufficiently large $n$.
-    The list may also contain invalid candidates.
+    This holds on the geometric event of \cref{th:core} for all sufficiently large $n$ (the output list may also contain invalid candidates).
 \end{proposition}
 \begin{proof}
-    Let $P$ denote the orthogonal projection onto the span of the $d_0$ leading eigenvectors of $\wh T$.
-    Since $\tr T=1$ and $T$ is positive semidefinite, its $(d_0+1)$-st largest eigenvalue is at most $1/(d_0+1)$.
+    Let $P$ denote the orthogonal projection onto the span of the $d_0$ leading eigenvectors of $\widehat T$.
+    Because $T$ is positive semidefinite with $\tr T=1$, its $(d_0+1)$-st largest eigenvalue is at most $1/(d_0+1)$.
     By the variational characterization of eigenvalues,
     \[
-        \sup_{v\in\ker P,\,\|v\|=1}v^{\transpose}Tv \le\lambda_{d_0+1}(\wh T)+\gamma \le\frac1{d_0+1}+2\gamma .
+        \sup_{v\in\ker P,\,\|v\|=1}v^{\transpose}Tv \le\lambda_{d_0+1}(\widehat T)+\gamma \le\frac1{d_0+1}+2\gamma ;
     \]
-    For an approximate diagonalization, allow an additional error $1/n$ in this bound.
-    Let $a=\bbE_{\mu_G}\sigma/\sqrt n$.
-    By Jensen's inequality, $T\succeq r_G aa^{\transpose}$.
-    Evaluating the two quadratic forms on $(I-P)a$ yields
+    allowing an additional $1/n$ slack accommodates approximate numerical diagonalization.
+    Set $a=\bbE_{\mu_G}\sigma/\sqrt n$.
+    By Jensen's inequality, $T\succeq r_G aa^{\transpose}$, so evaluating both quadratic forms on $(I-P)a$ yields
     \[
-        r_G\|(I-P)a\|^4\le \left(\frac1{d_0+1}+2\gamma+\frac1n\right)\|(I-P)a\|^2 .
+        r_G\|(I-P)a\|^4\le \left(\frac1{d_0+1}+2\gamma+\frac1n\right)\|(I-P)a\|^2 ,
     \]
-    Therefore $\|(I-P)a\|^2$ is bounded by the first term in \eqref{eq:spectral}.
-    In particular this argument needs no spectral gap.
-    For any member $\sigma$ of this cluster, $\|\sigma/\sqrt n-a\|\le2\sqrt b$ by agreement on its core.
+    which bounds $\|(I-P)a\|^2$ by the first term in \eqref{eq:spectral} without requiring any spectral gap.
+    Moreover, every solution $\sigma$ in cluster $G$ agrees with the cluster on its core and hence satisfies $\|\sigma/\sqrt n-a\|\le 2\sqrt b$.
 
-    Enumerate a grid of mesh at most $\sqrt\theta/(16\sqrt{d_0})$ in $[-1,1]^{d_0}$ in orthonormal coordinates and round each resulting vector to its coordinatewise signs with fixed tie breaking.
-    The grid has $(O_k(\sqrt{d_0}))^{d_0}=n^{O_k(1)}$ elements.
-    Some grid vector is within $\sqrt\theta/16$ of $Pa$.
-    By $\sqrt{2(\theta/32)}+\sqrt\theta/16<\sqrt{\theta/8}$ its squared distance from $\sigma/\sqrt n$ is less than $\theta/8$.
-    Rounding a coordinate to a wrong sign contributes at least $1/n$ to the squared distance.
-    Hence the rounded assignment differs from $\sigma$ on at most $\theta n/8$ variables.
-    Applying the decoder in \cref{th:core} to each rounded assignment proves the claim.
-    The strict slack in the distance estimate permits diagonalization to operator residual $o(1/n)$ and Euclidean error $o(1)$ in the grid vectors before rounding to signs.
+    Enumerate a deterministic grid of mesh at most $\sqrt\theta/(16\sqrt{d_0})$ in $[-1,1]^{d_0}$ with respect to an orthonormal basis of $\operatorname{im}(P)$, and round each resulting vector in $\mathbb{R}^n$ to its coordinatewise signs using a fixed tie-breaking rule.
+    This grid has $\bigl(O_k(\sqrt{d_0})\bigr)^{d_0}=n^{O_k(1)}$ elements, and some grid point lies within Euclidean distance $\sqrt\theta/16$ of $Pa$.
+    Using $\|(I-P)a\|+2\sqrt b\le\sqrt{2(\|(I-P)a\|^2+4b)}<\sqrt{2(\theta/32)}$ together with $\sqrt{2(\theta/32)}+\sqrt\theta/16<\sqrt{\theta/8}$, the Euclidean distance from that grid point to $\sigma/\sqrt n$ is strictly less than $\sqrt{\theta/8}$.
+    Since every coordinate rounded to the wrong sign contributes at least $1/n$ to the squared distance, the corresponding rounded assignment disagrees with $\sigma$ on fewer than $\theta n/8$ variables.
+    Running the deterministic decoder of \cref{th:core} on every rounded grid assignment therefore recovers the exact signed core of $G$.
+    Finally, the strict slack in the distance inequality accommodates diagonalization to operator residual $o(1/n)$ and Euclidean error $o(1)$ in the grid vectors prior to sign rounding.
 \end{proof}
 
 \subsection{A reduction from counting at a single density}
-To use a counter to estimate the pair correlations, one might try appending one fresh clause and comparing the new count with the old one.
-However, the counter is only guaranteed to succeed at one prescribed clause count for each input size.
-The following reduction preserves this guarantee.
+To estimate pair correlations from a counting oracle, one might attempt to append a single fresh clause and compare the resulting count with the original count; however, a counter guaranteed only at one prescribed clause count per input size need not apply to both formulas.
+The following reduction preserves the exact clause schedule.
 
 \begin{theorem}[From a counter to a list of heavy cores]\label{th:reverse}
-    Suppose a deterministic polynomial-time relative counter succeeds with high probability at the single fixed density $x$, at accuracy $1/N$ on size $N$ inputs.
-    Assume satisfiability with high probability.
-    Then there is a deterministic polynomial-time algorithm producing a list that, for every fixed $u>0$, contains all cores with $w_G\ge u$ with high probability.
-    The algorithm is independent of $u$.
-    If $1/\max_G w_G$ is tight and a largest cluster has $L_G=O(\log n)$ with high probability with a fixed implied constant, one can find a satisfying assignment in deterministic polynomial time with high probability.
+    Suppose a deterministic polynomial-time relative counter succeeds with high probability at the single fixed density $x$, achieving relative accuracy $1/N$ on inputs of size $N$.
+    Assume that $F(k,n,\lfloor xn\rfloor)$ is satisfiable with high probability.
+    Then there exists a deterministic polynomial-time algorithm that outputs a list which, for every fixed $u>0$, contains the signed cores of all clusters with $w_G\ge u$ with high probability, where the algorithm itself does not depend on $u$.
+    Furthermore, if $1/\max_G w_G$ is tight and a largest cluster satisfies $L_G=O(\log n)$ with high probability for a fixed implied constant, then a satisfying assignment can be found in deterministic polynomial time with high probability.
 \end{theorem}
 \begin{proof}
-    By \cref{pr:net}, it suffices to approximate the normalized pair matrix for $\mu$.
+    By \cref{pr:net}, it suffices to approximate the normalized pair-correlation matrix $T$ for the uniform solution measure $\mu$.
 
     \paragraph{Construction of the queries.}
-    Set $N=n+1$ and $a=\lfloor xN\rfloor-\lfloor xn\rfloor$, a bounded positive integer depending on $k,x,n$.
-    Use the fixed clause schedule $N\mapsto\lfloor xN\rfloor$ when available.
-    For the list conclusion one can try every $1\le a\le2^k$, imposing a polynomial time cap on each call and pooling the lists.
-    Only the correct $a$ is used in the following analysis.
-    Append $a$ clauses to $F$ on pairwise disjoint uniform ordered $k$-tuples in $[n]$, leaving the last variable isolated.
-    With random signs this has the size-$N$ random law conditioned on isolation of variable $N$ and disjointness among the last $a$ supports.
-    The probability of isolation is $(1-k/N)^{\lfloor xN\rfloor}\to e^{-kx}>0$.
-    Conditional on isolation, the disjointness event has probability tending to one.
-    Thus the failure probability remains $o(1)$.
-    A union bound over the at most $2^{ka}$ sign patterns shows that, for random $F$ and a random layout, all answers are good with probability $1-o(1)$.
-    This uses fixed $k$ and a constant number of added clauses.
-    By Markov, with high probability over $F$ only an $o(1)$ fraction of layouts are bad.
-    This use of Markov's inequality avoids any requirement that the counter succeed on a specific layout.
+    Set $N=n+1$ and $a=\lfloor xN\rfloor-\lfloor xn\rfloor$, a positive integer bounded by $2^k$ that depends on $k,x,n$ (note that $1\le\lfloor x\rfloor\le a\le\lceil x\rceil\le 2^k$ throughout the density regime of \cref{sec:geometry}).
+    When the clause schedule $N\mapsto\lfloor xN\rfloor$ is known, use this value of $a$; for the list-recovery conclusion without knowing $a$, simply run the procedure below for every integer $1\le a\le 2^k$ and pool the resulting lists, which still runs in deterministic polynomial time since the counter runs in polynomial time on every size-$N$ input.
+    Only the true value of $a$ enters the analysis below.
+
+    Append $a$ clauses to $F$ supported on pairwise disjoint uniformly random ordered $k$-tuples in $[n]$, leaving variable $N$ isolated.
+    With independent fair literal signs, this augmented formula has the exact size-$N$ random law conditioned on variable $N$ being isolated and the final $a$ clause supports being pairwise disjoint.
+    The isolation event has probability $(1-k/N)^{\lfloor xN\rfloor}\to e^{-kx}>0$, and conditional on isolation, the disjointness event occurs with probability $1-o(1)$.
+    Thus the counter's failure probability remains $o(1)$ under this conditioning.
+    Taking a union bound over the at most $2^{ka}$ sign assignments to the $a$ appended clauses (using that $k$ and $a$ are bounded constants), all queries for a random formula $F$ and a random layout are accurate simultaneously with probability $1-o(1)$.
+    By Markov's inequality, with high probability over $F$, only an $o(1)$ fraction of layouts are bad; crucially, this avoids requiring the counter to succeed on any single designated layout.
 
     \paragraph{Estimating a pair correlation.}
-    For a fixed layout let $g_v$ be the sum of counts over signs of all but the first added clause, with first forbidden pattern $v\in\{-1,1\}^k$.
-    Exactly,
+    For a fixed layout, let $g_v$ denote the sum of solution counts over all sign patterns on the last $a-1$ appended clauses, with the first appended clause having forbidden pattern $v\in\{-1,+1\}^k$.
+    Because variable $N$ is isolated and the $a$ supports are disjoint, we have the exact identity
     \[
         g_v=2(2^k-1)^{a-1}Z\,\bigl(1-\mu(\sigma_{\text{first block}}=v)\bigr) .
     \]
-    The factor two is from the isolated variable.
-    For first two labels $i,j$ the signed sum therefore yields
+    If $i$ and $j$ are the first two variable labels of the first appended clause, summing against $v_1v_2$ therefore gives
     \[
         \bbE_\mu\sigma_i\sigma_j =-(2^k-1)\frac{\sum_v v_1v_2 g_v}{\sum_v g_v}.
     \]
-    Suppose that the layout is good, and write $\wh g_v$ for its estimated sum.
-    Since $|\wh g_v-g_v|\le g_v/N$, the estimated denominator is at least $(1-1/N)\sum_v g_v$.
-    The error in the ratio, including the factor $2^k-1$, is at most $2(2^k-1)/(N-1)=O_k(1/n)$.
-    Truncate the estimate to $[-1,1]$ and use zero on an invalid denominator.
+    Write $\widehat g_v$ for the corresponding sum of oracle estimates.
+    On a good layout, $|\widehat g_v-g_v|\le g_v/N$ for every $v$, so the estimated denominator is at least $(1-1/N)\sum_v g_v$, and the error in the ratio (including the factor $2^k-1$) is at most $2(2^k-1)/(N-1)=O_k(1/n)$.
+    Clip the resulting estimate to $[-1,1]$, outputting zero if the estimated denominator is nonpositive.
 
     \paragraph{Averaging over layouts.}
-    Enumerate all layouts, averaging for each ordered pair of first labels.
-    Every ordered pair occurs equally often.
-    Let $\omega_F$ denote the fraction of bad layouts and let $\wh C_{ij}$ denote the resulting averaged estimate for a fixed pair $i\ne j$.
+    Enumerate all disjoint layouts of $a$ ordered $k$-tuples in $[n]$ and average the clipped estimates separately for each ordered pair $(i,j)$ of first labels, noting that every ordered pair $i\ne j$ occurs equally often.
+    Let $\omega_F$ denote the fraction of bad layouts for $F$, and let $\widehat C_{ij}$ be the resulting averaged estimate for $i\ne j$.
     By Jensen's inequality,
     \[
-        \frac1{n(n-1)}\sum_{i\ne j} \big(\wh C_{ij}-\bbE_\mu\sigma_i\sigma_j\big)^2 \le O_k(1/n^2)+4\omega_F=o_{\Prb}(1).
+        \frac1{n(n-1)}\sum_{i\ne j} \big(\widehat C_{ij}-\bbE_\mu\sigma_i\sigma_j\big)^2 \le O_k(1/n^2)+4\omega_F=o_{\Prb}(1).
     \]
-    Symmetrizing the matrix, setting its diagonal entries to one and dividing by $n$ gives an estimate with Frobenius error $o_{\Prb}(1)$, and thus operator error $o_{\Prb}(1)$.
-    The enumeration costs $n^{O_k(1)}$ and the resulting matrix is suitable for \cref{pr:net} with $\nu=\mu$.
+    Symmetrizing the matrix $\widehat C$, setting its diagonal entries to $1$, and dividing by $n$ yields a symmetric estimate $\widehat T$ whose Frobenius error, and hence operator-norm error, is $o_{\Prb}(1)$.
+    The layout enumeration takes $n^{O_k(1)}$ time, and applying \cref{pr:net} to $\widehat T$ with $\nu=\mu$ yields the claimed list.
 
-    For the final assertion, tightness means that for each $\eta>0$ some constant $u>0$ gives $\limsup_n\Prb(\max w_G<u)<\eta$.
-    The algorithm is independent of $u$.
-    Try all candidates with the specified component cutoff, verifying each witness.
-    Its limiting failure probability is at most $\eta$ for every $\eta>0$.
+    For the search assertion, tightness of $1/\max_G w_G$ means that for every $\eta>0$ there exists a constant $u>0$ with $\limsup_{n\to\infty}\Prb(\max_G w_G<u)<\eta$.
+    Testing every candidate core on the list using residual component enumeration at the specified $O(\log n)$ cutoff (and verifying each returned witness against $F$) succeeds whenever the list contains a largest cluster and its residual satisfies the cutoff, giving limiting failure probability at most $\eta$ for every $\eta>0$ without depending on $u$.
 \end{proof}
 
 \paragraph{Scope of the reduction.}
-The limiting probability of the isolation event is positive for each fixed $k$, although it can be very small.
-The reduction uses only convergence of the operator error to zero, with no specified rate.
-For this reason the search conclusion uses tightness of the reciprocal of the largest mass.
-A polynomial lower bound on that mass alone would not suffice.
+Although the limiting isolation probability $e^{-kx}$ is strictly positive for each fixed $k$, it is doubly exponentially small in $k$.
+Moreover, the reduction uses only that the operator error converges to zero in probability without a quantitative rate, which is why the search corollary requires tightness of $1/\max_G w_G$ rather than merely a polynomial lower bound on the largest cluster mass.
 
 \subsection{Equivalence for vanishing error}
 
 \begin{proposition}\label{pr:weak}
-    Assume satisfiability with high probability.
-    Suppose that for each fixed $\epsilon_0>0$,
+    Assume that $F(k,n,\lfloor xn\rfloor)$ is satisfiable with high probability, and suppose that for every fixed $\eps_0>0$,
     \begin{equation}\label{eq:tight}
-        \lim_{u\downarrow0}\limsup_{n\to\infty} \Prb\left(\sum_{G:w_G<u}w_G>\epsilon_0\right)=0 .
+        \lim_{u\downarrow 0}\limsup_{n\to\infty} \Prb\left(\sum_{G:w_G<u}w_G>\eps_0\right)=0 .
     \end{equation}
-    Assume also that for some fixed $C$ and each fixed $u>0$, all clusters with $w_G\ge u$ have $L_G\le C\log n$ with high probability.
-    With the clause schedule available, the following two deterministic polynomial-time tasks imply each other.
+    Assume further that there exists a fixed constant $C$ such that, for every fixed $u>0$, all clusters with $w_G\ge u$ satisfy $L_G\le C\log n$ with high probability.
+    Given access to the clause schedule, the following two deterministic polynomial-time tasks are equivalent:
     \begin{enumerate}[label=(\roman*)]
         \item Estimate $Z$ to relative error $o_{\Prb}(1)$.
-        \item Estimate the normalized uncentered matrix $T$ for $\mu$ to operator error $o_{\Prb}(1)$.
+        \item Estimate the normalized uncentered pair matrix $T$ of $\mu$ to operator-norm error $o_{\Prb}(1)$.
     \end{enumerate}
 \end{proposition}
 \begin{proof}
-    To derive (ii) from (i), apply the preceding reduction and declare a layout good if each estimate has relative error at most $\epsilon_n$, where $\epsilon_n\to0$ sufficiently slowly that the counter succeeds with high probability.
-    Such a sequence exists by convergence in probability and enters only the analysis.
-    The layout error on good trials is at most a $k$-dependent constant times the tolerance.
+    To deduce~\textup{(ii)} from~\textup{(i)}, apply the reduction of \cref{th:reverse} and declare a layout good whenever every oracle call has relative error at most $\eps_n$, where $\eps_n\to 0$ is chosen slowly enough that the counter achieves relative error $\eps_n$ with high probability (such a sequence exists by convergence in probability and appears only in the analysis).
+    On good layouts, the estimation error is at most a $k$-dependent constant times $\eps_n$, giving operator error $o_{\Prb}(1)$.
 
-    Conversely, given (ii), first symmetrize the estimate via $(\wh T+\wh T^{\transpose})/2$ (which does not increase the operator-norm error since $T$ is symmetric), then form the list from \cref{pr:net}, verify with cutoff $C\log n$, deduplicate and sum the exact positive counts.
-    The sum is at most $Z$.
-    For every fixed $u>0$ the list contains every cluster of mass at least $u$ with high probability, and these pass verification.
-    For a fixed $\epsilon_0$, take a limsup in $n$ of the failure probability, then send $u$ to zero in \eqref{eq:tight}.
-    The algorithm uses neither $u$ nor $\epsilon_0$.
+    Conversely, given an estimator $\widehat T$ for~\textup{(ii)}, first symmetrize it via $(\widehat T+\widehat T^{\transpose})/2$ (which cannot increase the operator-norm error since $T$ is symmetric), form the candidate core list via \cref{pr:net}, verify each candidate at residual cutoff $C\log n$, deduplicate the canonical cores of all verified clusters, and output the sum of their exact residual counts.
+    On the geometric event of \cref{th:core} (which holds with high probability), the satisfying extensions of distinct verified canonical cores form disjoint clusters, so this sum is at most $Z$.
+    For every fixed $u>0$, with high probability the geometric event of \cref{th:core} holds, the list contains every cluster of mass at least $u$, and every such cluster passes verification, so the output lies in $\bigl[\bigl(1-\sum_{G:w_G<u}w_G\bigr)Z,\,Z\bigr]$.
+    Fixing any $\eps_0>0$, taking $\limsup_{n\to\infty}$ of the probability that the relative error exceeds $\eps_0$, and then letting $u\downarrow 0$ in \eqref{eq:tight} establishes~\textup{(i)}, with an algorithm depending on neither $u$ nor $\eps_0$.
 \end{proof}
 
-Tightness of $D_s$ for some fixed $s<1$ implies \eqref{eq:tight} by $\sum_{w_G<u}w_G\le u^{1-s}D_s$.
-A polynomial upper bound on $D_s$ alone gives no such implication.
-This equivalence allows an unspecified vanishing error and does not give the running time at prescribed accuracy $\eps$.
+Notice that tightness of $D_s$ for some fixed $s<1$ implies \eqref{eq:tight} via $\sum_{w_G<u}w_G\le u^{1-s}D_s$, whereas a merely polynomial upper bound on $D_s$ does not.
+Finally, \cref{pr:weak} addresses only unspecified vanishing errors and does not prescribe the complexity as a function of an explicit target accuracy $\eps$.

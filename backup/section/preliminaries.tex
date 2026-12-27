@@ -1,0 +1,293 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Preliminaries}\label{sec:preliminary}
+
+\subsection{Notation and the random formula}\label{sec:model}
+
+For an integer $n\ge1$, let $[n]=\{1,\ldots,n\}$.
+All logarithms are natural unless a base is specified.
+Let $H_2(u)=-u\log u-(1-u)\log(1-u)$, with $0\log0=0$, and let $(n)_j=n(n-1)\cdots(n-j+1)$.
+An event holds with high probability if its probability is $1-o_n(1)$, and with exponentially high probability if its failure probability is at most $e^{-cn}$ for a constant $c>0$ which may have dependence on other claimed fixed parameters.
+Here the notation $o_k(1)$ denotes a quantity tending to zero as $k$ tends to infinity.
+
+A clause $f$ consists of its variable set $\partial f$ and its falsifying vector $s_f\in\{-1,+1\}^{\partial f}$.
+The clauses of $F_m=(f_1,\ldots,f_m)$ are indexed and so two clauses with identical contents are allowed to occur at different indices.
+Whenever an ordering of the variables in a random clause is needed, choose it uniformly and independently.
+The incidence graph is the bipartite graph on the variables and the clause indices, with an edge $(v,f)$ whenever $v\in\partial f$.
+Two variables are adjacent if they occur together in a clause.
+Variable distance is the graph distance under this adjacency relation.
+
+For a formula $G$ on a variable set $V$, let $\Sol(G)$ be its set of satisfying assignments, including all possible choices on isolated variables.
+For $Z(G)>0$, write $\mu_G$ for the uniform distribution on $\Sol(G)$.
+For any $S\subseteq V$, set
+\[
+    \chi_S(\sigma)=\prod_{v\in S}\sigma_v,\qquad m_G(S)=\bbE_{\sigma\sim\mu_G}\chi_S(\sigma).
+\]
+In particular, $m_G(\varnothing)=1$.
+Write $G\del v$ for $G\del\{v\}$.
+For a pair of solutions of $G$, define
+\[
+    R(\sigma,\tau)=\frac1{|V|}\sum_{v\in V}\sigma_v\tau_v =1-\frac{2d_H(\sigma,\tau)}{|V|},\qquad K_G(\sigma)=\#\{\tau\in\Sol(G):d_H(\sigma,\tau)\le\theta|V|\}.
+\]
+Thus $\cE_b(G)$ counts pairs with $|R(\sigma,\tau)|>b$.
+We also use $R$ for the reservoir of variables in a moment table.
+
+\paragraph{Satisfiability at a fixed clause count.}
+We use the satisfiability threshold of Ding, Sly, and Sun~\cite[Theorem~1 and (1.3)]{DSS} for deterministic sequences $m/n\to x$.
+Their model has a Poisson number of clauses, each sampled with replacement.
+If $x<\alphaSAT(k)$, choose $x<y<\alphaSAT(k)$ and sample their model at density $y$.
+Keep the first $m$ clauses with $k$ distinct variables.
+Since the probability of a repeated variable in one clause is $O_k(1/n)$, there are enough such clauses with high probability.
+Conditional on having enough, the retained list has law $F(k,n,m)$, and deleting clauses preserves satisfiability.
+Thus $F(k,n,m)$ is satisfiable with high probability, also after fixed changes in $n$ and $m$.
+
+If $x>\alphaSAT(k)$, choose $\alphaSAT(k)<y<x$.
+At density $y$ the number of clauses containing a repeated variable is Poisson with bounded mean, so the probability that there are none is bounded away from zero.
+Conditional on this event the formula is still unsatisfiable with high probability and has at most $m$ clauses with high probability.
+Given its size, the list consists of independent clauses of our model.
+Extending it to $m$ clauses therefore gives unsatisfiability with high probability for $F(k,n,m)$.
+
+\subsection{Belief propagation on a Poisson tree}\label{sec:bethe}
+
+Consider a rooted random tree rooted at a (possibly specified) variable in which each variable has independently $\Poi(kx)$ child clauses and each clause has $k-1$ child variables.
+All incidence signs are independent and uniform.
+Suppose that the probability of spin $+1$ at a child variable in the absence of its parent clause has law $\mu$, symmetric about $1/2$.
+By symmetry the probability of falsifying the incoming literal also has law $\mu$.
+For independent $Q_1,\ldots,Q_k\sim\mu$, write
+\[
+    S=\prod_{j=1}^{k-1}Q_j,\qquad P=\prod_{j=1}^{k}Q_j,\qquad \ell(\mu)=\bbE\log(1-P).
+\]
+For each child clause $f$ take an independent copy $S_f$ of $S$.
+Index the root spins $-1,+1$ by $b=0,1$, respectively, and define
+\[
+    W_b\defeq\prod_{f:\,s_{fo}=2b-1}(1-S_f),\qquad \BP_x(\mu)\defeq\Law\left(\frac{W_1}{W_0+W_1}\right).
+\]
+Here $o$ is the root.
+Indeed, a child clause whose root literal is false is satisfied with probability $1-S_f$, while a clause whose root literal is true contributes a factor of one.
+
+\begin{definition}[Free-boundary Bethe prediction]\label{def:bethe}
+    Let $\mu_{x,0}=\delta_{1/2}$ and $\mu_{x,t+1}=\BP_x(\mu_{x,t})$.
+    Define
+    \[
+        B(x,\mu)=\bbE\log(W_0+W_1)-(k-1)x\ell(\mu),\qquad B(x)=\liminf_{t\to\infty}B(x,\mu_{x,t}).
+    \]
+\end{definition}
+
+The clause normalization is $1-P$.
+The normalization at an incidence is $1-QS$, where $Q\sim\mu$ is independent of $S$.
+These have the same distribution, so the clause and incidence terms in the Bethe functional sum to $(x-kx)\ell(\mu)$.
+All three terms use the same input law.
+For a related analysis of BP at positive temperature, see~\cite{CMR}.
+The following lemma gives the tree estimates directly for hard constraints.
+
+\begin{lemma}\label{lem:tree-input}
+    For sufficiently large $k$ and $0\le x\le 1/p$, the sequence $\mu_{x,t}$ converges to a fixed point $\mu_x$ of $\BP_x$ and thus the $\liminf$ in \Cref{def:bethe} is a limit.
+    Let $Q\sim\mu_x$, $\ell_x=\ell(\mu_x)$, and $A_x=\bbE\log(W_0+W_1)$ at this fixed point.
+    Uniformly in $x$,
+    \begin{equation}\label{eq:tree}
+    \begin{aligned}
+        &0<Q<1\ \text{a.s.},\qquad \bbE(1-Q)^{-1}\le3,\qquad \bbE Q^2\le 1/4+k^2p,\\
+        &B(x)=A_x-(k-1)x\ell_x,\qquad B'(x)=\ell_x\le\log(1-p)\le-p,\\
+        &0\le f_{\ann}(x)-B(x)\le Ck^3p^2,\qquad f_{\ann}(x)=\log2+x\log(1-p).
+    \end{aligned}
+    \end{equation}
+    The derivatives at the endpoints are one-sided.
+    The first line also holds at each finite depth and for densities up to $2/p$.
+\end{lemma}
+
+\begin{proof}
+    The density $x$ determines the root degree distribution, the coefficient of $\ell(\mu_x)$ and the input law $\mu_x$.
+    The key to proving $B'(x)=\ell_x$ is that the first-order effects of changing the input law cancel between the two terms of $B(x,\mu)$.
+    The proof first controls the BP iterates and their dependence on $x$, then uses this cancellation to differentiate with the input law held fixed.
+
+    \paragraph{Moment bounds.}
+    Write $d=kx$, $M=1/4+k^2p$, and $h(s)=-\log(1-s)$.
+    For the moment and contraction estimates, allow $0\le x\le 2/p$.
+    Suppose the input law is symmetric and satisfies the first line of \eqref{eq:tree}, as does $\delta_{1/2}$.
+    By Cauchy--Schwarz applied to the integral of $(1-t)^{-1}$ from $0$ to $s$, one has $h(s)^2\le s^2/(1-s)$.
+    Since $S\le Q_1$, independence gives
+    \[
+        \bbE h(S)^2\le\bbE\frac{S^2}{1-S}\le\bbE\frac{1}{1-Q_1}\prod_{j=2}^{k-1}\bbE Q_j^2\le 3M^{k-2}=O(p^2),
+    \]
+    where $M^{k-2}=16p^2(1+4k^2p)^{k-2}$ and $k^3p=o_k(1)$.
+
+    The two root signs split the clauses into independent groups of sizes $D_0,D_1\sim\Poi(d/2)$ by Poisson thinning.
+    Hence $W_0$ and $W_1$ are independent, identically distributed and strictly positive, so $Q'=W_1/(W_0+W_1)$ lies in $(0,1)$ and has a symmetric law.
+    The Poisson generating function gives
+    \[
+        \bbE W_1=\exp\left(-\frac d2\bbE S\right),\qquad \bbE W_0^{-1}=\exp\left(\frac d2\bbE\frac S{1-S}\right).
+    \]
+    Thus the terms linear in $S$ cancel, leaving
+    \[
+        \bbE(1-Q')^{-1}=1+\bbE W_1\,\bbE W_0^{-1}=1+\exp\left(\frac d2\bbE\frac{S^2}{1-S}\right)=2+O(kp).
+    \]
+    For $0<z<1$, the identity $z(1-z)=1/4-(z-1/2)^2$ gives $1/(z(1-z))\ge 4+16(z-1/2)^2$.
+    By symmetry, $4+16\Var(Q')\le\bbE\left[1/(Q'(1-Q'))\right] =2\bbE(1-Q')^{-1}$.
+    Hence $\bbE(1-Q')^{-1}\le3$ and $\bbE(Q')^2=1/4+O(kp)\le M$ for sufficiently large $k$.
+    This closes the induction over the depth.
+
+    \paragraph{Contraction in the log odds.}
+    Write $q(w)=(1+e^{-w})^{-1}$, so that a child with log odds $w$ takes spin $s\in\{-1,+1\}$ with probability $q(sw)$.
+    For $D\sim\Poi(d)$ child clauses the output log odds are
+    \[
+        X'=\log(W_1/W_0)=\sum_{f=1}^D\eta_f h(S_f),\qquad \eta_f=-s_{fo}.
+    \]
+    Couple two updates using the same tree and signs, with independent copies of a coupling $(X,Y)$ of the two input log odds at the children.
+    The two laws of the input probabilities are symmetric and satisfy the moment bounds above.
+    For $u\in\{3/2,2\}$, the outputs satisfy
+    \begin{equation}\label{eq:tree-contract}
+        \bbE|X'-Y'|^u\le c_u(x)\bbE|X-Y|^u,\qquad c_u(x)=d(k-1)^u M^{u(k-2)/2}.
+    \end{equation}
+
+    To see this, first condition on everything except the independent fair signs $\eta_f$ at the root.
+    For the differences $a_f=h(S_f)-h(\widetilde S_f)$ of the two clause contributions,
+    \[
+        \bbE_\eta\left|\sum_f\eta_f a_f\right|^u\le\left(\bbE_\eta\left|\sum_f\eta_f a_f\right|^2\right)^{u/2}=\left(\sum_f a_f^2\right)^{u/2}\le\sum_f|a_f|^u.
+    \]
+    Next, within one clause, replace the $k-1$ inputs one at a time.
+    If $A$ is the product of the other $k-2$ probabilities, then
+    \[
+        \left|\frac{\partial}{\partial w}h(Aq(sw))\right|=\frac{Aq(sw)(1-q(sw))}{1-Aq(sw)}\le A.
+    \]
+    At each replacement $A$ is independent of the pair being changed, and $\bbE A^u\le(\bbE A^2)^{u/2}\le M^{u(k-2)/2}$.
+    Thus each change has $u$-th absolute moment at most $M^{u(k-2)/2}\bbE|X-Y|^u$.
+    The $L^u$ triangle inequality costs a factor $(k-1)^u$ in the moment bound for one clause.
+    Taking expectations over $D$ now gives \eqref{eq:tree-contract}.
+
+    Since $c_u(x)=O(k^{u+1}p^{u-1})$, both coefficients are at most $1/2$ and $c_2(x)\le e^{-k/2}$ for sufficiently large $k$.
+    Compute the free-boundary log odds $X_t$ for all depths $t$ on the same Poisson tree, starting from $X_0=0$.
+    The first update satisfies $\bbE X_1^2=d\,h(2^{-(k-1)})^2$ by independence of the root signs.
+    Applying \eqref{eq:tree-contract} to consecutive depths gives
+    \[
+        \|X_{t+1}-X_t\|_2\le e^{-kt/4}\|X_1\|_2.
+    \]
+    The differences are summable in $L^2$ and absolutely summable almost surely.
+    In particular, $X_t$ converges to a finite $X_\infty$ with $\bbE|X_t-X_\infty|^2\le C_k e^{-kt/2}$.
+    Passing to the limit in the recursion on the finitely many independent child subtrees shows that $\mu_x=\Law(q(X_\infty))$ is a fixed point.
+    Fatou's lemma gives the same moment bounds at the limit.
+    Finally, $|\log(1-P)|\le h(S)$ and $|\log(W_0+W_1)-\log 2|\le\sum_f h(S_f)$.
+    The bound on $\bbE h(S)^2$ and the finite second moment of $D$ give uniform integrability in the depth.
+    Thus both log normalizations converge in mean and $B(x)=B(x,\mu_x)$.
+
+    \paragraph{Dependence on the density.}
+    Let $\Wass_u(\mu,\nu)$ denote the Wasserstein distance of order $u$ between the corresponding laws of the log odds.
+    For $0\le x<y\le1/p$, couple the two fixed point updates using $\Poi(kx)$ common clauses and an independent $\Poi(k(y-x))$ number of extra clauses at density $y$.
+    Use an optimal coupling of the input log odds on each common child.
+    The signed-sum bound applies to the common and extra clauses together, giving
+    \[
+        \Wass_u(\mu_x,\mu_y)^u\le c_u(x)\Wass_u(\mu_x,\mu_y)^u+k(y-x)\bbE_{\mu_y}h(S)^u,
+    \]
+    where the last expectation uses independent inputs of law $\mu_y$.
+    Taking $u=3/2$ and using $c_u(x)\le1/2$ yields
+    \begin{equation}\label{eq:bp-continuity}
+        \Wass_1(\mu_x,\mu_y)\le\Wass_{3/2}(\mu_x,\mu_y)\le C_k|x-y|^{2/3}.
+    \end{equation}
+    The choice $u=3/2$ ensures that $\Wass_1(\mu_x,\mu_y)^2=o(|x-y|)$, which is needed below.
+
+    \paragraph{Stationarity of the Bethe functional.}
+    Fix $x,y\in[0,1/p]$ and write $w=\Wass_1(\mu_x,\mu_y)$.
+    At fixed density $x$, replacing $\mu_x$ by $\mu_y$ changes the Bethe functional by only $O_k(w^2)$.
+    To prove this, isolate the effect of changing each input separately while keeping the others at law $\mu_x$.
+
+    First consider either log normalization $H=\log(1-P)$ or $H=\log(W_0+W_1)$, conditioning in the latter case on the degree and the root signs.
+    Let $z_1,\ldots,z_b$ be the log odds of the $b$ input falsification probabilities.
+    Thus $b=k$ for the clause and $b=(k-1)D$ for the root.
+    In both cases
+    \[
+        H(z)=\log\sum_{\omega\in\Omega}\exp\left(\sum_{i=1}^b\omega_i z_i\right)-\sum_{i=1}^b\log(1+e^{z_i}),
+    \]
+    where $\Omega$ consists of the satisfying assignments of the clause or the star, and $\omega_i$ indicates that input $i$ falsifies its literal.
+    For the star the sum includes both choices of the root spin, with unit weight.
+    Under the probability measure proportional to the exponential weights, $\partial_i H=\bbE\omega_i-q(z_i)$ and $\partial_i\partial_j H=\Cov(\omega_i,\omega_j)$ for $i\ne j$.
+    Hence $|\partial_i H|\le1$ and $|\partial_i\partial_j H|\le1/4$.
+
+    For each input take an independent optimal coupling $(X_i,Y_i)$ of the log odds under $\mu_x$ and $\mu_y$, so $\bbE|X_i-Y_i|=w$.
+    Write $X^{(i)}$ for the vector $X$ with only coordinate $i$ replaced by $Y_i$.
+    Replacing the coordinates in order gives
+    \[
+        \left|\bbE(H(Y)-H(X))-\sum_{i=1}^b\bbE(H(X^{(i)})-H(X))\right|\le\frac14\binom b2 w^2.
+    \]
+    Indeed, changing an earlier coordinate $j<i$ alters the increment at $i$ by the integral of $\partial_i\partial_j H$ over the rectangle with opposite corners $(X_i,X_j)$ and $(Y_i,Y_j)$.
+    Its absolute value is at most $|Y_i-X_i||Y_j-X_j|/4$.
+    Independence gives the stated error after summation.
+
+    For a single clause the expected change at any one input is
+    \[
+        \delta=\bbE\left(\log(1-q(Y_1)S)-\log(1-q(X_1)S)\right),
+    \]
+    where $S$ is the product of $k-1$ independent inputs from $\mu_x$, independent of $(X_1,Y_1)$.
+    Thus $\ell_y-\ell_x=k\delta+O_k(w^2)$.
+
+    For the root, mark the clause containing the input being changed and temporarily remove it.
+    Let $r$ be the probability under the remaining root weights that the root falsifies its literal in the marked clause.
+    If the marked input has falsification probability $a$, restoring the clause multiplies the root normalization by
+    \[
+        1-ra\prod_{j=1}^{k-2}Q_j.
+    \]
+    Given $D=j\ge1$, there are $j$ choices of the marked clause and $j-1$ clauses left at the root.
+    Since $j\Prb(D=j)=kx\Prb(D=j-1)$, averaging the sum over marked clauses amounts to attaching one fresh clause to a $\Poi(kx)$ star and multiplying by $kx$.
+    In this experiment $r$ has law $\BP_x(\mu_x)=\mu_x$ by symmetry and is independent of the restored inputs.
+    The product $r\prod_{j=1}^{k-2}Q_j$ therefore has exactly the law of $S$, so the expected change is again $\delta$.
+
+    Write $A(x,\mu)$ for the expected root log normalization at density $x$ with input law $\mu$.
+    Each marked clause has $k-1$ inputs, and the error from changing pairs of inputs is $O_k(w^2)$ since $\bbE b^2=O_k(1)$.
+    The two first-order terms therefore cancel in
+    \[
+        \begin{aligned}
+            B(x,\mu_y)-B(x,\mu_x)&= A(x,\mu_y)-A(x,\mu_x)-(k-1)x(\ell_y-\ell_x)\\
+            &= kx(k-1)\delta-(k-1)x\,k\delta+O_k(w^2)=O_k(w^2).
+        \end{aligned}
+    \]
+
+    \paragraph{Differentiation in the density.}
+    First change the density from $x$ to $y$ and then change the input law at density $y$.
+    By stationarity at $y$ and \eqref{eq:bp-continuity},
+    \[
+        \begin{aligned}
+            B(y)-B(x)&=\bigl(B(y,\mu_x)-B(x,\mu_x)\bigr)+\bigl(B(y,\mu_y)-B(y,\mu_x)\bigr)\\
+            &=B(y,\mu_x)-B(x,\mu_x)+O_k(|y-x|^{4/3}).
+        \end{aligned}
+    \]
+    It remains to vary the density with the input law fixed at $\mu_x$.
+    Let $g(j)$ be the expected root log normalization with exactly $j$ clauses and this input law.
+    Since $|g(j)|\le\log2+j\bbE h(S)$, termwise differentiation of the Poisson series gives
+    \[
+        \left.\frac{\partial}{\partial z}A(z,\mu_x)\right|_{z=x}=k\bbE(g(D+1)-g(D)),\qquad D\sim\Poi(kx).
+    \]
+    Adding one independent clause changes the log normalization by $\log(1-rS)$, where the old root falsification probability $r$ has law $\mu_x$ and is independent of $S$.
+    The expected increment is therefore $\ell_x$.
+    It follows that $B'(x)=k\ell_x-(k-1)\ell_x=\ell_x$, with one-sided derivatives at the endpoints.
+    The bound $|\partial_i H|\le1$ for the clause also gives $|\ell_y-\ell_x|\le k w$, so the derivative is continuous.
+
+    \paragraph{Comparison with the annealed bound.}
+    By symmetry $\bbE P=p$, so Jensen's inequality gives $\ell_x\le\log(1-p)\le-p$.
+    To estimate the gap, use the second moment bound to obtain
+    \[
+        \bbE P^2=(\bbE Q^2)^k=p^2(1+O(k^3p)),\qquad \Var(P)=O(k^3p^3).
+    \]
+    Symmetry about $1/2$ also gives $\bbE Q^3=1/8+(3/2)\Var(Q)=1/8+O(k^2p)$.
+    Separating one factor as in the moment estimate yields
+    \[
+        \bbE\frac{P^3}{1-P}\le 3(\bbE Q^3)^{k-1}=O(p^3).
+    \]
+    Applying $0\le h(s)-s-s^2/2\le s^3/(1-s)$ to $P$ and $p$ now gives
+    \[
+        0\le\log(1-p)-\ell_x\le\tfrac12\Var(P)+O(p^3)=O(k^3p^3).
+    \]
+    Since $B(0)=\log 2$, integration over $[0,x]$ with $x\le1/p$ proves $0\le f_{\ann}(x)-B(x)\le Ck^3p^2$.
+\end{proof}
+
+\subsection{Marked neighborhoods}\label{sec:marked}
+
+A marked neighborhood of radius $R$ records all clauses incident to variables at variable distance less than $R$ from the root, together with all their variables, literal signs, and spins.
+On the Poisson tree, give the variables at distance $R$ independent exterior probabilities of spin $+1$ with law $\mu_x$.
+Give all interior variables counting measure.
+Conditional on the tree, signs, and exterior probabilities, draw a spin configuration from the resulting normalized satisfying weight.
+Denote the law of the marked neighborhood by $\cT_x$ and the expectation of a bounded rooted observable $\phi$ by $\cT_x\phi$.
+Observables are invariant under relabeling the variables and clauses.
+
+To see that the laws for different radii are consistent, sum out the last generation.
+Each frontier variable of the smaller ball receives the BP message from its own descendant tree.
+These messages are independent with law $\mu_x$ by the fixed point identity.
+Their normalizations cancel in the conditional spin distribution.
+In particular, in this construction the exterior probabilities are drawn before normalizing the spin distribution.
+Reweighting the exterior trees by their numbers of solutions would give a different experiment.
