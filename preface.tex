@@ -1,0 +1,36 @@
+\pagenumbering{roman}
+\section*{Preface: The Art of Replica Symmetry}
+
+The story begins with a simple experiment.
+Consider a uniformly random proper $q$-coloring of a graph.
+By symmetry, every vertex receives each of the $q$ colors with equal probability.
+Now suppose that a new edge is added between a pair of previously non-adjacent vertices.
+If their colors are independent, a fraction $1-1/q$ of the current proper colorings survive.
+However, even vertices arbitrarily far apart can exhibit strong correlations.
+A simple example is a uniformly random proper two-coloring of a path, where the colors of its endpoints determine each other completely.
+Thus, understanding how the number of solutions changes under a local modification requires a global picture of the solution space.
+
+This observation lies at the heart of the study of \emph{replica symmetry}, a fundamental concept in statistical physics with profound implications for the algorithmic study of random structures.
+It describes the asymptotic independence of typical variables under the \emph{Gibbs distribution}.
+For sparse random structures, whose local neighborhoods are typically tree-like, this property provides a remarkable connection between local probabilistic descriptions and global thermodynamic quantities.
+
+A complementary perspective on the organization of the solution space is provided by another phenomenon known as \emph{condensation}.
+As the Gibbs measure concentrates on a small number of clusters, two independent samples from it, commonly called \emph{replicas}, acquire a nonvanishing probability of belonging to the same cluster.
+Remarkably, the emergence of clusters alone does not necessarily destroy replica symmetry.
+Even when the solution space has fragmented into exponentially many well-separated clusters, typical variables may remain asymptotically independent.
+
+One of the most striking predictions of statistical physics is that condensation and the breakdown of replica symmetry coincide in a broad class of random constraint satisfaction problems.
+What makes this prediction particularly intriguing is that these two phenomena can be investigated through two seemingly different experiments.
+The first examines the correlation between two variables in a single solution, while the second examines the similarity between two independent solutions of a single instance.
+Somehow, these two experiments reveal the same phase transition.
+
+Returning to the opening experiment, imagine constructing the entire graph by adding one edge at a time.
+Starting from the $q^n$ proper colorings of the empty graph on $n$ vertices, the number of proper colorings of the final graph is determined by the fraction of colorings that survive each addition.
+The challenge is to estimate these fractions with sufficient precision without explicitly exploring the enormous solution space.
+Then the following questions motivate the present work and provide a guideline towards the world of random structures:
+\begin{center}
+\emph{
+    How far can replica symmetry take us in this endeavor? \\
+    And what happens when condensation sets in?
+}
+\end{center}
