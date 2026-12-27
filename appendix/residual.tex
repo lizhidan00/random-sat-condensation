@@ -52,7 +52,7 @@ Whether such a normalizer exists above the Bethe threshold remains an open probl
     Suppose the residual graph on $W$ contains a connected component of size at least $j\ge 2$, and explore this component starting from a root variable.
     Each newly used eligible clause connects one previously discovered parent variable in $W$ to $r$ newly discovered child variables in $W$, where $1\le r\le k-1$ (since a $k$-clause contains at most $k-1$ variables besides the parent).
     Retain each used clause once, and on the final step retain only enough new children to reach exactly $j$ variables.
-    This yields a rooted plane tree with $j$ variable vertices and $t\le j-1$ distinct clause vertices alternating by level, in which each clause vertex has degree $r\in[1,k-1]$ children (extra incidences are ignored).
+    This yields a rooted plane tree with $j$ variable vertices and $t\le j-1$ distinct clause vertices alternating by level, in which each clause vertex has $r\in[1,k-1]$ children (extra incidences are ignored).
     Summing the standard plane-tree bound $4^{h-1}$ over total vertex counts $h\le 2j-1$ yields at most $16^j$ possible tree shapes, and there are at most $n(bn)^{j-1}$ ways to assign distinct variable labels from $W$.
 
     \paragraph{Probability of a fixed tree.}

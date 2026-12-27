@@ -5,7 +5,7 @@ We establish two conditional reductions from relative approximate counting to es
 Both reductions depend on additional algorithmic hypotheses; in particular, deterministic polynomial-time procedures for estimating the required probabilities remain open.
 
 \subsection{One cluster and its response to a weak field}\label{sec:weakfield}
-Suppose a deterministic polynomial-time algorithm outputs a list containing the exact signed core $G$ of at least one cluster satisfying $w_G\ge u$ and $L_G\le L$, where known bounds $u^{-1}\le\poly(n/\eps)$ and $L=O(\log(n/\eps))$ are available.
+Suppose a deterministic $\poly(n/\eps)$-time algorithm outputs a list containing the exact signed core $G$ of at least one cluster satisfying $w_G\ge u$ and $L_G\le L$, where known bounds $u^{-1}\le\poly(n/\eps)$ and $L=O(\log(n/\eps))$ are available.
 Apply the verification procedure following \cref{th:core} to each candidate, discarding any trial whose residual has a component larger than $L$ or has zero solutions; for each surviving candidate, record its exact residual count $z_G$ and recompute its canonical signed core from a witness.
 For a retained core $G$ with prescribed spins $g_i$, define
 \[
@@ -21,7 +21,7 @@ where $\Var_t$ denotes variance with respect to the tilted measure proportional 
 
 \begin{proposition}\label{pr:field}
     Let $0<\eps\le 1/2$ and $T=\lceil 3\log(8/(u\eps))\rceil$.
-    If $m_G(t)$ can be estimated in deterministic polynomial time for every retained core at the left endpoints of the uniform partition of $[0,T]$ into $\lceil 32 T/\eps\rceil$ subintervals, each to additive error at most $\eps/(32T)$, then $Z$ admits a deterministic polynomial-time relative $\eps$-approximation.
+    If $m_G(t)$ can be estimated in deterministic $\poly(n/\eps)$ time for every retained core at the left endpoints of the uniform partition of $[0,T]$ into $\lceil 32 T/\eps\rceil$ subintervals, each to additive error at most $\eps/(32T)$, then $Z$ admits a deterministic $\poly(n/\eps)$-time relative $\eps$-approximation.
 \end{proposition}
 \begin{proof}
     For each retained core $G$, let $J_G$ denote the left Riemann sum computed from the approximate values of $m_G$.
@@ -111,7 +111,7 @@ Whenever \cref{th:tail} applies, it therefore supplies a uniform residual cutoff
 \paragraph{Running time and precision.}
 The walk argument is deterministic via exhaustive enumeration of a bounded-branching family, though the implied constants in the polynomial exponent are large.
 To obtain a guarantee holding simultaneously over $\eps$, the oracle accuracy must hold on the corresponding common event.
-For implementable cutoffs, one may use rational constants with slack, round $\tau$ downward by at most a factor of two, and enlarge the residual cutoff accordingly; letting $s\uparrow 1$ with $n$ would require a separate complexity analysis.
+For implementable cutoffs, one may use rational constants with slack and round $\tau$ downward to a rational $\tau'\in[\tau/2,\tau]$ solely to choose a sufficient walk length $t$ (keeping the target threshold $r_G\ge\tau$ while requesting rational oracle accuracy $\tau'/32\le\tau/32$ on the resulting walk family, without needing residual bounds for lighter clusters); letting $s\uparrow 1$ with $n$ would require a separate complexity analysis.
 
 \subsection{Joint probabilities under the uniform solution distribution}
 The same expander-walk family also works without a power tilt for any $0<\eps\le 1/2$.

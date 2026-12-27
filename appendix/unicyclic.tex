@@ -72,7 +72,7 @@ Because this eigenvalue is simple at $z=0$, these identities hold as analytic ge
     For example, when $k=3$ and $t=1$, the two probabilities are $15/47$ and $(1-17/\sqrt{2017})/2$, and a positive discrepancy persists for every fixed large $k$.
 
     Define $v(F)$ as follows: if an isolated unsigned copy of this component exists, select its center using a deterministic rule depending only on clause supports (breaking ties by variable labels); otherwise, set $v(F)=1$.
-    By \cref{lem:cycles-poisson}, with probability bounded away from zero, such a copy exists and all of its literal signs are positive.
+    By \cref{lem:cycles-poisson} and the independence of literal signs from the unsigned incidence graph, with probability bounded away from zero, at least one isolated unsigned copy exists and all literal signs of the selected copy are positive.
     Moreover, at every positive density covered by \cref{pr:bootstrap}, the full formula $F$ is satisfiable with high probability, in which case the marginal distribution on an isolated component is unaffected by the rest of the formula.
     Consequently, \eqref{eq:finiteBP} fails for this graph-dependent singleton whenever $h$ and $L$ tend to infinity in the permitted range, even though the selector never inspects any literal sign.
     This also rules out moving the maximum over variable labels inside the expectation, whereas the query coming from a fresh independent clause in \cref{sec:thermo-sum} suffers no such selection bias.

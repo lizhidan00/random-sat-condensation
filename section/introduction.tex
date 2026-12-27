@@ -62,7 +62,7 @@ Achlioptas and Coja-Oghlan~\cite[Theorem~2]{ACO08} proved that for some $\delta_
 the solution set splits with high probability into exponentially many regions at pairwise Hamming distance $\Omega(n)$, each carrying exponentially small $\mu_F$-mass.
 
 Condensation governs how the solution mass is distributed among these clusters.
-In the predicted condensed phase, a bounded number of clusters carry almost all of the mass, which implies in particular that two independent uniform solutions have a nonvanishing probability of belonging to the same cluster.
+In the predicted condensed phase, a bounded number of clusters (depending on the target mass accuracy) carry almost all of the mass, which implies in particular that two independent uniform solutions have a nonvanishing probability of belonging to the same cluster.
 We adopt this pair criterion to define $\alphaCond(k)$ below.
 The cavity method~\cite[Eq.~(80)]{MRTS} predicts
 \[
@@ -83,7 +83,7 @@ Given $F$ and an accuracy parameter $\eps>0$, approximate counting asks for an e
 Even an $o_n(1)$ error in the free entropy $n^{-1}\log Z(F)$ leaves a multiplicative uncertainty of $\exp(o(n))$ in $Z(F)$.
 A standard approach to relative approximation is to sample nearly uniform solutions of each clause prefix and estimate the fraction satisfying the next clause.
 Galanis, Goldberg, Guo, and Yang~\cite{GGGY21} gave a polynomial-time approximate counting algorithm at densities up to $2^{k/300}/k^3$ for sufficiently large $k$, and He, Wu, and Yang~\cite{HWY23} improved the density range for sampling to $2^{k/3}/\poly(k)$.
-Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly(k)$, and in this regime He, Li, and Yang~\cite{HLY} improved the dependence of the sampling time on the clause width and density.
+Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly(k)$ (in the model allowing repeated variables within a clause, whose high-probability guarantees transfer to our distinct-variable model since no clause repeats a variable with limiting probability $e^{-\alpha k(k-1)/2}>0$), and in this regime He, Li, and Yang~\cite{HLY} improved the dependence of the sampling time on the clause width and density.
 
 More recently, Galanis, {\v S}tefankovi{\v c}, and Zhang~\cite{GSZ} gave a polynomial-time sampler for all sufficiently large $k$ and every fixed density below the reconstruction threshold.
 In concurrent work, Wang, Yin, Yu, and Zhang~\cite[Theorem~1.2]{WYYZGlauber} showed that in the same density range, single-site Glauber updates after each clause insertion suffice to track the uniform solution distribution of every prefix.
@@ -237,7 +237,7 @@ For every satisfiable formula $F_m$, telescoping these ratios gives
 \[
     \log Z(F_m)=n\log 2+\sum_{i=0}^{m-1}\log r_i,\qquad r_i=\frac{Z(F_{i+1})}{Z(F_i)}.
 \]
-Below $x_\dagger$, \cref{th:structure} implies $\log Z(F_m)=nB(m/n)+o(n)$ with high probability at each fixed density, whereas achieving relative error $\eps$ requires estimating the sum for the given formula to within $\eps/2$.
+Below $x_\dagger$, \cref{th:structure} implies $\log Z(F_m)=nB(m/n)+o(n)$ with high probability at each fixed density; for our product estimator, to achieve relative error $\eps\in(0,1/2]$, it suffices to approximate the sum for the given formula to additive error $\eps/2$.
 
 Each clause ratio is determined by joint spin moments whose mean squares are governed by the overlap of two independent uniform solutions.
 Although the probability of an atypical overlap equals $\cE_\theta(F_i)/Z(F_i)^2$, which appears to require a lower bound on the very count $Z(F_i)$ that the ratios must determine, the proof avoids circularity by bounding the numerator $\cE_\theta(F_i\del U)$ directly and uniformly over small deletions.
@@ -250,12 +250,12 @@ Writing $m_{F_i}(S)=\bbE\prod_{v\in S}\sigma_v$ and expanding the clause violati
     r_i=1-\bbE\prod_{v\in\partial f}\frac{1+s_{fv}\sigma_v}{2}
     =1-p\sum_{S\subseteq\partial f} \left(\prod_{v\in S}s_{fv}\right)m_{F_i}(S).
 \end{equation}
-Because the variables of $f$ are sampled independently of $F_i$, below the crossing a product of BP marginals approximates each of these $2^k$ moments with $o_n(1)$ mean square error.
+Because the variables of $f$ are sampled independently of $F_i$, below the crossing a product of depth-$L$ BP spin means $\prod_{v\in S}b_{F_i,L}(v)$ approximates each of these $2^k$ moments with vanishing mean square error as $n\to\infty$ followed by $L\to\infty$ (and with $o_n(1)$ error when $L$ grows slowly with $n$, as in \cref{pr:finiteBP}).
 
 To attain the higher precision required for relative counting, \cref{alg:moments} maintains a table of joint moments indexed by subsets of a reservoir $R$ of variables.
 To estimate a moment containing a pivot $v\in R$, we delete $v$ together with all clauses incident to it and expand the product of the satisfaction indicators of the deleted clauses in the Walsh basis.
 Each term is a product of deleted literal signs multiplied by a moment in the smaller formula.
-Although distinct terms may query the same child moment, distinct choices of incident positions produce orthogonal functions of the deleted signs; after averaging over these signs, the mean square error therefore decomposes as a sum of squared coefficients.
+Although distinct terms may query the same child moment, distinct choices of incident positions produce orthogonal functions of the deleted signs; after squaring the resulting linear numerator and denominator error sums and dropping any parent event that depends on the deleted signs, averaging over these signs decomposes the mean square error into a sum of squared coefficients.
 Crucially, the order of conditioning matters: conditioning on a lower bound on $Z(F_i)$ before averaging over the deleted signs can already destroy this orthogonality.
 
 \paragraph{Controlling the error of the recursion.}
@@ -265,8 +265,8 @@ For independent uniform solutions $\sigma,\tau$, expanding the square gives
 \[
     \frac{1}{\binom nt}\sum_{|S|=t}m_F(S)^2 =\bbE_{\sigma,\tau}\!\left(\frac{1}{\binom nt}\sum_{|S|=t} \prod_{v\in S}\sigma_v\tau_v\right),
 \]
-which decays exponentially in $t$ (up to a small linear fraction of $n$) whenever the overlap is small.
-Accordingly, the algorithm projects the computed vector at each order $t$ onto a Euclidean ball of the corresponding mean square radius, preventing an inaccurate denominator estimate from blowing up the vector; applying \eqref{eq:goal} to the subformulas bounds the projection error incurred by the true moments.
+whose contribution from typical low-overlap pairs decays exponentially in $t$ (up to a small linear fraction of $n$), up to an exponentially small atypical-overlap tail controlled by \eqref{eq:goal} together with a lower bound on the subformula solution count.
+Accordingly, the algorithm projects the computed vector at each order $t$ onto a Euclidean ball of the corresponding mean square radius, preventing an inaccurate denominator estimate from blowing up the vector; applying \eqref{eq:goal} and the count lower bound to the subformulas bounds the projection error incurred by the true moments.
 
 Second, restoring the clauses incident to $v$ requires dividing by their joint satisfaction probability, and bounding each step's probability separately would accumulate losses along the recursion.
 Instead, we normalize each clause by $1-p$.
@@ -276,7 +276,7 @@ Along any deletion path removing a variable set $U$, the product of the true nor
 \]
 where $d_i(U)$ counts the clauses incident to $U$.
 In particular, this product depends only on the set $U$ and not on the deletion order.
-Restoring a collection of clauses while pinning variables one at a time yields a negative-moment estimate that controls every reachable deletion set from the same initial reservoir $R$.
+Restoring a collection of clauses while pinning variables one at a time yields a truncated negative-moment estimate (restricted to suitable expansion and pair events) that controls every reachable deletion set from the same initial reservoir $R$.
 Because the resulting subproblem depends only on $U$, the algorithm can cache a single table per deleted set $U$.
 
 \paragraph{Locating the crossing and bounding exceptional pairs.}
@@ -295,7 +295,7 @@ Moreover, $B-\su$ is strictly decreasing and changes sign on $I$, yielding a uni
 
 \paragraph{Removing the lower cutoff.}
 We apply the pair bound to the logarithm of $Z(F_i)$ floored at $nB(i/n)-gn$.
-As long as its expectation stays within $gn/8$ of $nB(i/n)$, a variance estimate and the fixed-depth moment recursion identify each expected increment up to $o_n(1)$, matching $B'(i/n)$.
+As long as its expectation stays within $gn/8$ of $nB(i/n)$, a variance estimate and the moment recursion (taking $n\to\infty$ before sending the BP depth $L\to\infty$) identify each expected increment up to $o_n(1)$, matching $B'(i/n)$.
 Summing up to the first deterministic index at which the expectation could drop by $gn/8$ rules out the existence of such an index, allowing us to remove the lower cutoff simultaneously for all prefixes.
 With this lower bound on $Z(F_m)$ in hand, comparing \eqref{eq:ball} against a direct planted estimate of the size of a typical Hamming ball and letting the density approach $x_\dagger$ from below gives $\su(x_\dagger)=p\log 2+o_k(p)$, which determines the large-$k$ expansion of $x_\dagger$.
 
@@ -314,13 +314,13 @@ However, we construct a bounded local observable whose spatial average is at mos
 
 \paragraph{Two-point correlations.}
 If $\bbE\Xi(F_{\lfloor xn\rfloor})\to 0$ at some $x\in(x_\dagger,\alphaSAT(k))$, then the lower bound on $g(n,\lfloor xn\rfloor)$ forces a single Hamming ball to carry nearly all of the solution mass with probability bounded away from zero.
-Because all solutions in that ball agree on almost all variables, a single fresh random clause eliminates the entire ball with probability bounded away from zero, causing the expected drop in $\log\max\{Z,1\}$ at density $x$ to diverge.
+Because all solutions in that ball agree on a common set of more than $(1-\theta)n$ variables, a single fresh random clause eliminates the entire ball with probability bounded away from zero, causing the expected drop in $\log\max\{Z,1\}$ at density $x$ to diverge.
 Since the integral of this drop over densities is bounded by $\log 2$ via telescoping, Fatou's lemma confines such densities to a Lebesgue null set.
 
 \paragraph{Why the recursion fails above condensation.}
 Even when the true moments violate the overlap bounds used below $x_\dagger$, the vectors computed by \cref{alg:moments} still satisfy the projection constraints deterministically.
-These constraints allow us to compare the top levels of the recursion with free BP, showing that the computed log-product continues to track the Bethe prediction $B(x)$.
-Whenever the true free entropy lies strictly below $B(x)$, any positive estimate returned by the fixed-cutoff recursion is therefore an exponential overestimate with high probability.
+These constraints allow us to compare the top levels of the recursion with free BP, showing that at any fixed density and fixed tolerance $0<\eps\le 1/2$, the computed log-product of the fixed-cutoff recursion continues to track the Bethe prediction $B(x)$.
+Whenever the true free entropy lies strictly below $B(x)$, the joint probability that the fixed-cutoff recursion returns a positive estimate without overestimating $Z(F_m)$ by an exponential factor therefore tends to zero.
 
 \subsection{Organization}
 

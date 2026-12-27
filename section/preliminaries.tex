@@ -6,7 +6,7 @@
 For an integer $n\ge1$, let $[n]=\{1,\ldots,n\}$.
 All logarithms are natural unless a base is specified.
 Let $H_2(u)=-u\log u-(1-u)\log(1-u)$ denote the binary entropy (with $0\log0=0$), and write $(n)_j=n(n-1)\cdots(n-j+1)$ for the falling factorial.
-An event holds \emph{with high probability} if its probability is $1-o_n(1)$, and \emph{with exponentially high probability} if its failure probability is at most $e^{-cn}$ for a constant $c>0$ that may depend on the other fixed parameters.
+An event holds \emph{with high probability} if its probability is $1-o_n(1)$, and \emph{with exponentially high probability} if its failure probability is at most $e^{-cn}$ for all sufficiently large $n$ and a constant $c>0$ that may depend on the other fixed parameters.
 The notation $o_k(1)$ denotes a quantity tending to zero as $k\to\infty$.
 
 A clause $f$ consists of its variable set $\partial f$ and its falsifying vector $s_f\in\{-1,+1\}^{\partial f}$.
@@ -15,7 +15,7 @@ Whenever an ordering of the variables in a random clause is needed, we choose it
 The \emph{incidence graph} is the bipartite graph on the variables and clause indices with an edge $(v,f)$ whenever $v\in\partial f$.
 Two variables are adjacent if they appear together in a clause, and \emph{variable distance} is graph distance under this adjacency relation.
 
-For a formula $G$ on a finite variable set $V$, let $\Sol(G)$ be its set of satisfying assignments, including all possible spin choices on isolated variables, and when $Z(G)>0$, write $\mu_G$ for the uniform distribution on $\Sol(G)$.
+For a formula $G$ on a nonempty finite variable set $V$, let $\Sol(G)$ be its set of satisfying assignments, including all possible spin choices on isolated variables, and when $Z(G)>0$, write $\mu_G$ for the uniform distribution on $\Sol(G)$.
 For any $S\subseteq V$, set
 \[
     \chi_S(\sigma)=\prod_{v\in S}\sigma_v,\qquad m_G(S)=\bbE_{\sigma\sim\mu_G}\chi_S(\sigma),
@@ -253,10 +253,11 @@ The next lemma establishes the required tree estimates directly for hard constra
 
 \subsection{Marked neighborhoods}\label{sec:marked}
 
-A \emph{marked neighborhood} of radius $R$ records all clauses incident to variables at variable distance strictly less than $R$ from the root, together with all of their variables, literal signs, and spins.
+A \emph{marked neighborhood} of radius $R\ge 1$ records the root $o$ and its spin together with all clauses incident to variables at variable distance strictly less than $R$ from the root, along with all of their variables, literal signs, and spins.
 On the Poisson tree, assign to the variables at distance $R$ independent exterior probabilities of spin $+1$ drawn from $\mu_x$, and give all interior variables counting measure.
 Conditional on the tree, literal signs, and exterior probabilities, draw a spin configuration from the resulting normalized satisfying weight.
 Denote the law of this marked neighborhood by $\cT_x$, and write $\cT_x\phi$ for the expectation of a bounded, relabeling-invariant rooted observable $\phi$.
 
 To verify that these laws are consistent across radii, sum out the last generation: each frontier variable of the smaller ball receives the BP message from its own descendant tree, and by the fixed-point identity these messages are independent with law $\mu_x$, while their normalizations cancel in the conditional spin distribution.
+By Kolmogorov's extension theorem, this projective consistency uniquely extends $\cT_x$ to the infinite marked Poisson tree.
 Note that in this construction the exterior probabilities are sampled before normalizing the spin distribution; reweighting the exterior trees by their numbers of solutions would define a different experiment.

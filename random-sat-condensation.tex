@@ -155,6 +155,7 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 \maketitle
 
 \begin{abstract}
@@ -162,11 +163,11 @@
 
     We define condensation by the onset of a nonvanishing probability, averaged over the random formula, that two independent uniform solutions lie within Hamming distance $n/k^3$ of each other.
     We prove that $\alphaCond(k)$ coincides with the Bethe threshold $\alphaBethe(k)$, defined as the infimum of densities at which the normalized log count falls below the Bethe prediction by a positive constant with high probability.
-    Both thresholds equal the unique crossing $x_\dagger(k)$ of the tree predictions for the free entropy of the full formula and the local entropy of a Hamming ball around a uniform solution, yielding
+    Both thresholds equal the unique crossing $x_\dagger(k)$ in $[(\log 2-k^{-2})2^k,(\log 2)2^k]$ of the tree predictions for the free entropy of the full formula and the local entropy of a Hamming ball around a uniform solution, yielding
     \[
         \alphaCond(k)=\alphaBethe(k)=x_\dagger(k)=2^k\log 2-\frac32\log 2+o_k(1).
     \]
-    Moreover, the same threshold characterizes the onset of nonvanishing two-point correlations, deviations of the overlap from its replica-symmetric prediction, and the failure of local weak convergence to the marked belief propagation tree.
+    The overlap-deviation and averaged local weak convergence criteria have the same threshold, and for Lebesgue-almost every density between this threshold and satisfiability the expected mean squared two-point covariance has positive limsup (so the two-point correlation threshold also equals $x_\dagger(k)$).
 
     For every fixed $0\le\alpha<\alphaCond(k)$, given a formula $F$ on $n$ variables with $\lfloor\alpha n\rfloor$ independent random clauses and a binary integer precision parameter $j=\lceil\log_2(1/\eps)\rceil\ge 1$ (targeting relative error $2^{-j}\le\eps\le 1/2$), our algorithm approximates the number of solutions in $(n/\eps)^{O_{k,\alpha}(1)}$ bit operations.
     With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all clause prefixes of $F$ and all $0<\eps\le 1/2$.
@@ -199,6 +200,7 @@
 \endgroup
 
 \clearpage
+\hypersetup{pageanchor=true}
 \input{preface}
 \clearpage
 

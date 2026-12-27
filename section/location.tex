@@ -33,7 +33,8 @@ To compare the two estimates, it suffices to find a single solution that satisfi
     Its size follows a binomial distribution with success probability $e^{-\ell}=(1+O(1/k))p$, so for sufficiently large $k$ a Chernoff bound gives $(1-\zeta)pn\le |A|\le(1+\zeta)pn$ with failure probability at most $2\exp(-\zeta^2pn/20)$.
 
     \paragraph{Lower bound.}
-    Conditional on the support processes (and hence on $A$), clauses with two or more true literals remain independent Poisson processes in the Poissonized model.
+    Condition on the support processes (and hence on $A$) with $|A|\le(1+\zeta)pn$.
+    In the Poissonized model, clauses with two or more true literals remain independent Poisson processes.
     For each true set of $l\ge 2$ positions, the probability that all of its variables lie in $A$ is at most $(|A|/n)^l$, so the expected number of clauses with at least two true literals and \emph{all} of their true variables in $A$ is at most
     \[
         \frac{jp}{1-p}\sum_{l=2}^k\binom kl (|A|/n)^l=O(k^2p^2 n).
@@ -93,7 +94,12 @@ To compare the two estimates, it suffices to find a single solution that satisfi
     \[
         (1-2\zeta)p\log2\le\su(z)\le p(\log2+4\zeta).
     \]
-    Letting $z\uparrow x_\dagger$ at this fixed $k$ (using continuity from \cref{pr:slope}, without needing any uniformity in the count slack as $z$ approaches $x_\dagger$) and then taking $\zeta\downarrow 0$ yields $B(x_\dagger)=\su(x_\dagger)=p\log2+o_k(p)$.
+    Letting $z\uparrow x_\dagger(k)$ at this fixed $k$ (using continuity from \cref{pr:slope}, without needing any uniformity in the count slack as $z$ approaches $x_\dagger(k)$) and recalling that $B(x_\dagger(k))=\su(x_\dagger(k))$ gives
+    \[
+        \forall\zeta\in(0,1/100)\quad\exists k_0(\zeta)\quad\forall k\ge k_0(\zeta),\qquad
+        (1-2\zeta)\log 2\le\frac{B(x_\dagger(k))}{p}\le\log 2+4\zeta .
+    \]
+    Taking $\liminf_{k\to\infty}$ and $\limsup_{k\to\infty}$ first, and then letting $\zeta\downarrow 0$, yields $B(x_\dagger)=\su(x_\dagger)=p\log2+o_k(p)$.
     Substituting this into \eqref{eq:tree} gives
     \[
         x_\dagger=\frac{\log2-p\log2+o_k(p)} {p+p^2/2+O(p^3)} =2^k\log2-\tfrac32\log2+o_k(1). \qedhere

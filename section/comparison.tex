@@ -132,12 +132,12 @@ For an integer $M\ge1$, define
         \ii_{\{o\in W_t\}},\qquad \ii_{\{o\in W_t,\ |C_o|>M\}},\qquad h_o^{(M)}(W_t),
     \]
     where $C_o$ denotes the residual component of $o$ in $W_t$.
-    Each observable $\phi$ satisfies $|\phi|\le 1$, since $0\le h_o^{(M)}(W_t)\le\log 2<1$, and has radius at most $t+M<t+M+2$: indeed, exploring the residual component of $o$ stops after discovering at most $M+1$ variables (reaching variable distance at most $M$ via clauses incident to components of size at most $M$), and testing membership in $W_t$ for each discovered variable uses at most $t$ additional generations.
-    To verify that the tree expectations of all three observables are continuous in $x\in I$, first truncate the number of variables in the fixed-depth tree at a large cutoff $K$.
-    Because the offspring rate is bounded on $I$ and $|\phi|\le 1$, the truncation error tends to zero uniformly on $I$ as $K\to\infty$.
-    For each of the finitely many finite signed trees $T$ of size at most $K$, the probability of $T$ varies continuously in $x\in I$.
-    Moreover, every finite $k$-SAT tree with $k\ge 2$ is satisfiable, so its partition function is strictly positive on $(0,1)^{L(T)}$, where $L(T)$ denotes the set of boundary variables of $T$; hence the conditional expectation of $\phi$ given $T$ is a bounded continuous function of the boundary probabilities in $(0,1)^{L(T)}$.
-    Since $\mu_x$ is supported on $(0,1)$ by \eqref{eq:tree} and varies weakly continuously in $x$ by \eqref{eq:bp-continuity}, each tree expectation is continuous on $I$.
+    Each observable $\phi$ satisfies $|\phi|\le 1$, since $0\le h_o^{(M)}(W_t)\le\log 2<1$, and has radius at most $t+M$: indeed, breadth-first exploration of $C_o$ inspects clauses incident to at most $M$ connected vertices of $C_o$ (reaching variables at distance at most $M$ from $o$), and testing membership in $W_t$ for each discovered variable uses at most $t$ additional generations.
+    To verify that the tree expectations of all three observables are continuous in $x\in[0,1/p]$, first truncate the number of variables in the fixed-depth tree at a large cutoff $K$.
+    Because the offspring rate is bounded on $[0,1/p]$ and $|\phi|\le 1$, the truncation error tends to zero uniformly on $[0,1/p]$ as $K\to\infty$.
+    For each of the finitely many finite signed trees $T$ of size at most $K$, the probability of $T$ varies continuously in $x\in[0,1/p]$.
+    Moreover, every finite $k$-SAT tree with $k\ge 2$ is satisfiable, so its partition function is strictly positive on $(0,1)^{L(T)}$, where $L(T)$ denotes the set of boundary variables of $T$; hence the conditional expectation of $\phi$ given $T$ and the boundary probabilities is a bounded continuous function on $(0,1)^{L(T)}$.
+    Since $\mu_x$ is supported on $(0,1)$ by \eqref{eq:tree} and varies weakly continuously in $x$ by \eqref{eq:bp-continuity}, each tree expectation is continuous on $[0,1/p]$ (and in particular on $I$).
 
     By \cref{lem:small-tree-component}, the first two tree means are bounded uniformly on $I$ by $b_0<\theta/2$ and $2b_0/M$, respectively.
     Combining this with the continuity of $\bbE_{\cT_x}h_o^{(M)}(W_t)$ and the continuity of $\su$ from \cref{pr:slope}, we apply \cref{pr:local} with tolerance $\eps/8$ (noting $\eps/8<\theta/2$) to find a neighborhood of $x_0$ and a constant $b>0$ such that, throughout this neighborhood and with exponentially high probability, all but at most $e^{n(B(x)-b)}$ solutions satisfy

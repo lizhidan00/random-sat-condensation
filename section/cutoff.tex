@@ -56,7 +56,7 @@ Together, these effective bounds yield a finite test certifying \eqref{eq:goal} 
 
     Apply the concentration bound above separately to the total probe count, the number of nonclean probes, and the two sums in \eqref{eq:history} restricted to clean probes, whose uncentered summands have modulus at most $M_D$.
     Inserting or deleting a clause changes each of these four statistics by at most $L_D$.
-    Indeed, in the instance in which a probe is clean, every common path from the probe to an endpoint of the changed clause has length at most $2R$, and every variable along this path (including the endpoint) has degree at most $D$.
+    Indeed, in the instance in which a probe is clean, following its exploration up to the first changed incidence gives a common path from the probe to an endpoint of the changed clause of length at most $2R$, along which every variable (including the endpoint) has degree at most $D$.
     Exploring backwards from the $k$ endpoints therefore identifies at most $k C_D$ affected probe centers on each side, and changing a single probe bit obeys the same bound.
     By the fixed-cutoff exploration in \cref{sec:probe}, the normalized expectations converge to the corresponding tree expectations uniformly over $x\in I$ and over all observables with $|\phi|\le1$, because at fixed $D$ there are only finitely many clean signed tree types of radius $2R+1$.
     The resulting $o_n(1)$ error affects only how large $n$ must be.
@@ -159,7 +159,7 @@ Together, these effective bounds yield a finite test certifying \eqref{eq:goal} 
 
     Every remaining truncated expectation is a finite sum of products of Poisson probabilities, spin weights, and logarithms of positive computable numbers; on each fixed finite tree, the depth-$L$ free messages are rational and all spin sums can be evaluated exactly by enumeration.
     The endpoints $x_-=(\log 2-k^{-2})/p$ and $x_+=(\log 2)/p$ are computable.
-    Using rational enclosures $[x_-^{(L)},x_-^{(U)}]\ni x_-$ and $[x_+^{(L)},x_+^{(U)}]\ni x_+$, we certify $x_-^{(U)}<b_1<x_+^{(L)}$ and evaluate the leftmost cell on the rational enclosure $[x_-^{(L)},q_1]\subseteq[0,1/p]$ (taking $q_1=b_1$ if there is a single cell).
+    Using rational enclosures $[x_-^{(L)},x_-^{(U)}]\ni x_-$ and $[x_+^{(L)},x_+^{(U)}]\ni x_+$, we certify $x_-^{(U)}<q_1\le b_1<x_+^{(L)}$ (where $q_1$ is the first internal division point, taking $q_1=b_1$ if there is a single cell) and evaluate the leftmost cell on the rational enclosure $[x_-^{(L)},q_1]\subseteq[0,1/p]$.
     Since both $B(x)$ and $\cT_x\phi$ (for fixed $M$ and $t$) are continuous on all of $[0,1/p]$ by \cref{lem:tree-input} and \cref{sec:graph}, all tree bounds remain valid and the strict inequality in \eqref{eq:cell} persists on $[x_-^{(L)},q_1]$ once the enclosure is sufficiently tight.
     Rational enclosures for exponentials and logarithms are computed by Taylor expansion with range reduction.
     Subdividing cells and refining interval widths certifies the strict inequality whenever it holds: on a compact cell the margin is positive, so choosing $L$ and $D_*$ to reduce the uniform truncation errors below one quarter of this margin ensures that the interval enclosures separate as the subdivision and arithmetic precision are refined.
@@ -188,7 +188,12 @@ Together, these effective bounds yield a finite test certifying \eqref{eq:goal} 
     gives valid constants in \eqref{eq:basic} throughout $[0,b_1]$, with count loss $\lambda_1$ and failure rate $c_1$.
     These bounds hold uniformly for the density of a single formula; at each $n$, the union bound below ranges over only the finitely many choices of prefixes and omitted clause indices.
 
-    Finally, choose a rational omission fraction $\gamma_1>0$ small enough that $6\gamma_1<\lambda_1/4$ and $\gamma_1\log(e/(p\gamma_1))<c_1/4$, choose a rational $0<\rho<\theta/8$ satisfying $H_2(\rho)+\gamma_1\log(2ek\rho/(p\gamma_1))<0$, and choose a rational $0<g<\lambda_1/16$.
+    Finally, choose positive rationals $\gamma_1$, $\rho<\theta/8$, and $g<\lambda_1/16$ satisfying
+    \[
+        6\gamma_1<\frac{\lambda_1}{4},\qquad
+        \gamma_1\log\frac{e}{p\gamma_1}<\frac{c_1}{4},\qquad
+        H_2(\rho)+\gamma_1\log\frac{2ek\rho}{p\gamma_1}<0.
+    \]
     Note that $6\gamma_1<\lambda_1/4<p^2/16<1/p$, so the function $\alpha\mapsto\alpha\log(e/(p\alpha))$ is increasing on $[0,\gamma_1]$, which implies that every binomial term in the clause-omission union bound is at most $\exp\bigl(n\gamma_1\log(e/(p\gamma_1))\bigr)<e^{c_1 n/4}$.
     Since $\|B'\|_\infty\le3$, the omission and extension argument of \cref{sec:conclude} now establishes \eqref{eq:goal} with parameters $(b_1,g,\rho)$.
     All parameter selections above are effective via strict rational inequalities.

@@ -67,7 +67,11 @@ The following estimate holds uniformly over a neighborhood of the density $x$.
     \[
         I(a)=1-a+a\log a,\qquad g(a)=I(a)+a\log 2 .
     \]
-    Expanding the binary relative entropy shows that the probability of $U=apN$ is at most $\exp\bigl(-pN(I(a)+o_k(1))\bigr)$ uniformly over $a\in[0,4]$ on the integer grid, and the upper tail above $4pN$ satisfies the same bound at $a=4$, where $I(4)>f$.
+    Expanding the binary relative entropy shows that
+    \[
+        \Prb(U=apN)\le\exp\bigl(-pN(I(a)+o_k(1))\bigr)
+    \]
+    uniformly over $a\in[0,4]$ on the integer grid, and the upper tail above $4pN$ satisfies the same bound at $a=4$, where $I(4)>f$.
 
     Let $S$ be the set of variables with zero supports.
     The Poisson process of clauses having at least two true literals is independent of $S$.
@@ -224,7 +228,7 @@ We compare expectations of the nonnegative, clause-order-invariant statistic $\m
     Since $|(M+D)/(n+t)-x|\le (1+(2\lambda+x)t)/n$, we may choose $\lambda_1\in(0,1]$ small enough that $|(M+D)/(n+t)-x|\le\delta/4$ uniformly throughout the stated range for all sufficiently large $n$.
     By \cref{mass:le:free}, the contribution from the event $\{U\ge a_0pN\}$ is at most $e^{-c_0pN}$.
 
-    On the complementary event $\{U<a_0pN\}$, permutation invariance of both $\mathcal Q_D$ and $\mu_H$ allows us to replace the last $t$ variables by an independent uniformly random $t$-subset of marked variables without changing the expectation.
+    On the complementary event $\{U<a_0pN\}$ (which is permutation-invariant), permutation invariance of both $\mathcal Q_D$ and $\mu_H$ allows us to replace the last $t$ variables by an independent uniformly random $t$-subset of all $N$ variables without changing the expectation.
     Conditional on $(H,\sigma)$ with $U<a_0pN$, the number $J$ of marked free variables is hypergeometric.
     For every $z\ge 1$, expanding $\prod_{r=1}^t\bigl(1+(z-1)\ii_{\{\text{slot }r\text{ is free}\}}\bigr)$ and bounding each $j$-fold inclusion probability by $(U/N)^j$ yields $\bbE[z^J\mid H,\sigma]\le (1+a_0p(z-1))^t$.
     Setting $z=a_1/a_0$ and applying Markov's inequality gives
@@ -238,7 +242,7 @@ We compare expectations of the nonnegative, clause-order-invariant statistic $\m
 \subsection{Proof of the mass bound and its consequences}\label{mass:se:imp}
 \begin{proof}[Proof of \cref{mass:th:mass}]
     Choose $k$ sufficiently large so that $\xi_k+\zeta_k<c_3/8$, and then pick $\lambda_0\in(0,\min(\lambda_1,1)]$ small enough that $2C_k\lambda_0\le c_3p/8$ in \eqref{mass:eq:law}.
-    Averaging \eqref{mass:eq:starlower} over the event $\mathcal D$ and using the independence of $\mathcal D$ and $F$ gives, for all $t\ge t_0(k,\delta)$ large enough that $1-e^{-c_2pt}\ge 1/2$,
+    Averaging \eqref{mass:eq:starlower} over the event $\mathcal D$ and using the independence of $\mathcal D$ and $F$ gives, for all $t\ge t_1(k,\delta)\defeq\max\bigl(t_0(k,\delta),\lceil(\log 2)/(c_2 p)\rceil\bigr)$ (so that $1-e^{-c_2pt}\ge 1/2$),
     \begin{align*}
         \frac1{16}e^{-(\xi_k+\zeta_k)pt} \bbE\bigl(\ii_{\pairs}B_F(e^{-5kt})\bigr) &\le \bbE_{\mathcal P}\bigl(\ii_{\mathcal D}\mu_{F^+}(A)\bigr)\\
         &\le 2(2\lambda t+1)\exp(-c_3pt+C_k(t^2+t)/n),
@@ -247,7 +251,7 @@ We compare expectations of the nonnegative, clause-order-invariant statistic $\m
     The first inequality holds on unsatisfiable formulas as well by the zero-mass convention, while the second combines \eqref{mass:eq:law} and \eqref{mass:eq:upper}.
     For fixed $k$, the linear prefactor $2(2\lambda t+1)$ is absorbed into $C_{k,\delta}\exp(c_3pt/4)$.
     Since $B_F\le 1$, failure of the event of \cref{mass:le:pairs} contributes at most $e^{-c_1pn}$.
-    This yields \eqref{mass:eq:goal} for $t\ge t_0$ with any positive constant $c\le\min(c_1,c_3/2)$, and enlarging $C_{k,\delta}$ covers the remaining values $1\le t<t_0$.
+    This yields \eqref{mass:eq:goal} for $t\ge t_1$ with any positive constant $c\le\min(c_1,c_3/2)$, and enlarging $C_{k,\delta}$ covers the remaining values $1\le t<t_1$.
 
     To prove \eqref{mass:eq:neg}, set $T=\lfloor\lambda_0 n\rfloor$.
     Since every solution satisfies $2^{-n}\le W_F(\sigma)\le 1$, partitioning the range of $W_F(\sigma)$ at the thresholds $e^{-5kt}$ ($1\le t\le T$) and treating the final tail separately yields, for all sufficiently large $n$,

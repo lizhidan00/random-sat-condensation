@@ -23,7 +23,7 @@ Because clipping to $[0,1]$ is nonexpansive and $p2^k=1$, the absolute error $|\
 The lower bound on $r_i$ in \cref{lem:longpaths} then converts this additive estimate into a relative error bound.
 
 \paragraph{Precision convention.}
-To avoid artificial bit-length overhead from arbitrary rational encodings of $\eps$ (such as $\eps=(2^L-1)/2^{L+1}$, which requires $\Theta(L)$ bits even though $1/\eps<2$), we specify the accuracy target by a positive integer precision index $j=\lceil\log_2(1/\eps)\rceil\ge 1$ encoded in binary (using $O(\log(j+1))$ bits), targeting dyadic relative error $2^{-j}\le\eps\le 1/2$.
+To avoid artificial bit-length overhead from arbitrary rational encodings of $\eps$ (such as $\eps=(2^L-1)/2^{L+1}$, which requires $\Theta(L)$ bits even though $2<1/\eps\le 4$ and $j=2$), we specify the accuracy target by a positive integer precision index $j=\lceil\log_2(1/\eps)\rceil\ge 1$ encoded in binary (using $O(\log(j+1))$ bits), targeting dyadic relative error $2^{-j}\le\eps\le 1/2$.
 Throughout, we write $\Count(F_m,\eps,\beta)$ and $\widehat Z(F_m,\eps)$ as shorthand for running the algorithm with this precision parameter $j$.
 For $m\ge1$, the precision index $j$ and recursion depth $h$ are given by
 \begin{equation}\label{eq:depth}
@@ -141,7 +141,7 @@ Thus the signed integer representing $[\Pi_t(y)_T]_\Delta$ in mesh units of $\De
 \[
     \sgn(A_T)\max\bigl\{b'\in\mathbb Z_{\ge0}: (b')^2 H\le2^{2P} M A_T^2\bigr\}.
 \]
-Since $M A_T^2/H\le M 8^{-l}\le2^{|R|}$ (and $0$ when $V=0$), every candidate satisfies $b'\le2^{P+|R|/2}$, so this maximum is computed by integer binary search (allowing equality) on $[0,2^{P+|R|/2}]$.
+Since $M=\binom{|R|-1}{l}\le2^{|R|-1}$, we have $M A_T^2/H\le M 8^{-l}\le2^{|R|-1}$ (and $0$ when $V=0$), so every candidate satisfies $b'\le2^{P+\lfloor |R|/2\rfloor}$ (as $2^{2\lfloor |R|/2\rfloor}\ge 2^{|R|-1}$), and this maximum is computed by integer binary search (allowing equality) on $[0,2^{P+\lfloor |R|/2\rfloor}]$.
 Because $M\le2^{|R|}$, all integers appearing in the comparison have $O(P+|R|+|R'|+kd+1)$ bits.
 The algorithm then sums the signed mesh units over the $t$ pivot choices and divides by $t$ toward zero.
 Each clipped ratio $\widehat r_i$ has denominator dividing $2^{P+k}$, so the final dyadic product $\widehat Z$ requires $O(n+m(P+k)+1)$ bits.
@@ -149,7 +149,7 @@ Under the integer precision convention, reading $j\ge 1$ takes $O(\log(j+1))=O(\
 (If instead a general rational tolerance $\eps\in(0,1/2]$ is provided in $L$ bits as a numerator and denominator, computing $j=\lceil\log_2(1/\eps)\rceil$ requires a single shifted integer comparison in $O(L)$ bit operations.)
 
 \paragraph{Running time.}
-Assume $0<\eps\le1/2$, $m\le n/p=2^k n$, and that $\beta$ is a dyadic rational (or a rational of bit-length $O(\log(\beta^{-1}))$) satisfying \eqref{eq:choices}.
+Assume $0<\eps\le1/2$, $m\le n/p=2^k n$, and that $\beta$ is a power of two $2^{-r}$ (or a rational of bit-length $O(1+\log(\beta^{-1}))$) satisfying \eqref{eq:choices}.
 When $m=0$, \cref{alg:count} returns $2^n$ in $O(n)$ bit operations.
 Assume now $m\ge1$; since $\eps\le1/2$, we have $j\ge1$, $h\ge6$, and $n/\eps\ge2$.
 In the recursive branch, all $m$ calls together take $2^{O(k^2 2^k h)}\poly(n)$ bit operations.

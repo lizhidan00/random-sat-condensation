@@ -2,7 +2,7 @@
 \section{Finite-Size Estimates for Belief Propagation and Prefix Counts}\label{sec:rates}
 In \cref{lem:single}, both the number of queried variables and the depth of BP are held fixed before $n$ tends to infinity.
 Here, we allow both quantities to grow logarithmically with $n$, which yields a polynomial rate of convergence for the normalized log count of every prefix.
-Throughout this appendix, fix $0\le a<x_\dagger$ and set $m=\lfloor an\rfloor$.
+Throughout this appendix, for a sufficiently large fixed $k$, fix $0\le a<x_\dagger(k)$ and set $m=\lfloor an\rfloor$.
 We use a single choice of $g,\rho$ from \eqref{eq:goal} with $g<B(a)/4$ throughout Sections~\ref{sec:bridge}--\ref{sec:moments}, and we fix the constants in \eqref{eq:choices} accordingly.
 All implicit constants in this section may depend on $k$ and $a$ through these choices, and the estimates below rely on the common event of \eqref{eq:common}.
 
@@ -106,7 +106,7 @@ The estimate \eqref{eq:finiteBP} is uniform in the choice of $S$, with the supre
     \end{equation}
     Condition on the fresh clause alone, as in the proof of \cref{pr:bootstrap}.
     By \eqref{eq:finiteBP}, Jensen's inequality applied to the Walsh sum, and \eqref{eq:common}, comparing $R_i^f$ to $U_{i,L}$ incurs a mean squared error of $O_{k,a}(e^{-kh/5}+n^{-1/14}+n^{-1})$, where the final $O_{k,a}(n^{-1})$ term is paid after averaging over the fresh clause to account for the possible activation of a floor.
-    Next, couple the $k$ queried variables to independent Poisson trees of exact mean offspring $ki/n$ using \eqref{eq:rangeBP} at $u=h$, and extend those trees to infinite depth.
+    Next, padding the $k$ queried variables to a deterministic set of size $k^2h$, couple them to independent Poisson trees of exact mean offspring $ki/n$ using \eqref{eq:rangeBP} at $u=h$, and extend those trees to infinite depth.
     The bounded product incurs an $O_k(n^{-1/6})$ mean squared error on coupling failure, while summing the successive $L^2$ differences of tree means and telescoping the product incurs $O_k(e^{-kL/2})$ in mean square.
     Since $e^{-kh/5}\le e^{k/5}n^{-2\gamma}$, this establishes \eqref{eq:passcouple}.
 

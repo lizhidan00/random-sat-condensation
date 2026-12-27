@@ -40,7 +40,7 @@ While this example concerns an abstract mixture of four point masses, the next p
 
 \begin{proposition}\label{pr:heavy-layer}
     Suppose that the solution clusters satisfy the diameter and separation bounds of \cref{sec:geometry}.
-    For any cluster mixture $\nu=\sum_G r_G\mu_G$ and any fixed even integer $j$, let $S$ be a uniformly random $j$-subset of variables.
+    For any cluster mixture $\nu=\sum_G r_G\mu_G$ and any fixed even integer $j\ge 0$, let $S$ be a uniformly random $j$-subset of variables.
     Then
     \begin{equation}\label{eq:layer}
         \bbE_S\left(\bbE_\nu\prod_{i\in S}\sigma_i\right)^2 =\bbE_{\nu^{\otimes 2}} R^j+O(j^2/n) \ge (1-2b)^j\sum_G r_G^2-O(j^2/n).
@@ -51,7 +51,7 @@ While this example concerns an abstract mixture of four point masses, the next p
     Because $j$ is even, $R^j$ is nonnegative for every pair of solutions, while pairs from the same cluster satisfy $R\ge 1-2b$, yielding \eqref{eq:layer}.
 \end{proof}
 
-Consequently, along any sequence of inputs admitting a cluster with $r_G\ge u>0$ uniformly, no upper bound of the form $C\lambda^j+o_n(1)$ with fixed $C$ and $\lambda<1-2b$ can hold simultaneously for all fixed even $j$ (choosing $j$ first and then letting $n\to\infty$).
+Consequently, along any sequence of inputs admitting a cluster with $r_G\ge u>0$ uniformly, no upper bound of the form $C\lambda^j+o_n(1)$ with fixed $C$ and $|\lambda|<1-2b$ can hold simultaneously for all fixed even $j$ (choosing $j$ first and then letting $n\to\infty$).
 
 For a mixture containing a cluster $G$ whose weight satisfies $c\le r_G\le 1-c$ for a fixed constant $c\in(0,1/2]$, fix a representative $\tau$ of cluster $G$ and set $V=\Cov_\nu(\sigma)$.
 Applying the Frobenius Cauchy--Schwarz inequality and the law of total variance (conditioning on membership in $G$) yields

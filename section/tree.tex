@@ -56,6 +56,7 @@ We claim that $W_\infty(T)\cap T_u=W_\infty(T_u)$, so that $u$ is eligible in $T
 For the forward inclusion, induction on $t\ge 0$ shows $W_t(T)\cap T_u\subseteq W_t(T_u)$ because deleting the parent clause of $u$ can only remove a support of $u$ without adding any blocking supports in $T_u$.
 For the reverse inclusion, suppose $v\in W_{t_0}(T)$; then the parent clause of $u$ ceases to be blocking for $u$ from round $t_0$ onward, and induction on $s\ge 0$ yields $W_s(T_u)\subseteq W_{t_0+s}(T)$ for every variable in $T_u$.
 Taking unions over $t$ and $s$ proves $W_\infty(T)\cap T_u=W_\infty(T_u)$.
+Since the root $o$ has finite degree almost surely, $o\in W_\infty(T)$ holds if and only if at most $D_0$ child clauses of $o$ support $o$ with all $k-1$ child variables outside $W_\infty(T_w)$ (in which case all finitely many eligible children in the remaining supporting clauses enter $W_t$ by some common finite round $t$).
 
 This yields a recursive construction of the limiting residual component of an eligible root: for every child clause, retain it if all children with true literals are eligible in their cavity trees, and attach the limiting cavity components of \emph{all} eligible children in the retained clause (if there are none, the retained clause contributes a unit constraint on the root).
 
@@ -113,6 +114,7 @@ Let $\xi'$ be determined by the eligibility and attachment rules above (setting 
     because the unnormalized weight of the candidate root spin is the product of $1-S_a$ over the clauses in which its literal is false.
     The new literal signs are independent of the child messages since they do not appear in the cavity trees, and reflecting the root spin together with all its incident signs preserves the output expressed relative to that spin; hence the candidate root spin may be fixed in the product experiment.
     This proves the identity for every bounded measurable $f$, and monotone convergence extends it to every nonnegative measurable $f$.
+    Once finiteness of the limiting component is established, applying the depth-$t$ identity on a common infinite marked tree and passing to the limit yields the limiting statement (by dominated convergence for bounded $f$ since $\bbE_{\prodLaw}[K]=1$, and by monotone convergence for nonnegative $f$).
 
     To verify \eqref{eq:J}, consider a single child and write $Q$ for its falsification probability.
     For every bounded measurable $g$, by \eqref{eq:align},

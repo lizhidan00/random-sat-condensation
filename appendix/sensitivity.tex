@@ -78,8 +78,14 @@ All comparisons below evaluate the same probe clause $a$ on both formulas.
     \paragraph{A single replacement.}
     Notice that the preceding argument yields the upper bound $\eta/2+L\exp(-lp(1-2b)^k)+o(1)$ on the probability in \eqref{mass:eq:noise} for every \emph{fixed} integer $l$.
     Setting $\eta=1/4$ and fixing $l$ large enough that this bound stays below $1/4$, we conclude that $\bbE\|T(F)-T(F^{(l)})\|_{\op}^2$ is bounded below by a positive constant for all sufficiently large $n$.
-    Now telescope across the $l$ replacements in random order: conditional on the ordered positions, the intermediate clauses remain i.i.d., so each single step has the same joint law as $(F,F^{(1)})$.
-    By the triangle inequality and Cauchy--Schwarz, the $l$-step expectation is at most $l^2$ times the one-step expectation.
+    Now telescope across the $l$ replacements in uniformly random order $i_1,\ldots,i_l$, letting $G_0=F,G_1,\ldots,G_l=F^{(l)}$ be the intermediate formulas.
+    Conditional on $(i_1,\ldots,i_l)$, each $G_{s-1}$ consists of i.i.d.\ clauses and the replacement clause at position $i_s$ is independent of $G_{s-1}$; averaging over the random positions (or using the clause-permutation invariance of $T$), the pair $(G_{s-1},G_s)$ has the same unconditional joint law as $(F,F^{(1)})$ for every $s=1,\ldots,l$.
+    By the triangle inequality and Cauchy--Schwarz, the $l$-step expectation is at most $l^2$ times the one-step expectation:
+    \[
+        \bbE\|T(G_0)-T(G_l)\|_{\op}^2
+        \le l\sum_{s=1}^l\bbE\|T(G_{s-1})-T(G_s)\|_{\op}^2
+        =l^2\bbE\|T(F)-T(F^{(1)})\|_{\op}^2.
+    \]
     This yields the first bound in \eqref{mass:eq:oneswap}, with room to halve the constant $c_*$.
 
     It remains to relate clause increments to pair correlations.

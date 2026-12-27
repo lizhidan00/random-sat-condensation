@@ -19,7 +19,7 @@ The following proposition is the main result of this section.
     \[
         \max_{j\le m}|\bbE Q_j^f-nB(j/n)|=o(n),\qquad \Prb(\forall j\le m:\ Z(F_j)\ge\cB_j e^{-gn/2})=1-O_{k,a}(1/n).
     \]
-    In particular, $n^{-1}\log Z(F_m)\to B(a)$ in probability and $\alphaBethe(k)=x_\dagger$.
+    In particular, $n^{-1}\log Z(F_m)\to B(a)$ in probability; holding for all $0\le a<x_\dagger$, this together with \cref{lem:loss-above-crossing} yields $\alphaBethe(k)=x_\dagger$.
 \end{proposition}
 
 We assume $m\ge1$, since the case of an empty formula is immediate.
@@ -339,7 +339,7 @@ The next lemma compares a joint moment with the product of the corresponding BP 
     For fixed $r$ and $L$, the neighborhoods of the $r$ variables of $R$ through $L+1$ variable generations couple to independent signed Poisson trees of rate $km'/N$ with error $o_n(1)$, uniformly in $m'\le i$.
     Indeed, fix a large integer cutoff $M_0$ on the total number of explored variables and clauses, using the uniform finiteness of the expected tree size through depth $L+1$.
     After testing $u$ variables and exposing $d$ clause indices, the number of fresh clauses meeting the next variable is $\Bin(m'-d,k/(N-u))$ on the unexposed indices, so at fixed cutoff $M_0$ both its total variation distance to the corresponding Poisson law and the probability of any variable collision are $O_{k,M_0}(1/n)$; sending $n\to\infty$ and then $M_0\to\infty$ removes the cutoff.
-    Furthermore, the pivot degree satisfies $\bbE e^{cD}\le\exp\bigl((2k/p)(e^c-1)\bigr)$ for every fixed $c>0$, and the tree moment and square contraction bounds of \cref{lem:tree-input} remain valid for densities up to $2/p$ (corresponding to rates up to $2k/p$).
+    Furthermore, the pivot degree satisfies $\bbE e^{cD}\le\exp\bigl((2k/p)(e^c-1)\bigr)$ for every fixed $c>0$, and the tree moment and square contraction bounds in the proof of \cref{lem:tree-input} remain valid for densities up to $2/p$ (corresponding to rates up to $2k/p$).
 
     For the base case $a'=0$, let $\sigma,\tau$ be independent uniform solutions of $G$ on $\mathcal G_0$.
     Averaging over a uniform $t$-subset $S$ ($t\ge 1$) and comparing sampling without replacement to sampling with replacement (where the probability of a repeated variable is at most $\binom{t}{2}/N$) yields
@@ -374,9 +374,9 @@ The next lemma compares a joint moment with the product of the corresponding BP 
     \[
         H_L=D^*(b_{G,L+1}(v)-b_{G,L}(v))\,y_{G,L}(T).
     \]
-    By the square contraction bound of \cref{lem:tree-input}, successive tree depths satisfy $\bbE[(b_{G,L+1}(v)-b_{G,L}(v))^2]\le C_k e^{-kL/2}$, and since $|b_{G,L+1}(v)-b_{G,L}(v)|\le 2$, its fourth moment is at most four times its second moment.
+    By the square contraction bound in the proof of \cref{lem:tree-input} and the $1/2$-Lipschitzness of $b=\tanh(X/2)$, successive depths on the coupled Poisson tree satisfy $\bbE[(b_{L+1}-b_L)^2]\le C_{k,0} e^{-kL/2}$ (with a constant $C_{k,0}$ independent of the inductive constant $C_k$ in \eqref{eq:weighted}), and since $|b_{L+1}-b_L|\le 2$, its fourth moment is at most four times its second moment.
     Meanwhile, the fourth moment of $D^*$ is bounded via the exponential moment of $D$, and the tree-coupling failure contributes $o_n(1)$ by the same degree bound.
-    Applying the Cauchy--Schwarz inequality therefore yields $\limsup_{n\to\infty}\max_{m'\le i}\bbE H_L^2\le C_k e^{-kL/4}$.
+    Applying the Cauchy--Schwarz inequality therefore yields $\limsup_{n\to\infty}\max_{m'\le i}\bbE H_L^2\le C_{k,1} e^{-kL/4}$ for a constant $C_{k,1}$ depending only on $k$.
 
     \paragraph{Averaging over the incidence signs.}
     Call the layer $R\setminus\{v\}$ \emph{bad} if the average of $b_{G,L}(u)^2$ over $u\in R\setminus\{v\}$ exceeds $\lambda$.
@@ -497,7 +497,7 @@ The next lemma compares a joint moment with the product of the corresponding BP 
 The following proposition shows why the deletion budget and the exponent in the exceptional-pair estimate \eqref{eq:goal} must depend on $a$.
 
 \begin{proposition}\label{pr:loss}
-    For $x_-<a<x_\dagger$, suppose the bound on the pair count in \eqref{eq:goal} holds with probability tending to one.
+    For every sufficiently large fixed $k$ and every $x_-<a<x_\dagger$, suppose the bound on the pair count in \eqref{eq:goal} holds with probability tending to one.
     Then for any fixed $0\le r\le\min(\rho,1/(2k))$ such that $y=a(1-r)^{k-1}>x_-$,
     \begin{equation}\label{eq:loss}
         8g+\frac{k r}{16}\ \le\ B(a)-\su(a).
@@ -530,7 +530,7 @@ The following proposition shows why the deletion budget and the exponent in the 
     for sufficiently large $k$.
     Comparing this with $2B(a)-8g$ establishes \eqref{eq:loss} and, at $a=x_\dagger$, yields the stated violation with $g=0$ for any sufficiently small fixed $r>0$.
     For $a$ near $x_\dagger$, there exists a fixed $r_0>0$ (depending only on $k$) that is admissible apart from the deletion budget, so we may take $r=\min(\rho,r_0)$.
-    Since $|B'|=O(p)$ by \cref{sec:bethe} and $|\su(a)-\su(x_\dagger)|\le\frac12 p(x_\dagger-a)$ by \cref{pr:slope}, the right-hand side of \eqref{eq:loss} is $O(p(x_\dagger-a))$.
+    Since $|B'|=O(p)$ (by the proof of \cref{lem:tree-input}) and $|\su(a)-\su(x_\dagger)|\le\frac12 p(x_\dagger-a)$ by \cref{pr:slope}, the right-hand side of \eqref{eq:loss} is $O(p(x_\dagger-a))$.
     As $a\uparrow x_\dagger$, this forces $\rho<r_0$ eventually and yields both $g=O(p(x_\dagger-a))$ and $\rho=O(p(x_\dagger-a)/k)$.
     Even with $r=0$, letting fixed prefixes approach $x_\dagger$ rules out any uniform positive gap $g$.
     Note that these obstructions concern only the specific normalization and simultaneous tests in \eqref{eq:goal}; they do not imply any computational lower bound.

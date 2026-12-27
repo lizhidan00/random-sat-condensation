@@ -103,7 +103,7 @@ Taking $I_0=0$ and $H\equiv 1$ in \cref{lem:probe-interpolation} already proves 
 
 Independently designate each variable as a probe with probability $t$.
 For each probe, explore its neighborhood in breadth-first order to variable distance $R$, testing all variables at distance strictly less than $R$.
-Stop the exploration as soon as the degree of a tested variable exceeds $D$ or a collision occurs (revisiting the same parent clause index in the incident list of a child is permitted, whereas encountering any other clause that contains a variable already in the probe's recorded set triggers a collision).
+Stop the exploration as soon as the degree of a tested variable exceeds $D$ or a collision occurs (revisiting the same parent clause in the incident list of a child is permitted, whereas encountering any other clause that contains a variable, other than the currently tested variable, already in the probe's recorded set---updating the recorded set as each clause is processed---triggers a collision).
 Record the probe itself together with all variables appearing in the exposed clause lists, including the entire last list even if its degree exceeds $D$.
 Explore each probe as if it were the only one, reusing previously revealed incident lists whenever encountered.
 
@@ -147,8 +147,8 @@ In fact, $|a(T)|\le 3|T|$, where $|T|$ is the number of variables in $T$: droppi
     Tracing such paths backwards from the endpoints of the clause bounds the number of affected probes by $O_{k,R,D}(1)$, and flipping one probe bit obeys the same bound.
     Conditional on the total clause count, the bounded-differences inequality therefore applies, since replacing a clause is equivalent to a deletion followed by an insertion.
 
-    Next, the expected count of each clean type divided by $n$ converges uniformly on $I$ to its limiting tree probability: up to the degree cutoff, the number of tested variables is bounded, each new degree among unexposed clauses avoiding previously tested variables is binomial with mean tending to $kx$, and the collision probability is $O_{k,R,D}(1/n)$.
-    For a Poisson clause count, restricting the realized density to a small neighborhood of $x$ via the Poisson tail bound and using continuity of the finitely many type probabilities gives the same uniform convergence.
+    Next, for a fixed clause count $m$, the expected count of each clean type divided by $n$ converges uniformly for $m/n$ in any compact neighborhood of $I$ in $(0,2/p)$ (say $[x_-/2,2x_+]$) to its limiting tree probability: up to the degree cutoff, the number of tested variables is bounded, each new degree among unexposed clauses avoiding previously tested variables is binomial with mean $k(m/n)+O_{k,R,D}(1/n)$, and the collision probability is $O_{k,R,D}(1/n)$.
+    For a Poisson clause count, restricting the realized density to a small neighborhood of $x$ (in particular inside $[x_-/2,2x_+]$) via the Poisson tail bound both yields the same uniform convergence of expectations by continuity of the finitely many type probabilities and transfers the conditional bounded-differences concentration above to unconditional exponentially high probability.
 
     Finally, the total number of probes concentrates by the Chernoff bound, and the number of nonclean probes is the difference between the total probe count and the sum of the clean type counts.
     On retained trees, all summands in \eqref{eq:history} are polynomially bounded in $D$.
