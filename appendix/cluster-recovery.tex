@@ -1,0 +1,248 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Cluster Recovery from Counting and Pair-Correlation Sensitivity}\label{sec:recover}
+In the first three subsections, we work in the density regime $x\in[2^k\log 2-2,2^k\log 2]$ of \cref{sec:geometry} with $k$ sufficiently large (so that $x\ge 1$ and the geometric event of \cref{th:core} holds with high probability).
+Accurate estimates of pair correlations suffice to recover the signed cores of all clusters carrying constant mass; as a consequence, even a relative counter succeeding with high probability at a single fixed density produces a polynomial-size list containing all heavy cores.
+In the final subsection, we prove that at fixed additive offsets above $x_*$, both the pair-correlation matrix and a single clause increment are sensitive to replacing even one random clause.
+
+\subsection{From pair correlations to a list of signed cores}
+Write $\mu_G$ for the uniform distribution on a nonempty cluster $G$, and let $\nu=\sum_G r_G\mu_G$ be any convex combination of cluster measures with nonnegative weights summing to one.
+Define the uncentered normalized second-moment matrix
+\[
+    T=\frac1n\bbE_\nu(\sigma\sigma^{\transpose}),\qquad T\succeq 0,\quad \tr T=1 .
+\]
+In particular, the weights $r_G$ need not coincide with the uniform cluster masses $w_G$.
+The proposition below holds on the geometric event of \cref{th:core}.
+
+\begin{proposition}\label{pr:net}
+    Given a formula $F$ and a rational symmetric matrix $\widehat T$ satisfying $\|\widehat T-T\|_{\op}\le\gamma$, there exists a deterministic algorithm running in time polynomial in $n$ and the bit-length of $(F,\widehat T)$ that outputs a polynomial-size list containing the exact signed core of every cluster with $r_G>0$ satisfying
+    \begin{equation}\label{eq:spectral}
+        \frac{1/(d_0+1)+2\gamma+1/n}{r_G}+4b <\theta/32,\qquad d_0=\left\lfloor\frac{\log n}{\log\log n}\right\rfloor .
+    \end{equation}
+    This holds on the geometric event of \cref{th:core} for all sufficiently large $n$ (the output list may also contain invalid candidates).
+\end{proposition}
+\begin{proof}
+    We first compute an exact rational orthogonal matrix $U$ and a rational diagonal matrix $\Lambda$ with nonincreasing diagonal entries satisfying $\|\widehat T-U\Lambda U^{\transpose}\|_{\op}\le 1/(4n)$ in deterministic time polynomial in $n$ and $\operatorname{bit}(\widehat T)$.
+    Set $B_*=1+\sum_{i,j}|\widehat T_{ij}|$, an easily computed rational satisfying $B_*\ge 1+\|\widehat T\|_{\Frob}$ and $\operatorname{bit}(B_*)=O(\operatorname{bit}(\widehat T)+\log n)$.
+    Initialize $A\gets\widehat T$ and $Q\gets I$, maintaining both matrices as integer arrays over positive integer common denominators.
+    Let $R$ denote the off-diagonal Frobenius norm of $A$.
+    While $R>1/(4n)$, select an off-diagonal entry $a$ of $A$ of maximum modulus (so $|a|\ge R/n>1/(4n^2)$) and perform an exact rational Jacobi plane rotation on its two coordinates using
+    \[
+        (\cos\vartheta,\sin\vartheta)=\left(\frac{1-t^2}{1+t^2},\,\frac{2t}{1+t^2}\right),\qquad t=\tan(\vartheta/2)\in[0,1].
+    \]
+    Denoting the two diagonal entries of the pivot $2\times 2$ block by $d_1,d_2$, the rotated pivot entry $a'(t)=a\cos(2\vartheta)+\tfrac12(d_2-d_1)\sin(2\vartheta)$ satisfies $a'(0)=a$, $a'(1)=-a$, and $|da'/dt|\le 2\sqrt 2\|A\|_{\Frob}<4B_*$ on $[0,1]$ (since exact orthogonality preserves $\|A\|_{\Frob}=\|\widehat T\|_{\Frob}<B_*$).
+    Bisecting $[0,1]$ via exact integer sign evaluations of $a'(t)$ to a dyadic rational $t$ inside an interval of width at most $1/(1000 n^2 B_*)$ bracketing a root gives $|a'(t)|\le 1/(250 n^2)<|a|/2$.
+    Exact orthogonality leaves the sum of squares of all remaining off-diagonal pairs unchanged, so
+    \[
+        R_{\mathrm{new}}^2\le R^2-\tfrac32 a^2\le\left(1-\frac{3}{2n^2}\right)R^2,
+    \]
+    and the loop terminates in $M=O(n^2\log(nB_*))$ rotations with $R\le 1/(4n)$.
+    Each rotation has rational denominator $d_m$ of bit-length $O(\log(nB_*))$, multiplying the common denominator of $Q$ by $d_m$ and that of $A$ by $d_m^2$; because exact orthogonality preserves $\|A\|_{\Frob}<B_*$ and $\|Q\|_{\Frob}=\sqrt n$, all numerators and denominators retain bit-length $O(\operatorname{bit}(\widehat T)+n^2\log^2(nB_*))=\poly(n,\operatorname{bit}(\widehat T))$.
+    Setting $\Lambda$ to the diagonal of the final matrix $A$ and permuting its diagonal entries (and the corresponding columns of $Q$) into nonincreasing order yields an exact rational orthogonal matrix $U$ with $\|\widehat T-U\Lambda U^{\transpose}\|_{\op}=\|A-\Lambda\|_{\op}\le\|A-\Lambda\|_{\Frob}=R\le 1/(4n)$.
+
+    For $n\ge 16$, set $L_n=\lceil\log_2 n\rceil$ and $d=\lceil 2L_n/\lfloor\log_2 L_n\rfloor\rceil$, which is computed directly from the bit-length of $n$ and satisfies $d\sim 2\log n/\log\log n$, hence $d\ge d_0$ for all sufficiently large $n$.
+    Let $P$ denote the orthogonal projection onto the span of the first $d$ columns of $U$.
+    Because $T$ is positive semidefinite with $\tr T=1$, its $(d+1)$-st largest eigenvalue is at most $1/(d+1)\le 1/(d_0+1)$.
+    Writing $\widetilde T=U\Lambda U^{\transpose}$, we have $\|\widetilde T-T\|_{\op}\le\gamma+1/(4n)$, so the variational characterization of eigenvalues yields
+    \[
+        \sup_{v\in\ker P,\,\|v\|=1}v^{\transpose}Tv \le\lambda_{d+1}(\widetilde T)+\gamma+\frac{1}{4n} \le\lambda_{d+1}(T)+2\gamma+\frac{1}{2n}\le\frac{1}{d_0+1}+2\gamma+\frac{1}{2n} ,
+    \]
+    which fits strictly inside the $1/n$ slack in \eqref{eq:spectral} without requiring any spectral gap.
+    Set $a=\bbE_{\mu_G}\sigma/\sqrt n$.
+    By Jensen's inequality, $T\succeq r_G aa^{\transpose}$, so evaluating both quadratic forms on $(I-P)a$ yields
+    \[
+        r_G\|(I-P)a\|^4\le \left(\frac1{d_0+1}+2\gamma+\frac1n\right)\|(I-P)a\|^2 ,
+    \]
+    which bounds $\|(I-P)a\|^2$ by the first term in \eqref{eq:spectral}.
+    Moreover, every solution $\sigma$ in cluster $G$ agrees with the cluster on its core and hence satisfies $\|\sigma/\sqrt n-a\|\le 2\sqrt b$.
+
+    Choose a dyadic mesh $\delta_n=2^{-r}\le\sqrt\theta/(16\sqrt d)<2^{1-r}$ (using integer comparison on $\theta=k^{-3}$ and $d$), enumerate the deterministic grid $(\delta_n\mathbb Z)^d\cap[-1,1]^d$ in the exact rational orthonormal basis of $\operatorname{im}(P)$, and round each resulting rational vector in $\mathbb Q^n$ to its coordinatewise signs using a fixed tie-breaking rule.
+    This grid has $\bigl(O_k(\sqrt d)\bigr)^d=n^{1+o(1)}$ elements (polynomial in $n$), and some grid point lies within Euclidean distance $\sqrt\theta/16$ of $Pa$.
+    Using $\|(I-P)a\|+2\sqrt b\le\sqrt{2(\|(I-P)a\|^2+4b)}<\sqrt{2(\theta/32)}$ together with $\sqrt{2(\theta/32)}+\sqrt\theta/16<\sqrt{\theta/8}$, the Euclidean distance from that grid point to $\sigma/\sqrt n$ is strictly less than $\sqrt{\theta/8}$.
+    Since every coordinate rounded to the wrong sign contributes at least $1/n$ to the squared distance, the corresponding rounded assignment disagrees with $\sigma$ on fewer than $\theta n/8$ variables.
+    Running the deterministic decoder of \cref{th:core} on every rounded grid assignment therefore recovers the exact signed core of $G$ in deterministic time polynomial in $n$ and the bit-length of $(F,\widehat T)$.
+\end{proof}
+
+\subsection{A reduction from counting at a single density}
+To estimate pair correlations from a counting oracle, one might attempt to append a single fresh clause and compare the resulting count with the original count; however, a counter guaranteed only at one prescribed clause count per input size need not apply to both formulas.
+The following reduction preserves the exact clause schedule.
+
+\begin{theorem}[From a counter to a list of heavy cores]\label{th:reverse}
+    Suppose a deterministic polynomial-time relative counter succeeds with high probability at the single fixed density $x$, achieving relative accuracy $1/N$ on inputs of size $N$.
+    Assume that $F(k,n,\lfloor xn\rfloor)$ is satisfiable with high probability.
+    Then there exists a deterministic polynomial-time algorithm that outputs a list which, for every fixed $u>0$, contains the signed cores of all clusters with $w_G\ge u$ with high probability, where the algorithm itself does not depend on $u$.
+    Furthermore, if $1/\max_G w_G$ is tight and a largest cluster satisfies $L_G=O(\log n)$ with high probability for a fixed implied constant, then a satisfying assignment can be found in deterministic polynomial time with high probability.
+\end{theorem}
+\begin{proof}
+    By \cref{pr:net}, it suffices to approximate the normalized pair-correlation matrix $T$ for the uniform solution measure $\mu$.
+
+    \paragraph{Construction of the queries.}
+    Set $N=n+1$ and $a=\lfloor xN\rfloor-\lfloor xn\rfloor$, a positive integer bounded by $2^k$ that depends on $k,x,n$ (note that $1\le\lfloor x\rfloor\le a\le\lceil x\rceil\le 2^k$ throughout the density regime of \cref{sec:geometry}).
+    When the clause schedule $N\mapsto\lfloor xN\rfloor$ is known, use this value of $a$; for the list-recovery conclusion without knowing $a$, simply run the procedure below for every integer $1\le a\le 2^k$ under the counter's polynomial time bound (setting any nonnumeric, timed-out, or overlong output to zero) and pool the resulting lists, which still runs in deterministic polynomial time.
+    Only the true value of $a$ enters the analysis below.
+
+    Append $a$ clauses to $F$ supported on pairwise disjoint uniformly random ordered $k$-tuples in $[n]$, leaving variable $N$ isolated.
+    With independent fair literal signs, this augmented formula has the exact size-$N$ random law conditioned on variable $N$ being isolated and the final $a$ clause supports being pairwise disjoint.
+    The isolation event has probability $(1-k/N)^{\lfloor xN\rfloor}\to e^{-kx}>0$, and conditional on isolation, the disjointness event occurs with probability $1-o(1)$.
+    Thus the counter's failure probability remains $o(1)$ under this conditioning.
+    Taking a union bound over the at most $2^{ka}$ sign assignments to the $a$ appended clauses (using that $k$ and $a$ are bounded constants), all queries for a random formula $F$ and a random layout are accurate simultaneously with probability $1-o(1)$.
+    By Markov's inequality, with high probability over $F$, only an $o(1)$ fraction of layouts are bad; crucially, this avoids requiring the counter to succeed on any single designated layout.
+
+    \paragraph{Estimating a pair correlation.}
+    For a fixed layout, let $g_v$ denote the sum of solution counts over all sign patterns on the last $a-1$ appended clauses, with the first appended clause having forbidden pattern $v\in\{-1,+1\}^k$.
+    Because variable $N$ is isolated and the $a$ supports are disjoint, we have the exact identity
+    \[
+        g_v=2(2^k-1)^{a-1}Z\,\bigl(1-\mu(\sigma_{\text{first block}}=v)\bigr) .
+    \]
+    If $i$ and $j$ are the first two variable labels of the first appended clause, summing against $v_1v_2$ therefore gives
+    \[
+        \bbE_\mu\sigma_i\sigma_j =-(2^k-1)\frac{\sum_v v_1v_2 g_v}{\sum_v g_v}.
+    \]
+    Write $\widehat g_v$ for the corresponding sum of oracle estimates.
+    On a good layout, $|\widehat g_v-g_v|\le g_v/N$ for every $v$, so the estimated denominator is at least $(1-1/N)\sum_v g_v$, and the error in the ratio (including the factor $2^k-1$) is at most $2(2^k-1)/(N-1)=O_k(1/n)$.
+    Clip the resulting estimate to $[-1,1]$ (also rounding to $\lceil\log_2 n\rceil+2$ fractional bits, incurring rounding error at most $1/(4n)$, and outputting zero if the estimated denominator is nonpositive or any query returns an invalid output).
+
+    \paragraph{Averaging over layouts.}
+    Enumerate all disjoint layouts of $a$ ordered $k$-tuples in $[n]$ and average the clipped estimates separately for each ordered pair $(i,j)$ of first labels, noting that every ordered pair $i\ne j$ occurs equally often.
+    Let $\omega_F$ denote the fraction of bad layouts for $F$, and let $\widehat C_{ij}$ be the resulting averaged estimate for $i\ne j$.
+    By Jensen's inequality,
+    \[
+        \frac1{n(n-1)}\sum_{i\ne j} \big(\widehat C_{ij}-\bbE_\mu\sigma_i\sigma_j\big)^2 \le O_k(1/n^2)+4\omega_F=o_{\Prb}(1).
+    \]
+    Symmetrizing the matrix $\widehat C$, setting its diagonal entries to $1$, and dividing by $n$ yields a symmetric estimate $\widehat T$ whose Frobenius error, and hence operator-norm error, is $o_{\Prb}(1)$.
+    The layout enumeration takes $n^{O_k(1)}$ time, and applying \cref{pr:net} to $\widehat T$ with $\nu=\mu$ yields the claimed list.
+
+    For the search assertion, tightness of $1/\max_G w_G$ means that for every $\eta>0$ there exists a constant $u>0$ with $\limsup_{n\to\infty}\Prb(\max_G w_G<u)<\eta$.
+    Testing every candidate core on the list using residual component enumeration at the specified $O(\log n)$ cutoff (and verifying each returned witness against $F$) succeeds whenever the list contains a largest cluster and its residual satisfies the cutoff, giving limiting failure probability at most $\eta$ for every $\eta>0$ without depending on $u$.
+\end{proof}
+
+\paragraph{Scope of the reduction.}
+Although the limiting isolation probability $e^{-kx}$ is strictly positive for each fixed $k$, it is doubly exponentially small in $k$.
+Moreover, both the $1/(d_0+1)$ spectral-truncation term in \eqref{eq:spectral} (where polynomial grid size restricts $d_0=O(\log n/\log\log n)$) and the fact that the reduction uses only convergence of the operator error to zero in probability without a quantitative rate prevent handling inverse-polynomial cluster masses, which is why the search corollary requires tightness of $1/\max_G w_G$.
+
+\subsection{Equivalence for vanishing error}
+
+\begin{proposition}\label{pr:weak}
+    Assume that $F(k,n,\lfloor xn\rfloor)$ is satisfiable with high probability, and suppose that for every fixed $\eps_0>0$,
+    \begin{equation}\label{eq:tight}
+        \lim_{u\downarrow 0}\limsup_{n\to\infty} \Prb\left(\sum_{G:w_G<u}w_G>\eps_0\right)=0 .
+    \end{equation}
+    Assume further that there exists a fixed constant $C$ such that, for every fixed $u>0$, all clusters with $w_G\ge u$ satisfy $L_G\le C\log n$ with high probability.
+    Given access to the clause schedule, the following two deterministic polynomial-time tasks are equivalent:
+    \begin{enumerate}[label=(\roman*)]
+        \item Estimate $Z$ to relative error $o_{\Prb}(1)$.
+        \item Estimate the normalized uncentered pair matrix $T$ of $\mu$ to operator-norm error $o_{\Prb}(1)$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    To deduce~\textup{(ii)} from~\textup{(i)}, apply the reduction of \cref{th:reverse} and declare a layout good whenever every oracle call has relative error at most $\eps_n$, where $\eps_n\to 0$ is chosen slowly enough that the counter achieves relative error $\eps_n$ with high probability (such a sequence exists by convergence in probability and appears only in the analysis).
+    On good layouts, the estimation error is at most a $k$-dependent constant times $\eps_n$, giving operator error $o_{\Prb}(1)$.
+
+    Conversely, given an estimator $\widehat T$ for~\textup{(ii)}, first symmetrize it via $(\widehat T+\widehat T^{\transpose})/2$ (which cannot increase the operator-norm error since $T$ is symmetric), form the candidate core list via \cref{pr:net}, verify each candidate at residual cutoff $C\log n$, deduplicate the canonical cores of all verified clusters, and output the sum of their exact residual counts.
+    On the geometric event of \cref{th:core} (which holds with high probability), the satisfying extensions of distinct verified canonical cores form disjoint clusters, so this sum is at most $Z$.
+    For every fixed $u>0$, with high probability the geometric event of \cref{th:core} holds, the list contains every cluster of mass at least $u$, and every such cluster passes verification, so the output lies in $\bigl[\bigl(1-\sum_{G:w_G<u}w_G\bigr)Z,\,Z\bigr]$.
+    Fixing any $\eps_0>0$, taking $\limsup_{n\to\infty}$ of the probability that the relative error exceeds $\eps_0$, and then letting $u\downarrow 0$ in \eqref{eq:tight} establishes~\textup{(i)}, with an algorithm depending on neither $u$ nor $\eps_0$.
+\end{proof}
+
+Notice that tightness of $D_s$ for some fixed $s<1$ implies \eqref{eq:tight} via $\sum_{w_G<u}w_G\le u^{1-s}D_s$, whereas a merely polynomial upper bound on $D_s$ does not.
+Finally, \cref{pr:weak} addresses only unspecified vanishing errors and does not prescribe the complexity as a function of an explicit target accuracy $\eps$.
+
+\subsection{Sensitivity of pair correlations and clause increments}\label{mass:se:noise}
+Under the assumptions of \cref{sec:mass}, replacing even a single random clause can alter both the normalized pair-correlation matrix and the probability of satisfying a fresh clause by a constant amount in mean square.
+To formalize this, define
+\[
+    T(F)=\frac1n\int\sigma\sigma^{\transpose}\,\satdiff\mu_F,\qquad r_F(a)=\frac{Z(F+a)}{Z(F)}
+\]
+for a fresh independent uniform clause $a$, setting both quantities to zero whenever $F$ is unsatisfiable.
+Let $F^{(l)}$ denote the formula obtained from $F$ by replacing $l$ uniformly chosen distinct clause positions with independent copies.
+All comparisons below evaluate the same probe clause $a$ on both formulas.
+
+\begin{lemma}\label{mass:le:frozen}
+    With exponentially high probability (failure probability at most $e^{-c_1 pn}$), every Hamming cluster of $F$ shares a common assignment on more than $(1-b)n$ variables, where $b=p^{3/4}$.
+    The same assertion holds for $M-o(n)$ clauses.
+\end{lemma}
+\begin{proof}
+    For fixed $0<\delta<\log 2-\frac12$ and sufficiently large $k$, the density $x=x_*+\delta$ lies in the interior of $J=[x_+-2,x_+]$, so both $M/n$ and $(M-o(n))/n$ belong to $J$ for all sufficiently large $n$.
+    The claim therefore follows directly from \cref{lem:ball-agreement}\textup{(i)}.
+\end{proof}
+
+\begin{theorem}[Sensitivity to clause replacement]\label{mass:th:noise}
+    For every $\eta>0$, there exists $v=v(k,\delta,\eta)>0$ such that, for any sequence $l\to\infty$ with $l=o(n)$,
+    \begin{equation}\label{mass:eq:noise}
+        \limsup_{n\to\infty} \Prb(\|T(F)-T(F^{(l)})\|_{\op}\le v)\le\eta .
+    \end{equation}
+    Furthermore, there exists a constant $c_*>0$ depending only on $k$ and $\delta$ such that, for all sufficiently large $n$,
+    \begin{equation}\label{mass:eq:oneswap}
+        \bbE\|T(F)-T(F^{(1)})\|_{\op}^2\ge c_*, \qquad \bbE |r_F(a)-r_{F^{(1)}}(a)|^2\ge p^2 c_* .
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    It suffices to consider $0<\eta<1$.
+    Let $H$ be the common subformula obtained by removing the $l$ clause positions selected for replacement.
+    We first construct a finite list of candidate assignments from $F$ alone, and then expose the $l$ fresh clauses to bound the probability that any solution of $F^{(l)}$ lies close to this list.
+
+    \paragraph{Construction of the list.}
+    By \cref{mass:cor:cover,mass:le:pairs}, there exists $u>0$ such that, with limiting failure probability at most $\eta/2$, the refreshed formula $F^{(l)}$ is satisfiable, satisfies the pair bound, and possesses a cluster of mass at least $u$.
+    This guarantee depends solely on the marginal distribution of $F^{(l)}$, so exposing the $l$ fresh clauses proceeds without conditioning on this event.
+
+    Set $v=u\theta/1024$, and let $P$ be the orthogonal projection onto the span of the eigenvectors of $T(F)$ with eigenvalues strictly greater than $v$.
+    Since $\tr T(F)\le 1$, the rank of $P$ is at most $1/v$.
+    Choose a deterministic $(\sqrt\theta/16)$-net of the unit ball in $\operatorname{im}(P)$ of size at most $L=(1+32/\sqrt\theta)^{\lceil 1/v\rceil}$ (for instance, by taking a maximal separated subset and comparing volumes of disjoint balls), and round each net vector to its coordinatewise signs.
+    This finite list of assignments is determined entirely by $F$, prior to exposing any replacement clauses.
+
+    Suppose that $\|T(F)-T(F^{(l)})\|_{\op}\le v$ and that $F^{(l)}$ satisfies the high-probability properties above.
+    Let $a_G$ denote the mean of $\sigma/\sqrt n$ over a cluster $G$ of $F^{(l)}$ with mass at least $u$.
+    Since $T(F^{(l)})\succeq u a_G a_G^{\transpose}$ and $\|(I-P)T(F)(I-P)\|_{\op}\le v$, evaluating the quadratic form on the orthogonal complement of $P$ yields $\|(I-P)a_G\|^2\le 2v/u$.
+    For every member $\sigma$ of $G$, the diameter bound gives $\|\sigma/\sqrt n-a_G\|\le 2\sqrt b$.
+    Therefore, some net vector lies at Euclidean distance at most $\sqrt{2v/u}+2\sqrt b+\sqrt\theta/16<\sqrt{\theta/8}$ from $\sigma/\sqrt n$.
+    Because each erroneous sign contributes at least $1/n$ to the squared Euclidean distance, the rounded list contains a seed within Hamming distance $\theta n/8$ of a solution of $F^{(l)}$.
+
+    \paragraph{Probability that a candidate survives.}
+    On the event of \cref{lem:ball-agreement} for $H$ (which applies at $M-o(n)$ clauses since $(M-o(n))/n\in J$ eventually, yielding both the distance split and \cref{mass:le:frozen}), all solutions of $H$ within Hamming distance $\theta n/8$ of a given seed belong to at most one cluster of $H$.
+    Conditioning on $F$ and the $l$ replacement positions fixes that cluster, if it exists.
+    Each fresh clause falls entirely inside the common frozen variables of that cluster and is falsified there with probability at least $p(1-2b)^k$.
+    Consequently, conditional on $F$ and the chosen positions, the probability that any solution of $F^{(l)}$ lies within Hamming distance $\theta n/8$ of the list is at most
+    \[
+        L\exp(-lp(1-2b)^k).
+    \]
+    Averaging over $F$ and the replacement positions incurs an additional $o(1)$ error from the failure of the geometric events for $H$, establishing \eqref{mass:eq:noise}.
+
+    \paragraph{A single replacement.}
+    Notice that the preceding argument yields the upper bound $\eta/2+L\exp(-lp(1-2b)^k)+o(1)$ on the probability in \eqref{mass:eq:noise} for every \emph{fixed} integer $l$.
+    Setting $\eta=1/4$ and fixing $l$ large enough that this bound stays below $1/4$, we conclude that $\bbE\|T(F)-T(F^{(l)})\|_{\op}^2$ is bounded below by a positive constant for all sufficiently large $n$.
+    Now telescope across the $l$ replacements in uniformly random order $i_1,\ldots,i_l$, letting $G_0=F,G_1,\ldots,G_l=F^{(l)}$ be the intermediate formulas.
+    Conditional on $(i_1,\ldots,i_l)$, each $G_{s-1}$ consists of i.i.d.\ clauses and the replacement clause at position $i_s$ is independent of $G_{s-1}$; averaging over the random positions (or using the clause-permutation invariance of $T$), the pair $(G_{s-1},G_s)$ has the same unconditional joint law as $(F,F^{(1)})$ for every $s=1,\ldots,l$.
+    By the triangle inequality and Cauchy--Schwarz, the $l$-step expectation is at most $l^2$ times the one-step expectation:
+    \[
+        \bbE\|T(G_0)-T(G_l)\|_{\op}^2
+        \le l\sum_{s=1}^l\bbE\|T(G_{s-1})-T(G_s)\|_{\op}^2
+        =l^2\bbE\|T(F)-T(F^{(1)})\|_{\op}^2.
+    \]
+    This yields the first bound in \eqref{mass:eq:oneswap}, with room to halve the constant $c_*$.
+
+    It remains to relate clause increments to pair correlations.
+    For fixed satisfiable formulas $F$ and $F'$, represent the probe clause $a$ by a uniformly random ordered $k$-tuple of distinct variables together with a uniform forbidden pattern $z\in\{-1,+1\}^k$.
+    When the first two variables in the tuple are $i$ and $j$, expanding the clause satisfaction probabilities over all forbidden patterns yields
+    \[
+        \bbE_z\bigl(z_1z_2(r_F(a)-r_{F'}(a))\bigr) =-pn\, (T(F)-T(F'))_{ij}.
+    \]
+    Applying Jensen's inequality and averaging over all $n(n-1)$ ordered pairs of distinct labels gives
+    \[
+        \bbE_a |r_F(a)-r_{F'}(a)|^2 \ge p^2\frac n{n-1}\|T(F)-T(F')\|_{\Frob}^2,
+    \]
+    since both matrices have identical diagonal entries $1/n$ on satisfiable inputs, causing the diagonal difference to vanish.
+    Finally, the event that either $F$ or $F^{(1)}$ is unsatisfiable has probability $o(1)$, and $\|T(F)-T(F^{(1)})\|_{\op}\le 1$ holds on all inputs (since $0\preceq T(F),T(F^{(1)})\preceq I$).
+    Combining this with $\|T(F)-T(F^{(1)})\|_{\Frob}\ge\|T(F)-T(F^{(1)})\|_{\op}$ establishes the second bound in \eqref{mass:eq:oneswap}.
+\end{proof}
+
+\paragraph{Consequences for predicting a clause increment.}
+Any predictor of $r_F(a)$ whose error tends to zero in probability cannot change by $o_{\Prb}(1)$ under a single random clause replacement; otherwise, the triangle inequality would force the bounded ratio $r_F(a)$ itself to exhibit the same stability, contradicting \eqref{mass:eq:oneswap}.
+For instance, consider predictors with bounded second moment whose dependence on $F$ is a sum of functions each involving at most $d=o(n)$ clause coordinates (with arbitrary dependence on the probe $a$).
+Conditional on $a$, expand the predictor in a tensor product of orthonormal bases on individual clauses, each starting with the constant function.
+Because only terms containing at most $d$ nonconstant factors appear, resampling a single uniformly random clause produces a mean squared change of at most $(2d/M)$ times the second moment by orthogonality, which vanishes as $n\to\infty$ and thus excludes all such predictors.
+The same obstruction applies to any procedure that inspects $o(n)$ clause positions in expectation from a raw list of independent clauses without other input-dependent information: running the procedure on $F$ and $F^{(1)}$ with shared randomness yields identical transcripts unless the modified position is queried, which occurs with probability at most $o(n)/M=o(1)$.
+(Note, however, that this query argument does not apply when the algorithm has access to a precomputed incidence index.)
+
+These obstructions apply specifically to predicting a \emph{relative increment}.
+Given relative counters operating at both $M$ and $M+1$ clauses, one can estimate the increment by taking their quotient, and such a predictor can indeed be sensitive to a single clause.
+Moreover, a counting guarantee at $\lfloor xn\rfloor$ clauses alone does not automatically extend to $\lfloor xn\rfloor+1$ clauses; the reduction in \cref{th:reverse} preserves the clause density by introducing an isolated variable and summing over signs.
+Accordingly, these sensitivity results leave open whether general polynomial-time counting algorithms exist in this regime.

@@ -167,9 +167,13 @@
     \[
         \alphaCond(k)=\alphaBethe(k)=x_\dagger(k)=2^k\log 2-\frac32\log 2+o_k(1).
     \]
-    The overlap-deviation and averaged local weak convergence criteria have the same threshold, and for Lebesgue-almost every density between this threshold and satisfiability the expected mean squared two-point covariance has positive limsup (so the two-point correlation threshold also equals $x_\dagger(k)$).
+    The overlap-deviation and averaged local weak convergence thresholds also equal $x_\dagger(k)$.
+    At every fixed density strictly between $x_\dagger(k)$ and satisfiability, the averaged close-pair probability has positive liminf, and for Lebesgue-almost every such density the expected mean squared two-point covariance has positive limsup (so the two-point correlation threshold also equals $x_\dagger(k)$).
 
-    For every fixed $0\le\alpha<\alphaCond(k)$, given a formula $F$ on $n$ variables with $\lfloor\alpha n\rfloor$ independent random clauses and a binary integer precision parameter $j=\lceil\log_2(1/\eps)\rceil\ge 1$ (targeting relative error $2^{-j}\le\eps\le 1/2$), our algorithm approximates the number of solutions in $(n/\eps)^{O_{k,\alpha}(1)}$ bit operations.
+    Fix $0<\delta<\log 2-\frac12$ and take $k$ sufficiently large depending on $\delta$.
+    At density $2^k\log 2-\frac32\log 2+\delta$, for every $0<\eta<1$ there is a finite $K=K(k,\delta,\eta)$ such that, for all sufficiently large $n$, with probability at least $1-\eta$ the formula is satisfiable and its $K$ largest Hamming clusters carry at least $1-\eta$ of the solution mass.
+
+    For every fixed $0\le\alpha<\alphaCond(k)$, given a formula $F$ on $n$ variables with $\lfloor\alpha n\rfloor$ independent random clauses and an accuracy parameter $0<\eps\le 1/2$, our algorithm approximates the number of solutions in time $(n/\eps)^{O_{k,\alpha}(1)}$.
     With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all clause prefixes of $F$ and all $0<\eps\le 1/2$.
     This extends polynomial-time approximate counting well beyond the reconstruction threshold, into a regime where no efficient algorithm is known for finding even a single solution.
 
@@ -203,8 +207,6 @@
 \hypersetup{pageanchor=true}
 \input{preface}
 \clearpage
-
-\clearpage
 \tableofcontents
 \clearpage
 
@@ -214,44 +216,33 @@
 \input{section/introduction}
 \input{section/preliminaries}
 \input{section/probes}
-\input{section/tree}
-\input{section/stability}
-\input{section/comparison}
-\input{section/exceptional-pairs}
+\input{section/local-entropy}
+\input{section/hamming-balls}
 \input{section/bootstrap}
-\input{section/location}
-\input{section/deletion-paths}
-\input{section/moments}
-\input{section/counting}
-\input{section/cutoff}
+\input{section/counting-algorithm}
 \input{section/barrier}
 \input{section/condensation}
+\input{section/clusters}
 
 \section*{AI Methodology}
-The proofs and analysis of this paper were developed by large language models.
-ChatGPT Dot proposed a potential improvement for approximate counting of random $k$-SAT solutions, and ChatGPT 6.3 Astra Pro then developed the main results of this paper.
-The three authors claim no credit for the results presented above, and guided ChatGPT 6.3 Astra using the Codex harness to write this paper in order to better understand approximate counting and random SAT formulas under the predictions of statistical physics and Gemini polished the writing and logics of the proofs.
-Nevertheless, the authors take full responsibility for this work.
+The ideas and detailed proofs in this paper were developed by large language models.
+The algorithm and proofs for approximate counting below the Bethe threshold were primarily developed by ChatGPT 6.3 Astra, while the equivalence between the condensation and Bethe thresholds, along with the other exact characterizations, was primarily developed by Gemini 4 Neon.
+Both ChatGPT and Gemini also assisted in writing the manuscript.
+The authors take full responsibility for its contents.
 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
+{\raggedright
 \bibliographystyle{alpha}
-\bibliography{refs}
+\bibliography{refs}}
 
 \clearpage
 \appendix
 \input{appendix/rates}
-\input{appendix/conditioning}
-\input{appendix/unicyclic}
-\input{appendix/cores}
-\input{appendix/mass}
-\input{appendix/sensitivity}
-\input{appendix/residual}
-\input{appendix/recovery}
-\input{appendix/spectrum}
-\input{appendix/conditional}
-\input{appendix/discussion}
-\input{appendix/equivalence}
+\input{appendix/obstructions}
+\input{appendix/cluster-spectrum}
+\input{appendix/cluster-recovery}
+\input{appendix/conditional-counting}
 
 \end{document}

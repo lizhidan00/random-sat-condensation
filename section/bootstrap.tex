@@ -1,28 +1,30 @@
 % !TeX root = ../random-sat-condensation.tex
-\section{The Free Entropy Below the Crossing}\label{sec:bridge}
+\section{The Free Entropy Below the Crossing and the Location of the Bethe Threshold}\label{sec:bridge}
 
-We complete the proof of \cref{th:structure} by showing that the free entropy converges to the Bethe prediction below $x_\dagger$; together with \cref{lem:loss-above-crossing}, this establishes $\alphaBethe(k)=x_\dagger$.
+We complete the proof of \cref{th:structure} by showing that the free entropy converges to the Bethe prediction below $x_\dagger$ (establishing $\alphaBethe(k)=x_\dagger$ together with \cref{lem:loss-above-crossing}), and we then determine the large-$k$ asymptotic expansion of $x_\dagger$.
 The main difficulty in applying \eqref{eq:goal} is that it bounds the \emph{number} of exceptional pairs, whereas bounding the probability that two independent uniform solutions form such a pair also requires a lower bound on the number of solutions.
 We obtain this lower bound by adding the clauses one at a time.
 
-Fix $0\le a<x_\dagger$ and $m=\lfloor an\rfloor$.
+Throughout this section, $k$ is fixed and sufficiently large.
+For the proof of \cref{pr:bootstrap} in Subsections~6.1--6.4, fix $0\le a<x_\dagger$ and $m=\lfloor an\rfloor$.
 By \cref{lem:cross} and the strict monotonicity of $B$ from \eqref{eq:tree}, we have $B(a)>B(x_\dagger)=\su(x_\dagger)\ge 0$.
 We may therefore decrease $g>0$ in \eqref{eq:goal} if necessary so that $g<B(a)/4$, which guarantees that $L_i=\cB_i e^{-gn}\ge e^{3gn}\ge 1$ for every $0\le i\le m$, where $\cB_i=e^{nB(i/n)}$.
+(The general negative-moment and deletion-path lemmas, \cref{lem:shortqueue,lem:deletion-set}, do not require $g<B(a)/4$ or $m=\lfloor an\rfloor\ge 1$, and apply to arbitrary $g,\rho>0$ satisfying \eqref{eq:goal} and all $0\le i\le m\le\lfloor an\rfloor$.)
 For $0\le i\le m$, define
 \[
     Q_i^f=\log\max(Z(F_i),L_i) \qquad\text{and}\qquad T_i=Q_i^f-Q_{i+1}^f\quad (i<m).
 \]
 Since $Z(F_i)$ and $L_i$ are both nonincreasing in $i$, we have $T_i\ge0$, and furthermore $0\le\log(L_i/L_{i+1})\le\|B'\|_\infty$ (taking the supremum over $[0,x_+]$).
-The following proposition is the main result of this section.
+The following proposition establishes the free entropy limit below $x_\dagger$.
 \begin{proposition}\label{pr:bootstrap}
-    For each fixed $0\le a<x_\dagger$ and $m=\lfloor an\rfloor$,
+    For every sufficiently large fixed $k$, each fixed $0\le a<x_\dagger$, and $m=\lfloor an\rfloor$,
     \[
         \max_{j\le m}|\bbE Q_j^f-nB(j/n)|=o(n),\qquad \Prb(\forall j\le m:\ Z(F_j)\ge\cB_j e^{-gn/2})=1-O_{k,a}(1/n).
     \]
     In particular, $n^{-1}\log Z(F_m)\to B(a)$ in probability; holding for all $0\le a<x_\dagger$, this together with \cref{lem:loss-above-crossing} yields $\alphaBethe(k)=x_\dagger$.
 \end{proposition}
 
-We assume $m\ge1$, since the case of an empty formula is immediate.
+In Subsections~6.1--6.4 we assume $m\ge1$, since the case of an empty formula is immediate.
 The proof proceeds in two steps.
 First, we bound the second moment of $T_i$ uniformly in $i$ without assuming a lower bound on $Z(F_i)$.
 Second, we show that whenever the floor is inactive with sufficiently high probability at a single prefix, the expected increment is close to the corresponding increment of $-nB$.
@@ -157,7 +159,7 @@ The two events in the estimate below play distinct roles: the hereditary event $
 \end{proof}
 
 \paragraph{Application to one additional clause.}
-For the remainder of this section, take
+For \cref{lem:logmoment} (and again in \eqref{eq:shortpath} and \cref{lem:single} below), take
 \[
     J=\lceil16\log n\rceil,\qquad q_n=\lceil(\log n)^2\rceil,\qquad M_*=n^8 .
 \]
@@ -182,13 +184,13 @@ and the ratio of consecutive upper bounds is at most $eC_k(l+1)/n$.
     \[
         \Prb(V_i>t)\le 2 e^{Ap-st}+O_k(n^{-3})+e^{-cn}.
     \]
-    Integrating $2t\,\Prb(V_i>t)$ up to $t_0$ yields an $O_k(1)$ contribution, while above $t_0$ the bound $V_i\le n\log 2$ (from $L_i\ge 1$) gives a contribution of at most $(n\log 2)^2\Prb(V_i>t_0)=O_{k,a}(n^{-1})$.
+    Integrating $2t\,\Prb(V_i>t)$ up to $t_0$ yields an $O_{k,a}(1)$ contribution, while above $t_0$ the bound $V_i\le n\log 2$ (from $L_i\ge 1$) gives a contribution of at most $(n\log 2)^2\Prb(V_i>t_0)=O_{k,a}(n^{-1})$.
     Hence $\bbE T_i^2=O_{k,a}(1)$.
 
     To bound the variance, the case $j=0$ is immediate.
     For $j\ge 1$, let $Q_j^{f,(l)}$ be obtained from $Q_j^f$ by resampling the $l$-th clause independently.
     Deleting the $l$-th clause from both the original and the resampled lists yields the same $(j-1)$-clause formula; subtracting $Q_j^f$ and $Q_j^{f,(l)}$ from the floored logarithm of this common formula (with floor $L_{j-1}$) produces two random variables each having the marginal law of $T_{j-1}$.
-    Therefore, the Efron--Stein inequality gives
+    Therefore, the Efron--Stein inequality~\cite{BLM13} gives
     \[
         \Var Q_j^f \le \frac12\sum_{l=1}^j \bbE\big((Q_j^f-Q_j^{f,(l)})^2\big) \le 2j\,\bbE T_{j-1}^2 = O_{k,a}(n). \qedhere
     \]
@@ -203,7 +205,7 @@ Let $d_i(U)$ count the clauses of $F_i$ meeting $U$, and on satisfiable formulas
     D_i(U)=\frac{Z(F_i)} {2^{|U|}Z(F_i\del U)(1-p)^{d_i(U)}} .
 \]
 Notice that $D_i(U)$ depends only on the set $U$ of deleted variables and equals the product of the normalizing constants along any recursive path deleting precisely $U$.
-Let $\mathcal L_i$ denote the event that $\mathcal P_0(F_i)$ and $\mathcal H_0(F_i)$ hold and $Z(F_i)\ge\cB_i e^{-gn/2}$.
+Let $\mathcal L_i$ denote the event that $\mathcal P_0(F_i)$ and $\mathcal H_0(F_i)$ hold (with whichever expansion threshold $q_n$ is in force) and $Z(F_i)\ge\cB_i e^{-gn/2}$.
 
 \begin{lemma}\label{lem:deletion-set}
     Take $J,q_n,M_*$ as in \cref{lem:shortqueue}.
@@ -226,7 +228,8 @@ Let $\mathcal L_i$ denote the event that $\mathcal P_0(F_i)$ and $\mathcal H_0(F
 
     \paragraph{A fixed set of deleted variables.}
     Fix $U\subseteq[n]$ of size $u\in[1,h]$.
-    For each clause of $F_i$, expose its slots hitting $U$, the variable labels in those slots, and the signs in those slots only if the clause hits $U$ at least three times; this exposure determines both the event $\{U\in\mathcal U\}$ and $d=d_i(U)$.
+    For each clause of $F_i$, expose its slots hitting $U$ and the variable labels in those slots; expose the literal signs in those slots only if the clause hits $U$ at least three times.
+    This exposure already determines both the reachability event $\{U\in\mathcal U\}$ and $d=d_i(U)$.
     On $\mathcal H_0(F_i)$, any $l\le q_n$ clauses each hitting $U$ at least three times contain at least $(k-2)l-(k-3)l=l$ distinct variables in $U$.
     In particular, there can be at most $u$ such clauses, since otherwise any $u+1\le q_n$ such clauses would contain at least $u+1$ distinct variables in $U$, contradicting $|U|=u$.
     By Hall's marriage theorem, these clauses can be matched to distinct variables in $U$.
@@ -360,10 +363,12 @@ The next lemma compares a joint moment with the product of the corresponding BP 
     Write $c_I$ for $(-p/(1-p))$ raised to the number of nonempty choices, $\chi_I$ for the product of the selected signs, $\pi_I\in\{0,1\}$ for the parity of the number of times $v$ is selected, and $B_I$ for the set of nonpivot variables selected an odd number of times.
     Under a uniform spin at $v$ independent of a uniform solution of $G'=G\del v$, the normalized product of the incident clause indicators has expectation $D_v$, while multiplying by $\sigma_v\prod_{u\in T}\sigma_u$ before taking this expectation selects precisely the patterns with $\pi_I=1$.
     Hence, on $\mathcal G_{a'}$,
-    \begin{align*}
+    \begin{equation}\label{eq:walsh-true}
+    \begin{aligned}
         D_v&=\sum_{\pi_I=0}c_I\chi_I m_{G'}(B_I),\\
         N_v(T)=D_v m_G(T\cup\{v\}) &=\sum_{\pi_I=1}c_I\chi_I m_{G'}(T\sym B_I).
-    \end{align*}
+    \end{aligned}
+    \end{equation}
 
     \paragraph{The error in one BP update.}
     Replacing the true child moments by the child BP products $y_{G',L}$ in the same two sums defines $D^*$ and $N^*$.
@@ -397,12 +402,12 @@ The next lemma compares a joint moment with the product of the corresponding BP 
     Conditional on $R$, $v$, $T$, the incident clause indices, their unsigned variable positions, and $G'$, the child errors and $\mathcal W'$ are fixed while all signs of the removed clauses are independent and fair; distinct patterns are therefore orthogonal in these signs even when variable labels repeat.
     Next, integrate over $G'$ conditional only on the remaining data: under this conditioning, the $m'-D$ missed clauses form an ordinary independent formula on $N-1$ variables, with $0\le m'-D\le i$ and $|R'|\ge r-1\ge k^2h-(h-(a'-1))$, while $R'$ and each query set $A_I$ are fixed.
     This bounds the two difference contributions together by
-    \[
+    \begin{equation}\label{eq:bI-AI}
         3\,\bbE\sum_{I\ne\varnothing} b_I c_I^2 E_{a'-1}^{m'-D}(|R'|,|A_I|), \qquad (b_I,A_I)= \begin{cases}
             (1,T\sym B_I),&\pi_I=1,\\
             (\lambda^{t-1},B_I),&\pi_I=0 .
         \end{cases}
-    \]
+    \end{equation}
     Here, the empty pattern has zero error, and no neighborhood, layer, or parent test remains in the law of the child.
 
     \paragraph{Closing the induction.}
@@ -535,3 +540,143 @@ The following proposition shows why the deletion budget and the exponent in the 
     Even with $r=0$, letting fixed prefixes approach $x_\dagger$ rules out any uniform positive gap $g$.
     Note that these obstructions concern only the specific normalization and simultaneous tests in \eqref{eq:goal}; they do not imply any computational lower bound.
 \end{proof}
+
+\subsection{Asymptotic location of the Bethe threshold}\label{sec:location}
+
+By \cref{pr:bootstrap}, the Bethe threshold equals the entropy crossing $x_\dagger$.
+We now locate this crossing up to an additive $o_k(1)$ term.
+By \eqref{eq:tree}, an error of order $p$ in $B(x_\dagger)$ corresponds to a constant-order error in $x_\dagger$, so our goal is to establish $B(x_\dagger)=p\log 2+o_k(p)$.
+
+There are two ways of estimating $K_{F_j}(\sigma)$.
+For a fixed assignment $\sigma$, conditioning on $\sigma\in\Sol(F_j)$ makes the numbers of clauses supported by the different variables straightforward to analyze after Poissonization.
+On the other hand, \eqref{eq:ball} estimates $K_{F_j}(\sigma)$ for all but a small number of solutions of the ordinary random formula.
+To compare the two estimates, it suffices to find a single solution that satisfies both; only this final step invokes \cref{pr:bootstrap}.
+
+\begin{lemma}[The size of a planted Hamming ball]\label{lem:planted}
+    Fix $0<\zeta<1/100$.
+    For sufficiently large $k$ and then $n$, let $j/n\in I$ and fix an assignment $\sigma$.
+    Conditional on $\sigma\in\Sol(F_j)$, with probability at least $1-e^{-c_\zeta pn}$,
+    \[
+        (1-2\zeta)p\log2\le n^{-1}\log K_{F_j}(\sigma) \le p(\log2+4\zeta),
+    \]
+    where $c_\zeta>0$ is independent of sufficiently large $k$.
+\end{lemma}
+\begin{proof}
+    In the planted model, each clause independently chooses a uniformly random $k$-subset of variables and draws its set of true literals uniformly among the $2^k-1$ nonempty subsets.
+    First replace the number of clauses by a $\Poi(j)$ random variable.
+    Recall that a clause supports $v$ if its only true literal under $\sigma$ is at $v$.
+    By Poisson thinning, the supports at distinct variables $v$ form independent Poisson processes of mean
+    \[
+        \ell=\frac{jkp}{n(1-p)}=k\log2+O(1/k),
+    \]
+    and in each support the other $k-1$ variables form a uniformly random subset of the remaining $n-1$ variables.
+    Let $A$ be the set of variables with no support.
+    Its size follows a binomial distribution with success probability $e^{-\ell}=(1+O(1/k))p$, so for sufficiently large $k$ a Chernoff bound gives $(1-\zeta)pn\le |A|\le(1+\zeta)pn$ with failure probability at most $2\exp(-\zeta^2pn/20)$.
+
+    \paragraph{Lower bound.}
+    Condition on the support processes (and hence on $A$) with $(1-\zeta)pn\le|A|\le(1+\zeta)pn$.
+    In the Poissonized model, clauses with two or more true literals remain independent Poisson processes.
+    For each true set of $l\ge 2$ positions, the probability that all of its variables lie in $A$ is at most $(|A|/n)^l$, so the expected number of clauses with at least two true literals and \emph{all} of their true variables in $A$ is at most
+    \[
+        \frac{jp}{1-p}\sum_{l=2}^k\binom kl (|A|/n)^l=O(k^2p^2 n).
+    \]
+    For sufficiently large $k$, this mean is at most $\zeta pn/4$, and therefore the Poisson upper tail at $\zeta pn$ is at most $(e/4)^{\zeta pn}$.
+    In each such clause, select one true literal and keep its variable fixed at its value under $\sigma$.
+    Every remaining variable in $A$ can then be flipped freely and simultaneously, since every other clause has at least one true variable outside $A$.
+    These flips remain within Hamming distance $\theta n$ because $(1+\zeta)p<\theta$, and on the events above at least $(1-2\zeta)pn$ variables of $A$ are free, yielding $K_{F_j}(\sigma)\ge 2^{(1-2\zeta)pn}$.
+
+    \paragraph{Upper bound.}
+    Condition on $A$ satisfying $(1-\zeta)pn\le|A|\le(1+\zeta)pn$.
+    Outside $A$, the support processes remain independent, each conditioned to be nonempty.
+    For a solution $\tau$ in the Hamming ball around $\sigma$, let $B=\{v\notin A:\tau_v\ne\sigma_v\}$ and write $|B|=yn$.
+    Every support of every variable $v\in B$ must contain at least one other variable in $A\cup B$.
+    For a fixed set $B$ with $0<y\le k^{-3}$, a union bound over the $k-1$ other variable positions shows that each support of $v$ hits $A\cup B$ with probability at most $q_y=2k(2p+y)$.
+    By Poisson thinning, the probability that $v$ has no missing supports and at least one hitting support is at most $e^{-\ell}(e^{\ell q_y}-1)$.
+    Dividing by $1-e^{-\ell}$, the probability that the support process of $v$ is nonempty, yields the conditional bound
+    \[
+        \frac{e^{-\ell}(e^{\ell q_y}-1)}{1-e^{-\ell}}\le C p k^2(p+y),
+    \]
+    since $\ell q_y=O(1/k)$.
+    Conditional on $A$, these events are independent across $v\in B$, and because the test allows a support to meet any variable of $A$ regardless of whether that variable is flipped, a union bound over $B$ suffices.
+    For $y\ge\zeta p/k$, the base below is at most $C e p k^2(1+k/\zeta)\le e^{-k/2}$ for sufficiently large $k$ (since $p=e^{-k\log 2}$ and $\log 2>1/2$), so the union bound over all choices of $B$ of size $yn$ gives
+    \[
+        \left(\frac{e}{y}C p k^2(p+y)\right)^{yn}\le e^{-kyn/2}.
+    \]
+    Summing over the at most $n$ possible sizes $yn\ge\zeta pn/k$ contributes at most $n e^{-\zeta pn/2}$ to the failure probability for each such $A$.
+    On the complementary event, counting all subsets of $A$ together with all outside flip sets $B$ of size at most $\zeta pn/k$ yields at most
+    \[
+        2^{(1+\zeta)pn}\exp(nH_2(\zeta p/k))\le\exp((\log 2+4\zeta)pn)
+    \]
+    solutions in the ball, using $H_2(x)\le x\log(e/x)$.
+    Finally, conditioning the Poisson clause count back to $j$ costs a factor $O_k(\sqrt n)$ by Stirling's formula, and reducing $c_\zeta$ absorbs this factor together with the sum of the three tail bounds.
+\end{proof}
+
+\begin{proposition}\label{pr:location}
+    As $k\to\infty$,
+    \[
+        B(x_\dagger)=p\log2+o_k(p),\qquad x_\dagger=x_*+o_k(1),\qquad x_*=2^k\log2-\tfrac32\log2 .
+    \]
+\end{proposition}
+\begin{proof}
+    Fix $\zeta\in(0,1/100)$, take $k$ sufficiently large, and fix $z\in(x_-,x_\dagger)$.
+    With $j=\lfloor zn\rfloor$ and $x=j/n$, let $X$ count the solutions of $F_j$ for which the conclusion of \cref{lem:planted} fails.
+    Conditioning on each assignment being a solution and summing over all $2^n$ assignments yields
+    \[
+        \bbE X\le 2^n(1-p)^j e^{-c_\zeta pn} \le e^{n(B(x)-c_\zeta p/2)},
+    \]
+    where \eqref{eq:tree} is used only at precision $o_k(p)$.
+    By Markov's inequality, $X\le e^{n(B(x)-c_\zeta p/4)}$ with high probability.
+    Meanwhile, for any fixed $\eps>0$, \eqref{eq:ball} bounds the number of solutions failing the tree prediction by $e^{n(B(x)-b)}$ with high probability for some $b>0$.
+    Choose $\eta\in(0,\min(b,c_\zeta p/4))$.
+    By \cref{pr:bootstrap}, the total number of solutions exceeds $e^{n(B(x)-\eta)}$ with probability tending to one.
+    For all sufficiently large $n$, the sum of the two exceptional counts is strictly smaller than this lower bound, so with high probability there exists at least one solution satisfying both estimates.
+    By continuity of $\su$ and then letting $\eps\downarrow 0$, we obtain the deterministic inequalities
+    \[
+        (1-2\zeta)p\log2\le\su(z)\le p(\log2+4\zeta).
+    \]
+    Letting $z\uparrow x_\dagger(k)$ at this fixed $k$ (using continuity from \cref{pr:slope}, without needing any uniformity in the count slack as $z$ approaches $x_\dagger(k)$) and recalling that $B(x_\dagger(k))=\su(x_\dagger(k))$ gives
+    \[
+        \forall\zeta\in(0,1/100)\quad\exists k_0(\zeta)\quad\forall k\ge k_0(\zeta),\qquad
+        (1-2\zeta)\log 2\le\frac{B(x_\dagger(k))}{p}\le\log 2+4\zeta .
+    \]
+    Taking $\liminf_{k\to\infty}$ and $\limsup_{k\to\infty}$ first, and then letting $\zeta\downarrow 0$, yields $B(x_\dagger)=\su(x_\dagger)=p\log2+o_k(p)$.
+    Substituting this into \eqref{eq:tree} gives
+    \[
+        x_\dagger=\frac{\log2-p\log2+o_k(p)} {p+p^2/2+O(p^3)} =2^k\log2-\tfrac32\log2+o_k(1). \qedhere
+    \]
+\end{proof}
+
+The leading-order expansion agrees with the cavity prediction in \cite[Eq.~(80)]{MRTS}.
+The following two calculations illustrate the distinction between a typical solution count in the ordinary model and an expectation under planting.
+
+\subsection{Close pairs and the failure of the second moment}\label{sec:close-second-moment}
+Let $X_u$ count ordered pairs of solutions agreeing on $un$ coordinates, rounded to the nearest integer.
+Fix a constant $C$, set $x=2^k\log2-C$, and take $u=1-p$.
+The first-moment calculation in \cref{sec:pairs-fixed} gives
+\[
+    \begin{aligned}
+        \lim_{n\to\infty}\frac1n\log\frac{\bbE X_u}{(\bbE Z)^2} &=H_2(u)-\log2+x\log\frac{1-2p+pu^k}{(1-p)^2}\\
+        &=p(1+\tfrac12\log2-C)+O(k^2p^2).
+    \end{aligned}
+\]
+Indeed, $H_2(p)=p(k\log2+1)+O(p^2)$ and the logarithmic ratio is $p+(\tfrac12-k)p^2+O(k^2p^3)$, while rounding the agreement fraction to the nearest attainable value and sampling each clause without replacement both incur vanishing error as $n\to\infty$ at fixed $k$.
+The exponent is positive for fixed $C<1+\tfrac12\log2$ and sufficiently large $k$.
+In particular, choosing $\frac32\log2<C<1+\frac12\log2$ gives $x<x_\dagger$ for all sufficiently large $k$, yet $\bbE X_u$ is exponentially larger than $(\bbE Z)^2$.
+By contrast, \eqref{eq:goal} bounds $X_u$ by an exponentially small fraction of $\exp(2nB(x))$ on a typical formula.
+
+\paragraph{An upper bound from planting alone.}
+A direct argument also yields a strict deficit in free entropy at any fixed positive offset above $x_*$.
+For any fixed $0<\delta<\log2-1/2$, set $x=x_*+\delta$, $j=\lfloor xn\rfloor$, $\zeta=\delta/100$, $M=2^n(1-p)^j$, and $K=2^{(1-2\zeta)pn}$.
+For sufficiently large $k$, we have $x=x_*+\delta\in(x_-,x_+)$, so $j/n\in I$ for large $n$ and \cref{lem:planted} applies.
+Moreover,
+\[
+    n^{-1}\log M=(\log2-\delta)p+O(p^2)+O(1/n),\qquad n^{-1}\log(K/M)\ge\delta p/2
+\]
+for sufficiently large $k$ and then $n$.
+\Cref{lem:planted} bounds the expected number $X_{<K}$ of solutions with Hamming ball size below $K$ by $Me^{-c_\zeta pn}$.
+Whenever $Z<K$, every solution has this property, so Markov's inequality gives
+\[
+    \Prb(Z>Me^{-c_\zeta pn/2}) \le \Prb(Z\ge K)+\Prb(X_{<K}>Me^{-c_\zeta pn/2}) \le M/K+e^{-c_\zeta pn/2}.
+\]
+By \eqref{eq:tree}, it follows that $n^{-1}\log Z\le B(x)-c_\zeta p/4$ with high probability.
+This one-sided argument uses only planting and the tree calculation, supplying an independent verification of the upper bound on $\alphaBethe(k)$ at fixed additive offsets above $x_*$.

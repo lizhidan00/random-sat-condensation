@@ -30,7 +30,7 @@ Thus $\cE_b(G)$ counts ordered pairs $(\sigma,\tau)\in\Sol(G)^2$ with $|R(\sigma
 Later we also use $R$ to denote the reservoir of variables in a moment table, or the radius of a local neighborhood, where the meaning will be clear from context.
 
 \paragraph{Satisfiability at a fixed clause count.}
-We invoke the satisfiability threshold $\alphaSAT(k)$ of Ding, Sly, and Sun~\cite[Theorem~1 and (1.3)]{DSS} for deterministic sequences $m/n\to x$.
+We invoke the satisfiability threshold $\alphaSAT(k)$ of Ding, Sly, and Sun~\cite[Theorem~1 and (1.3)]{DSS} (together with the matching upper bound in~\cite{DSS,COP16}) for deterministic sequences $m/n\to x$.
 Their model uses a Poisson number of clauses, where the $k$ variables of each clause are sampled independently with replacement.
 If $x<\alphaSAT(k)$, choose $y\in(x,\alphaSAT(k))$ and sample their model at density $y$, retaining the first $m$ clauses that have $k$ distinct variables.
 Since each clause contains a repeated variable with probability $O_k(1/n)$, by Poisson thinning the number of clauses with $k$ distinct variables is at least $m$ with high probability.
@@ -68,11 +68,11 @@ Indeed, a child clause whose root literal is false is satisfied with probability
 
 The clause normalization is $1-P$, while the incidence normalization is $1-QS$ with $Q\sim\mu$ independent of $S$.
 Since these have the same distribution, the clause and incidence contributions to the Bethe functional combine to $(x-kx)\ell(\mu)=-(k-1)x\ell(\mu)$, with all three terms evaluated at the same input law.
-For a related analysis of BP at positive temperature, see~\cite{CMR}.
+For background on belief propagation and Bethe free energy on sparse random factor graphs, see~\cite{MM09,DM10}; for related analyses of random $k$-SAT at positive temperature, see~\cite{Tal01,CMR}.
 The next lemma establishes the required tree estimates directly for hard constraints.
 
 \begin{lemma}\label{lem:tree-input}
-    There exists a universal constant $C>0$ such that for every sufficiently large $k$ and every $0\le x\le 1/p$, the iterates $\mu_{x,t}$ converge weakly (in fact, their log odds converge in $L^2$) to a fixed point $\mu_x$ of $\BP_x$, and the $\liminf$ in \cref{def:bethe} is a limit.
+    There exists a universal constant $C>0$ such that for every sufficiently large $k$ and every $0\le x\le 1/p$, the iterates $\mu_{x,t}$ converge weakly (in fact, their log odds converge in $2$-Wasserstein distance, and in $L^2$ and almost surely on a common infinite Poisson tree) to a fixed point $\mu_x$ of $\BP_x$, and the $\liminf$ in \cref{def:bethe} is a limit.
     Let $Q\sim\mu_x$, $\ell_x=\ell(\mu_x)$, and $A_x=\bbE\log(W_0+W_1)$ at this fixed point.
     Uniformly over $x\in[0,1/p]$,
     \begin{equation}\label{eq:tree}
@@ -261,3 +261,12 @@ Denote the law of this marked neighborhood by $\cT_x$, and write $\cT_x\phi$ for
 To verify that these laws are consistent across radii, sum out the last generation: each frontier variable of the smaller ball receives the BP message from its own descendant tree, and by the fixed-point identity these messages are independent with law $\mu_x$, while their normalizations cancel in the conditional spin distribution.
 By Kolmogorov's extension theorem, this projective consistency uniquely extends $\cT_x$ to the infinite marked Poisson tree.
 Note that in this construction the exterior probabilities are sampled before normalizing the spin distribution; reweighting the exterior trees by their numbers of solutions would define a different experiment.
+
+For the coupled depth truncations in \cref{sec:tree}, we realize the signed tree, all cavity BP log odds, and the spin configuration on a common probability space as follows.
+Write $q(w)=(1+e^{-w})^{-1}$ and let $\nu_x=\Law\bigl(\log(Q/(1-Q))\bigr)$ for $Q\sim\mu_x$ denote the symmetric law of the cavity log odds of spin $+1$.
+Sample the entire signed Galton--Watson tree $T$ without conditioning on survival.
+For each potential variable vertex $v$, on the event that $v$ exists in $T$, \cref{lem:tree-input} ensures that the depth-$t$ free-boundary BP log odds of spin $+1$ on its descendant cavity tree $T_v$ converge almost surely as $t\to\infty$ to a finite limit $X_v^+$ whose law conditional on existence is $\nu_x$.
+Because the potential variable vertices form a countable set, on a single full-probability event all limits $X_v^+$ exist simultaneously and satisfy the BP recursion at every variable vertex of $T$.
+Conditional on $T$, placing the boundary probabilities $q(X_v^+)$ at distance $R$ yields conditional spin distributions on the radius-$R$ balls that are projectively consistent across $R\ge 1$ by the pointwise BP recursion, and hence determine a unique probability measure on spin configurations on $T$, from which we draw one spin configuration $\sigma$.
+Averaging out the unexposed exterior subtrees recovers the exact radius-$R$ marked neighborhood law $\cT_x$ above, since the exterior subtrees at distance $R$ are independent with limiting cavity messages distributed as $\mu_x$.
+With respect to $\sigma$, set $X_v=\sigma_v X_v^+$ at every variable vertex $v$ of $T$; in particular, for the root of a separately sampled cavity tree, the aligned field $X$ follows the tilted law $m_x$ in \eqref{eq:align} below (rather than the symmetric law $\nu_x$).

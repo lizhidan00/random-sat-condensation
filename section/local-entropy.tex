@@ -1,0 +1,381 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Local Entropy on the Marked Tree and the Entropy Crossing}\label{sec:tree}
+
+This section defines the local entropy $\su$ and the local observable used with \cref{pr:local}, bounds the dependence of $\su$ on the clause density, and establishes the unique crossing between the Bethe free entropy $B$ and $\su$.
+Throughout this section, $C>0$ denotes a universal constant (independent of $k$, $x$, and $y$) that may change from line to line.
+Fix a satisfying assignment $\sigma$.
+A clause with exactly one true literal under $\sigma$ \emph{supports} the variable of that literal.
+Flipping a variable $v$ while preserving satisfiability requires simultaneously flipping at least one other variable in every clause supporting $v$, which motivates the following peeling construction.
+
+\subsection{The residual formula and the local entropy}
+
+For a set of variables $W$, a support of $v$ is \emph{blocking} with respect to $W$ if all of its variables other than $v$ lie outside $W$.
+Set $D_0=24$ (chosen to match the sparsity threshold $25>2\cdot 12$ in \cref{lem:ball-comparison}, and distinct from the signed-core peeling threshold $D_{\mathrm{core}}$ in \cref{sec:geometry}) and define recursively
+\begin{equation}\label{eq:peel}
+    \begin{aligned}
+        W_0&=\varnothing,\qquad W_\infty=\bigcup_{t\ge0} W_t,\\
+        W_{t+1}&=\{v:\text{at most }D_0\text{ supports of }v \text{ are blocking with respect to }W_t\}.
+    \end{aligned}
+\end{equation}
+The sequence $(W_t)_{t\ge 0}$ is nondecreasing because enlarging $W$ can only decrease the number of blocking supports.
+Variables in $W_t$ are called \emph{eligible} at round $t$.
+
+To form the residual formula on $W$, fix all variables outside $W$ to their values in $\sigma$, retain a clause if and only if all of its true literals belong to $W$, and within each retained clause keep every literal on a variable in $W$ (including false literals, and in particular unit clauses).
+Two variables in $W$ are adjacent if they appear together in a retained residual clause.
+For a finite connected component $\mathcal C$ of this graph, let $Z_{\mathcal C}$ denote the number of satisfying assignments of its residual formula, and define
+\[
+    h_v(W)= \begin{cases}
+        |\mathcal C|^{-1}\log Z_{\mathcal C},&v\in\mathcal C,\ |\mathcal C|<\infty,\\
+        0,&v\notin W\text{ or the component of }v\text{ is infinite}.
+    \end{cases}
+\]
+Note that $0\le h_v(W)\le\log 2$.
+On a finite formula, summing $h_v(W)$ over all variables equals the logarithm of the number of solutions agreeing with $\sigma$ outside $W$.
+
+\begin{definition}\label{def:local-entropy}
+    Let $o$ be the root of the marked tree with law $\cT_x$.
+    The \emph{local entropy} at density $x$ is
+    \[
+        \su(x)=\bbE_{\cT_x} h_o(W_\infty).
+    \]
+\end{definition}
+
+To apply \cref{pr:local}, we must approximate $\su(x)$ by a function of a bounded neighborhood.
+The next two subsections establish a recursion for the root's residual component and bound its expected size.
+
+\subsection{A recursion for the root component}
+
+At any variable $v$ other than the root, deleting the parent clause leaves its descendant subtree $T_v$, called the \emph{cavity tree} of $v$.
+We first verify that eligibility of the root $o$ at every round $t$ depends only on the cavity-tree eligibility of its children.
+More generally, we claim by induction on $t\ge 0$ that for every variable $v$ whose parent clause does not support $v$ (including $v=o$, which has no parent clause), $v\in W_t(T)$ if and only if $v\in W_t(T_v)$.
+The base case $t=0$ is immediate.
+For the inductive step, every support $g$ of $v$ in $T$ is a child clause of $v$, and since a clause supports at most one variable, no other variable $w\in\partial g\setminus\{v\}$ is supported by $g$.
+Applying the inductive hypothesis to each such $w$ both inside $T$ and inside $T_v$ yields $w\in W_t(T)\iff w\in W_t(T_w)\iff w\in W_t(T_v)$, so $g$ is blocking for $v$ at round $t$ in $T$ if and only if it is blocking in $T_v$; this closes the induction.
+
+Suppose next that a variable $v$ lies in $W_\infty(T)$, and let $u$ be a child of $v$ in $T$.
+We claim that $W_\infty(T)\cap T_u=W_\infty(T_u)$, so that $u$ is eligible in $T$ if and only if it is eligible in its cavity tree $T_u$.
+For the forward inclusion, induction on $t\ge 0$ shows $W_t(T)\cap T_u\subseteq W_t(T_u)$ because deleting the parent clause of $u$ can only remove a support of $u$ without adding any blocking supports in $T_u$.
+For the reverse inclusion, suppose $v\in W_{t_0}(T)$; then the parent clause of $u$ ceases to be blocking for $u$ from round $t_0$ onward, and induction on $s\ge 0$ yields $W_s(T_u)\subseteq W_{t_0+s}(T)$ for every variable in $T_u$.
+Taking unions over $t$ and $s$ proves $W_\infty(T)\cap T_u=W_\infty(T_u)$.
+Since the root $o$ has finite degree almost surely, $o\in W_\infty(T)$ holds if and only if at most $D_0$ child clauses of $o$ support $o$ with all $k-1$ child variables outside $W_\infty(T_w)$ (in which case all finitely many eligible children in the remaining supporting clauses enter $W_t$ by some common finite round $t$).
+
+This yields a recursive construction of the limiting residual component of an eligible root: for every child clause, retain it if all children with true literals are eligible in their cavity trees, and attach the limiting cavity components of \emph{all} eligible children in the retained clause (if there are none, the retained clause contributes a unit constraint on the root).
+
+Encode the rooted component, its incidences, and the truth values of its literals relative to the sampled assignment by a discrete type $\xi$, setting $\xi=\perp$ when the root is ineligible.
+These data determine $Z_{\mathcal C}$, since every assignment on $\mathcal C$ is specified by the set of variables on which it differs from the sampled assignment.
+Also record the log odds $X$ of the sampled root spin under its cavity marginal.
+With $q(w)=(1+e^{-w})^{-1}$ and $\nu_x$ denoting the symmetric law of the log odds of spin $+1$ induced by $\mu_x$, the law $m_x$ of $X$ satisfies
+\begin{equation}\label{eq:align}
+    m_x(\satdiff X)=2q(X)\nu_x(\satdiff X),
+\end{equation}
+because the root spin is sampled according to its marginal and both spins contribute equally by reflection symmetry.
+
+We call the pair $(X,\xi)$ a \emph{decorated message}.
+For a depth-$t$ truncation, initialize at depth $0$ with the exact cavity log odds $X$ and $\xi=\perp$, and at each subsequent step apply the eligibility and attachment rules above to the depth-$(t-1)$ child decorations.
+We use this truncation to analyze the limiting component; at finite $t$, the resulting component may differ from the component of the full set $W_t$ (see \cref{sec:conditioning}).
+
+\paragraph{The distribution of the decorated message.}
+Draw $D\sim\Poi(kx)$ and, independently for each of the $D$ child clauses, draw $k-1$ independent child messages from their cavity laws.
+Fix a candidate root spin; relative to this spin and the sampled child spins, the literal signs in the $D$ new clauses are independent and uniform.
+In clause $a$, set $Q_{aj}=q(X_{aj})$ if the $j$-th child literal is false and $Q_{aj}=1-q(X_{aj})$ otherwise, and define
+\[
+    S_a=\prod_{j=1}^{k-1}Q_{aj},\qquad \ell_a=-\log(1-S_a),\qquad X'=\sum_{a=1}^D \begin{cases}
+        \ell_a,&\text{the root literal is true},\\
+        -\ell_a,&\text{the root literal is false}.
+    \end{cases}
+\]
+Let $\xi'$ be determined by the eligibility and attachment rules above (setting $\xi'=\perp$ whenever a root clause is violated, as such outcomes carry zero weight below).
+
+\begin{lemma}\label{lem:decorated-law}
+    Let $\bbE_{\prodLaw}$ denote expectation under the product experiment described above.
+    For every bounded or nonnegative measurable function $f$, the output message $(X,\xi)$ under the marked tree law (both for the depth-$(t+1)$ truncation with depth-$t$ child inputs and, once finiteness is established, for the limiting component) satisfies
+    \[
+        \bbE_{\cT_x} f(X,\xi)=\bbE_{\prodLaw}\bigl(K f(X',\xi')\bigr),
+    \]
+    where
+    \begin{equation}\label{eq:weight}
+        K=2q(X')\prod_{a=1}^D J_a,\qquad J_a=\begin{cases}
+            1,&\text{the root literal is true},\\
+            \displaystyle\frac{\ii_{\{\text{some child literal is true}\}}}{1-S_a}, &\text{the root literal is false}.
+        \end{cases}
+    \end{equation}
+    Under the product law,
+    \begin{equation}\label{eq:J}
+        Q_{aj}\sim\mu_x,\quad \Prb(\text{child literal false}\mid Q_{aj})=Q_{aj},\quad \bbE\bigl(J_a\mid (Q_{aj})_j,\text{root sign}\bigr)=1.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Condition on the signed descendant trees and their exterior probabilities.
+    First sample the candidate root spin uniformly and draw the child assignments independently from their cavity measures.
+    Since $0<Q_{aj}<1$ almost surely by \cref{lem:tree-input}, we have $0<S_a<1$ almost surely.
+    The ratio of the normalized satisfying weight to this product weight is (with $W_0,W_1$ the cavity root weights from \cref{sec:bethe})
+    \[
+        \frac{2}{W_0+W_1} \prod_{a:\,\text{root literal false}}\ii_{\{a\text{ is satisfied}\}} =2q(X')\prod_{a=1}^D J_a,
+    \]
+    because the unnormalized weight of the candidate root spin is the product of $1-S_a$ over the clauses in which its literal is false.
+    The new literal signs are independent of the child messages since they do not appear in the cavity trees, and reflecting the root spin together with all its incident signs preserves the output expressed relative to that spin; hence the candidate root spin may be fixed in the product experiment.
+    This proves the depth-$(t+1)$ identity for every bounded measurable $f$, and monotone convergence on the truncations $f\wedge M\uparrow f$ ($M\uparrow\infty$) extends it to every nonnegative measurable $f$.
+    Once almost-sure finiteness of the limiting component is established, couple all depth truncations on the common infinite marked tree of \cref{sec:marked} (keeping the exact cavity log odds fixed while truncating only the discrete decorations at depth $t$).
+    Because the eligibility of every vertex in the finite limiting component and of the finitely many neighboring vertices on its incident clauses stabilizes at some finite depth, the truncated decoration $\xi_t$ becomes eventually constant almost surely.
+    For every bounded measurable $f$, dominated convergence (using $\bbE_{\prodLaw}[K]=1$) therefore yields the limiting identity; applying monotone convergence to $f\wedge M\uparrow f$ as $M\uparrow\infty$ then extends the limiting identity to every nonnegative measurable $f$.
+
+    To verify \eqref{eq:J}, consider a single child and write $Q$ for its falsification probability.
+    For every bounded measurable $g$, by \eqref{eq:align},
+    \[
+        \bbE\bigl(g(Q)\ii_{\{\text{literal false}\}}\bigr) =\frac12\int g(q(w))m_x(\satdiff w) =\int u g(u)\mu_x(\satdiff u).
+    \]
+    By reflection symmetry, the contribution of a true literal is $\int(1-u)g(u)\mu_x(\satdiff u)$.
+    This establishes the first two relations in \eqref{eq:J}.
+    When the root literal is false, independence across the $k-1$ children then yields conditional satisfaction probability $1-S_a$, proving the third identity.
+\end{proof}
+
+The same calculation holds when the input densities vary across child positions, using the corresponding law at each position.
+In particular, $\bbE(K\mid D)=1$ remains valid for heterogeneous inputs: first average each $J_a$ conditional on $(Q_{aj})_j$ and the root signs, and then reflect all root signs to obtain $\bbE(2q(X')\mid D)=1$.
+We emphasize that the last identity of \eqref{eq:J} need not hold after conditioning further on the child decorations (see \cref{sec:conditioning}).
+
+\subsection{Size of the root component}
+
+\begin{lemma}\label{lem:small-tree-component}
+    Let $b_0=p^{9/10}$.
+    For all sufficiently large $k$ and all $x\in I$, the probability that $o\in W_\infty$ is at most $b_0$, and the expected size of the residual component of $o$ in $W_\infty$ (counted as zero if $o\notin W_\infty$) is at most $2b_0$.
+\end{lemma}
+\begin{proof}
+    We first bound the eligibility probability at depth $t$ by induction on $t$.
+    The base case $t=0$ is trivial.
+    Suppose each child is eligible at depth $t$ with probability at most $b_0$.
+    Under the product measure reweighted by $\prod_{a=1}^D J_a$, conditional on $D$ the child clauses remain independent and each factor $J_a$ has mean $1$.
+    A clause is a blocking support of the root precisely when the root literal is true and all $k-1$ child literals are false with ineligible children.
+    On this event, $J_a=1$, so each clause is a blocking support with probability at least $p(1-b_0)^{k-1}$.
+    Since $2q(X')\le 2$, \cref{lem:decorated-law} bounds the depth-$(t+1)$ eligibility probability by
+    \begin{equation}\label{eq:rare}
+        2\Prb\bigl(\Poi(kxp(1-b_0)^{k-1})\le D_0\bigr)\le b_0,
+    \end{equation}
+    because the Poisson mean is $k\log 2+O(1/k+k^2 b_0)$ and its lower tail at $D_0$ is $O_{D_0}(k^{D_0}p)\le b_0/2$ for sufficiently large $k$.
+    This completes the induction.
+
+    Next, fix a child position in a clause $a$, let $R$ denote the product of the falsification probabilities of the other $k-2$ children, and let $V$ be the event that every true literal among those $k-2$ children belongs to an eligible variable.
+    Under the unweighted product measure,
+    \begin{equation}\label{eq:side}
+        \Prb(V)\le \bigg(\frac{1+b_0}{2}\bigg)^{k-2}\le Cp,\qquad \bbE(1-R)^{-4}\le 3^4,\qquad \bbE\bigg(\frac{\ii_V}{1-R}\bigg)\le Cp^{3/4}.
+    \end{equation}
+    Indeed, for the second bound, selecting four distinct positions among the $k-2$ children and using $1-R\ge 1-Q_{aj}$ at each of them together with \eqref{eq:tree} yields $\bbE(1-R)^{-4}\le 3^4$; the third bound follows by H\"older's inequality.
+    Notice that $J_a\le (1-R)^{-1}$ pointwise (since $S_a\le R$ whenever the root literal is false and $J_a=1$ otherwise), and this upper bound is independent of the distinguished child.
+
+    Let $M_t$ be the expected size of the depth-$t$ component.
+    The root itself contributes at most $b_0$ to $M_{t+1}$.
+    For the depth-$t$ component of a specified child in clause $a$ to be attached, the event $V$ must occur in clause $a$ and there can be at most $D_0$ blocking supports among the remaining $D-1$ clauses.
+    Summing over the choice of clause using $j\Prb(D=j)=kx\Prb(D=j-1)$, the remaining clauses have their original $\Poi(kx)$ distribution; under their product of $J$-weights, the probability of at most $D_0$ blocking supports is at most $b_0/2$ by \eqref{eq:rare}.
+    Applying \eqref{eq:side} to the marked clause and using $2q(X')\le 2$ in \cref{lem:decorated-law} yields
+    \begin{equation}\label{eq:comp}
+        M_{t+1}\le b_0+Ckx(k-1)b_0p^{3/4}M_t \le b_0+\tfrac12 M_t,
+    \end{equation}
+    where the second inequality uses $x\le x_+$ and $k^2 p^{13/20}=o_k(1)$.
+
+    Now couple all depth-$t$ truncations on the common infinite marked tree constructed in \cref{sec:marked}, keeping the exact cavity log odds at the cutoff so that the marginal laws at every depth match \cref{lem:decorated-law}.
+    Once a child is attached, it remains attached at all subsequent depths, and every finite path in the limiting component is included at some finite depth; thus the truncated component sizes increase monotonically to the limiting size.
+    Since $M_0=0$ implies $M_t\le 2b_0$ for all $t$, monotone convergence proves both claims of the lemma.
+    In particular, the limiting component is almost surely finite, and the same holds for each attached cavity component by absolute continuity in \eqref{eq:weight}.
+\end{proof}
+
+For the full peeling process \eqref{eq:peel}, the root component in $W_t$ is contained in its limiting component in $W_\infty$, because enlarging $W$ can only retain additional clauses or enlarge existing residual clauses.
+Define $h_v^{(M)}(W)$ by also setting $h_v(W)$ to zero whenever the residual component of $v$ has size greater than $M$.
+By \cref{lem:small-tree-component} and Markov's inequality, the probability that $o$ belongs to a component of size greater than $M$ is at most $2b_0/M$, uniformly in $t$.
+Moreover, all variables and incident clauses of a finite limiting component stabilize at some finite round $t$, so bounded convergence gives
+\begin{equation}\label{eq:localapprox}
+    \lim_{M\to\infty}\lim_{t\to\infty} \bbE_{\cT_x} h_o^{(M)}(W_t)=\su(x).
+\end{equation}
+For fixed $M$ and $t$, both $h_o^{(M)}(W_t)$ and the indicator of a component of size exceeding $M$ are bounded local functions: exploring the residual component can stop as soon as $M+1$ variables are found (within distance $M$ of the root), and testing eligibility at round $t$ for each encountered variable uses at most $t$ additional generations.
+
+\subsection{Density stability of the log odds}\label{sec:stab}
+
+By \eqref{eq:tree}, the Bethe free entropy decreases at rate at least $p$ as the density increases.
+Uniqueness of the crossing between $B$ and $\su$ will follow from a Lipschitz bound on $\su$ that applies to arbitrarily close densities in $I$.
+
+\begin{proposition}\label{pr:slope}
+    For all sufficiently large $k$ and all $x,y\in I$,
+    \[
+        |\su(y)-\su(x)|\le C k^3 p^{19/10}|y-x|\le \tfrac12p|y-x|.
+    \]
+\end{proposition}
+
+The proof compares the distributions of the decorated message from \cref{lem:decorated-law} at densities $x$ and $y$.
+We first control the variation of the numerical log-odds field, and then use the small eligibility probability from \cref{lem:small-tree-component} to bound the effect of perturbing the attached discrete component.
+
+\paragraph{A bound for the log odds.}
+
+For centered probability laws $\nu,\nu'$ on $\mathbb R$ with finite second moments, define
+\[
+    d_2(\nu,\nu')=\sup_{f\in C^2,\ \|f''\|_\infty\le1} \left|\int f\,\satdiff(\nu-\nu')\right|.
+\]
+Subtracting the affine part of $f$ at zero leaves the integral against $\nu-\nu'$ unchanged, so the supremum is finite.
+
+\begin{lemma}\label{lem:field-stability}
+    For all sufficiently large $k$ and all $x,y\in I$, $d_2(\nu_x,\nu_y)\le Ckp^2|x-y|$.
+\end{lemma}
+\begin{proof}
+    We compare the fixed-point equations for $\nu_x$ and $\nu_y$.
+    First, hold the Poisson mean fixed at $kx$ and switch the input law from $\nu_x$ to $\nu_y$ one child position at a time.
+    Given the other clauses, their signed sum $z$, and the remaining inputs of the marked clause, averaging over the independent root sign of that clause tests the marked input $w$ via
+    \[
+        g(w)=\tfrac12\bigl(f(z+\ell(w))+f(z-\ell(w))\bigr),\qquad \ell(w)=-\log(1-Rq(w)),
+    \]
+    where $R$ is the product of the other $k-2$ child falsification probabilities in the marked clause.
+    By symmetry, reflecting $w$ according to the sign of the child literal leaves its law unchanged.
+    Differentiating gives
+    \[
+        \ell'(w)=\frac{Rq(w)(1-q(w))}{1-Rq(w)}\le\min\bigl(R,q(w)\bigr),
+        \qquad \ell''(w)=\ell'(w)\bigl(1-2q(w)+\ell'(w)\bigr),
+    \]
+    and since $0\le\ell'\le q\le 1$, we have $|1-2q+\ell'|\le 1$ and hence $|\ell''|\le R$.
+    Since $|f'(z+\ell)-f'(z-\ell)|\le 2\ell\|f''\|_\infty\le 2\ell$, the second derivative of $g$ satisfies
+    \[
+        |g''(w)|=\left|\tfrac12\bigl(f''(z+\ell)+f''(z-\ell)\bigr)(\ell')^2+\tfrac12\bigl(f'(z+\ell)-f'(z-\ell)\bigr)\ell''\right|
+        \le (\ell')^2+\ell|\ell''|\le R^2+\frac{R^2}{1-R}.
+    \]
+    Separating one factor for $(1-R)^{-1}$ and using $\bbE Q^2\le 1/4+k^2p$ on the remaining $k-3$ positions shows that $\bbE[R^2+R^2/(1-R)]=O(p^2)$.
+    Because the expected number of input positions is $kx(k-1)$, the total change in $\bbE f$ from switching all inputs is at most $Ck^2 p\,d_2(\nu_x,\nu_y)$.
+
+    Next, with the input law fixed at $\nu_y$, couple the two Poisson clause counts by adding $\Poi(k|x-y|)$ independent clauses to the smaller star.
+    The added signed sum $U$ is independent of the old field and has mean zero.
+    Using $h(S)^2\le S^2/(1-S)$ (from the proof of \cref{lem:tree-input}) and \eqref{eq:tree},
+    \[
+        \bbE U^2=k|x-y|\bbE h(S)^2 \le k|x-y|\bbE\frac{S^2}{1-S} \le Ckp^2|x-y|.
+    \]
+    By Taylor's theorem, $\bigl|\bbE\bigl(f(z+U)-f(z)\bigr)\bigr|\le\frac12\bbE U^2$ for every $z\in\mathbb R$.
+    Taking the supremum over admissible $f$ and invoking the fixed-point identities yields
+    \begin{equation}\label{eq:d2}
+        d_2(\nu_x,\nu_y)\le C k^2p\,d_2(\nu_x,\nu_y)+Ckp^2|x-y| \quad \Longrightarrow\quad d_2(\nu_x,\nu_y)\le Ckp^2|x-y|
+    \end{equation}
+    for all sufficiently large $k$.
+\end{proof}
+
+By \eqref{eq:align}, for every $f\in C^2(\mathbb R)$ with $\|f\|_{C^2}=\max_{0\le j\le 2}\|f^{(j)}\|_\infty\le 1$, the product $2q f$ has uniformly bounded second derivative, and hence
+\[
+    \bigg|\int f\,\satdiff(m_x-m_y)\bigg| =\bigg|\int 2q f\,\satdiff(\nu_x-\nu_y)\bigg| \le C d_2(\nu_x,\nu_y).
+\]
+
+\subsection{A bound for the decorated message}
+
+\begin{proof}[Proof of \cref{pr:slope}]
+    Let $\cM_x$ denote the law of the limiting decorated message $(X,\xi)$ at density $x$, whose component is finite almost surely by \cref{lem:small-tree-component}.
+    Define
+    \[
+        \Delta=\sup_f\bigg|\int f\,\satdiff(\cM_x-\cM_y)\bigg|,
+    \]
+    where the supremum runs over all functions $f$ satisfying $f(w,\perp)=0$ and $\sup_{\xi}\|f(\cdot,\xi)\|_{C^2}\le1$ (allowing arbitrary dependence on the discrete type $\xi$).
+    In particular, $|f(w,\xi)|\le\ii_{\{\xi\ne\perp\}}$ implies $\Delta\le 2b_0<\infty$.
+    Let $\Psi_z$ denote the update operator of \eqref{eq:weight} at Poisson mean $kz$, so that $\cM_x=\Psi_x\cM_x$ and $\cM_y=\Psi_y\cM_y$ by the recursive construction.
+    For every admissible $f$,
+    \[
+        |(\cM_x-\cM_y)f| \le |(\Psi_x\cM_x-\Psi_x\cM_y)f| +|(\Psi_x\cM_y-\Psi_y\cM_y)f|.
+    \]
+
+    \paragraph{Changing the input distribution.}
+    Hold the clause rate at $kx$ and switch the child input positions from $\cM_x$ to $\cM_y$ one at a time.
+    For a marked child in clause $a$, holding all other data (including its relative sign) fixed, write $G(w,\xi)=K f(X',\xi')$ for the weighted output test.
+    Whenever the other clauses alone contain more than $D_0$ blocking supports, the root is ineligible and $G$ vanishes.
+    Let $H$ indicate that the other clauses contain at most $D_0$ blocking supports, and set $J_-=\prod_{b\ne a}J_b$.
+    With $R$ and $V$ as in \eqref{eq:side}, we have
+    \begin{align}
+        \|G(\cdot,\perp)\|_{C^2}&\le C H J_-/(1-R),\nonumber\\
+        \sup_\xi\|G(\cdot,\xi)-G(\cdot,\perp)\|_{C^2} &\le C H J_-\ii_V/(1-R).\label{eq:slot}
+    \end{align}
+    Indeed, at fixed relative signs, the eligibility, blocking, and attachment decisions do not depend on the numerical value $w$.
+    If $V$ fails, some other child in clause $a$ with a true literal is ineligible, so clause $a$ can neither block the root nor enter the residual component, leaving the output decoration identical for $\xi$ and $\perp$.
+    For the derivative bounds, note that $|(\log(1-S_a))'|,|(\log(1-S_a))''|\le R<1$, and therefore $|J_a'|\le J_a$ and $|J_a''|\le 2J_a$, even when the pass indicator vanishes or the root literal is true.
+    Every bound in \eqref{eq:slot} is independent of the marked input.
+
+    For a given marked position, decompose the difference of integrals as:
+    \begin{align*}
+        \int G\,\satdiff(\cM_x-\cM_y) &=\int G(w,\perp)\,\satdiff(m_x-m_y)(w)\\
+        &\quad+\int \bigl(G(w,\xi)-G(w,\perp)\bigr)\,\satdiff(\cM_x-\cM_y)(w,\xi).
+    \end{align*}
+    The first integral is bounded in modulus by the first line of \eqref{eq:slot} times $C d_2(\nu_x,\nu_y)$, and the second by the second line times $\Delta$.
+    It remains to average these bounds and sum over all positions.
+
+    Conditional on $D=j$, the remaining $j-1$ clauses are independent under their normalized $J$-weights even when intermediate child positions carry mixed input laws.
+    In each clause, the event of being a blocking support forces its weight $J_b$ to equal $1$, and occurs with probability at least $r=p(1-b_0)^{k-1}$.
+    Hence the weighted expectation of $H$ is bounded above by the lower tail of $\Bin(j-1,r)$:
+    \begin{align*}
+        \sum_{j\ge1} j\Prb(D=j)\bbE(HJ_-\mid D=j) &\le \sum_{j\ge1} j\Prb(D=j) \Prb\bigl(\Bin(j-1,r)\le D_0\bigr)\\
+        &=kx\Prb\bigl(\Poi(kxr)\le D_0\bigr)\le kxb_0/2,
+    \end{align*}
+    by \eqref{eq:rare}.
+    This bounds the weighted expectation directly without conditioning \eqref{eq:J} on $H$.
+    Since the remaining positions of the marked clause are independent of these data, combining \eqref{eq:side} and \eqref{eq:slot} yields
+    \begin{equation}\label{eq:dec}
+        |(\Psi_x\cM_x-\Psi_x\cM_y)f| \le C kx(k-1)b_0\bigl(d_2(\nu_x,\nu_y)+p^{3/4}\Delta\bigr).
+    \end{equation}
+
+    \paragraph{Changing the density.}
+    Hold $\cM_y$ fixed and attach one independent clause to a star at density $z\in I$.
+    If the existing star already has more than $D_0$ blocking supports, then both the old and new outputs vanish; hence the old product of $J$-weights multiplied by the indicator of at most $D_0$ blocking supports integrates to at most $b_0/2$.
+    For the added clause, denote its weight by $J_+$ and let $V_*$ be the event that every true child literal belongs to an eligible variable, so $\Prb(V_*)=O(p)$.
+    Off $V_*$, the output decoration cannot change, while the field changes in absolute value by $\ell$.
+    Moreover,
+    \[
+        \bbE|J_+-1|=\bbE S=O(p),\qquad \bbE(J_+\ell)=\bbE\ell=O(p),\qquad \bbE(J_+\ii_{V_*})\le\Prb(V_*)+\bbE|J_+-1|=O(p).
+    \]
+    To see the first equality, note that conditional on the falsification probabilities and a false root literal, the clause passes with probability $1-S$, giving $\bbE[|J_+-1|\mid (Q_j)_j,\text{root literal false}]=(1-S)\frac{S}{1-S}+S=2S$, while $J_+=1$ when the root literal is true; averaging over the fair root sign gives $\bbE|J_+-1|=\bbE S$ without conditioning on any child's eligibility.
+    The second bound uses \eqref{eq:J} together with $\bbE\ell\le\bbE S+\bbE\bigl(S^2/(1-S)\bigr)$.
+
+    Set $g(w,\xi)=2q(w)f(w,\xi)$, which is bounded and uniformly Lipschitz in $w$.
+    For the old and new outputs $(X',\xi')$ and $(X'',\xi'')$,
+    \[
+        |J_+g(X'',\xi'')-g(X',\xi')| \le C\bigl(|J_+-1|+J_+\ell+J_+\ii_{V_*}\bigr),
+    \]
+    and both terms on the left vanish whenever the old star has more than $D_0$ blocking supports.
+    Multiplying by the product of the old $J$-weights and averaging bounds the expected absolute increment by $Cb_0p$.
+    Since the conditional expectations at every degree $D$ are bounded by $\bbE(K\mid D)=1$, Poisson differentiation yields
+    \[
+        |(\Psi_y\cM_y-\Psi_x\cM_y)f|\le Ckb_0p|x-y|.
+    \]
+
+    \paragraph{Combining the two estimates.}
+    Taking the supremum over admissible $f$ and applying \eqref{eq:d2} and \eqref{eq:dec} gives
+    \[
+        \Delta\le Ck^3pb_0|x-y|+Ck^2p^{13/20}\Delta.
+    \]
+    For sufficiently large $k$, the coefficient of $\Delta$ on the right-hand side is at most $1/2$, whence $\Delta\le Ck^3pb_0|x-y|$.
+    Because the function assigning $|\mathcal C|^{-1}\log Z_{\mathcal C}\in[0,\log 2]$ to a finite component $\mathcal C$ and zero to $\perp$ is independent of $w$ and bounded by $1$, it is admissible, completing the proof.
+\end{proof}
+
+\begin{remark}[Exponential convergence of directed depth truncations]\label{rem:directed-rate}
+    The same slot-replacement argument yields a geometric rate for the directed depth-$t$ truncations introduced in \cref{sec:tree}.
+    For fixed $x\in I$, let $P_t$ denote the law of the depth-$t$ decorated message (retaining the exact cavity log odds $X$ while setting the boundary decorations to $\perp$) and let $P_\infty=\cM_x$ be the limiting law.
+    Both $P_t$ and $P_\infty$ share the exact numerical marginal $m_x$.
+    Define
+    \[
+        d_t=\sup_{|f|\le 1,\ f(w,\perp)=0}\left|\int f\,\satdiff(P_t-P_\infty)\right|,
+    \]
+    where the supremum ranges over bounded measurable functions vanishing at $\xi=\perp$ (requiring no smoothness in $w$).
+    Switching child inputs one position at a time as in the proof of \cref{pr:slope}, the integral of $G(w,\perp)$ against $m_x-m_x$ vanishes identically, while the remaining test $G(w,\xi)-G(w,\perp)$ vanishes at $\xi=\perp$ and has modulus at most $4H J_-\ii_V/(1-R)$ pointwise (since $2q(X')\le 2$ and $J_a\le(1-R)^{-1}$).
+    Because every mixed input still has eligibility probability at most $b_0$, the Poisson marking bound \eqref{eq:rare} and H\"older's inequality via \eqref{eq:side} give $\bbE[\ii_V/(1-R)]\le 3\bigl((1+b_0)/2\bigr)^{3(k-2)/4}$ and hence
+    \[
+        d_{t+1}\le 6kx(k-1)b_0\left(\frac{1+b_0}{2}\right)^{3(k-2)/4}d_t\le\tfrac12 d_t
+    \]
+    uniformly on $I$ for all sufficiently large $k$, because the coefficient is $O(k^2 p^{13/20})$.
+    Since $P_0$ has decoration $\perp$ identically, $d_0\le b_0$ by \cref{lem:small-tree-component}; testing against the component entropy $h_o\in[0,\log 2]$ (which vanishes at $\perp$) therefore bounds the directed-truncation error by $b_0 2^{-t}$.
+    We caution that this estimate applies to the directed depth-$t$ truncations rather than the full peeling sets $W_t$, for which finite-round discrepancies remain governed by the considerations in \cref{sec:conditioning}.
+\end{remark}
+
+\subsection{The intersection of the two entropies}
+
+\begin{lemma}\label{lem:cross}
+    For all sufficiently large $k$, there exists a unique $x_\dagger\in(x_-,x_+)$ such that $B(x_\dagger)=\su(x_\dagger)$.
+    Moreover,
+    \begin{align*}
+        B(x)-\su(x)&\ge \tfrac12p(x_\dagger-x) &&\text{for }x\in[x_-,x_\dagger],\\
+        \su(x)-B(x)&\ge \tfrac12p(x-x_\dagger) &&\text{for }x\in[x_\dagger,x_+].
+    \end{align*}
+\end{lemma}
+\begin{proof}
+    By \eqref{eq:tree} and \cref{pr:slope}, for every $x<y$ in $I$,
+    \[
+        \bigl(B(x)-\su(x)\bigr)-\bigl(B(y)-\su(y)\bigr)\ge \tfrac12p(y-x).
+    \]
+    It remains to check the signs at the endpoints of $I$.
+    At $x_-$, \eqref{eq:tree} and \cref{lem:small-tree-component} give $B(x_-)\ge k^{-2}-O(p+k^3p^2)>b_0\log2\ge\su(x_-)$ for sufficiently large $k$.
+    At $x_+$, since $\log(1-p)<-p$, we have $B(x_+)\le f_{\ann}(x_+)<0\le\su(x_+)$.
+    Existence, uniqueness, and the stated slope bounds now follow by continuity.
+\end{proof}

@@ -7,7 +7,7 @@ For $x_\dagger<x<\alphaSAT(k)$, we show that if this probability vanished along 
 Since $\su(x)>B(x)$, we can construct a bounded local observable whose tree expectation exceeds $B(x)$ even though its spatial average on every solution is bounded above by the normalized log count.
 In \cref{sec:correlations}, we use the resulting nonvanishing close-pair probability to establish overlap fluctuations and to detect two-point correlations via the drop in the number of solutions caused by adding a single clause.
 
-Fix a sufficiently large $k$ and set $J=[x_+-2,x_+]$ and $q=10\sqrt p$.
+Fix a sufficiently large $k$ and set $J=[x_+-2,x_+]$, $q=10\sqrt p$, and $b=p^{3/4}$.
 By \cref{pr:location} and the expansion of $\alphaSAT(k)$~\cite{DSS},
 \[
     x_+-2<x_\dagger<\alphaSAT(k)<x_+.
@@ -49,7 +49,7 @@ For a sequence of random formulas $H$ whose number of variables tends to infinit
 Here and below, any integrand containing a true moment multiplied by $\ii_{\{Z(H)>0\}}$ is understood to vanish off the satisfiable event.
 
 \begin{lemma}\label{lem:exterior-moments}
-    Suppose $m/n\to x<\alphaSAT(k)$, and assume that for every fixed pair of integers $j\ge1$ and $d\ge0$, the formula $H=F(k,n-j,m-d)$ satisfies \eqref{eqv:eq:below-single} along all sizes with $m\ge d$.
+    Suppose $m/n\to x<\alphaSAT(k)$, and assume that for every fixed pair of integers $j\ge1$ and $d\ge0$ such that $m\ge d$ holds infinitely often, the formula $H=F(k,n-j,m-d)$ satisfies \eqref{eqv:eq:below-single} along all sizes with $m\ge d$.
     Then local weak convergence \eqref{eqv:eq:local} holds.
 \end{lemma}
 \begin{proof}
@@ -112,6 +112,44 @@ This first-moment bound will also be used below to analyze the geometry of solut
     \end{itemize}
     For sufficiently large $k$, we have $\Psi(u)\le-2p$ in all three cases.
     Taking a union bound over the at most $n+1$ choices of $u$ completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:ball-agreement}
+    There exists an absolute constant $c_1>0$ such that for all sufficiently large fixed $k$ and all sufficiently large $n$, uniformly for $m/n\in J$, outside an event of probability at most $e^{-c_1 pn}$ the following hold simultaneously:
+    \begin{enumerate}[label=(\roman*)]
+        \item For every solution $\tau$ of $F_m$, all solutions in the ball
+        \[
+            C(\tau)=\{\sigma\in\Sol(F_m):d_H(\sigma,\tau)\le\theta n\}
+        \]
+        agree with $\tau$ on a common set of more than $(1-b)n$ variables.
+        \item In particular, the distinct balls $C(\tau)$ partition $\Sol(F_m)$, and every pair of solutions of $F_m$ either has Hamming distance less than $bn$ or has absolute spin overlap at most $q$.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    Fix an assignment $\tau$.
+    Call a variable subset $Y\subseteq[n]$ \emph{closed} (under $\tau$) if every clause of $F_m$ supporting a variable of $Y$ under $\tau$ contains at least one other variable of $Y$.
+    The disagreement set $\{v:\sigma_v\ne\tau_v\}$ between $\tau$ and any other solution $\sigma$ is closed, and any union of closed sets is again closed.
+
+    Fix a subset $Y\subseteq[n]$ of integer size $s=yn$ with $b\le y\le 2\theta$.
+    A random clause supports a variable of $Y$ under $\tau$ while placing all its remaining $k-1$ variables outside $Y$ with probability
+    \[
+        r(y)=kpy\,\frac{(n-|Y|)_{k-1}}{(n-1)_{k-1}}\ge kpy(1-ky),
+    \]
+    where the lower bound follows by a union bound over the remaining $k-1$ distinct positions (each hits $Y\setminus\{v\}$ with probability $(|Y|-1)/(n-1)\le y$).
+    Because this event is disjoint from violation of the clause by $\tau$, the expected number of pairs $(\tau,Y)$ of size $s$ such that $\tau\in\Sol(F_m)$ and $Y$ is closed is at most
+    \[
+        2^n\binom n{yn}\bigl(1-p-r(y)\bigr)^m
+        \le \exp\Bigl(n\bigl[2p+y(1+\tfrac34 k\log 2)-0.65ky\bigr]\Bigr)
+    \]
+    for sufficiently large $k$, using $f_{\ann}(m/n)\le 2p$ and $mp/n\ge\log 2-2p$ on $J$, $ky\le 2k\theta=2/k^2$, and $\log(1/y)\le\log(1/b)=\frac34 k\log 2$.
+    Since $0.65>\frac34\log 2$ and $kb/p=kp^{-1/4}\to\infty$, the bracketed exponent is uniformly at most $-3p$ for sufficiently large $k$; summing over the at most $n$ integer sizes in $[\lceil bn\rceil,\lfloor 2\theta n\rfloor]$ rules out every closed set in this range outside probability $e^{-2pn}$ for sufficiently large $n$.
+
+    On this event, fix any solution $\tau$ and form the cumulative union of the disagreement sets $\{v:\sigma_v\ne\tau_v\}$ over $\sigma\in C(\tau)$, adding one solution at a time.
+    Each step adds a closed set of size at most $\theta n$.
+    If the running union ever reached size at least $bn$, the first union to do so would be a closed set of size in $[bn,(b+\theta)n]\subseteq[bn,2\theta n]$, a contradiction.
+    Thus all solutions in $C(\tau)$ agree with $\tau$ on more than $(1-b)n$ common variables, proving~\textup{(i)}.
+    Since $b<\theta$, any two solutions in $C(\tau)$ differ on fewer than $bn<\theta n$ variables, so closeness is transitive and the distinct balls $C(\tau)$ partition $\Sol(F_m)$.
+    Intersecting with \cref{le:far} (which fails with probability at most $e^{-pn}$) yields~\textup{(ii)} with $c_1=1/2$.
 \end{proof}
 
 \paragraph{Deleting a fixed set of variables.}
@@ -224,7 +262,7 @@ Applying \eqref{eqv:eq:small-overlap} at fixed $r$, $t$, and $h$ together with $
     \paragraph{A single update.}
     For $a,t\ge1$, average over $v$ and $T$ as in \eqref{eqv:eq:goodlayer}, so that $S=T\cup\{v\}$ is uniform on its layer.
     Delete the star of $v$, writing $D$ for its degree, $G'=G\del v$, and $\mathcal R'$ for the child reservoir of \cref{sec:fixed}.
-    Denote by $D_v,N_v(T)$ the Walsh sums \eqref{eq:staralg} evaluated with the true child moments, and by $D_v^*,N_v^*(T)$ the corresponding sums evaluated with the depth-$L$ child BP products.
+    Denote by $D_v,N_v(T)$ the Walsh sums \eqref{eq:walsh-true} evaluated with the true child moments, and by $D_v^*,N_v^*(T)$ the corresponding sums evaluated with the depth-$L$ child BP products.
     Define $H_L(T)=N_v^*(T)-D_v^*y_{G,L}(S)$.
     On $\{Z(G)>0\}$, the child $G'$ is also satisfiable and $N_v(T)=D_v m_G(S)$, which gives
     \begin{equation}\label{eqv:eq:dual}
@@ -237,18 +275,18 @@ Applying \eqref{eqv:eq:small-overlap} at fixed $r$, $t$, and $h$ together with $
     On the bad-layer event $\{A>\lambda^{t-1}\}$, we bound the original weighted squared error by $4$.
 
     Define $e'(B)=m_{G'}(B)-y_{G',L}(B)$ on $\{Z(G')>0\}$ and $e'(B)=0$ otherwise.
-    On $\{Z(G)>0\}$, the differences $N_v(T)-N_v^*(T)$ and $D_v-D_v^*$ coincide with the Walsh sums \eqref{eq:staralg} evaluated on $e'$.
+    On $\{Z(G)>0\}$, the differences $N_v(T)-N_v^*(T)$ and $D_v-D_v^*$ coincide with the Walsh sums \eqref{eq:walsh-true} evaluated on $e'$.
     Because both parent satisfiability and the good-layer event can depend on the removed literal signs, we square the sums first and drop both indicators from the resulting nonnegative terms before averaging over any signs.
 
     Let $\mathcal F$ record $\mathcal R$, $v$, $T$, the incident clause indices, and the unsigned star.
     Conditional on $\mathcal F$ and $G'$, the removed incidence signs are independent and fair while $W'$ and $e'$ are fixed, so distinct Walsh patterns are orthogonal even when they produce the same child query.
-    Next, condition only on $\mathcal F$: every unexposed clause was tested only for avoiding $v$, so $G'$ has law $F(k,n-1,m-D)$, while the child reservoir $\mathcal R'$ and each query set $A_I$ in \eqref{eq:masteralg} are determined by $\mathcal F$.
+    Next, condition only on $\mathcal F$: every unexposed clause was tested only for avoiding $v$, so $G'$ has law $F(k,n-1,m-D)$, while the child reservoir $\mathcal R'$ and each query set $A_I$ in \eqref{eq:bI-AI} are determined by $\mathcal F$.
     Setting $r'=|\mathcal R'|$, permutation symmetry yields
     \[
         \bbE\bigl[(W')^2 e'(A_I)^2\mid\mathcal F\bigr]
         =E_{a-1}(n-1,m-D;r',|A_I|).
     \]
-    Combining these estimates with the coefficients $b_I$ from \eqref{eq:masteralg}, we obtain
+    Combining these estimates with the coefficients $b_I$ from \eqref{eq:bI-AI}, we obtain
     \begin{align}
         E_a(n,m;r,t)
         &\le4\Prb\bigl(Z(G)>0,\ A>\lambda^{t-1}\bigr)+3\bbE H_L(T)^2\nonumber\\
@@ -361,36 +399,7 @@ Indeed, by symmetry and \cref{lem:tree-input}, $q_{\mathrm{RS}}(x)=4\Var_{\mu_x}
     \bbE V_x(F_m)\ge g(n,m)/4.
 \end{equation}
 Detecting two-point correlations poses an additional obstacle: if nearly all solution mass concentrates inside a single small Hamming ball, the overlap can be large even while pairwise covariances remain small.
-We overcome this by analyzing the effect of adding one fresh clause to such a dominant ball.
-
-\begin{lemma}\label{lem:ball-agreement}
-    Uniformly for $m/n\in J$, with high probability, for every solution $\tau$ of $F_m$, all solutions in
-    \[
-        C(\tau)=\{\sigma\in\Sol(F_m):d_H(\sigma,\tau)\le\theta n\}
-    \]
-    agree with $\tau$ on a common set of more than $(1-\theta)n$ variables.
-    In particular, the distinct balls $C(\tau)$ partition $\Sol(F_m)$.
-\end{lemma}
-\begin{proof}
-    Fix an assignment $\tau$ and a subset $Y\subseteq[n]$ of size $yn$ with $\theta\le y\le 2\theta$.
-    For sufficiently large $k$ and $n$, a random clause supports a variable of $Y$ under $\tau$ while placing all its remaining $k-1$ variables outside $Y$ with probability
-    \[
-        kpy\,\frac{(n-|Y|)_{k-1}}{(n-1)_{k-1}}\ge kpy/2.
-    \]
-    Because this event is disjoint from violation of the clause by $\tau$, the expected number of pairs $(\tau,Y)$ of this size such that $\tau\in\Sol(F_m)$ and no clause has this property is at most
-    \[
-        2^n\binom n{yn}(1-p-kpy/2)^m
-        \le \exp\bigl(n(2p+H_2(y)-0.3ky)\bigr),
-    \]
-    using $f_{\ann}(m/n)\le 2p$ and $mp/n\ge0.6$ on $J$.
-    Since $H_2(y)\le y(1+3\log k)$ and $y\ge k^{-3}$, the exponent is at most $-nky/5$ for sufficiently large $k$, so summing over all sizes rules out every such pair $(\tau,Y)$ with high probability.
-
-    On this event, fix a solution $\tau$ and take the cumulative union of the disagreement sets $\{v:\sigma_v\ne\tau_v\}$ over $\sigma\in C(\tau)$, adding one set at a time.
-    If this union ever reached size at least $\theta n$, the first union $Y$ to do so would have size at most $2\theta n$.
-    Then some clause of $F_m$ would support a variable $v\in Y$ under $\tau$ while meeting $Y$ only at $v$; however, one of the solutions used to construct $Y$ flips $v$ while agreeing with $\tau$ everywhere outside $Y$, and therefore violates this clause.
-    This contradiction proves that all solutions in $C(\tau)$ agree with $\tau$ on more than $(1-\theta)n$ common variables.
-    In particular, any two solutions in $C(\tau)$ differ on fewer than $\theta n$ variables, which establishes transitivity of closeness and shows that the distinct balls $C(\tau)$ partition $\Sol(F_m)$.
-\end{proof}
+We overcome this by using the common agreement set from \cref{lem:ball-agreement} to analyze the effect of adding one fresh clause to such a dominant ball.
 
 \begin{proposition}\label{pr:correlations-ae}
     For Lebesgue-almost every $x\in(x_\dagger,\alphaSAT(k))$,
@@ -439,7 +448,7 @@ We overcome this by analyzing the effect of adding one fresh clause to such a do
     \]
 
     Whenever $w\ge1-\eps$ (in particular, $\mathcal H$ holds), adding the $(m+1)$-st clause eliminates the entire ball $C(\tau)$ if all $k$ of its variables fall in the common agreement set of \cref{lem:ball-agreement} and all $k$ literals are falsified by $\tau$.
-    Conditional on $F_m$, this event occurs with probability at least $p(\lfloor(1-\theta)n\rfloor)_k/(n)_k\ge p/2$ for sufficiently large $k$ and $n$, and on this event we have $Z(F_{m+1})\le\eps Z(F_m)$.
+    Conditional on $F_m$, by a union bound over the $k$ variable slots, all $k$ variables lie in the common agreement set of size greater than $(1-b)n$ with probability at least $1-kb\ge 1/2$ (for sufficiently large $k$), so this elimination event occurs with probability at least $p/2$, and on it $Z(F_{m+1})\le\eps Z(F_m)$.
     Whenever $Z(F_{m+1})>0$ as well, it follows that $\Phi_m-\Phi_{m+1}\ge\log(1/\eps)$.
     Because $\Prb(Z(F_{m+1})=0)=o(1)$ by \cref{sec:model} and $\Phi_m-\Phi_{m+1}\ge0$ everywhere, we deduce that
     \[
@@ -453,6 +462,17 @@ We overcome this by analyzing the effect of adding one fresh clause to such a do
     Hence the set of densities where $\liminf_n D_n(x)=+\infty$ has Lebesgue measure zero; by completeness of Lebesgue measure, the exceptional set $\{x\in(x_\dagger,\alphaSAT(k)):\bbE\Xi(F_{\lfloor xn\rfloor})\to0\}$ is also a null set.
     By nonnegativity of $\Xi$, this proves the proposition.
 \end{proof}
+
+\begin{remark}[Quantitative measure bound on low-correlation densities]\label{rem:quant-corr}
+    The proof of \cref{pr:correlations-ae} also yields a self-contained quantitative bound at finite $n$.
+    With $\Delta=1-2\theta-q$, the same derivation gives, for every $x\in(x_\dagger,\alphaSAT(k))$, every $0<\eta_0<1/2$, and $m=\lfloor xn\rfloor$,
+    \[
+        D_n(x)\ \ge\ \log(1/\eta_0)\left[\frac{p}{2}\left(\bbE w-\frac{\sqrt{\bbE\Xi(F_m)}}{\eta_0\Delta^2}\right)-\Prb\bigl(Z(F_{m+1})=0\bigr)\right].
+    \]
+    On any compact subinterval $J'\subset(x_\dagger,\alphaSAT(k))$, there exists $w_0=w_0(k,J')>0$ such that $g(n,\lfloor xn\rfloor)\ge 2w_0$ uniformly for all $x\in J'$ and all sufficiently large $n$: otherwise, passing to a subsequence with $n_i\to\infty$, $x_i\in J'$, $x_i\to y\in J'$, and $g(n_i,\lfloor x_i n_i\rfloor)\to 0$, and extending $(m_n)$ by $m_n=\lfloor yn\rfloor$ off $\{n_i\}$, would give a deterministic sequence $m_n/n\to y\in(x_\dagger,\alphaSAT(k))$ with $\liminf_n g(n,m_n)=0$, contradicting \cref{eqv:pr:local-contradiction}.
+    Because $\Prb(\mathcal H^c)\to 0$ and $\Prb(Z(F_{m+1})=0)\to 0$ uniformly on $J'$ (by uniformity of \cref{lem:ball-agreement} and monotonicity of satisfiability), we obtain $\bbE w\ge g(n,m)-\Prb(\mathcal H^c)\ge w_0$ and $\Prb(Z(F_{m+1})=0)\le pw_0/8$ uniformly on $J'$ for all sufficiently large $n$.
+    Given any $\eta>0$, pick $0<\eta_0<1/2$ with $8\log 2/(pw_0\log(1/\eta_0))\le\eta$ and set $c=(\eta_0\Delta^2 w_0/2)^2$; then every $x\in J'$ with $\bbE\Xi(F_{\lfloor xn\rfloor})\le c$ satisfies $D_n(x)\ge(pw_0/8)\log(1/\eta_0)$, so \eqref{eq:integrated-drop} bounds the Lebesgue measure of $\{x\in J':\bbE\Xi(F_{\lfloor xn\rfloor})\le c\}$ by $8\log 2/(pw_0\log(1/\eta_0))\le\eta$ for all sufficiently large $n$.
+\end{remark}
 
 \subsection{Proofs of the main theorems on condensation and counting}
 

@@ -4,11 +4,11 @@
 This section analyzes the behavior of the projected recursion at densities above $\alphaBethe(k)$.
 The proof of \cref{pr:count-below-crossing} invokes the overlap bound twice, both to control the true normalizing factors and to bound the error introduced by projection, and neither application is justified above the crossing.
 Nevertheless, the vectors returned by \cref{alg:moments} satisfy the layer norm bounds imposed by the projection on \emph{every} input.
-This property alone forces the computed product to track the free-boundary Bethe prediction on the exponential scale.
+This property alone forces the floored log-product $P_m$ (defined below, which remains well defined even if a resource-limited run aborts) to track the free-boundary Bethe prediction on the exponential scale; in addition, the BP path-weight lower-tail bounds developed in this section are reused in \cref{sec:condensation} to prove \cref{th:condensation}.
 
 \subsection{The logarithm of the computed product}
 Let $0<x\le1/p$ and $m=\lfloor xn\rfloor$.
-Consider the projected recursion of Sections~\ref{sec:moments}--\ref{sec:bits} with a \emph{fixed} positive linear cutoff $\beta$, bypassing the certificate search of \cref{sec:uniform}.
+Consider the projected recursion of Sections~\ref{sec:moments}--\ref{sec:implementation} with a \emph{fixed} positive linear cutoff $\beta$, bypassing the certificate search of \cref{sec:certificate,sec:uniform}.
 For any fixed $0<\eps\le1/2$, its depth $h$ eventually lies in $[\log n,4\log n]$ by \eqref{eq:depth}, so any fixed positive linear cutoff $\beta n$ for exact enumeration eventually exceeds $h$.
 Its initial reservoir has $r_0=k^2h$ variables, its layer parameter is $\lambda=1/8$, and its dyadic mesh is $\Delta=2^{-k^2h}$.
 Let $\widehat r_i$ be the ratio computed by the full recursion before any resource abort; throughout this section, $\widehat r_i$ may consistently be either clipped to $[0,1]$ or left unclipped.
@@ -16,7 +16,7 @@ To accommodate ratios that vanish, define the following quantities for the analy
 \[
     d_n=p\Delta,\qquad Y_i=\log\max(d_n,|\widehat r_i|),\qquad P_j=n\log2+\sum_{i<j}Y_i .
 \]
-Every nonzero ratio $\widehat r_i$ has modulus at least $d_n$: each entry $\widehat m(S)$ returned by \cref{alg:moments} is an integer multiple of $\Delta=2^{-P}$ and $p=2^{-k}$, so the Walsh sum in \eqref{eq:computed-ratio} is an integer multiple of $p\Delta=d_n$, a property preserved by clipping to $[0,1]$.
+Every nonzero ratio $\widehat r_i$ has modulus at least $d_n$: each entry $\widehat m(S)$ returned by \cref{alg:moments} is an integer multiple of $\Delta=2^{-k^2h}$ and $p=2^{-k}$, so the Walsh sum in \eqref{eq:computed-ratio} is an integer multiple of $p\Delta=d_n$, a property preserved by clipping to $[0,1]$.
 In particular, once $m\ge 1$, $k^2h\le n$, and $h\le\beta n$, the event $\{\widehat Z\text{ is returned and }\widehat Z\ne0\}$ implies $P_m=\log|\widehat Z|$.
 Note that the statistic $P_m$ remains well defined even if a resource-limited implementation aborts early.
 
@@ -55,7 +55,7 @@ Set
     h_0=\left\lfloor\frac{\log n}{4000 k}\right\rfloor,\qquad L=32h_0,\qquad J_n=\lceil\log n\rceil .
 \end{equation}
 For a pivot $v\in R$, let $G'=G\del v$ be obtained by deleting $v$ and its incident star of degree $D$, and set $R'=(R\setminus\{v\})\cup\bigcup_{a\ni v}(\partial a\setminus\{v\})$.
-Evaluating \eqref{eq:staralg} with the child input $y_{G'}$ defines $D_v^*$ and $N_v^*(T)$; these are the expectations, normalized by $(1-p)^{-D}$, of the star satisfaction indicator and its product with $\sigma_v\prod_{u\in T}\sigma_u$ under a fair pivot spin and independent neighboring spins with the indicated BP means.
+Evaluating the Walsh sums \eqref{eq:walsh-true} (equivalently \eqref{eq:staralg}) with the child input $y_{G'}$ defines $D_v^*$ and $N_v^*(T)$; these are the expectations, normalized by $(1-p)^{-D}$, of the star satisfaction indicator and its product with $\sigma_v\prod_{u\in T}\sigma_u$ under a fair pivot spin and independent neighboring spins with the indicated BP means.
 On an arbitrary graph, the incident star may itself be contradictory, in which case $D_v^*=0$.
 Define the BP path weight recursively by
 \begin{equation}\label{bar:eq:path}
@@ -73,6 +73,7 @@ Summing over the at most $n^{1/5}$ steps adds $O_k(n^{-3/5})$ to the coupling fa
 Throughout the bounds below, the tree law is always taken unconditionally.
 
 \subsection{Lower tail of the BP path weight}
+Recall from Subsection~8.1 that $r_0=k^2h$ with $h\in[\log n,4\log n]$ (so $r_0/h_0=O(k^3)$).
 \begin{lemma}\label{bar:lem:weight}
     For every sufficiently large fixed $k$ and all sufficiently large $n$, for every deterministic prefix length $i\le m$ and every deterministic set $R_0$ of size $r_0$,
     \[
@@ -162,7 +163,7 @@ At every remaining depth and on every input graph, the mean square of $\widehat 
 In particular, $E_a\le4$ even outside the displayed size range, and $E_a(r,0;m')=0$.
 
 \begin{lemma}\label{bar:lem:compare}
-    For every sufficiently large fixed $k$ and all sufficiently large $n$, uniformly over the displayed parameter ranges,
+    There exist a universal constant $C>0$ (taking $C=18$ suffices) and, for every sufficiently large fixed $k$, a constant $C_k>0$ such that for all sufficiently large $n$, uniformly over the displayed parameter ranges,
     \begin{equation}\label{bar:eq:ind}
         E_a(r,t;m')\le C\lambda^t e^{-ka/3} +C_k e^{4ka}\eta,\qquad \eta=n^{-1/12}+e^{-kL/4}+\Delta^2 .
     \end{equation}
@@ -173,7 +174,7 @@ In particular, $E_a\le4$ even outside the displayed size range, and $E_a(r,0;m')
     \paragraph{Boundary condition.}
     At $a=0$, the recursion still has remaining depth $h-h_0$, and our estimate uses only the deterministic layer mean-square budget of $\widehat m$.
     On independent trees, the product of squared BP spin means has expectation at most $(4k^2p)^t\le(\lambda/2)^t$.
-    Coupling and boundedness of $y_G$ therefore yield $E_0\le2\lambda^{t-1}+2(\lambda/2)^t+O_k(n^{-1/6})$ for $t\ge1$.
+    Coupling and boundedness of $y_G$ therefore yield $E_0\le2\lambda^{t-1}+2(\lambda/2)^t+O_k(n^{-1/6})\le 18\lambda^t+O_k(n^{-1/6})$ for $t\ge1$ (using $\lambda=1/8$).
     This bound holds unconditionally, even on graphs where an individual computed coordinate may be large.
 
     \paragraph{A single update.}
@@ -291,20 +292,18 @@ In particular, $E_a\le4$ even outside the displayed size range, and $E_a(r,0;m')
 \subsection{A satisfiable interval on which the recursion fails}
 
 \begin{corollary}\label{cor:failure}
-    Fix $0<\delta<\log 2-1/2$ and let $x_0=x_*+\delta$, where $x_*=2^k\log2-\frac32\log2$.
-    For every sufficiently large fixed $k$, every fixed $x\in(x_\dagger,x_0]$, and every fixed $0<\eps\le1/2$, with high probability $F_{\lfloor xn\rfloor}$ is satisfiable and the fixed-cutoff projected recursion fails to produce a relative $\eps$-approximation.
+    For every sufficiently large fixed $k$, every fixed $x\in(x_\dagger,\alphaSAT(k))$, every fixed positive linear cutoff $\beta$, and every fixed $0<\eps\le1/2$, with high probability $F_{\lfloor xn\rfloor}$ is satisfiable and the fixed-cutoff projected recursion fails to produce a relative $\eps$-approximation.
 \end{corollary}
 \begin{proof}
-    At every fixed $x\in\mathcal D_k\cap(0,1/p]$, \eqref{bar:eq:out} implies that on any run returning a positive answer, the probability of simultaneous satisfiability and a valid relative $\eps$-approximation (for fixed $0<\eps\le1/2$) tends to zero.
-    In particular, at any density in this set where $F_{\lfloor xn\rfloor}$ is satisfiable with high probability, the probability of a successful approximation tends to zero.
-
-    By \cref{pr:location}, $x_\dagger<x_0<x_+$ for sufficiently large $k$, and by \cref{th:structure}, $(x_\dagger,x_+]\subseteq\mathcal D_k$.
-    Furthermore, the large-$k$ expansion of $\alphaSAT(k)$ gives $\alphaSAT(k)-x_0=\log2-1/2-\delta+o_k(1)>0$, so \cref{sec:model} guarantees satisfiability with high probability throughout $(x_\dagger,x_0]$.
-    This completes the proof.
+    For sufficiently large $k$, \cref{pr:location} and the large-$k$ expansion of $\alphaSAT(k)$ give $x_\dagger<\alphaSAT(k)<x_+<1/p$.
+    Fix $x\in(x_\dagger,\alphaSAT(k))$, $\beta>0$, and $0<\eps\le1/2$, and set $m=\lfloor xn\rfloor$.
+    By \cref{sec:model}, $Z(F_m)>0$ with high probability, and by \cref{lem:loss-above-crossing} there exists $c_x>0$ such that $Z(F_m)\le\exp(n(B(x)-c_x))$ with high probability.
+    Meanwhile, \cref{bar:th:out} implies that $P_m\ge n(B(x)-c_x/2)$ with high probability.
+    On the intersection of these three high-probability events (once $m\ge 1$, $k^2h\le n$, and $h\le\beta n$), if the recursion returns a positive output $\widehat Z$, then $\log\widehat Z=P_m$ and hence $\widehat Z/Z(F_m)\ge e^{c_x n/2}>1+\eps$ for sufficiently large $n$; if instead the recursion aborts or returns $\widehat Z\le 0$, it likewise fails to produce a relative $\eps$-approximation of $Z(F_m)>0$.
 \end{proof}
 
 For the uniform algorithm of \cref{sec:uniform}, the certificate search itself eventually fails above $x_\dagger$: every completed certificate has $b_1<x_\dagger$ by its simultaneous pair guarantee and \cref{pr:loss}, so at any fixed $x>x_\dagger$ there is eventually no completed record covering $m/n$.
 Neither result determines whether the recursion succeeds at the endpoint $x_\dagger$.
 
-More generally, rescaling a positive output by any factor whose logarithm is $o(n)$ cannot eliminate a strict linear discrepancy in the normalized log count.
+More generally, rescaling a positive output by any factor whose logarithm is $o(n)$ cannot eliminate a gap of order $n$ in the log count (equivalently, a positive constant gap after division by $n$).
 This conclusion applies specifically to the recursion with the prescribed projection, depth, and precision; the complexity of relative approximate counting by other algorithms in this regime remains open.

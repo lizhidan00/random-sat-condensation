@@ -1,0 +1,794 @@
+% !TeX root = ../random-sat-condensation.tex
+\section{Deterministic Approximate Counting Below the Crossing}\label{sec:long}
+
+The argument in \cref{sec:bridge} takes $n$ to infinity before increasing the recursion depth $h$.
+By contrast, the counting algorithm requires a depth $h$ of order $\log(n/\eps)$; in particular, when $\eps$ is exponentially small in $n$, the depth may be linear in $n$.
+This section establishes the deterministic counting guarantee below $x_\dagger$ (\cref{pr:count-below-crossing}).
+We first bound the normalizing denominators and subproblem counts along deletion paths, then present and analyze the projected recursion for joint spin moments, next prove simultaneous accuracy and worst-case bit complexity at a fixed valid cutoff $\beta$, and finally construct an effective certificate search that selects $\beta$ without knowing the distance between $m/n$ and $x_\dagger$.
+
+Throughout Sections~\ref{sec:long-paths}--\ref{sec:implementation}, fix $0\le a<x_\dagger$ and positive constants $g,\rho$ for which \eqref{eq:goal} holds up to the required prefix limit $m\le\lfloor an\rfloor$ (these may be smaller than the constants obtained in \cref{sec:conclude}).
+We keep $\cB_i=e^{nB(i/n)}$ and $L_i=\cB_i e^{-gn}$ fixed throughout each prefix calculation; in particular, changing the number of variables or clauses in a subproblem never changes $L_i$.
+
+\subsection{Uniform bounds for deletion paths}\label{sec:long-paths}
+
+\paragraph{A lower bound for every choice of $g$.}
+For \emph{every} fixed $g>0$,
+\begin{equation}\label{eq:reslack}
+    \Prb(\forall i\le\lfloor an\rfloor:\ Z(F_i)\ge\cB_i e^{-gn/2}) =1-O_{k,a,g}(1/n).
+\end{equation}
+Indeed, take the original slack $g_*$ of \cref{pr:bootstrap} at density $a$ together with its floored logarithms, and choose a fixed-size grid of indices containing $0$ and $\lfloor an\rfloor$ along which successive changes in $nB(j/n)$ are at most $n\min(g,g_*)/4$.
+By the mean estimate in \cref{pr:bootstrap}, the variance bound in \cref{lem:logmoment}, and Chebyshev's inequality, the floored logarithm falls below $nB(j/n)$ by at most $n\min(g,g_*)/4$ simultaneously at all grid points, except with probability $O_{k,a,g}(1/n)$.
+Since this lower bound stays strictly above the original floor, the actual solution counts satisfy $Z(F_j)\ge\cB_j e^{-gn/4}$ at every grid point, and monotonicity of $Z(F_i)$ from the next grid point to the right yields \eqref{eq:reslack}.
+In particular, the numerical value of $g_*$ is never needed below.
+
+\begin{remark}[Simultaneous empirical local statistics below $x_\dagger$]\label{rem:simultaneous-local}
+    Combining \eqref{eq:reslack} with the exponential exceptional-solution counts of \cref{pr:local,pr:ball} upgrades those counts to simultaneous probability bounds under $\mu_{F_i}$ across all prefixes in $[x_-,a]$.
+    Indeed, fix $x_-<a<x_\dagger$, a radius $R\ge 1$, a tolerance $\eps>0$, and a relabeling-invariant marked observable $\phi$ of radius $R$ with $|\phi|\le 1$, and let $b,c>0$ be the constants from \cref{pr:local} (depending only on $k,R,\eps$).
+    Applying \eqref{eq:rigid} to every prefix with $i/n\in[x_-,a]$ via a union bound over at most $O_k(n)$ indices (with exponentially small failure probability) and intersecting with \eqref{eq:reslack} at $g=b$ shows that, with probability $1-O_{k,a,R,\eps}(1/n)$, simultaneously for every $i$ with $i/n\in[x_-,a]$,
+    \[
+        \mu_{F_i}\!\left\{\sigma\in\Sol(F_i):\left|\frac1n\sum_{v=1}^n\phi_v(F_i,\sigma)-\cT_{i/n}\phi\right|>\eps\right\}\le e^{-bn/2}.
+    \]
+    The same argument with \cref{pr:ball} yields the simultaneous bound $\mu_{F_i}\bigl\{\sigma:|n^{-1}\log K_{F_i}(\sigma)-\su(i/n)|>\eps\bigr\}\le e^{-bn/2}$ across $i/n\in[x_-,a]$.
+    By contrast, for any fixed $x_\dagger<x<\alphaSAT(k)$, the witness $\phi=h_o^{(M)}(W_t)$ from the proof of \cref{eqv:pr:local-contradiction} together with \eqref{eq:upper} shows that with high probability \emph{every} solution of $F_{\lfloor xn\rfloor}$ has empirical average $n^{-1}\sum_v\phi_v(F_{\lfloor xn\rfloor},\sigma)$ strictly below $\cT_x\phi$ by a fixed positive constant, illustrating why the absolute exceptional-count bound \eqref{eq:rigid} controls typical solutions below $x_\dagger$ yet can accommodate all solutions above $x_\dagger$.
+\end{remark}
+
+\paragraph{Choice of constants.}
+Set $s=128$, $A=s+0.001$, $b=\lfloor k/2\rfloor$, and
+\[
+    q=2^{-k^2},\quad K=k^2/p,\quad \lambda=1/8,\quad \xi=10^{-6},\quad \omega=p^2,\quad c_0=10^{-5}.
+\]
+First fix $J_0$, then $\tau_0$ and $d_0$, and finally $\beta$, all positive rationals satisfying
+\begin{align}
+    J_0&<\min(q/16,\rho/4),\qquad \tau_0<\min(J_0/8,p),\qquad d_0=\tau_0/(16sp),\nonumber\\
+    \beta&<\min\left(J_0/4,q/4,\rho/2,1/K,\tau_0/(sk), \xi/(2k^2),g/(8k),\omega\xi/(16k)\right),\label{eq:choices}\\
+    H_2(\beta)&+d_0\log(2 e k\beta/(p d_0))<0.\nonumber
+\end{align}
+The last inequality holds for all sufficiently small $\beta>0$ once the preceding constants are fixed.
+Set $J=\lfloor J_0n\rfloor$, $B_*=\exp(\tau_0 n)$, and $K_j=1+B_*e^{j-J}$.
+Our analysis covers all integer depths $1\le h\le\beta n$, and the counting algorithm (\cref{alg:count}) uses only $\beta$ from these density-dependent choices.
+
+\paragraph{A common event for all prefixes.}
+Set $q_n=\lfloor q n\rfloor$ in \eqref{eq:queue-expansion}.
+With $\mathcal L_i$ defined as in \cref{sec:shortpath} using this value of $q_n$, let
+\[
+    \mathcal A_i=\mathcal L_i\cap \big\{d_i(U)\le d_0n \text{ for all }U\subseteq[n]\text{ with }|U|\le\beta n\big\}.
+\]
+These events satisfy
+\begin{equation}\label{eq:common}
+    \Prb(\exists i\le m:\mathcal A_i^c)=O_{k,a,g,\rho,\beta}(1/n),
+\end{equation}
+where the implicit constant may also depend on the constants in \eqref{eq:goal} and on the auxiliary choices in \eqref{eq:choices}.
+Indeed, the ratio of consecutive bounds in \eqref{eq:expansion-union} is at most $eC_k q<1/2$ up to size $q_n$ for sufficiently large $k$, so summing those bounds for the longest prefix $F_m$ together with the two-clause case gives an expansion failure probability of $O_k(n^{-3})$.
+For the incidence bound at prefix $F_m$, if $m<\lceil d_0 n\rceil$ then the incidence failure event is empty; otherwise, enlarging any violating set to $\lceil\beta n\rceil$ variables (which satisfies $\lceil\beta n\rceil\le 2\beta n$ for large $n$) and choosing $\lceil d_0n\rceil$ clauses meeting it yields a failure probability of at most
+\[
+    \binom n{\lceil\beta n\rceil}\binom m{\lceil d_0n\rceil} (2k\beta)^{\lceil d_0n\rceil} \le\exp\!\Biggl(n\biggl(H_2(\beta)+d_0\log\frac{2 e k\beta}{p d_0}+o(1)\biggr)\Biggr),
+\]
+whose exponent is strictly negative by \eqref{eq:choices}.
+By monotonicity, both the expansion and incidence bounds pass immediately to all shorter prefixes $i\le m$, while the remaining two requirements in $\mathcal L_i$ hold simultaneously for all $i\le m$ by \eqref{eq:goal} and \eqref{eq:reslack}.
+
+\paragraph{The denominator and the number of reachable sets.}
+
+With the above choices of $J$ and $q_n$, the negative-moment estimate of \cref{lem:shortqueue} applies with an exponential truncation.
+
+\begin{lemma}\label{lem:longqueue}
+    For all sufficiently large $k$ and all sufficiently large $n$, for the independent bulk and queue of \cref{lem:shortqueue}, with any deterministic bulk count up to $m$ and any finite list of lengths in $[b,k]$, for $0\le j\le J$,
+    \begin{equation}\label{eq:longcap}
+        \bbE\Biggl(\ii_{\mathcal P_j(G)}\ii_{\mathcal H_j(G\cup\mathcal Q)} \min\biggl(B_*,\Bigl(\frac{Z(G)} {\max(Z(G\cup\mathcal Q),L_i)}\Bigr)^s\biggr)\Biggr) \le K_j e^{A w(\mathcal Q)}.
+    \end{equation}
+    Moreover, $K_j\le2$ for all $j\le J/2$.
+\end{lemma}
+\begin{proof}
+    Apply \cref{lem:shortqueue} with $M_*=B_*$.
+    By \eqref{eq:choices}, we have $J<\min(\rho n,n/10)$ and $2J/(k-2-b)+1\le q_n$ for all sufficiently large $n$, as well as $\log B_*=\tau_0 n<Apn/4$.
+    Finally, for $j\le J/2$, the bound $B_*e^{j-J}\le e^{\tau_0 n-J/2}<1$ (valid for large $n$ since $\tau_0<J_0/8$) gives $K_j\le 2$.
+\end{proof}
+
+For fixed $i$ and $h$, let $R_0$ be a prescribed set of $k^2h$ variables, let $\mathcal U$ denote the family of reachable sets of size at most $h$ (including the empty set), and retain the definition of $D_i(U)$ from \cref{sec:shortpath}.
+\begin{lemma}\label{lem:longpaths}
+    For all sufficiently large $k$ and all sufficiently large $n$, for every $0\le i\le m$, every $1\le h\le\beta n$, and every prescribed $R_0$ as above,
+    \begin{align}
+        \Prb(\mathcal A_i,\ \min_{U\in\mathcal U}D_i(U)<e^{-kh/16}) &\le e^{-4kh},\label{eq:longpath}\\
+        \Prb(|\mathcal U|>2^{5kh}\ \text{or}\ \max_{U\in\mathcal U} d_i(U)>3k2^k h) &\le e^{-kh}+e^{-k2^kh}.\label{eq:workevent}
+    \end{align}
+    Moreover, the probability that all events $\mathcal A_i$ ($0\le i\le m$) hold and some $r_i=Z(F_{i+1})/Z(F_i)<1/n$ ($0\le i<m$) is at most $2m e^{Ap}n^{-s}$.
+\end{lemma}
+\begin{proof}
+    Apply \cref{lem:deletion-set} with $d_*=d_0n$ and $M_*=B_*$.
+    By \eqref{eq:choices}, we have $h\le\min(J/2,q_n-1,n/K)$ (hence $K_h\le 2$ by \cref{lem:longqueue}) and
+    \[
+        skh/16+2sp d_0n\le (sk\beta/16+2sp d_0)n<\tau_0n=\log B_*.
+    \]
+    Since every $U\in\mathcal U$ satisfies $d_i(U)\le d_0 n$ on $\mathcal A_i$, \eqref{eq:capped-path} yields \eqref{eq:longpath}.
+
+    For \eqref{eq:workevent}, apply \eqref{eq:allU} at $c=0$ and $c=1$.
+    Using $2^{s|U|}\ge 1$ for every $U\in\mathcal U$ and accounting for the empty set (for which $d_i(\varnothing)=0$), we obtain
+    \[
+        \bbE|\mathcal U|\le e^{2kh},\qquad \bbE\sum_{U\in\mathcal U}e^{d_i(U)}\le e^{2k2^kh}
+    \]
+    for all sufficiently large $k$, since $e-1<2$.
+    Applying Markov's inequality to each bound (using $5\log 2>3$ for the first) and taking a union bound proves \eqref{eq:workevent}.
+
+    Finally, apply \eqref{eq:longcap} to a single fresh clause at $j=0$.
+    On $\mathcal A_i\cap\mathcal A_{i+1}$, both $\mathcal P_0(F_i)$ and $\mathcal H_0(F_{i+1})$ hold, and $Z(F_{i+1})/L_i\ge e^{gn/2-\|B'\|_\infty}\ge1$ for all sufficiently large $n$.
+    Consequently, whenever $r_i<1/n$, the truncated random variable in \eqref{eq:longcap} exceeds $n^s$ for all sufficiently large $n$ (since $B_*=e^{\tau_0 n}>n^s$).
+    Because $K_0\le 2$, Markov's inequality and a union bound over $0\le i<m$ prove the final assertion.
+\end{proof}
+
+\subsection{The recursive algorithm}\label{sec:moments}
+
+We now present a deterministic procedure for estimating $m_G(S)$ simultaneously for all subsets $S$ of a reservoir $R$.
+Recall the pivot expansion at a variable $v$ from \cref{sec:fixed}.
+A key difficulty in applying this expansion recursively is that the estimated denominator may be arbitrarily close to zero.
+To prevent blowup, the algorithm projects the quotient onto a Euclidean ball with a separate radius for each cardinality of $S$, where the radii are guided by an overlap estimate for two independent solutions.
+
+We first consider the recursion without any restriction on running time; it defines a deterministic function on every signed formula, including unsatisfiable formulas.
+The work-limited algorithm in \cref{sec:bits} (implemented in \cref{sec:implementation}) imposes work limits only after the error bound has been established.
+
+Let $h$ be the initial depth, and set $P=k^2h$ and $\Delta=2^{-P}$ throughout the recursion.
+A recursive call takes as input a formula $G$, a reservoir $R$ of variables of $G$, and the remaining depth $u$, and returns a table $(\widehat m(S))_{S\subseteq R}$.
+At positive depth, for every $v\in R$ the procedure makes one child call with
+\[
+    G'=G\del v,\qquad R'=(R\setminus\{v\})\cup\bigcup_{f\ni v}(\partial f\setminus\{v\}), \qquad u'=u-1,
+\]
+returning a table $\widehat m'$.
+For each incident clause $f$, let $s_{fx}$ denote the falsifying spin at variable $x$.
+The normalized satisfaction indicator of $f$ expands as
+\[
+    1-\frac{p}{1-p}\sum_{\varnothing\ne C\subseteq\partial f} \prod_{x\in C}s_{fx}\sigma_x .
+\]
+A pattern $I$ selects one subset $C\subseteq\partial f$ for each incident clause $f$.
+Let $c_I=(-p/(1-p))^{\#\text{nonempty choices}}$, let $\chi_I$ be the product of the selected signs, let $\pi_I\in\{0,1\}$ be the pivot parity, and let $B_I$ be the set of nonpivot variables selected an odd number of times.
+For every $T\subseteq R\setminus\{v\}$, form
+\begin{equation}\label{eq:staralg}
+    \widehat D_v=\sum_{\pi_I=0}c_I\chi_I\widehat m'(B_I),\qquad \widehat N_v(T)=\sum_{\pi_I=1}c_I\chi_I \widehat m'(T\sym B_I).
+\end{equation}
+Replacing $\widehat m'$ by the true child moments yields $D_v=Z(G)/(2Z(G')(1-p)^d)$ (where $d$ is the degree of $v$ in $G$) and $N_v(T)=D_v m_G(T\cup\{v\})$ on satisfiable parents, by integrating against an independent fair spin at $v$ and the uniform solution law on $G'$.
+In particular, each $v\in S$ yields an expression for the same moment $m_G(S)$, and the algorithm treats all pivots symmetrically.
+
+For $v\in R$ and $1\le t\le |R|$, write $\mathcal T_{v,t}=\{T\subseteq R\setminus\{v\}:|T|=t-1\}$.
+On vectors indexed by $\mathcal T_{v,t}$, define the root mean square norm
+\[
+    \|y\|^2=\frac1{|\mathcal T_{v,t}|}\sum_{T\in\mathcal T_{v,t}}y_T^2.
+\]
+Let $\Pi_t$ denote Euclidean projection onto the ball of radius $R_*=\lambda^{(t-1)/2}$ in this norm, where $\lambda=1/8$, and let $[\,\cdot\,]_\Delta$ denote truncation toward zero to a multiple of $\Delta$, namely $[x]_\Delta=\sgn(x)\lfloor |x|/\Delta\rfloor\Delta$, applied entrywise to vectors.
+
+\begin{algorithm}[tbp]
+    \caption{$\Moments(G,R,u)$ (with fixed top-level invariants $P=k^2h$ and $\Delta=2^{-P}$)}\label{alg:moments}
+    \DontPrintSemicolon
+    Set $\widehat m(\varnothing)\gets1$ and $\widehat m(S)\gets0$ for every nonempty $S\subseteq R$\;
+    \If{$u=0$}{\KwRet $\widehat m$\;}
+    \ForEach{$v\in R$}{
+        $G'\gets G\del v$,\quad $R'\gets(R\setminus\{v\})\cup\bigcup_{f\ni v}(\partial f\setminus\{v\})$\;
+        $\widehat m'\gets\Moments(G',R',u-1)$\;
+        Compute $\widehat D_v$ and $\widehat N_v(T)$ for all $T\subseteq R\setminus\{v\}$ by \eqref{eq:staralg}\;
+        \For{$t=1,\ldots,|R|$}{
+            \eIf{$\widehat D_v>0$}{
+                $y\gets(\widehat N_v(T)/\widehat D_v)_{T\in\mathcal T_{v,t}}$\;
+            }{
+                $y\gets\mathbf 0$\;
+            }
+            $(z_v(T))_{T\in\mathcal T_{v,t}}\gets[\Pi_t(y)]_\Delta$\;
+        }
+    }
+    \ForEach{nonempty $S\subseteq R$}{
+        $\displaystyle\widehat m(S)\gets\left[\frac1{|S|} \sum_{v\in S}z_v(S\setminus\{v\})\right]_\Delta$\;
+    }
+    \KwRet $\widehat m$\;
+\end{algorithm}
+
+\Cref{alg:moments} first projects the vector for each pivot and then averages over all pivots in $S$.
+Both operations commute with every permutation of the variable labels, which allows the induction hypothesis below to apply even though the child reservoir depends on the clauses incident to $v$.
+
+\subsection{Bounding the error introduced by projection}
+For any spin distribution, write $m(S)$ for its joint moments, let $\sigma,\tau$ be two independent samples, and set $z_x=\sigma_x\tau_x$, so that $m(S)^2=\bbE_{\sigma,\tau}\prod_{x\in S}z_x$.
+The next lemma bounds the excess of the squared norm of the true moment vector above the squared projection radius.
+
+\begin{lemma}\label{lem:layers}
+    For all sufficiently large $k$ and $n$, suppose $N\ge n/2$ and $\Prb(|\sum z_x|>\theta N)\le e^{-6gn}$.
+    For a fixed variable $v$ and a uniform $r$-subset $V$ of the remaining $N-1$ variables, let $A_l(V)$ denote the average of $m(T\cup\{v\})^2$ over all $l$-subsets $T\subseteq V$.
+    For $0\le l\le r\le\xi n$,
+    \[
+        \bbE_V(A_l(V)-\lambda^l)_+\le 2e^{-r/10000}+e^{-6gn}.
+    \]
+    Moreover, the average of $m(S)^2$ over uniform $t$-subsets of all $N$ variables is at most $\lambda^t+e^{-6gn}$ for every $0\le t\le\xi n$.
+\end{lemma}
+\begin{proof}
+    For any list of $r$ signs in $\{-1,+1\}$ with mean $\bar z$, let $K_l$ denote the average of the products over all $l$-subsets.
+    Clearly, $K_0=1$ and, for $r>0$, $K_1=\bar z$.
+    Multiplying an $l$-fold product by the sum of all $r$ signs and separating indices inside and outside the $l$-subset yields the recurrence
+    \[
+        (r-l)K_{l+1}=r\bar z K_l-lK_{l-1}\qquad(1\le l<r).
+    \]
+    We claim that if $|\bar z|\le 1/32$, then $|K_l|\le 16^{-l}$ for every $l\le 10^{-4}r$.
+    Indeed, the cases $l=0,1$ are immediate, and the induction step follows from
+    \[
+        |K_{l+1}|\le16^{-l-1} \frac{16|\bar z|+256l/r}{1-l/r}\le16^{-l-1}.
+    \]
+
+    Condition on $\sigma,\tau$ satisfying $|\sum_x z_x|\le\theta N$.
+    Omitting $v$ leaves $N-1$ signs whose absolute mean is at most $\theta+2/(N-1)\le 1/64$ for large $k$ and $n$.
+    By Hoeffding's inequality for sampling without replacement, the absolute mean on a uniform $r$-subset $V$ exceeds $1/32$ with probability at most $2e^{-r/8192}$.
+    For $1\le l\le 10^{-4}r$, convexity of the positive part gives
+    \[
+        \bbE_V(A_l(V)-\lambda^l)_+ \le \bbE_{V,\sigma,\tau}\big(z_vK_l(V)-\lambda^l\big)_+ \le 2e^{-r/8192}+e^{-6gn}.
+    \]
+    For $l>10^{-4}r$, we instead use $(A_l(V)-\lambda^l)_+\le A_l(V)$ and average over $V$ first; the resulting $l$-subset is uniform among all $l$-subsets of the $N-1$ variables other than $v$.
+    Since $l\le \xi n\le 10^{-4}(N-1)$, applying the recurrence to this full list of $N-1$ signs yields
+    \[
+        \bbE_V A_l(V)\le 16^{-l}+e^{-6gn}\le e^{-r/10000}+e^{-6gn}.
+    \]
+    For $l=0$, the excess vanishes identically, proving the first bound.
+    Applying the same recurrence to all $N$ signs without the factor $z_v$ establishes the second assertion.
+\end{proof}
+
+\subsection{Weighted error at every layer}
+At $u$ remaining steps, put $j=h-u$ and $N=n-j$, and consider an ordinary bulk $G$ of any fixed clause count $m'\le m$ on the remaining $N$ variables.
+As in \cref{sec:fixed}, $\mathcal G_u(G)$ is the event that every deletion of at most $u$ variables (including none) leaves at least $L_i$ solutions and at most $\cB_i^2e^{-8gn}$ exceptional pairs; thus $\mathcal G_u(G)$ implies $\mathcal G_{u-1}(G\del v)$ for every pivot $v$.
+On $\mathcal A_i$, the root satisfies $\mathcal G_h$ because $Z(F_i\del U)\ge 2^{-|U|}Z(F_i)$, $h\log 2\le gn/2$, and $h\le\rho n$.
+On every state passing its test $\mathcal G_u$, two independent uniform solutions have absolute overlap exceeding $\theta$ with probability at most $e^{-6gn}$, and intermediate child states require no independent probability guarantee for their tests.
+
+We use the same path weight $\mathcal W_u$ as in \cref{sec:fixed}, equal to $1$ at satisfiable leaves, $0$ on unsatisfiable states, and
+\[
+    \mathcal W_u(G,R)=\min\big(\{1\}\cup \{D_v\mathcal W_{u-1}(G\del v,R'):v\in R\}\big)
+\]
+on satisfiable internal states.
+Every product along a stopping path from the root telescopes to $D_i(U)$ because intermediate solution counts cancel and each removed clause is charged exactly once; the deleted set $U$ is reachable because every new reservoir variable is adjacent to an earlier deletion.
+Hence \eqref{eq:longpath} bounds the loss incurred upon removing the weight.
+
+Take $R$ uniformly of size $r$ independently of $G$, and take $S$ uniformly of size $t$ within $R$.
+Define
+\[
+    E_u^{m'}(r,t)=\bbE\big(\ii_{\mathcal G_u}\mathcal W_u^2 (\widehat m(S)-m_G(S))^2\big),
+\]
+with the integrand set to zero outside $\mathcal G_u$.
+Because any permutation of the variable labels reindexes every layer and child call, preserves all norms, and commutes with pivot averaging and truncation to multiples of $\Delta$, every fixed nested pair $S\subseteq R$ of sizes $(t,r)$ yields the same expectation over $G$ alone.
+Recall that no work limits are imposed in this analysis.
+
+The next proposition is the main error estimate for \cref{alg:moments}: its first term contracts with the depth $u$, while the three terms in $B_0(r)$ account respectively for projection and rounding, exceptional pairs, and reservoir growth.
+
+\begin{proposition}\label{pr:quant}
+    For all sufficiently large $k$ and all sufficiently large $n$, for all $1\le h\le\beta n$, $0\le u\le h$, $r\ge k^2h-(h-u)$, and $0\le t\le r\le N$, uniformly in $m'\le m$,
+    \begin{equation}\label{eq:quant}
+        E_u^{m'}(r,t)\le 2\lambda^t e^{-ku/3}+e^{4ku}B_0(r),\qquad B_0(r)=e^{-c_0k^2h}+e^{-5gn}+e^{\omega(r-\xi n)} .
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    We proceed by induction on $u$.
+    For every fixed input and $1\le t\le r$, Jensen's inequality and the definition of $\Pi_t$ imply
+    \begin{equation}\label{eq:algorithm-layer}
+        \binom rt^{-1}\sum_{|S|=t,\ S\subseteq R}\widehat m(S)^2 \le \frac1r\sum_{v\in R}\frac1{|\mathcal T_{v,t}|} \sum_{T\in\mathcal T_{v,t}} z_v(T)^2 \le \lambda^{t-1}
+    \end{equation}
+    whenever $u>0$, and the same upper bound holds trivially at $u=0$.
+    Indeed, choosing a uniform $t$-subset $S\subseteq R$ and a uniform $v\in S$ has the same law as choosing a uniform $v\in R$ followed by a uniform $T\in\mathcal T_{v,t}$, and truncation toward zero can only decrease absolute values.
+    Using $(a-b)^2\le 2a^2+2b^2$, this gives the uniform bound $E_u^{m'}(r,t)\le 4$ even though an individual entry $\widehat m(S)$ may exceed one in magnitude.
+    If $r>\xi n$, then $B_0(r)>1$, so \eqref{eq:quant} follows directly from $E_u^{m'}(r,t)\le 4$ when $u>0$ (as $e^{4ku}\ge 4$) and from the trivial bound $E_0^{m'}(r,t)\le 1$ when $u=0$.
+    If $r\le\xi n$ and $u=0$, then \eqref{eq:quant} follows from \cref{lem:layers} since $S$ is marginally uniform among all $t$-subsets of the $N$ variables.
+    Moreover, at $t=0$ we have $\widehat m(\varnothing)=m_G(\varnothing)=1$, so the error vanishes identically.
+    It therefore suffices to assume $u,t\ge 1$ and $r\le\xi n$.
+
+    \paragraph{Removing the parent denominator.}
+    Endow $\mathbb R^{\mathcal T_{v,t}}$ with the averaged inner product $\langle u,u'\rangle=|\mathcal T_{v,t}|^{-1}\sum_{T\in\mathcal T_{v,t}}u_T u'_T$ and induced root mean square norm $\|u\|=\sqrt{\langle u,u\rangle}$.
+    On $\mathcal G_u$, note that $D_v>0$, and write $y_T=m_G(T\cup\{v\})$, $N_v=D_v y$, $\delta N=\widehat N_v-N_v$, $\delta D=\widehat D_v-D_v$, and $\mathcal W'=\mathcal W_{u-1}(G',R')$.
+    Denote $\Pi_t$ by $\Pi$, set $w=\Pi(y)$, and let $z$ be the projected unrounded vector for pivot $v$ (equal to $\Pi(\widehat N_v/\widehat D_v)$ if $\widehat D_v>0$ and $\mathbf 0$ otherwise).
+    We claim that for all real $\widehat D_v$,
+    \begin{equation}\label{eq:proj-var}
+        D_v\|z-w\|\le \|\delta N\|+R_*|\delta D|.
+    \end{equation}
+    Indeed, if $\widehat D_v>0$, then since both $w$ and $z$ lie in the closed ball $\{u:\|u\|\le R_*\}$, the variational characterization of orthogonal projection onto a closed convex set applied to $y=N_v/D_v$ (at $z$) and to $\widehat N_v/\widehat D_v$ (at $w$), after multiplying by $D_v>0$ and $\widehat D_v>0$, respectively, yields
+    \[
+        \langle N_v-D_v w,\, z-w\rangle\le 0,\qquad \langle \widehat N_v-\widehat D_v z,\, z-w\rangle\ge 0.
+    \]
+    Subtracting the first inequality from the second and rewriting $\widehat D_v z-D_v w=(\delta D)\,z+D_v(z-w)$ gives
+    \[
+        D_v\|z-w\|^2\le \langle \delta N-(\delta D)z,\, z-w\rangle\le\bigl(\|\delta N\|+R_*|\delta D|\bigr)\|z-w\|
+    \]
+    by the Cauchy--Schwarz inequality and $\|z\|\le R_*$, proving \eqref{eq:proj-var}.
+    If instead $\widehat D_v\le 0$, then $z=\mathbf 0$, $\|z-w\|=\|w\|\le R_*$, and $D_v\le D_v-\widehat D_v=|\delta D|$, so $D_v\|z-w\|\le R_*|\delta D|$ and \eqref{eq:proj-var} again holds.
+
+    Squaring \eqref{eq:proj-var} gives $D_v^2\|z-w\|^2\le 2\bigl(\|\delta N\|^2+R_*^2|\delta D|^2\bigr)$.
+    Applying $\|z-y\|^2\le 2\|z-w\|^2+2\|w-y\|^2$, using $\mathcal W_u\le D_v\mathcal W'$ on the first term, $\mathcal W_u\le 1$ on the second, $R_*^2=\lambda^{t-1}$, and $\|w-y\|^2=(\|y\|-R_*)_+^2\le(\|y\|^2-R_*^2)_+$, we obtain
+    \begin{equation}\label{eq:radial}
+        \mathcal W_u^2\|z-y\|^2 \le 4(\mathcal W')^2(\|\delta N\|^2+\lambda^{t-1}|\delta D|^2) +2(\|y\|^2-\lambda^{t-1})_+ .
+    \end{equation}
+    Averaging over the pivot and rounding twice introduces an additional coordinatewise error of at most $2\Delta$; by $(a+b)^2\le 2a^2+2b^2$, this doubles the right-hand side of \eqref{eq:radial} and adds $8\Delta^2$.
+    Conditional on $G$ and $v$, the remaining $r-1$ variables of $R$ form a uniform $(r-1)$-subset of $V(G)\setminus\{v\}$.
+    Since $u\ge 1$ implies $r-1\ge(k^2-1)h$, we have $(r-1)/10000\ge 9c_0k^2h$ and hence $8e^{-(r-1)/10000}+8\Delta^2\le e^{-c_0k^2h}$ for sufficiently large $k$ (as $\Delta=2^{-k^2h}$).
+    By \cref{lem:layers}, the combined contribution of the projection excess and rounding is therefore at most
+    \[
+        8e^{-(r-1)/10000}+4e^{-6gn}+8\Delta^2\le B_0(r).
+    \]
+
+    \paragraph{Removing the parent test before sign averaging.}
+    Extend the child error $e'(A)=\widehat m'(A)-m_{G'}(A)$ by zero outside $\mathcal G_{u-1}(G')$.
+    For every signing of the removed star at $v$, form
+    \[
+        U_N(T)=\sum_{\pi_I=1}c_I\chi_I e'(T\sym B_I),\qquad U_D=\sum_{\pi_I=0}c_I\chi_I e'(B_I).
+    \]
+    By inheritance ($\mathcal G_u(G)\subseteq\mathcal G_{u-1}(G')$), these coincide with $\delta N(T)$ and $\delta D$ on $\mathcal G_u$.
+    Squaring the sums and then dropping the parent indicator on the resulting nonnegative terms gives
+    \[
+        E_u^{m'}(r,t)\le B_0(r)+8\,\bbE\bigl((\mathcal W')^2 (U_N(T)^2+\lambda^{t-1}U_D^2)\bigr) .
+    \]
+    Now condition on $R$, $v$, $T$, the incident clause indices, their unsigned ordered variables, and $G'$.
+    Under this conditioning, the child table, child test, and child weight are fixed, while every incidence sign in the removed clauses is independent and fair (even at a repeated variable label).
+    Since distinct patterns leave at least one incidence sign uncancelled, their cross terms average to zero:
+    \[
+        \bbE_{\signs} U_N(T)^2= \sum_{\pi_I=1}c_I^2e'(T\sym B_I)^2,\qquad \bbE_{\signs} U_D^2=\sum_{\pi_I=0}c_I^2e'(B_I)^2,
+    \]
+    which holds even when distinct patterns yield the same child query set.
+
+    Next, condition on the same data except $G'$.
+    Because only the miss status of the remaining $m'-d$ clauses was exposed, they form an ordinary independent formula on the $N-1$ remaining variables, while $R'$ and every query set $A_I$ are fixed.
+    Applying the fixed-pair identity to the child yields
+    \begin{align}
+        E_u^{m'}(r,t)&\le B_0(r)+8\,\bbE\! \sum_{I\ne\varnothing} b_I c_I^2 E_{u-1}^{m'-d}(r',|A_I|), \quad r'=|R'|,\label{eq:masteralg}\\
+        (b_I,A_I)&= \begin{cases}
+            (1,T\sym B_I),&\pi_I=1,\\
+            (\lambda^{t-1},B_I),&\pi_I=0 .
+        \end{cases}\nonumber
+    \end{align}
+    Here, the empty pattern has zero child error, the inequality $r'\ge r-1\ge k^2h-(h-(u-1))$ ensures that the induction hypothesis applies, and the outer expectation averages the unrestricted incident data with no conditioning on $r'$ or on any work check.
+
+    \paragraph{Parity collisions at growing depth.}
+    Whereas discarding collisions at fixed depth costs only $o_n(1)$, at growing depth the required accuracy may be exponentially small; we therefore bound the effect of collisions directly on the factor $\lambda^{|A_I|}$ in the induction hypothesis.
+    We split the outer expectation in \eqref{eq:masteralg} according to the events $\{kd\le\xi n\}$ and $\{kd>\xi n\}$.
+    On $\{kd\le\xi n\}$, substituting the induction hypothesis \eqref{eq:quant} for $E_{u-1}^{m'-d}(r',|A_I|)$ yields a leading term $2\lambda^{|A_I|}e^{-k(u-1)/3}$, which is independent of $r'$ and therefore admits slot-by-slot averaging over the nonpivot labels, together with an additive term $e^{4k(u-1)}B_0(r')$ that we control below via $r'\le r+kd$.
+
+    For the analysis of the leading term, order the $k-1$ nonpivot variables of each hit clause independently and uniformly at random; this leaves \eqref{eq:staralg} unchanged and introduces no randomness into the algorithm.
+    On $\{kd\le\xi n\}$, fix $R$, $v$, $T$, the hit clause indices, and a pattern $I$ in slot coordinates before drawing the nonpivot variable labels.
+    Its $l=l(I)$ selected nonpivot positions toggle the parity set starting from $T$ (when $\pi_I=1$) or $\varnothing$ (when $\pi_I=0$).
+    Reveal these $l$ selected positions sequentially in a fixed order.
+    At each step, within its clause at least $(N-1)-(k-2)=N-k+1>N-k$ labels remain equally likely, while the current odd set has size at most $r+kd\le 2\xi n$; since $N\ge(1-\beta)n>n/2$, the conditional probability of hitting the current odd set is at most $(r+kd)/(N-k)\le 5\xi$ for sufficiently large $n$.
+    If the current odd set has size $w$, revealing the next label multiplies $\lambda^w$ by $\lambda^{-1}$ on a hit and by $\lambda$ otherwise.
+    Iterating over the $l$ selected positions therefore gives, conditional on $R$, $v$, $T$, and the hit indices,
+    \[
+        \bbE(b_I\lambda^{|A_I|})\le \lambda^{t-1}\bigl(\lambda+5\xi(\lambda^{-1}-\lambda)\bigr)^l \le\lambda^{t-1}4^{-l}.
+    \]
+    Dropping the indicator of $\{kd\le\xi n\}$ and summing over $I\ne\varnothing$ yields, with $z_0=p/(1-p)$,
+    \[
+        \sum_{I\ne\varnothing}c_I^2 4^{-l(I)} =\bigl(1+z_0^2(2(5/4)^{k-1}-1)\bigr)^d-1 ,
+    \]
+    where the two choices at the pivot receive no parity penalty.
+    Because $d\sim\Bin(m',k/N)$ has mean at most $2k/p$, the expectation of this sum is at most $\exp(4k z_0^2(5/4)^{k-1}/p)-1\le e^{-0.42k}$ for sufficiently large $k$, using $\log(8/5)>0.42$.
+    Hence the leading term from \eqref{eq:masteralg} contributes at most
+    \[
+        16\lambda^{t-1} e^{-k(u-1)/3-0.42k}\le 2\lambda^t e^{-ku/3}
+    \]
+    as soon as $(8/\lambda)e^{-(0.42-1/3)k}\le 1$.
+
+    \paragraph{Growing sets and large degrees.}
+    For the additive term on $\{kd\le\xi n\}$, the size bound $r'\le r+kd$ implies $B_0(r')\le e^{\omega kd}B_0(r)$.
+    Moreover, using $b_I\le 1$ and $\omega=p^2$, we have
+    \[
+        \sum_I c_I^2=(1-p)^{-d},\qquad \bbE\bigl((1-p)^{-d}e^{\omega kd}\bigr) \le\exp\bigl((2k/p)((1-p)^{-1}e^{\omega k}-1)\bigr)\le e^{3k}
+    \]
+    for sufficiently large $k$, so dropping the indicator of $\{kd\le\xi n\}$ bounds this additive contribution by $8e^{4k(u-1)+3k}B_0(r)$.
+    On the complementary event $\{kd>\xi n\}$, use the uniform bound $E_{u-1}^{m'-d}(r',|A_I|)\le 4$ in \eqref{eq:masteralg} together with $b_I\le 1$, $\sum_{I\ne\varnothing}c_I^2\le(1-p)^{-d}$, and $\ii_{\{kd>\xi n\}}\le e^{\omega(kd-\xi n)}$, giving at most $32e^{3k-\omega\xi n}$.
+    Summing the baseline $B_0(r)$ and both additive costs yields
+    \[
+        B_0(r)+8e^{4k(u-1)+3k}B_0(r)+32e^{3k-\omega\xi n} \le e^{4ku}B_0(r),
+    \]
+    since $e^{-\omega\xi n}\le B_0(r)$, $e^{4k(u-1)}\ge 1$, and $e^{-4ku}+40e^{-k}\le 1$ for sufficiently large $k$.
+    Adding the leading term completes the induction and proves \eqref{eq:quant} without invoking a local tree approximation.
+\end{proof}
+
+\subsection{From joint moments to approximate counting}\label{sec:bits}
+
+We now establish the counting guarantee for a fixed choice of $\beta$ satisfying \eqref{eq:choices} (together with some positive $J_0,\tau_0,d_0$).
+Let $F_m$ be the input formula.
+Whenever $F_m$ is satisfiable, its number of solutions telescopes as
+\[
+    Z(F_m)=2^n\prod_{i=0}^{m-1}r_i,\qquad r_i=\frac{Z(F_{i+1})}{Z(F_i)}.
+\]
+For $0\le i<m$, let $f$ be the $(i+1)$-st clause.
+In the recursive branch $h\le\beta n$ of the algorithm below, we approximate $r_i$ at depth $h$ by forming an initial reservoir $R_0$ of size $k^2h$: starting from the $k$ variables in $\partial f$, we append the first $k^2h-k$ variables outside $\partial f$ in increasing label order.
+Since \eqref{eq:choices} gives $\beta<\xi/(2k^2)$, we have $k^2h<\xi n/2<n$ throughout the recursive branch, so this construction is always well defined.
+Given the table $\widehat m$ returned by $\Moments(F_i,R_0,h)$, the algorithm computes
+\begin{equation}\label{eq:computed-ratio}
+    \widehat r_i=\Clip_{[0,1]} \left(1-p\sum_{S\subseteq\partial f} \Big(\prod_{v\in S}s_{fv}\Big)\widehat m(S)\right).
+\end{equation}
+The corresponding exact identity for $r_i$ follows by expanding the indicator that $f$ is violated.
+Because clipping to $[0,1]$ is nonexpansive and $p2^k=1$, the absolute error $|\widehat r_i-r_i|$ is at most the maximum absolute error among the $2^k$ entries queried in \eqref{eq:computed-ratio}.
+The lower bound on $r_i$ in \cref{lem:longpaths} then converts this additive estimate into a relative error bound.
+
+\paragraph{Precision convention.}
+To avoid artificial bit-length overhead from arbitrary rational encodings of $\eps$ (such as $\eps=(2^L-1)/2^{L+1}$, which requires $\Theta(L)$ bits even though $2<1/\eps\le 4$ and $j=2$), we specify the accuracy target by a positive integer precision index $j=\lceil\log_2(1/\eps)\rceil\ge 1$ encoded in binary (using $O(\log(j+1))$ bits), targeting dyadic relative error $2^{-j}\le\eps\le 1/2$.
+Throughout, we write $\Count(F_m,\eps,\beta)$ and $\widehat Z(F_m,\eps)$ as shorthand for running the algorithm with this precision parameter $j$.
+For $m\ge1$, the precision index $j$ and recursion depth $h$ are given by
+\begin{equation}\label{eq:depth}
+    j=\lceil\log_2(1/\eps)\rceil,\qquad h=j+\lceil\log_2(16n(m+1))\rceil .
+\end{equation}
+The work limits in \cref{alg:count} are enforced independently for each top-level call to $\Moments$; see \cref{sec:implementation} for their implementation.
+
+\begin{algorithm}[tbp]
+    \caption{$\Count(F_m,\eps,\beta)$}\label{alg:count}
+    \DontPrintSemicolon
+    \If{$m=0$}{\KwRet $2^n$\;}
+    Given $j=\lceil\log_2(1/\eps)\rceil\ge 1$, compute $h$ by \eqref{eq:depth}\;
+    \If{$h>\beta n$}{\KwRet the exact count by enumerating all assignments\;}
+    $P\gets k^2h$, \quad $\Delta\gets 2^{-P}$, \quad $\widehat Z\gets 2^n$\;
+    \For{$i=0,\ldots,m-1$}{
+        Let $f$ be the $(i+1)$-st clause and extend $\partial f$ to $R_0$ as above\;
+        Run $\widehat m\gets\Moments(F_i,R_0,h)$ with a fresh cache, aborting before visiting more than $2^{5kh}$ distinct deletion sets or a set $U$ with $d_i(U)>3k2^kh$\;
+        \If{the call aborts}{\KwRet failure\;}
+        Compute $\widehat r_i$ by \eqref{eq:computed-ratio} and set $\widehat Z\gets\widehat Z\cdot\widehat r_i$\;
+    }
+    \KwRet $\widehat Z$\;
+\end{algorithm}
+
+\paragraph{Simultaneous accuracy.}
+
+\begin{proposition}\label{pr:fixed-count}
+    For every sufficiently large fixed $k$, every $0\le a<x_\dagger$, all positive $g,\rho,\beta$ satisfying \eqref{eq:goal} up to $\lfloor an\rfloor$ and \eqref{eq:choices} (for some positive $J_0,\tau_0,d_0$), and every $0\le m\le\lfloor an\rfloor$, the following holds with probability $1-O_{k,a,g,\rho,\beta}(1/n)$ over $F_m$: simultaneously for every $0\le l\le m$ and every $0<\eps\le1/2$, $\Count(F_l,\eps,\beta)$ returns a number $\widehat Z$ satisfying
+    \[
+        (1-\eps)Z(F_l)\le\widehat Z\le(1+\eps)Z(F_l).
+    \]
+\end{proposition}
+\begin{proof}
+    The empty prefix $l=0$ is counted exactly as $2^n$, so the claim holds trivially when $m=0$; assume $m\ge1$.
+    For sufficiently large $n$, fix an index $0\le i<m$ and an integer depth $\log n\le h\le\beta n$ (note that $h\ge1$).
+    Consider first the full recursion in \cref{alg:moments} without work limits.
+    By \cref{pr:quant} applied at $u=h$ and $r=k^2h$, the three additive terms in $e^{4kh}B_0(k^2h)$ in \eqref{eq:quant} are at most $e^{-kh}$, $e^{-36kh}$, and $e^{-4kh}$, respectively.
+    Indeed, $c_0 k\ge5$ for sufficiently large $k$, while \eqref{eq:choices} gives $gn\ge8kh$ and $\omega(\xi n-k^2h)>\omega\xi n/2\ge8kh$.
+    Each fixed entry therefore has expected weighted squared error at most $5e^{-kh/3}$.
+
+    Condition on the $(i+1)$-st clause $f$ alone, which fixes $R_0$ and leaves the distribution of $F_i$ unchanged, and fix a subset $S\subseteq\partial f$.
+    On $\mathcal A_i$, the root passes the hereditary test $\mathcal G_h$.
+    Moreover, whenever $\mathcal W_h\ge e^{-kh/16}$ and $|\widehat m(S)-m_{F_i}(S)|>e^{-kh/32}$, the weighted squared error exceeds $e^{-3kh/16}$.
+    Combining \eqref{eq:longpath} with Markov's inequality yields
+    \begin{equation}\label{eq:entry}
+        \Prb\bigl(\mathcal A_i,\ |\widehat m(S)-m_{F_i}(S)|>e^{-kh/32} \mid f\bigr) \le e^{-4kh}+5 e^{-7kh/48},
+    \end{equation}
+    where $1/3-3/16=7/48$.
+    The work-limit bound in \eqref{eq:workevent} holds under the same conditioning.
+    Averaging over $f$ and taking a union bound over $i$, $h$, and the $2^k$ queried subsets $S\subseteq\partial f$, we find that apart from \eqref{eq:common}, the failure probability is at most
+    \[
+        mn\big(2^k(n^{-4k}+5n^{-7k/48})+n^{-k}+n^{-k2^k}\big) +2m e^{Ap}n^{-s}=O_k(1/n).
+    \]
+    Notice that this bound counts the event of a small ratio $r_i<n^{-1}$ from \cref{lem:longpaths} only once across the entire prefix, and the same applies to the common event in \eqref{eq:common}.
+    On the complementary event, simultaneously for all $0\le i<m$ and all integer depths $\log n\le h\le\beta n$, we have
+    \[
+        r_i\ge n^{-1},\qquad |\widehat r_i-r_i|\le e^{-kh/32},
+    \]
+    and no work limit is exceeded, so the cached work-limited depth-first search in \cref{alg:count} produces the exact same tables as the full recursion (see \cref{sec:implementation}).
+    Since for each fixed $i$ and $h$ the computation depends only on $F_{i+1}$, these estimates apply simultaneously to every shorter prefix $F_l$ ($1\le l\le m$) as well.
+
+    Now fix any $1\le l\le m$ and any $0<\eps\le1/2$.
+    If the depth $h$ chosen by \eqref{eq:depth} for $F_l$ exceeds $\beta n$, then \cref{alg:count} enumerates all assignments and returns the exact count $Z(F_l)$.
+    Otherwise, $\log n\le h\le\beta n$ and $e^{-kh/32}\le2^{-h}$ for sufficiently large $k$, so every $0\le i<l$ satisfies
+    \[
+        \left|\frac{\widehat r_i}{r_i}-1\right| \le n2^{-h}\le\frac{2^{-j}}{16(l+1)}.
+    \]
+    In particular, every estimated ratio $\widehat r_i$ is positive and satisfies $|\widehat r_i/r_i-1|\le1/2$.
+    Applying $|\log(1+x)|\le2|x|$ for $|x|\le1/2$ gives
+    \[
+        \left|\log\frac{\widehat Z}{Z(F_l)}\right| \le\sum_{i=0}^{l-1}\left|\log\frac{\widehat r_i}{r_i}\right| \le \frac{2^{-j}}{8}.
+    \]
+    Set $\delta=2^{-j}/8$.
+    Since $2^{-j}\le\eps\le1/2$, we have $\delta\le\eps/8\le1/16$, whence
+    \[
+        1-\eps<1-\delta\le e^{-\delta}\le\frac{\widehat Z}{Z(F_l)}\le e^{\delta}\le 1+2\delta<1+\eps.
+    \]
+    Together with the exact count for $l=0$, this completes the proof.
+\end{proof}
+
+\subsection{Implementation and bit complexity}\label{sec:implementation}
+
+\paragraph{Caching by the deleted set.}
+Recursive calls reached via different deletion orders can share a single cache entry, because for fixed $(i,h,R_0)$ deleting a set of variables $U$ produces a state uniquely determined by $U$.
+Indeed,
+\[
+    G=F_i\del U,\qquad u=h-|U|,\qquad R(U)=\left(R_0\cup\bigcup_{f:\,\partial f\cap U\ne\varnothing} \partial f\right)\setminus U .
+\]
+Each clause contributes its variables the first time one of its variables is deleted and can never reintroduce a deleted variable; by induction, this identity holds even for clauses hit more than once.
+Moreover, the current degree of any $v\in R(U)$ in $F_i\del U$ is $d_i(U\cup\{v\})-d_i(U)$, and at positive depth the child key $U\cup\{v\}$ is reachable.
+
+The algorithm indexes cached states by storing an $n$-bit key for each set $U$ in a binary trie.
+On a cache miss, it checks the limit of $2^{5kh}$ distinct states and reserves the new key upon entry before recursing on children.
+Before allocating any table (even at a leaf), it scans the prefix $F_i$ to verify that $d_i(U)\le3k2^kh$.
+Similarly, for each candidate extension $U\cup\{v\}$, it verifies the incidence bound for the child before allocating its vector or expanding the clauses incident to the pivot $v$.
+If either limit is exceeded, the algorithm aborts and returns failure immediately.
+Because every recursive call strictly increases $|U|$, a depth-first traversal evaluates each key at most once.
+Consequently, outside the event in \eqref{eq:workevent}, the cached work-limited traversal computes the exact same table as the full recursion analyzed in the proof of \eqref{eq:entry}.
+
+For every admitted state, we have $|R|\le k^2 h+k\,d_i(U)$, and for every admitted extension, the pivot degree satisfies $d\le3k2^k h$.
+Each state therefore performs at most $|R|$ child calls or cache lookups, with $2^{|R|}$ coordinates per pivot and $2^{kd}$ patterns per coordinate.
+Checking a rejected extension incurs only polynomial work in the input size and the bit-length of the counters.
+
+\paragraph{Exact projection on a dyadic mesh.}
+Let $q_*=2^k-1$.
+At a single pivot $v$, the algorithm evaluates \eqref{eq:staralg} over the common denominator $2^Pq_*^d$, denoting by $A_T$ the integer numerator of $\widehat N_v(T)$ and by $\Bint$ the integer numerator of $\widehat D_v$.
+By the layer norm bound, every child coordinate has modulus at most $2^{|R'|/2}$, including the exact empty coordinate.
+Since $\sum_I|c_I|=2^d$, all partial integer sums have modulus at most $2^{P+|R'|/2}(2q_*)^d$; in particular, cancellations, even down to $\Bint=1$, require no extra precision.
+
+When $\Bint\le0$, the projected vector is set to zero.
+When $\Bint>0$, let $l=t-1$, $M=\binom{|R|-1}{l}$, $V=\sum_{T\in\mathcal T_{v,t}} A_T^2$, and $H=\max(M\Bint^2,8^l V)$.
+Because $y_T=A_T/\Bint$, we have $\|y\|^2=V/(M\Bint^2)$ and $R_*^2=8^{-l}$.
+If $\|y\|^2\le R_*^2$ (equivalently $8^l V\le M\Bint^2$, which includes $V=0$), then $H=M\Bint^2$ and $\Pi_t(y)_T^2=A_T^2/\Bint^2=M A_T^2/H$; otherwise $H=8^l V$ and $\Pi_t(y)_T^2=(R_*^2/\|y\|^2)y_T^2=M A_T^2/(8^l V)=M A_T^2/H$.
+Moreover, since $\Bint>0$, we have $\sgn(\Pi_t(y)_T)=\sgn(A_T)$ in both cases.
+Thus the signed integer representing $[\Pi_t(y)_T]_\Delta$ in mesh units of $\Delta=2^{-P}$ is
+\[
+    \sgn(A_T)\max\bigl\{b'\in\mathbb Z_{\ge0}: (b')^2 H\le2^{2P} M A_T^2\bigr\}.
+\]
+Since $M=\binom{|R|-1}{l}\le2^{|R|-1}$, we have $M A_T^2/H\le M 8^{-l}\le2^{|R|-1}$ (and $0$ when $V=0$), so every candidate satisfies $b'\le2^{P+\lfloor |R|/2\rfloor}$ (as $2^{2\lfloor |R|/2\rfloor}\ge 2^{|R|-1}$), and this maximum is computed by integer binary search (allowing equality) on $[0,2^{P+\lfloor |R|/2\rfloor}]$.
+Because $M\le2^{|R|}$, all integers appearing in the comparison have $O(P+|R|+|R'|+kd+1)$ bits.
+The algorithm then sums the signed mesh units over the $t$ pivot choices and divides by $t$ toward zero.
+Each clipped ratio $\widehat r_i$ has denominator dividing $2^{P+k}$, so the final dyadic product $\widehat Z$ requires $O(n+m(P+k)+1)$ bits.
+Under the integer precision convention, reading $j\ge 1$ takes $O(\log(j+1))=O(\log\log(2/\eps))$ bit operations, and the ceiling in $h=j+\lceil\log_2(16n(m+1))\rceil$ is computed directly from integer bit-lengths.
+(If instead a general rational tolerance $\eps\in(0,1/2]$ is provided in $L$ bits as a numerator and denominator, computing $j=\lceil\log_2(1/\eps)\rceil$ requires a single shifted integer comparison in $O(L)$ bit operations.)
+
+\paragraph{Running time.}
+The following worst-case bound is purely deterministic and holds for all $n\ge 1$ and $0\le m\le n/p=2^k n$ (independently of \eqref{eq:goal}), assuming $0<\eps\le1/2$ and that $\beta$ is a power of two $2^{-r}$ (or a rational of bit-length $O(1+\log(\beta^{-1}))$) satisfying $\beta<\min(1/K,\xi/(2k^2))$ (in particular, any $\beta$ from \eqref{eq:choices}).
+When $m=0$, \cref{alg:count} returns $2^n$ in $O(n)$ bit operations.
+Assume now $m\ge1$; since $\eps\le1/2$, we have $j\ge1$, $h\ge6$, and $n/\eps\ge2$.
+In the recursive branch, all $m$ calls together take $2^{O(k^2 2^k h)}\poly(n)$ bit operations.
+By \eqref{eq:depth},
+\[
+    16n(m+1)2^j\le2^h\le64n(m+1)/\eps .
+\]
+In the recursive branch ($h\le\beta n$), \eqref{eq:choices} gives $\beta<1/K=2^{-k}/k^2$, which together with $h\ge6$ forces $n>2^k$ and hence $m+1<2n^2$.
+In the enumeration branch ($h>\beta n$), exact enumeration takes $2^n\poly(n,m,k)$ bit operations: if $n\le2^k$, this is at most $(n/\eps)^{O(2^k)}$ (as $n/\eps\ge2$), whereas if $n>2^k$, then $m+1<2n^2$ and $2^n<2^{h/\beta}\le(128n^3/\eps)^{1/\beta}$.
+Under the binary integer precision convention $j=\lceil\log_2(1/\eps)\rceil$, the total worst-case running time of \cref{alg:count} (including reading the precision input) is therefore
+\[
+    (n/\eps)^{O(1+k^2 2^k+\beta^{-1})}.
+\]
+(If $\eps\in(0,1/2]$ is instead given as an arbitrary $L$-bit rational, this bound holds plus $O(L)$ bit operations to extract $j$.)
+The remaining task is to select a valid cutoff $\beta$ without knowing $a$ or the constants in \eqref{eq:goal}.
+
+\subsection{Effective bounds for the local statistics}
+
+\Cref{pr:fixed-count} provides a deterministic counting algorithm for any valid choice of $\beta$.
+We now show how to select $\beta$ from $k$, $n$, and $m$ alone, without estimating the distance between $m/n$ and $x_\dagger$.
+
+The key observation is that the proof of \eqref{eq:goal} relies solely on strict inequalities over a compact interval.
+To exploit this fact effectively, we require computable lower bounds on two quantities in the local estimate: the loss in the exponent of the number of exceptional assignments and the exponent of the failure probability.
+The latter controls how many clauses may be omitted in the proof of \eqref{eq:goal}.
+Together, these effective bounds yield a finite test certifying \eqref{eq:goal} on a prescribed interval, without requiring any rate of convergence in \cref{pr:bootstrap}.
+
+\begin{lemma}\label{lem:effective}
+    For every sufficiently large $k$, every rational $0<d<1$, and every integer $R\ge1$, there is an algorithm that, given $k$, $R$, and $d$, computes positive rational lower bounds for $b$ and $c$ in \cref{pr:local} with $\eps=d$, uniformly over all observables with $|\phi|\le1$.
+    A positive rational failure exponent for \eqref{eq:upper} can also be computed uniformly over $[0,x_+]$.
+\end{lemma}
+\begin{proof}
+    We make every parameter choice in the proof of \cref{pr:local} explicit.
+
+    \paragraph{Concentration with a random number of clauses.}
+    Set $C=1/p$.
+    Suppose $Y$ is a function of a Poisson list of clauses of mean at most $Cn$ and at most $n$ independent probe bits, such that inserting or deleting a clause, or flipping a single probe bit, changes $Y$ by at most $L\ge1$.
+    Then, for $0<s\le1$ and all sufficiently large $n$,
+    \[
+        \Prb(|Y-\bbE Y|>sn)\le \exp\bigl(-n\kappa(s,L)\bigr),\qquad \kappa(s,L)=\frac{s^2}{1000(C+2)L^2}.
+    \]
+    Indeed, restrict the clause count to lie within $sn/(4L)$ of its mean; by the Chernoff bound, the two Poisson tails cost at most $2\exp\bigl(-s^2 n/(48(C+1)L^2)\bigr)$.
+    Coupling two lists of distinct lengths as prefixes shows that the conditional mean given any clause count in this window differs from $\bbE Y$ by at most $sn/4+L\sqrt{Cn}$.
+    Because the clause count in the window is at most $(C+1)n$, applying the bounded differences inequality~\cite{BLM13} at scale $sn/2$ with replacement cost $2L$ per independent input yields the stated exponent.
+    The same bound applies conditionally to a fresh Poisson clause list satisfying the same mean bound.
+
+    \paragraph{The exploration history.}
+    For the exploration history of \cref{sec:probe}, let $H_0=1+3kC$ and $U=(10k^2C)^{4R+6}$, and at degree cutoff $D$ define
+    \[
+        C_D=(2+kD)^{2R+3},\qquad M_D=(H_0+4)C_D,\qquad L_D=10k C_D M_D .
+    \]
+    The inverse moment bound in \eqref{eq:tree} gives $|A_x|\le H_0$ and $|\ell_x|\le3$.
+    Moreover, the number of variables in a depth-$(2R+1)$ Poisson tree has second moment at most $U$.
+    Indeed, if $V_j$ denotes the number of variables in a depth-$j$ Poisson tree, then $V_{j+1}=1+\sum_{a=1}^{D'}\sum_{l=1}^{k-1}V_{j,al}$ with $D'\sim\Poi(kx)$, and conditioning on $D'$ while applying Cauchy--Schwarz to the square of the sum bounds $\bbE V_{j+1}^2$ by $(10k^2C)^2\bbE V_j^2$.
+    For any signed tree $T$, the single-assignment lower bound and the inverse moment bound at each frontier variable yield $|a(T)|\le 3|T|$, where $|T|$ counts the variables of $T$.
+    Every retained tree contains at most $C_D$ variables, so each of $a(T)-i(T)A_x$ and $f(T)$ has modulus at most $M_D$; furthermore, every exploration tests at most $C_D$ variables even when stopped early.
+
+    Choose rationals $\lambda_0=d/128$ and $0<\eta<\lambda_0 d/\bigl(256(H_0+4)\bigr)$.
+    Conditional on the root being a probe, the limiting probability of failing cleanliness is at most
+    \[
+        q_D=U\bigl((3kC/D)^D+t\bigr)\qquad (D>3kC),
+    \]
+    by the Poisson tail at $D$ for the offspring count (allowing one parent incidence) and a union bound for encountering another probe.
+    First choose an integer $D>3kC$ large enough that $M_D U(3kC/D)^D<\eta/100$ and $(H_0+4)U(3kC/D)^{D/2}<\eta/100$, which is possible because $(3kC/D)^D$ decays faster than every inverse polynomial in $D$.
+    With $D$ fixed, define $C_*=1000 C^2 k^4 C_D^2$, which depends only on $k$, $R$, and $D$.
+    Then choose a positive rational probe rate $t>0$ small enough that
+    \[
+        M_D q_D<\eta/50,\qquad (H_0+4)\sqrt{Uq_D}<\eta/50,\qquad C_D t<1/8,\qquad C_* t<\lambda_0 d/64 .
+    \]
+
+    Apply the concentration bound above separately to the total probe count, the number of nonclean probes, and the two sums in \eqref{eq:history} restricted to clean probes, whose uncentered summands have modulus at most $M_D$.
+    Inserting or deleting a clause changes each of these four statistics by at most $L_D$.
+    Indeed, in the instance in which a probe is clean, following its exploration up to the first changed incidence gives a common path from the probe to an endpoint of the changed clause of length at most $2R$, along which every variable (including the endpoint) has degree at most $D$.
+    Exploring backwards from the $k$ endpoints therefore identifies at most $k C_D$ affected probe centers on each side, and changing a single probe bit obeys the same bound.
+    By the fixed-cutoff exploration in \cref{sec:probe}, the normalized expectations converge to the corresponding tree expectations uniformly over $x\in I$ and over all observables with $|\phi|\le1$, because at fixed $D$ there are only finitely many clean signed tree types of radius $2R+1$.
+    The resulting $o_n(1)$ error affects only how large $n$ must be.
+    Relative to all tree probes, Cauchy--Schwarz bounds the lost expectation per probe in either sum by $(H_0+4)\sqrt{U q_D}$.
+    With scale $s_1=t\eta/(10M_D)$ defined using the final value of $t$ chosen above, for all sufficiently large $n$ the nonclean probe count is at most $\eta tn/(4M_D)$ and each clean sum lies within $\eta tn/4$ of its target, outside an event of probability at most $4e^{-n\kappa(s_1,L_D)}$.
+    Passing from clean probes to all retained probes now gives \eqref{eq:history}.
+    As in \cref{sec:probe}, the concentration bound below is applied conditional on the recorded exploration history.
+
+    \paragraph{The tilted partition function.}
+    We now bound the remaining error terms in \eqref{eq:probe} explicitly using $C_*=1000 C^2 k^4 C_D^2$.
+    For $v=I_0/n\le2C_D t$, the effective density $z=x\prod_{j=1}^{k-1}(1-I_0/(n-j))$ satisfies
+    \[
+        |z-x|\le2Ckv,\qquad |(1-v)(z-x)+(k-1)xv|\le C k^2(v^2+2/n),
+    \]
+    where the second inequality follows by telescoping the product against $(1-v)^{k-1}$ and expanding $(1-v)^k$ to first order.
+    Since $|A_1''|\le3k^2$, the Taylor error per original variable in \eqref{eq:account} is at most $20 C^2 k^4(v^2+1/n)$.
+    Softening the bulk comparison costs at most $6kC(1-u)$ per variable, while at each retained tree frontier variable the added or softened boundary fields in \eqref{eq:tilt} cost at most $3k|z-x|+3kC(1-u)$ in expected log weight.
+    Because at most $2tn$ trees are retained, the excess in the conditional mean per original variable over $B(x)+\lambda_0 t\cT_x\phi$ is at most
+    \[
+        (H_0+4)\eta t+\lambda_0^2t+C_*\bigl(t^2+(1-u)\bigr)+o_n(1),
+    \]
+    where the $O_{k,u}(1)$ distinct-variable interpolation error is divided by $n$.
+    Since $C_* t<\lambda_0 d/64$ already holds, we choose a rational $u\in(0,1)$ sufficiently close to $1$ that $C_*(1-u)<\lambda_0 td/64$.
+    Then $C_*(t^2+1-u)<\lambda_0 td/32$, so the entire excess above is strictly below $s_2=\lambda_0 td/8$ for all sufficiently large $n$.
+    Applying conditional concentration at scale $s_2$ with Lipschitz constant $L=(1-u)^{-1}$ yields an upper tail probability of at most $e^{-n\kappa(s_2,L)}$.
+
+    For any fixed formula, the probe bits select at least half of the deviating assignments in the test from the proof of \cref{pr:local} with probability at least $3/4$.
+    By Markov's inequality, outside a set of formulas of probability at most
+    \[
+        4\big(4e^{-n\kappa(s_1,L_D)}+e^{-n\kappa(s_2,L)}\big),
+    \]
+    both the history estimate and the upper bound on the tilted log partition function hold with conditional probability at least $3/4$ over the probe bits.
+    Intersecting these events, discarding the contributions of nonretained probes, and repeating the argument for $-\phi$ establishes \eqref{eq:rigid} in the Poisson model.
+    Conditioning on the exact clause count $m$ multiplies the failure probability by $O_k(\sqrt n+1)$.
+    Consequently, for \eqref{eq:rigid} it suffices to take
+    \[
+        b=\lambda_0 td/16,\qquad c_{\mathrm{rigid}}=\tfrac14\min\bigl(\kappa(s_1,L_D),\kappa(s_2,L)\bigr).
+    \]
+    For \eqref{eq:upper} on $[0,x_+]$, note first that when $m=0$ we have $Z(F_0)=2^n=e^{nB(0)}$ deterministically.
+    For $0<x\le x_+$, taking $I_0=0$ and $\lambda_0=0$ (i.e., $H\equiv 1$), choosing a rational $u'\in(0,1)$ with $6kC(1-u')<d/4$, and applying concentration at scale $d/2$ yields the uniform computable failure exponent $c_{\mathrm{up}}=\kappa(d/2,(1-u')^{-1})/4$.
+    Finally, setting $c=\frac12\min(c_{\mathrm{rigid}},c_{\mathrm{up}})$ provides a common positive rational failure exponent for \eqref{eq:upper} and \eqref{eq:rigid} in \cref{pr:local}.
+\end{proof}
+
+\subsection{Certifying the exceptional-pair bound}\label{sec:certificate}
+
+\begin{proposition}\label{pr:certificate}
+    For every sufficiently large $k$, there is a deterministic enumeration of positive rational triples $(b_1,g,\rho)$ with the following properties:
+    \begin{enumerate}
+        \item Every enumerated triple satisfies \eqref{eq:goal} with $a=b_1$ for all sufficiently large $n$ and some $c>0$.
+        \item For every rational $b_1\in(x_-,x_\dagger)$, the enumeration outputs at least one triple whose first coordinate is $b_1$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    We specify the finite certificate data for a triple, show how to verify a certificate using rational interval arithmetic, and derive \eqref{eq:goal} for every accepted triple.
+
+    \paragraph{The finite test.}
+    Enumerate rational endpoints $b_1$ with $x_-<b_1<x_+$, and cover $[x_-,b_1]$ by finitely many closed subintervals (cells) with rational internal division points.
+    On each cell, choose integers $t,M\ge1$ and rationals $0<d<1$, $0<\tau<\theta$, and $0<\gamma<1$, and consider the radius-$R$ observable ($R=t+M+2$)
+    \[
+        \phi=h_o^{(M)}(W_t)+(\log2)\ii_{\{o\in W_t,\ |C_o|>M\}} .
+    \]
+    Here $o$ is the root, $C_o$ is its residual component in $W_t$, and the indicator vanishes outside $W_t$, so $\phi$ takes values in $[0,\log 2]$.
+    Extend $\phi$ by zero on inconsistent marked neighborhoods; it is evaluated only on satisfying assignments and in the marked tree experiment.
+    We require the strict inequalities
+    \begin{align}
+        2^{-t}\theta&<\tau,\qquad H_2(\tau)+M\gamma<d,\nonumber\\
+        H_2(\tau)+\gamma\log(2 e k\tau/(p\gamma))&<0,\nonumber\\
+        \cT_x\phi+4d&<B(x)\qquad\text{throughout the cell}.\label{eq:cell}
+    \end{align}
+    Note that the second inequality in \eqref{eq:cell} uses $\log 2<1$ to bound the $(\log 2)M\gamma$ term in \eqref{eq:sand}.
+    Furthermore, the upper bound in \eqref{eq:sand} requires no restriction on $|W_t|$, because once the flips outside $W_t$ are fixed, dropping the distance constraint on the remaining variables can only increase the number of valid extensions.
+
+    Every rational $b_1\in(x_-,x_\dagger)$ admits such certificate data.
+    Indeed, at each density $x\in[x_-,b_1]$, since $B(x)>\su(x)$, we may choose $d>0$ small enough that $\su(x)+5d<B(x)$.
+    Using \eqref{eq:localapprox} and the uniform $2b_0/M$ bound on large residual components, we then choose $M$ sufficiently large, $\gamma$ sufficiently small, $\tau$ sufficiently small, and finally $t$ sufficiently large so that \eqref{eq:cell} holds strictly at $x$.
+    By continuity, these strict inequalities persist on a neighborhood of $x$, and passing to a sufficiently fine finite partition of $[x_-,b_1]$ subordinate to these neighborhoods yields a valid certificate.
+    Notice that this existence argument requires no effective rate of convergence for the infinite residual component.
+
+    \paragraph{Checking the tree inequality.}
+    The first three strict inequalities in \eqref{eq:cell} are directly certifiable via finite rational interval arithmetic.
+    The final inequality requires additional care because the exterior log-odds fields are unbounded.
+    To truncate them, replace every exterior field by its depth-$L$ free-boundary counterpart on the same tree.
+    The expected absolute log-odds error satisfies
+    \[
+        \bbE|X_L-X_\infty|\le\delta_L\defeq 2\sqrt{6k/p}\,2^{-L}.
+    \]
+    Indeed, by sign symmetry and the bound $\log^2(1-S)\le(1-S)^{-1}$, the first BP update has second moment at most $6k/p$, while the square-root $L^2$ contraction factor in \cref{sec:bethe} is at most $1/2$.
+    By the slot derivative bounds for the Bethe functional, the resulting expected error in $B(x)$ is at most $(2k^2/p)\delta_L$.
+    For the marked observable, differentiating its normalized expectation with respect to one exterior log-odds variable yields a covariance of $\phi$ with a spin indicator, which has modulus at most $1$.
+    Since the expected number of frontier variables at radius $R$ is at most $(1+k^2/p)^R$, the expected error in $\cT_x\phi$ is at most $(1+k^2/p)^R\delta_L$.
+
+    \paragraph{Computing the finite-depth expectations.}
+    At the resulting finite depths, enumerate ordered trees and literal signs up to a total variable-count cutoff $D_*$.
+    For an explicit tail bound, all tree experiments for the two terms of $B$ and for the marked test have expected total variable count at most $V=(k+1)(1+k^2/p)^{L+R+2}$, including every attached field tree.
+    By Markov's inequality, the probability of exceeding $D_*$ variables is at most $V/D_*$.
+    Because $0\le\phi\le\log 2<1$, the truncation tail error for the finite-depth marked expectation $\cT_x^{(L)}\phi$ is at most $V/D_*$.
+    For the Bethe functional, each log normalizer has second moment at most $20(1+k/p)^2$: at a variable node, this follows by combining the bound $\log 2+\sum_{a=1}^{D'}-\log(1-S_a)$ on the absolute value with the inverse moment bound and the Poisson second moment, while at a clause node it follows directly from $-\log(1-Q_1)$.
+    The same second-moment estimates hold for the depth-$L$ inputs.
+    By Cauchy--Schwarz and $1+(k-1)x\le 1+k/p$, the omitted contribution to the depth-$L$ Bethe functional is at most $5(1+k/p)^2\sqrt{V/D_*}$.
+
+    Every remaining truncated expectation is a finite sum of products of Poisson probabilities, spin weights, and logarithms of positive computable numbers; on each fixed finite tree, the depth-$L$ free messages are rational and all spin sums can be evaluated exactly by enumeration.
+    The endpoints $x_-=(\log 2-k^{-2})/p$ and $x_+=(\log 2)/p$ are computable.
+    Using rational enclosures $[x_-^{\mathrm{lo}},x_-^{\mathrm{hi}}]\ni x_-$ and $[x_+^{\mathrm{lo}},x_+^{\mathrm{hi}}]\ni x_+$, we certify $x_-^{\mathrm{hi}}<q_1\le b_1<x_+^{\mathrm{lo}}$ (where $q_1$ is the first internal division point, taking $q_1=b_1$ if there is a single cell) and evaluate the leftmost cell on the rational enclosure $[x_-^{\mathrm{lo}},q_1]\subseteq[0,1/p]$.
+    Since both $B(x)$ and $\cT_x\phi$ (for fixed $M$ and $t$) are continuous on all of $[0,1/p]$ by \cref{lem:tree-input} and \cref{sec:graph}, all tree bounds remain valid and the strict inequality in \eqref{eq:cell} persists on $[x_-^{\mathrm{lo}},q_1]$ once the enclosure is sufficiently tight.
+    Rational enclosures for exponentials and logarithms are computed by Taylor expansion with range reduction.
+    Subdividing cells and refining interval widths certifies the strict inequality whenever it holds: on a compact cell the margin is positive, so choosing $L$ and $D_*$ to reduce the uniform truncation errors below one quarter of this margin ensures that the interval enclosures separate as the subdivision and arithmetic precision are refined.
+    By interleaving the verification across all candidate parameters, cutoffs, and refinements so that every candidate receives arbitrarily many computational steps, no invalid candidate can indefinitely delay the verification of a valid certificate.
+
+    \paragraph{Turning a certificate into explicit pair losses.}
+    On each cell of a certified partition, compute the positive rational lower bounds $b_{\mathrm{loc}},c_{\mathrm{loc}}$ from \cref{lem:effective} at tolerance $d$, and let $c_H>0$ be half of a certified positive rational lower bound on $-\bigl(H_2(\tau)+\gamma\log(2ek\tau/(p\gamma))\bigr)$ from the second line of \eqref{eq:cell}.
+    By the incidence union bound in \cref{lem:few-touched}, the probability that some set of at most $\tau n$ variables meets more than $\gamma n$ clauses is at most $e^{-c_H n}$ for all sufficiently large $n$.
+    The two support estimates in \cref{lem:internal-support} also yield explicit coarse losses for all sufficiently large $k$, independently of the cell: in Case~1 (the unsigned small-set range), the base of the power is below $1/2$, giving failure rate at least $\tau/4$; in Case~2 of \cref{lem:internal-support} (the planted range), the base is likewise below $1/2$, so the expected number of failing solutions is at most $(n+1)\exp\bigl(n(f_{\ann}(x)-(\log 2)p^{3/2})\bigr)$.
+    Since $f_{\ann}(x)-B(x)=O(k^3p^2)=o_k(p^{3/2})$, Markov's inequality gives both a count loss of $p^2$ and a failure rate of $p^2$ for sufficiently large $k$.
+
+    Choose a rational $0<b_2<\min(b_{\mathrm{loc}},p^2)/2$, and let $c_{\mathrm{ball}}>0$ be a rational satisfying $c_{\mathrm{ball}}<\min(c_H,\tau/4,p^2,c_{\mathrm{loc}})/2$.
+    Except with probability at most $e^{-c_{\mathrm{ball}}n}$, all but at most $e^{n(B(x)-b_2)}$ solutions $\sigma$ satisfy
+    \[
+        n^{-1}\log K_F(\sigma)\le\cT_x\phi+d+H_2(\tau)+M\gamma < B(x)-2d .
+    \]
+    Next, apply the total-count bound \eqref{eq:upper} via \cref{lem:effective} with a new rational tolerance $0<\eta<\min(d,b_2/2)$, and denote its computed positive rational failure exponent by $c_\eta$.
+    Combining these bounds shows that the close-pair count is at most $e^{2nB(x)}(e^{-nd}+e^{-nb_2/2})$.
+    On the far overlap range of \cref{sec:pairs-fixed}, including the entire range at densities $x\le x_-$, both the count loss and the failure rate may be taken as $p^2$, because the $\Omega(k^{-6})$ gap from the proof of \cref{lem:fixed-pair-bound} dominates both $2(f_{\ann}-B)=O(k^3p^2)$ and $p^2$.
+    All of these estimates hold above one absolute lower bound on $k$.
+    Choosing positive rationals $\lambda_1$ and $c_1$ satisfying
+    \[
+        \lambda_1<\frac14\min\Bigl(\{p^2\}\cup\bigl\{\min(d,b_2/2):\text{cells}\bigr\}\Bigr),\qquad
+        c_1<\frac14\min\Bigl(\{p^2\}\cup\bigl\{\min(c_{\mathrm{ball}},c_\eta):\text{cells}\bigr\}\Bigr),
+    \]
+    gives valid constants in \eqref{eq:basic} throughout $[0,b_1]$, with count loss $\lambda_1$ and failure rate $c_1$.
+    These bounds hold uniformly for the density of a single formula; at each $n$, the union bound below ranges over only the finitely many choices of prefixes and omitted clause indices.
+
+    Finally, choose positive rationals $\gamma_1$, $\rho<\theta/8$, and $g<\lambda_1/16$ satisfying
+    \[
+        6\gamma_1<\frac{\lambda_1}{4},\qquad
+        \gamma_1\log\frac{e}{p\gamma_1}<\frac{c_1}{4},\qquad
+        H_2(\rho)+\gamma_1\log\frac{2ek\rho}{p\gamma_1}<0.
+    \]
+    Note that $6\gamma_1<\lambda_1/4<p^2/16<1/p$, so the function $\alpha\mapsto\alpha\log(e/(p\alpha))$ is increasing on $[0,\gamma_1]$, which implies that every binomial term in the clause-omission union bound is at most $\exp\bigl(n\gamma_1\log(e/(p\gamma_1))\bigr)<e^{c_1 n/4}$.
+    Since $\|B'\|_\infty\le3$, the omission and extension argument of \cref{sec:conclude} now establishes \eqref{eq:goal} with parameters $(b_1,g,\rho)$.
+    All parameter selections above are effective via strict rational inequalities.
+    Consequently, the enumeration outputs only valid triples (and by \cref{pr:loss}, every enumerated triple necessarily satisfies $b_1<x_\dagger$), while every rational $b_1\in(x_-,x_\dagger)$ is eventually verified and output.
+\end{proof}
+
+\begin{corollary}[Two-sided computability of $x_\dagger(k)$]\label{cor:computable-crossing}
+    For every sufficiently large fixed $k$, given any integer $j\ge 1$, a deterministic algorithm outputs rational numbers $l<u$ satisfying $l<x_\dagger(k)<u$ and $u-l<2^{-j}$.
+\end{corollary}
+\begin{proof}
+    On the lower side, \cref{pr:certificate} enumerates rational numbers $b_1$ all satisfying $b_1<x_\dagger(k)$, with every rational in $(x_-,x_\dagger(k))$ eventually appearing.
+
+    On the upper side, we enumerate rational numbers $y\in(x_-,x_+)$ (certified via rational enclosures $x_-^{\mathrm{hi}}<y<x_+^{\mathrm{lo}}$ as in the proof of \cref{pr:certificate}) together with integers $M,t\ge 1$, and test the strict inequality
+    \[
+        \cT_y h_o^{(M)}(W_t)>B(y).
+    \]
+    Because $h_o^{(M)}(W_t)\in[0,\log 2]$ is a bounded local observable of radius at most $t+M+2$, the exterior-field truncation, tree-size cutoff, and rational interval arithmetic from the proof of \cref{pr:certificate} certify this strict inequality whenever it holds, with all candidate parameters, cutoffs, and precisions interleaved.
+
+    If $y\in\mathbb Q\cap(x_\dagger(k),x_+)$, then $\su(y)>B(y)$ by \cref{lem:cross}, so \eqref{eq:localapprox} yields integers $M,t\ge 1$ with $\cT_y h_o^{(M)}(W_t)>B(y)$; hence every rational in $(x_\dagger(k),x_+)$ is eventually certified.
+    Conversely, fix $y\in(x_-,x_\dagger(k))$ and any $M,t\ge 1$.
+    For every satisfying assignment $\sigma$ of any formula $F$, freezing all spins outside $W_t(F,\sigma)$ as well as all spins in residual components of $W_t(F,\sigma)$ of size greater than $M$ to their values in $\sigma$, and choosing satisfying assignments independently on the remaining components of size at most $M$, yields $\exp\bigl(\sum_{v=1}^n h_v^{(M)}(W_t)(F,\sigma)\bigr)\le Z(F)$.
+    For any fixed $\eta>0$, applying \cref{pr:local} to $h_o^{(M)}(W_t)$ and combining it with \cref{pr:bootstrap} shows that with high probability $F_{\lfloor yn\rfloor}$ has $n^{-1}\log Z(F_{\lfloor yn\rfloor})\le B(y)+\eta$ and admits at least one solution whose spatial average is at least $\cT_y h_o^{(M)}(W_t)-\eta$.
+    Letting $\eta\downarrow 0$ gives $\cT_y h_o^{(M)}(W_t)\le B(y)$ for all $y\in(x_-,x_\dagger(k))$, and continuity of both sides in $y\in I$ (established in \cref{lem:tree-input} and the proof of \cref{pr:ball}) extends this inequality to $y=x_\dagger(k)$.
+    Therefore every certified upper candidate satisfies $y>x_\dagger(k)$.
+
+    Interleaving the lower and upper enumerations until a certified pair $(l,u)$ satisfies $u-l<2^{-j}$ terminates in finite time because rationals are dense on both sides of $x_\dagger(k)$.
+\end{proof}
+
+\subsection{The uniform algorithm}\label{sec:uniform}
+
+\begin{proposition}[Counting below the crossing]\label{pr:count-below-crossing}
+    There is a deterministic algorithm with the following guarantee for every sufficiently large fixed $k$ and every fixed $0\le a<x_\dagger$.
+    With probability $1-O_{k,a}(1/n)$ over $F_{\lfloor an\rfloor}$, it approximates $Z(F_m)$ to relative error at most $\eps$ simultaneously for all $0\le m\le\lfloor an\rfloor$ and all $0<\eps\le1/2$.
+    On every input $(F_m,\eps)$ with $m\le an$ and $0<\eps\le1/2$, it runs in time $(n/\eps)^{O_{k,a}(1)}$ (in the bit model, with $\eps$ encoded as in \cref{sec:bits}).
+\end{proposition}
+\begin{proof}
+    If $m=0$, the algorithm returns $2^n$.
+    Otherwise, it reads the clause width $k$ from $F_m$ and runs the deterministic enumeration of \cref{pr:certificate}.
+    For each enumerated triple $(b_1,g,\rho)$, the procedure searches for positive rational constants $(J_0,\tau_0,d_0,\beta)$ satisfying \eqref{eq:choices}, restricting $\beta$ to dyadic rationals $2^{-r}$ (matching \cref{sec:implementation}), and outputs the completed record $(b_1,g,\rho,\beta)$.
+    Because every inequality in \eqref{eq:choices} is strict and holds for all sufficiently small positive parameters in the prescribed order, certifying them via rational interval bounds always terminates in finite time for each triple $(b_1,g,\rho)$.
+    Fix once and for all a deterministic schedule for this enumeration and verification, including the interleaving order.
+
+    Given an input on $n$ variables, the algorithm simulates the first $n$ bit steps of this computation (including all inequality checks) and selects the first completed record with $b_1\ge m/n$.
+    If no such record is completed within $n$ steps, it returns failure; otherwise, it outputs $\Count(F_m,\eps,\beta)$ using the selected cutoff $\beta$.
+    Comparing the completed records against $m/n$ takes polynomial time whenever $m\le n/p$.
+
+    Now fix $0\le a<x_\dagger$.
+    Since $x_-<x_\dagger$, there exists a rational $b_1$ strictly between $\max(a,x_-)$ and $x_\dagger$.
+    By \cref{pr:certificate} and the finite termination of the search for $\beta$, the first completed record whose first coordinate exceeds $a$ is produced after a finite number of bit steps depending only on $k$ and $a$.
+    Let $\mathcal R$ denote the finite initial segment of completed records ending at this record.
+    For all sufficiently large $n$ and all $1\le m\le an$, the simulation completes $\mathcal R$ and therefore selects a record $(b_1,g,\rho,\beta)\in\mathcal R$ with $b_1\ge m/n$, whence $m\le\lfloor\min(a,b_1)n\rfloor$.
+
+    For each record $(b_1,g,\rho,\beta)\in\mathcal R$, we have $\min(a,b_1)\le a<x_\dagger$ and $\min(a,b_1)\le b_1$, so \eqref{eq:goal} holds up to $\lfloor\min(a,b_1)n\rfloor$ by \cref{pr:certificate} and \eqref{eq:reslack} applies with this $g$ at density $\min(a,b_1)$.
+    Thus \cref{pr:fixed-count} applies to every record in $\mathcal R$ up to prefix length $\lfloor\min(a,b_1)n\rfloor$ using its own parameters $(g,\rho,\beta)$.
+    Taking a union bound over the finitely many records in $\mathcal R$ yields the desired simultaneous accuracy guarantee with probability $1-O_{k,a}(1/n)$.
+    Finally, the smallest cutoff $\beta$ appearing in $\mathcal R$ is strictly positive, and even for smaller $n$ with $m>0$ the algorithm either returns failure or invokes $\Count$ with a record from $\mathcal R$.
+    Hence the worst-case bit complexity on every input $(F_m,\eps)$ with $m\le an$ and $0<\eps\le1/2$ is $(n/\eps)^{O_{k,a}(1)}$ by \cref{sec:implementation}.
+\end{proof}
+
+\begin{remark}
+    The lower bound on $k$ in \cref{pr:count-below-crossing} is absolute: the tree estimates, the comparison of exponents, the bound on rare literals, and the contraction of the moment recursion all hold for sufficiently large $k$ independently of the final choice of $g$ and $\rho$.
+    By contrast, the length of the finite initial segment $\mathcal R$ and the minimum value of $\beta$ may depend on both $k$ and $a$.
+    In particular, this argument provides no uniform bound on the degree of the polynomial as $a\uparrow x_\dagger$.
+\end{remark}

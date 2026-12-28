@@ -1,12 +1,58 @@
 % !TeX root = ../random-sat-condensation.tex
-\section{Belief Propagation on Unicyclic Components}\label{sec:unicycle}
+\section{Conditioning Caveats and Unicyclic Obstructions}\label{sec:obstructions}
+
+This appendix presents concrete examples illustrating obstructions that shape belief propagation and the moment recursion: the order of conditioning and finite-round/overlap caveats in the moment estimates, the failure of BP on graph-selected unicyclic components, complex singularities of the ordinary Bethe quotient, and exact elimination of rank-one components alongside BP message poles on the giant component.
+
+\subsection{The order of conditioning in the moment estimates}\label{sec:conditioning}
+
+The five examples below illustrate three conditioning distinctions together with two structural caveats (finite-round peeling and overlap shifts under variable deletion) that play a key role in our proofs: the first two concern the marked tree and peeling recursion, the next two concern solution-count conditioning and deletion thresholds, and the last concerns child query selection.
+
+\paragraph{An additional mark can change the mean weight.}
+Consider a single three-variable clause whose root literal is false.
+Let the unaligned probabilities of spin $+1$ at the two children be independent and uniform on $\{1/4,3/4\}$ and $\{1/3,2/3\}$, respectively.
+Sample the two child spins from these probabilities and draw fresh, independent, fair literal signs.
+Let $A$ denote the event that each sampled spin coincides with the more likely spin in its own cavity; these marks serve solely to test the conditional expectation in \eqref{eq:J}.
+Although conditioning on $A$ leaves the joint distribution of the two falsification probabilities unchanged, the clause is violated conditional on $A$ if and only if the pair of falsification probabilities equals $(3/4,2/3)$.
+Consequently,
+\[
+    \bbE(J\mid A)=\tfrac14\left(\frac{12}{11} +\frac65+\frac43+0\right)=\frac{299}{330}, \qquad \text{whereas} \qquad \bbE J=1.
+\]
+Thus, \eqref{eq:J} cannot be invoked to cancel weights after conditioning on an event involving the marks.
+For this reason, the proof of \eqref{eq:slot} bounds the entire marked clause weight pointwise; for the remaining clauses, the blocker event itself forces $J=1$, which directly determines its probability under the reweighted law.
+
+\paragraph{A finite-round discrepancy.}
+To compare the two peeling recursions, set $D_0=0$ in \eqref{eq:peel} and consider a single two-variable clause whose unique true literal lies at the child.
+In the full process, the root first enters at round one and the child enters at round two, whereas in the descendant-only process, the child has no incident clauses and already enters at round one.
+Accordingly, it is invalid to replace all finite-round full tests simultaneously by their directed counterparts; instead, the proof uses the limiting component for the directed recursion and the full process at finite rounds in \eqref{eq:sand}.
+
+\paragraph{Conditioning on the number of solutions.}
+Consider two clauses that share only the pivot and have $2k-2$ private variables.
+By inclusion--exclusion, the number of satisfying assignments is $2^{2k-1}-2^k+1$ if the two pivot signs agree, and $2^{2k-1}-2^k$ otherwise.
+Conditioning on the larger solution count therefore forces the product of the two pivot signs to be identically one.
+Thus, even a lower bound on the parent solution count alone can alter which cross terms vanish, illustrating why \cref{lem:single} extends child errors by zero and drops all parent tests before averaging over literal signs.
+
+\paragraph{Deletion changes the overlap threshold.}
+As an illustration, at overlap threshold $1/10$, a sum of spin products equal to $-102$ on $1000$ variables is exceptional.
+Extending both assignments by ten identical spins produces an absolute overlap of $92/1010<1/10$, even though the fraction of appended variables satisfies $10/1010<(1/10)/8$.
+Using the halved threshold $\theta/2$ in \eqref{eq:basic} handles either sign of the original overlap uniformly.
+
+\paragraph{Conditioning on the size of the child query.}
+Recall the parameters $\lambda=1/8$ and $\xi=10^{-6}$ from \cref{sec:long}.
+Suppose there is a single pivot clause, with $|R|=k$ and $T=R\setminus\{v\}$.
+For a numerator pattern selecting the pivot and one additional slot, conditioning on $|R'|=k-1$ forces all remaining variables of the clause to lie in $T$.
+The odd parity set therefore shrinks deterministically, multiplying $\lambda^{|T|}$ by $\lambda^{-1}=8$, whereas its unconditioned expected multiplier is at most $1/4$ for sufficiently large $N$.
+This explains why the averaging over the child reservoir is performed in the order specified in \eqref{eq:masteralg}.
+
+Even without conditioning on $|R'|$, treating sorted labels as though they were uniformly random slots can fail.
+For example, when $N=10^8$, $k=32$, and $T$ consists of the first $50$ available labels, a uniformly chosen nonpivot slot hits $T$ with probability $50/(N-1)$, whereas the smallest label among the $31$ nonpivot variables hits $T$ with probability $1-\binom{N-51}{31}/\binom{N-1}{31}>5\xi$.
+
+\subsection{Belief propagation on an isolated unicyclic component}\label{sec:unicycle}
 
 The estimate in \cref{pr:finiteBP} requires the queried variables to be chosen independently of the formula.
 The example below shows why this assumption is essential, even for a single queried variable chosen solely from the unsigned incidence graph.
 The same family of components illustrates an obstruction to applying the complex interpolation method of~\cite{CWZ} directly to the ordinary Bethe quotient for random $k$-SAT.
-Throughout this appendix, we assign weight $1-z$ to each violated clause and weight $1$ to each satisfied clause.
+Throughout Sections~\ref{sec:unicycle}--\ref{sec:unicycle-core}, we assign weight $1-z$ to each violated clause and weight $1$ to each satisfied clause.
 
-\subsection{An isolated component with one cycle}\label{sec:unicycle-family}
 Fix integers $k\ge 3$ and $t\ge 1$.
 Consider a component in which two all-positive clauses share precisely two variables $x$ and $y$, while $t$ additional all-positive clauses meet the rest of the component only at $x$, with all private variables distinct.
 This component has $e=t+2$ clauses and $v=(k-1)e$ variables, and its bipartite incidence graph has exactly one independent cycle.
@@ -17,7 +63,7 @@ Indexing Boolean spins by bits $0$ and $1$, set
         1&1
     \end{pmatrix},\qquad M=\diag(h,1)A^2 .
 \]
-Here, $h$ denotes a local field only within this appendix.
+Here, $h$ denotes a local field only within \cref{sec:unicycle,sec:unicycle-poles}.
 Summing out all private variables yields $Z(z)=2^{v-2}T$, where
 \[
     T=\tr M=2+h(2-2w+w^2),\qquad D=\det M=hw^2.
@@ -61,7 +107,7 @@ Because this eigenvalue is simple at $z=0$, these identities hold as analytic ge
     \]
 \end{proposition}
 \begin{proof}
-    Fix any integer $t\ge 1$ (for instance, $t=1$) in the component family of \cref{sec:unicycle-family}.
+    Fix any integer $t\ge 1$ (for instance, $t=1$) in the component family constructed above.
     At $z=1$, the transfer matrix $M$ has strictly positive entries.
     Put $a_0=M_{00}$, so that $M_{11}=2>a_0$ and $M$ has eigenvalues $\lambda_+>\lambda_->0$.
     The exact marginal probability of bit $0$ at the center $x$ is $a_0/T$, whereas free BP at $x$ converges to $(a_0-\lambda_-)/(\lambda_+-\lambda_-)$ by positive transfer iteration in both directions and the formula for the spectral projector.
@@ -74,7 +120,7 @@ Because this eigenvalue is simple at $z=0$, these identities hold as analytic ge
     Define $v(F)$ as follows: if an isolated unsigned copy of this component exists, select its center using a deterministic rule depending only on clause supports (breaking ties by variable labels); otherwise, set $v(F)=1$.
     By \cref{lem:cycles-poisson} and the independence of literal signs from the unsigned incidence graph, with probability bounded away from zero, at least one isolated unsigned copy exists and all literal signs of the selected copy are positive.
     Moreover, at every positive density covered by \cref{pr:bootstrap}, the full formula $F$ is satisfiable with high probability, in which case the marginal distribution on an isolated component is unaffected by the rest of the formula.
-    Consequently, \eqref{eq:finiteBP} fails for this graph-dependent singleton whenever $h$ and $L$ tend to infinity in the permitted range, even though the selector never inspects any literal sign.
+    Consequently, \eqref{eq:finiteBP} fails for this graph-dependent singleton whenever the recursion depth and BP depth $L$ in \eqref{eq:finiteBP} tend to infinity in the permitted range, even though the selector never inspects any literal sign.
     This also rules out moving the maximum over variable labels inside the expectation, whereas the query coming from a fresh independent clause in \cref{sec:thermo-sum} suffers no such selection bias.
 \end{proof}
 
@@ -100,11 +146,11 @@ Since a meromorphic square cannot possess a simple zero, the second identity in 
 \paragraph{A sign comparison for the full quotient.}
 On the same unsigned component with even $t$, reverse the center signs of exactly half of the $t$ pendant clauses.
 The transfer matrix then becomes $u^{t/2}A^2$, whose scalar prefactor cancels from the quotient $R$, leaving the same nonvanishing analytic germ on a fixed small disk for all even $t$.
-Now fix any disk of positive radius centered at the origin, and choose a sufficiently large even $t$ so that a simple zero of the discriminant constructed above lies inside both this disk and the disk of analyticity for the balanced signing.
+Now fix any density $\alpha>0$ and any disk of positive radius centered at the origin, and choose a sufficiently large even $t$ so that a simple zero of the discriminant constructed above lies inside both this disk and the disk of analyticity for the balanced signing.
 Condition on the unsigned formula containing an isolated copy (chosen deterministically by labels) and on all literal signs outside that copy.
 Each of the two prescribed signings on the copy has conditional probability $2^{-ke}$, and under the ordinary multiplicative Bethe normalization the outside quotient germ is identical and nonvanishing at the origin.
 If both full quotients admitted meromorphic continuations to the fixed disk, then their ratio would provide a meromorphic continuation of the ratio of the two component germs, a contradiction.
-Therefore, meromorphic continuation fails with limiting probability at least $2^{-ke}(1-\exp(-\muUns))>0$, where $\muUns$ is the limiting mean number of isolated unsigned copies.
+Therefore, meromorphic continuation fails with $\liminf_{n\to\infty}$ probability at least $2^{-ke}(1-\exp(-\muUns))>0$, where $\muUns$ is the limiting mean number of isolated unsigned copies.
 The same argument remains valid if only tree components are removed, although it does not preclude either a normalization that treats the two signings differently from ordinary Bethe or an algorithm operating on the remaining core.
 
 \subsection{Exact elimination and the giant component}\label{sec:unicycle-core}
@@ -137,14 +183,13 @@ By contrast, applying the random-input theorem directly to the selected residual
     On the complementary event, grouping smaller components if necessary shows that some connected component $G$ contains more than $3n/4$ variables.
     Moreover, by a first and second moment calculation on the indicators of variable isolation, the set $I$ of variables still isolated after $\lfloor 0.9n\rfloor$ clauses has size $(e^{-0.9k}+o(1))n$ with high probability.
 
-    In the remaining $\lfloor\alpha n\rfloor-\lfloor 0.9n\rfloor$ clauses, look for a pattern consisting of $t$ all-positive star clauses on $1+t(k-1)$ distinct variables of $I$ sharing a common center, together with one all-positive attaching clause on that center and $k-1$ variables of $G$, such that no other remaining clause touches any of the $1+t(k-1)$ variables of the star in $I$.
-    Count each pattern once modulo its fixed symmetries.
-    Conditional on the first $\lfloor 0.9n\rfloor$ clauses (on the high-probability events for $G$ and $I$), the expected count of such patterns is $\Theta_{k,t,\alpha}(n)$: choosing the star variable labels and clause indices contributes order $n^{1+t(k-1)+t+1}$ choices, each star clause has probability of order $n^{-k}$, the attaching clause has probability of order $n^{-1}$, and the avoidance requirement on the remaining clauses has probability bounded away from zero.
-    Two distinct patterns intersecting in $I$ are mutually incompatible, whereas two patterns disjoint in $I$ have joint occurrence probability equal to the product of their individual probabilities times $1+O(1/n)$: their attaching variables in $G$ are unrestricted relative to each other, the index count changes by a falling-factorial ratio $1+O(1/n)$, and avoiding twice as many star variables introduces the same multiplicative ratio.
+    In the remaining $m'=\lfloor\alpha n\rfloor-\lfloor 0.9n\rfloor$ clauses, index a pattern solely by its center and $t$ sets of $k-1$ distinct leaf variables in $I$ (summing over all choices of the $r=t+1$ distinct clause indices, modulo fixed symmetries): it occurs if those $t$ all-positive star clauses on the $s_0=1+t(k-1)$ variables of $I$ and one all-positive attaching clause on that center and $k-1$ variables of $G$ appear among the remaining $m'$ clauses, and no other remaining clause touches any of the $s_0$ variables in $I$.
+    Conditional on the first $\lfloor 0.9n\rfloor$ clauses (on the high-probability events for $G$ and $I$), the expected count of such patterns is $\Theta_{k,t,\alpha}(n)$: choosing the star variable labels and clause indices contributes order $n^{s_0+r}$ choices, each star clause has probability of order $n^{-k}$, the attaching clause has probability of order $n^{-1}$, and the avoidance requirement on the remaining clauses has probability bounded away from zero.
+    Two distinct patterns intersecting in $I$ are mutually incompatible, whereas for two patterns disjoint in $I$, summing over disjoint tuples of $r$ clause indices gives a ratio of joint probability to product of marginal probabilities at most $\frac{(m')_{2r}}{(m')_r^2}\frac{A(2s_0)^{m'-2r}}{A(s_0)^{2(m'-r)}}=1+O(1/n)$, where $A(s)=\binom{n-s}{k}/\binom{n}{k}$ (and their attaching variables in $G$ are unrestricted relative to each other).
     Hence the conditional variance is $O(n)$, so by Chebyshev's inequality linearly many such patterns exist with high probability.
     Each attachment raises the cyclomatic rank of $G$ by $k-2\ge 1$, so with high probability the resulting giant component has rank at least two and survives rank-one elimination.
 
-    In any such attached star, the tree forces the normalized BP message from the center to the attaching clause for bit $0$ to equal $u^t/(1+u^t)$.
+    With $u=1-z/2^{k-1}$ as in \cref{sec:unicycle}, in any such attached star the tree forces the normalized BP message from the center to the attaching clause for bit $0$ to equal $u^t/(1+u^t)$.
     This rational function has a pole at $u=e^{i\pi/t}$, which corresponds to $z$ of modulus $2^{k-1}|1-e^{i\pi/t}|$.
     Given any $\delta>0$, choosing a sufficiently large fixed $t$ first and then letting $n\to\infty$ establishes the message pole with high probability.
 \end{proof}

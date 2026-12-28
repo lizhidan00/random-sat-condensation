@@ -39,8 +39,8 @@ Let $\Zbulk_H$ and $\Zfields_H$ be the respective partition functions, and set $
     \begin{equation}\label{eq:int}
         \bbE\log \Zbulk_H \le \bbE\log \Zfields_H-(k-1)Nz L_u+O_{k,z_0,u}(1),
     \end{equation}
-    where the implicit constant is uniform over $z\in[0,z_0]$ and all $H$.
-    Moreover, for any fixed $\delta>0$ and all sufficiently large $N$, the probability that $|\log \Zbulk_H-\bbE\log\Zbulk_H|>\delta N$ is exponentially small in $N$, uniformly over $z\in[0,z_0]$ and all $H$.
+    where the implicit constant is uniform over $z\in[0,z_0]$, all $H$, and all reference laws $\mu_x$.
+    Moreover, for any fixed $\delta>0$ and all sufficiently large $N$, the probability that $|\log \Zbulk_H-\bbE\log\Zbulk_H|>\delta N$ is exponentially small in $N$, uniformly over $z\in[0,z_0]$, all $H$, and all reference laws $\mu_x$.
 \end{lemma}
 \begin{proof}
     The case $z=0$ is immediate.
@@ -142,7 +142,7 @@ In fact, $|a(T)|\le 3|T|$, where $|T|$ is the number of variables in $T$: droppi
     Thus the probability $q_D$ of failing cleanliness can be made smaller than any prescribed multiple of any inverse polynomial in $D$ by choosing $D$ large and then $t$ small.
     Moreover, the second moment of the depth-$R$ tree size is uniformly bounded on $I$, so Cauchy--Schwarz implies that restricting the expectations in \eqref{eq:balance} to clean probes introduces an error of $O_{k,R}(\sqrt{q_D})$.
 
-    For each fixed clean signed tree type, its count concentrates on every fixed linear scale.
+    For each fixed clean radius-$(2R+1)$ signed tree type, its count concentrates on every fixed linear scale.
     Inserting or deleting one clause can alter a clean probe's type only if some endpoint of that clause lies within distance $2R$ of the probe in the instance where it is clean: following the exploration up to the first changed incidence shows that every variable on the common path to this endpoint, including the endpoint itself, has degree at most $D$ in the clean instance.
     Tracing such paths backwards from the endpoints of the clause bounds the number of affected probes by $O_{k,R,D}(1)$, and flipping one probe bit obeys the same bound.
     Conditional on the total clause count, the bounded-differences inequality therefore applies, since replacing a clause is equivalent to a deletion followed by an insertion.

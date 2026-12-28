@@ -1,9 +1,112 @@
 % !TeX root = ../random-sat-condensation.tex
-\section{Cluster Entropy and Power Sums}\label{sec:spectrum}
-Estimates on the number of clusters of each size identify an explicit range of exponents $s$ for which the normalized power sum $D_s$ is exponentially large.
-Throughout this appendix, set
+\section{Residual Cluster Counts, Size Spectrum, and Power Sums}\label{sec:residual}
+
+This appendix studies exact counting of residual cluster formulas under a moment condition, and then estimates the number of clusters of each size and the resulting cluster power sums at fixed density offsets above $x_*$.
+
+\subsection{Counting solutions of residual formulas}
+We continue to work in the density range $0\le c\le 2$ of \cref{sec:geometry}.
+Exact enumeration by connected components counts the solutions of a cluster efficiently whenever all connected components of its residual formula are small.
+The following theorem provides a sufficient moment condition ensuring that this property holds simultaneously for all clusters of sufficiently large mass.
+
+For any formula $F$ (even outside the geometric event of \cref{th:core}), let $z_G(F)$ denote the number of solutions whose \emph{exact} signed core is $G$, and define
 \[
-    x_*=2^k\log 2-\tfrac32\log 2,\quad x=x_*+\delta,\quad f=\log 2-\delta,\quad h=f-\tfrac12,\qquad 0<\delta<\log 2-\tfrac12 ,
+    Y_s(F)=\sum_G z_G(F)^s,\qquad w_G=z_G/Z,\qquad D_s=Y_s/Z^s=\sum_G w_G^s,\qquad 0<s\le 1,
+\]
+where the normalized quantities are defined for $Z>0$ and all sums range over positive terms only.
+In the one-step replica symmetry breaking (1RSB) heuristic, $s$ plays the role of the Parisi parameter, though these finite sums are defined independently of that interpretation.
+
+For any signed partial assignment $G$, set $W=[n]\setminus G$, and let $L_G$ be the maximum connected component size in the graph on $W$ joining pairs of variables that co-occur in a residual clause after substituting $G$ (with $L_G=0$ when $W=\varnothing$, and retaining this definition even if an empty residual clause is produced).
+Component enumeration computes the exact residual count, together with a witness if one exists, in time $\poly(n+|F|)2^{L_G}$, whereas the bound $|W|\le bn$ alone still permits exponential complexity.
+
+\paragraph{A sufficient moment condition.}
+Fix $s\in(0,1]$ and $A\ge 1$.
+Let $H_*(F)>0$ be a (possibly noncomputable) normalizer depending on $F$ only through its multiset of clauses (i.e., invariant under clause reordering), and define the capped cluster weight
+\[
+    U_G(F)=\min\bigl(1,(z_G(F)/H_*(F))^s\bigr).
+\]
+Assume that there exists a constant $\ell\ge 0$ such that, for every formula $F$ and every single added clause $a$,
+\begin{align}
+    H_*(F+a)&\ge e^{-\ell}H_*(F),\qquad \rho=128 k^2 b e^{s\ell}<1, \label{eq:lip}\\
+    \bbE_{\poiModel}\sum_{G:\,|G|\ge(1-b)n} U_G(F)&\le n^A , \qquad \Prb_{M}\bigl(0<H_*(F)\le n^A Z(F)\bigr)=1-o(1). \label{eq:moment}
+\end{align}
+Here, $\bbE_{\poiModel}$ refers to a Poisson clause count of mean $M$, while $\Prb_M$ refers to the model with exactly $M$ clauses.
+The cap guarantees that every core contributes at most one to the expectation in \eqref{eq:moment}, even when a cluster is exceptionally large.
+All parameters may depend on $k,x,s$; for instance, $\ell\le k/4$ suffices for the second inequality in \eqref{eq:lip} once $k$ is sufficiently large.
+Whether such a normalizer exists above the Bethe threshold remains an open problem.
+
+\begin{theorem}[Residual size under a moment condition]\label{th:tail}
+    Under \eqref{eq:lip}--\eqref{eq:moment}, with high probability at fixed clause count $M$, simultaneously for all integers $j\ge 1$,
+    \[
+        D_s\le n^B,\qquad \sum_{G:L_G\ge j} w_G^s\le n^B \rho^{(j-1)/2},\qquad B=2A+4 .
+    \]
+    In particular, on this single high-probability event, every cluster of weight $w_G\ge u$ (for every $0<u\le 1$) has a residual formula that can be counted exactly in time polynomial in $n/u$.
+\end{theorem}
+\begin{proof}
+    Throughout the proof, fix a signed partial assignment $G$ with $|W|\le bn$.
+    Call a clause \emph{eligible} if it has no true literal in $G$ and contains at least two variables of $W$.
+    We first bound how $U_G$ behaves upon inserting eligible clauses.
+
+    Inserting an eligible clause cannot increase $z_G$: deleting the added clause from any solution of the augmented formula with exact core $G$ preserves all internal supports of $G$, and clause deletion can never enlarge the largest internally supported set of a given assignment, so the solution already had exact core $G$ before insertion.
+    Combining this monotonicity with \eqref{eq:lip} shows that, for any eligible clauses $a_1,\ldots,a_t$,
+    \begin{equation}\label{eq:core-insertion}
+        U_G(F+a_1+\cdots+a_t)\le e^{s\ell t}U_G(F).
+    \end{equation}
+
+    \paragraph{A tree witnessing a large component.}
+    Suppose the residual graph on $W$ contains a connected component of size at least $j\ge 2$, and explore this component starting from a root variable.
+    Each newly used eligible clause connects one previously discovered parent variable in $W$ to $r$ newly discovered child variables in $W$, where $1\le r\le k-1$ (since a $k$-clause contains at most $k-1$ variables besides the parent).
+    Retain each used clause once, and on the final step retain only enough new children to reach exactly $j$ variables.
+    This yields a rooted plane tree with $j$ variable vertices and $t\le j-1$ distinct clause vertices alternating by level, in which each clause vertex has $r\in[1,k-1]$ children (extra incidences are ignored).
+    Summing the standard plane-tree bound $4^{v_0-1}$ over total vertex counts $v_0\le 2j-1$ yields at most $16^j$ possible tree shapes, and there are at most $n(bn)^{j-1}$ ways to assign distinct variable labels from $W$.
+
+    \paragraph{Probability of a fixed tree.}
+    For specified distinct parent and $r$ child variables in $W$ with $1\le r\le k-1$, set $m_0=k-r-1\ge 0$.
+    In the Poisson model of mean $M$, the intensity of eligible clauses containing these $r+1$ designated variables is at most
+    \begin{equation}\label{eq:residual-intersection}
+        M(k/n)^{r+1}\left(\frac{1+b}{2}\right)^{k-r-1} \le 2(2k)^{r+1}n^{-r}.
+    \end{equation}
+    Indeed, by sampling without replacement, the probability of including the $r+1$ designated variables is at most $(k/n)^{r+1}$, after which the remaining fraction of variables belonging to $W$ is at most $b$.
+    Conditional on including the designated variables, the probability that none of the $m_0=k-r-1\ge 0$ remaining positions yields a true literal in $G$ equals $\bbE\bigl[2^{-m_0}\prod_{i=1}^{m_0}(1+\ii_{\{v_i\in W\}})\bigr]$; expanding the product and bounding every $a$-fold joint inclusion probability by $b^a$ gives $((1+b)/2)^{m_0}$, establishing \eqref{eq:residual-intersection}.
+
+    Now fix a labeled witness tree and order its $t$ clause vertices deterministically.
+    Let $F$ have a Poisson number of clauses of mean $M$, and let $a_1,\ldots,a_t$ be independent fresh clauses.
+    For any nonnegative function $\varphi$ depending on the formula only through its multiset of clauses and the ordered tuple of marked clauses, the Mecke identity for the Poisson process gives
+    \begin{align*}
+        &\bbE_{\poiModel}\sum_{i_1,\ldots,i_t\ \distinct} \varphi(F;C_{i_1},\ldots,C_{i_t})\\
+        &\qquad=M^t\,\bbE_{\poiModel,a_1,\ldots,a_t} \varphi(F+a_1+\cdots+a_t;a_1,\ldots,a_t),
+    \end{align*}
+    where $C_i$ denotes the $i$-th clause (this holds directly because multiplying the Poisson weight at $m$ by the falling factorial $(m)_t$ produces $M^t$ times the Poisson weight at $m-t$, even when clause values repeat).
+    Apply this identity to the product of $U_G$ and the indicators that the $t$ selected clauses are eligible and contain their prescribed variable sets, and then apply \eqref{eq:core-insertion} before integrating over $a_1,\ldots,a_t$.
+    Since $1\le r\le k-1$, the right-hand side of \eqref{eq:residual-intersection} is at most $(8k^2/n)^r$ for every clause vertex.
+    Using $\sum r=j-1$ and $t\le j-1$, summing over all labeled witness trees yields
+    \[
+        \bbE_{\poiModel}\!\left(U_G\ii_{\{L_G\ge j\}}\right) \le 16^j n(bn)^{j-1}\left(\frac{8 k^2 e^{s\ell}}{n}\right)^{j-1} \bbE_{\poiModel}U_G =16n\rho^{j-1}\bbE_{\poiModel}U_G .
+    \]
+    The bound also holds trivially for $j=1$, and note that this argument requires no conditional independence of residual clauses given a solution core.
+
+    \paragraph{Simultaneous control over the cores.}
+    Sum the preceding estimate over all signed partial assignments $G$ with $|G|\ge(1-b)n$ and condition back to exactly $M$ clauses at a multiplicative cost of $O_k(\sqrt n)$.
+    By \eqref{eq:moment} and Markov's inequality applied at thresholds $n^{A+4}\rho^{(j-1)/2}$, the total failure probability across all $j\ge 1$ is at most $O_k(n^{-5/2})\sum_{j\ge 1}\rho^{(j-1)/2}=o(1)$.
+    Apply Markov's inequality as well to the unrestricted sum $\sum_{|G|\ge(1-b)n}U_G$ at threshold $n^{A+4}$ in order to cover empty residuals.
+    Intersect with the high-probability events of \cref{th:core} and \eqref{eq:moment}.
+    On this intersection, we have $w_G^s=(z_G/Z)^s\le n^{As}U_G$ regardless of whether $z_G/H_*$ lies below or above the cap (since $w_G\le 1\le n^{A}$), yielding both displayed bounds with $B=2A+4$.
+    Finally, if $w_G\ge u$ and $L_G>0$, then $u^s\le w_G^s\le n^B\rho^{(L_G-1)/2}$, which rearranges to
+    \[
+        L_G\le 1+\frac{2(B\log n+s\log(1/u))}{\log(1/\rho)},
+    \]
+    giving exact residual counting in time $\poly(n/u)$.
+\end{proof}
+
+\paragraph{Choice of the normalizer.}
+For $s=1$ and the annealed normalizer $H_*(F)=2^n(1-p)^{|F|}$, the expectation of the uncapped sum over all signed cores equals one identically; however, whenever $Z$ is exponentially smaller than this annealed scale with high probability, the second condition in \eqref{eq:moment} fails.
+Conversely, setting $H_*=Z$ can vanish and need not satisfy the stability inequality \eqref{eq:lip}.
+This illustrates why knowing only the limiting free entropy does not suffice for \cref{th:tail}: the condition \eqref{eq:moment} requires an instance-dependent normalizer that controls the upper bound $H_*(F)/Z(F)\le n^A$ with high probability, controls the capped power sum in the Poisson model, and remains stable under clause insertion via \eqref{eq:lip}.
+
+\subsection{Cluster size and entropy}\label{sec:spectrum}
+Estimates on the number of clusters of each size identify an explicit range of exponents $s$ for which the normalized power sum $D_s$ is exponentially large.
+Throughout the remainder of this appendix, fix $0<\delta<\log 2-\tfrac12$ first and set
+\[
+    x_*=2^k\log 2-\tfrac32\log 2,\quad x=x_*+\delta,\quad f=\log 2-\delta,\quad h=f-\tfrac12,
 \]
 so that $f_{\ann}=p(f+O(p))$.
 All limiting inequalities below hold with high probability as $n\to\infty$ for every sufficiently large fixed $k$, where $o_k(1)$ indicates a slack that can be made arbitrarily small by choosing $k$ sufficiently large first.
@@ -13,8 +116,6 @@ Let $U_\sigma$ count the variables having no supporting clause under $\sigma$, a
 \]
 with the convention $0\log 0=0$.
 Under the planted law, $I(a)$ governs the large-deviation rate for the number of free variables in a solution; counting clusters requires dividing the number of solutions by their cluster size, which accounts for the additional $a\log 2$ term in $g(a)$.
-
-\subsection{The size of a cluster}
 
 \begin{lemma}\label{le:entropy}
     For every fixed $\eta>0$ and all sufficiently large $k$, with high probability every solution $\sigma$ and its exact signed core $G$ satisfy
@@ -67,7 +168,7 @@ Under the planted law, $I(a)$ governs the large-deviation rate for the number of
     Consequently, simultaneously for every solution $\sigma$, at most $\eta pn$ variables of $T$ are supported under $\sigma$, whence $z_G\le 2^{|T|}\le 2^{U_\sigma+\eta pn}$.
 \end{proof}
 
-\subsection{Counting clusters according to their size}
+\subsection{Counting clusters according to their size}\label{sec:cluster-counts}
 
 \begin{proposition}\label{pr:spectrum}
     For every fixed closed interval $J\subset[0,5]$, every $\xi>0$, and all sufficiently large $k$, with high probability,
@@ -88,7 +189,7 @@ Under the planted law, $I(a)$ governs the large-deviation rate for the number of
         O_k(\sqrt n)\exp\!\Biggl(pn\biggl(f- \inf_{a\in[u-\eta,v+\eta]\cap[0,6]}I(a)+o_k(1)+o_n(1)\biggr)\Biggr),
     \]
     where the expansion of the binary relative entropy divided by $p$ is uniform on $[0,6]$ (including at zero) and the polynomial factor from summing over $U_\sigma$ is absorbed into $o_n(1)$.
-    Choose $\eta\in(0,1)$ small enough that the oscillation of $I$ over any subinterval of $[0,6]$ of length at most $2\eta$, plus $\eta\log 2$, is at most $\xi/4$.
+    Choose $\eta\in(0,1)$ small enough that the oscillation of $I$ over any subinterval of $[0,6]$ of length at most $2\eta$, plus $\eta\log 2$, is at most $\xi/4$ (note that every $a'\in[u-\eta,v+\eta]$ lies within distance $2\eta$ of $u$).
     By Markov's inequality, for sufficiently large $k$, with high probability
     \[
         2^{-upn} N_{u,v}\le \exp\Bigl(pn\bigl(\sup_{a\in[u,v]}(f-g(a))+\xi/2\bigr)\Bigr)
@@ -152,7 +253,7 @@ Under the planted law, $I(a)$ governs the large-deviation rate for the number of
     Combining this with $D_s=Y_s/Z^s$ and the upper bound in \eqref{eq:zup} proves \eqref{eq:smin}, since $\eta>0$ was arbitrary and $s\in[0,1]$.
 \end{proof}
 
-\subsection{Small exponents in the tilted distribution}
+\subsection{Small exponents in the tilted distribution}\label{sec:tilted-exponents}
 Define the two critical exponents
 \[
     s_-=\frac{h}{(a_+-1/2)\log 2},\qquad \sTan=\frac{g'(a_+)}{\log 2}=\log_2(2a_+).

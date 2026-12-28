@@ -6,8 +6,8 @@ A central prediction from statistical physics is that, shortly before the satisf
 We define condensation quantitatively by the onset of a nonvanishing probability that two independent uniform solutions lie close to each other in Hamming distance.
 For every sufficiently large fixed $k$, we determine the condensation threshold exactly, and at every fixed clause density below it, we give a deterministic polynomial-time algorithm that approximates the number of solutions to any prescribed relative accuracy with high probability.
 
-Let $F=F(k,n,m)$ be a random $k$-SAT formula on $n$ Boolean variables with $m=\lfloor\alpha n\rfloor$ clauses, where each clause independently chooses a uniformly random $k$-subset of variables and negates each chosen variable independently with probability $1/2$.
-Write $Z(F)$ for the number of satisfying assignments and, when $Z(F)>0$, let $\mu_F$ denote the uniform distribution on them.
+Let $F=F(k,n,m)$ be a random $k$-SAT formula on $n$ Boolean variables (including any isolated variables, with $n$ provided as part of the input) with $m=\lfloor\alpha n\rfloor$ clauses, where each clause independently chooses a uniformly random $k$-subset of variables and negates each chosen variable independently with probability $1/2$.
+Write $\Sol(F)$ for the set of satisfying assignments of $F$, $Z(F)=|\Sol(F)|$ for their number, and, when $Z(F)>0$, let $\mu_F$ denote the uniform distribution on $\Sol(F)$.
 Set $\theta=k^{-3}$ and call two assignments \emph{close} if their Hamming distance is at most $\theta n$.
 Let $K_F(\sigma)$ count the solutions close to $\sigma$, so that for two independent solutions $\sigma,\tau\sim\mu_F$,
 \[
@@ -23,15 +23,17 @@ Every fixed assignment satisfies each random clause with probability $1-2^{-k}$,
     \bbE Z(F)=2^n(1-2^{-k})^m.
 \]
 By Markov's inequality, $F$ is unsatisfiable with high probability whenever $\alpha>\log 2/(-\log(1-2^{-k}))$.
+Cavity-method analyses from statistical physics motivated the satisfiability conjecture and predicted the fine structure of the solution space~\cite{MPZ02,MMZ05}.
 Friedgut~\cite{Fri99} proved a sharp satisfiability transition at a possibly $n$-dependent density.
 Achlioptas and Peres~\cite{AP04} used the second-moment method to locate this transition within $O(k)$ of $2^k\log 2$, and Coja-Oghlan and Panagiotou~\cite{COP16} determined the constant-order correction.
 For every sufficiently large fixed $k$, Ding, Sly, and Sun~\cite{DSS} established the existence of a limiting satisfiability threshold (see \cref{sec:model} for the transfer to our model), with large-$k$ expansion
 \[
-    \alphaSAT(k)=2^k\log 2-\frac{1+\log 2}{2}+o_k(1).
+    \alphaSAT(k)=2^k\log 2-\frac{1+\log 2}{2}+o_k(1)
 \]
+(for a recent determination of $\alphaSAT(k)$ for all $k\ge 3$, see~\cite{AV26}).
 
 \paragraph{The geometry of the solution space.}
-\Cref{fig:thresholds} illustrates the predicted evolution of $\mu_F$ as $\alpha$ increases: its mass spreads from a single dominant region over exponentially many clusters and eventually concentrates on a few of them.
+\Cref{fig:thresholds} illustrates the predicted evolution of $\mu_F$ as $\alpha$ increases: its mass spreads from a single dominant region over exponentially many clusters and eventually concentrates on a few of them~\cite{MMZ05,KMRTSZ,MM09,DM10}.
 
 \begin{figure}[htbp]
     \centering
@@ -39,22 +41,22 @@ For every sufficiently large fixed $k$, Ding, Sly, and Sun~\cite{DSS} establishe
     \captionsetup{font=small}
     \caption[Phase diagram for random $k$-SAT]{
         Conjectural phase diagram for random $k$-SAT, adapted from~\cite{KMRTSZ,DSS}.
-        Within each panel, larger disks indicate greater solution mass.
+        Within each panel, larger disks indicate greater solution mass (rather than connectivity).
     }
     \label{fig:thresholds}
 \end{figure}
 
 On the limiting Poisson tree, \emph{uniqueness} requires the influence of distant boundary conditions on the root marginal to vanish even in the worst case; Montanari and Shah~\cite{MS07} obtained $\alphaUniq(k)=(2+o_k(1))\log k/k$ for exponential decay at all temperatures.
-\emph{Extremality} requires only that the influence of a typical boundary sampled from the Gibbs measure vanish~\cite{KMRTSZ}.
+\emph{Extremality} requires only that the influence of a typical boundary sampled from the Gibbs measure vanish~\cite{KMRTSZ,MM09}.
 Thus, in the second panel of \cref{fig:thresholds}, exceptional boundary conditions can still bias the root, whereas a typical distant boundary reveals vanishing information about it.
 
 For a satisfiable formula $F$, choose a uniform variable $v$ and independently sample $\sigma\sim\mu_F$.
 Let $\Delta_r$ be the absolute change in the conditional probability that $v$ is true, relative to its marginal under $\mu_F$, upon revealing the values of $\sigma$ outside the radius-$r$ neighborhood of $v$ in the incidence graph (or factor graph); set $\Delta_r=0$ if $F$ is unsatisfiable.
 Reconstruction is possible if $\lim_{r\to\infty}\limsup_{n\to\infty}\bbE\Delta_r>0$, where the expectation is over $F$, $v$, and $\sigma$.
 The \emph{clustering} (or \emph{reconstruction}) \emph{threshold} $\alphaClust(k)$ is the infimum of densities at which reconstruction is possible and $F$ is satisfiable with high probability.
-Wang, Yin, Yu, and Zhang~\cite[Theorem~1.2]{WYYZ} showed that $\alphaClust(k)=(1+o_k(1))2^k\log k/k$.
+Building on earlier reconstruction bounds for random constraint satisfaction problems~\cite{MRT11}, Wang, Yin, Yu, and Zhang~\cite[Theorem~1.2]{WYYZ} showed that $\alphaClust(k)=(1+o_k(1))2^k\log k/k$.
 
-The middle panel of \cref{fig:thresholds} illustrates a distinct geometric phenomenon known as \emph{shattering}.
+The middle panel of \cref{fig:thresholds} illustrates a distinct geometric phenomenon known as \emph{shattering} (together with the emergence of frozen variables~\cite{ART06}).
 Achlioptas and Coja-Oghlan~\cite[Theorem~2]{ACO08} proved that for some $\delta_k\to0$ and every density
 \[
     (1+\delta_k)\frac{2^k\log k}{k}\le\alpha\le(1-\delta_k)2^k\log 2,
@@ -63,17 +65,17 @@ the solution set splits with high probability into exponentially many regions at
 
 Condensation governs how the solution mass is distributed among these clusters.
 In the predicted condensed phase, a bounded number of clusters (depending on the target mass accuracy) carry almost all of the mass, which implies in particular that two independent uniform solutions have a nonvanishing probability of belonging to the same cluster.
-We adopt this pair criterion to define $\alphaCond(k)$ below.
-The cavity method~\cite[Eq.~(80)]{MRTS} predicts
+Rigorous condensation thresholds have been established in several symmetric or permissive random constraint satisfaction models, including random hypergraph $2$-coloring~\cite{CZ12}, random graph coloring~\cite{BCHRV16}, random regular NAE-SAT~\cite{SSZ22,NSS1,NSS2}, and broad classes of random factor graphs admitting quiet planting or positive-temperature relaxations~\cite{CKPZ18,CEJKK18,CP19}.
+By contrast, for ordinary hard-constraint random $k$-SAT, the cavity method~\cite[Eq.~(80)]{MRTS} predicts
 \[
     \alphaCond(k)=2^k\log 2-\frac32\log 2+o_k(1),
 \]
-only a constant distance below $\alphaSAT(k)$.
-We prove this asymptotic expansion and identify $\alphaCond(k)$ exactly for every sufficiently large fixed $k$ via an equation on the limiting Poisson tree.
+only a constant distance below $\alphaSAT(k)$, yet determining $\alphaCond(k)$ rigorously has remained open.
+We adopt the pair criterion to define $\alphaCond(k)$ below, prove this asymptotic expansion, and identify $\alphaCond(k)$ exactly for every sufficiently large fixed $k$ via an equation on the limiting Poisson tree.
 
 \paragraph{Search, sampling, and counting.}
 Coja-Oghlan's algorithm~\cite{Coj10} finds a satisfying assignment with high probability up to density $(1-o_k(1))2^k\log k/k$, matching the leading order of $\alphaClust(k)$, a factor of order $k/\log k$ below $\alphaSAT(k)$.
-In the model with independent literal occurrences, Bresler and Huang~\cite{BH22} established a barrier for low-degree polynomial search algorithms at sufficiently large constant multiples of this scale.
+On the negative side, belief propagation and basic survey propagation guided decimation fail on random formulas at comparable or lower densities~\cite{Coj17,Het16}, while Bresler and Huang~\cite{BH22} established an overlap-gap barrier (see~\cite{Gam21}) for low-degree polynomial search algorithms at sufficiently large constant multiples of this scale.
 Whether general polynomial-time search algorithms can proceed substantially further remains open.
 
 Given $F$ and an accuracy parameter $\eps>0$, approximate counting asks for an estimate $\widehat Z$ satisfying
@@ -81,9 +83,14 @@ Given $F$ and an accuracy parameter $\eps>0$, approximate counting asks for an e
     (1-\eps)Z(F)\le \widehat Z\le (1+\eps)Z(F).
 \]
 Even an $o_n(1)$ error in the free entropy $n^{-1}\log Z(F)$ leaves a multiplicative uncertainty of $\exp(o(n))$ in $Z(F)$.
-A standard approach to relative approximation is to sample nearly uniform solutions of each clause prefix and estimate the fraction satisfying the next clause.
-Galanis, Goldberg, Guo, and Yang~\cite{GGGY21} gave a polynomial-time approximate counting algorithm at densities up to $2^{k/300}/k^3$ for sufficiently large $k$, and He, Wu, and Yang~\cite{HWY23} improved the density range for sampling to $2^{k/3}/\poly(k)$.
-Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly(k)$ (in the model allowing repeated variables within a clause, whose high-probability guarantees transfer to our distinct-variable model since no clause repeats a variable with limiting probability $e^{-\alpha k(k-1)/2}>0$), and in this regime He, Li, and Yang~\cite{HLY} improved the dependence of the sampling time on the clause width and density.
+A classical approach to relative approximation relies on self-reducibility~\cite{JVV86}: sample nearly uniform solutions of each clause prefix and estimate the fraction satisfying the next clause.
+In contrast, deterministic correlation-decay methods~\cite{BG08,MS07} approximate the normalized log-partition function without sampling, though in random $k$-SAT they were limited to the Gibbs uniqueness regime $(2+o_k(1))\log k/k$.
+
+For worst-case bounded-degree $k$-CNF formulas, approximate counting and sampling are computationally hard once variable degrees reach $\Omega(2^{k/2})$~\cite{BGGGS19}.
+A substantial line of algorithmic work in the Lov\'asz local lemma (LLL) regime, initiated by Moitra's linear-programming method~\cite{Moi19} and developed through Markov-chain and recursive-sampling frameworks~\cite{FGYZ21,JPV21,HWY22,WY24}, recently culminated in general counting and sampling LLL algorithms up to the essentially optimal squared-dependency condition $p(D+1)^2=O(1)$~\cite{LWYZZ26,JMP26}; applied as a black box to random $k$-SAT (where $p=2^{-k}$ and $D\asymp \alpha k^2$), however, this still reaches only $\alpha\le 2^{k/2}/\poly(k)$.
+Exploiting the random formula structure directly, Galanis, Goldberg, Guo, and Yang~\cite{GGGY21} adapted Moitra's method~\cite{Moi19} to count solutions at densities up to $2^{k/300}/k^3$ for sufficiently large $k$.
+Concurrently, Chen, Galanis, Goldberg, Guo, Herrera-Poyatos, Mani, and Moitra~\cite{CGGGHMM24} developed a spectral-independence sampler running in nearly linear time up to $2^{0.039k}$, while He, Wu, and Yang~\cite{HWY23} pushed sampling up to $2^{k/3}/\poly(k)$.
+Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly(k)$ (in the model allowing repeated variables within a clause, whose high-probability guarantees transfer to our distinct-variable model since no clause repeats a variable with limiting probability $e^{-\alpha k(k-1)/2}>0$), and in this regime He, Li, and Yang~\cite{HLY} achieved a universal polynomial degree in the sampling time independent of $k$ and $\alpha$.
 
 More recently, Galanis, {\v S}tefankovi{\v c}, and Zhang~\cite{GSZ} gave a polynomial-time sampler for all sufficiently large $k$ and every fixed density below the reconstruction threshold.
 In concurrent work, Wang, Yin, Yu, and Zhang~\cite[Theorem~1.2]{WYYZGlauber} showed that in the same density range, single-site Glauber updates after each clause insertion suffice to track the uniform solution distribution of every prefix.
@@ -181,14 +188,15 @@ The high-probability success event holds simultaneously for all prefixes and all
     \[
         (1-\eps)Z(F_m)\le\widehat Z(F_m,\eps)\le(1+\eps)Z(F_m).
     \]
-    Under the precision convention of \cref{sec:bits} (where the accuracy parameter is given as the binary integer $j=\lceil\log_2(1/\eps)\rceil\ge 1$, targeting relative error $2^{-j}\le\eps$), on every input $(F_m,\eps)$ with $m\le an$ and $0<\eps\le 1/2$, the running time in bit operations is $(n/\eps)^{O_{k,a}(1)}$.
+    On every input $(F_m,\eps)$ with $m\le an$ and $0<\eps\le 1/2$, the algorithm runs in time $(n/\eps)^{O_{k,a}(1)}$ (with $\eps$ encoded as in \cref{sec:bits}).
 \end{theorem}
 
-The algorithm takes only the formula and the accuracy parameter as inputs; it requires no estimate of $\alphaCond(k)$ or of the distance to the threshold.
+The algorithm takes only the formula and the accuracy parameter as inputs; it requires no estimate of $\alphaCond(k)$ or of the distance to the threshold, and the running-time bound holds in the bit-complexity model (\cref{sec:implementation}).
 By \cref{th:condensation}, for every fixed $\delta>0$ and all sufficiently large $k$, the guarantee extends to density $2^k\log2-\frac32\log2-\delta$, improving upon the $2^k/\poly(k)$ density bound of Chen et al.~\cite{CLWYY}.
 
 \paragraph{Free entropy and overlap bounds.}
 Our third theorem supplies the quantitative estimates underlying both main proofs.
+Whereas earlier rigorous free-entropy results for random $k$-SAT addressed positive-temperature relaxations~\cite{Tal01,FL,PT,CMR} or, for hard constraints, densities up to the Gibbs uniqueness threshold~\cite{CCGP25}, we extend convergence to the free-boundary Bethe prediction all the way to $x_\dagger$ and establish a strict free-entropy deficit above it.
 Below the entropy crossing, we bound the number of solution pairs with atypical overlap uniformly over all clause prefixes and all deletions of a sufficiently small linear fraction of the variables; this uniformity under variable deletions allows us to apply the bound inside the counting recursion.
 
 For a formula $G$ on $N$ variables, let $\cE_b(G)$ denote the number of ordered pairs of satisfying assignments $(\sigma,\tau)$ such that
@@ -215,14 +223,14 @@ The free entropy estimates yield $\alphaBethe(k)=x_\dagger$, while the overlap b
 Once \cref{th:condensation} identifies $x_\dagger$ with $\alphaCond(k)$, this guarantee immediately implies \cref{th:counter}.
 
 \paragraph{Above condensation.}
-We also analyze how both the solution mass and our counting algorithm behave in the condensed phase.
-Fix $0<\delta<\log 2-1/2$ and take $k$ sufficiently large depending on $\delta$.
-At density $2^k\log2-\frac32\log2+\delta$, the formula is satisfiable with high probability, and for every $0<\eta<1$ there exists a constant $K=K(k,\delta,\eta)$ such that, with probability at least $1-\eta$ for all sufficiently large $n$, the $K$ largest Hamming clusters carry at least $1-\eta$ of the solution mass (\cref{mass:cor:cover}).
-By contrast, the close-pair criterion alone permits a positive fraction of the mass to remain spread across small clusters; whether this stronger form of mass concentration begins precisely at $\alphaCond(k)$ for every sufficiently large fixed $k$ remains open (\cref{sec:equivalence}).
-
-At the same density, the truncated log-product produced by our counting recursion with a fixed linear cutoff still tracks the Bethe prediction on the exponential scale (\cref{bar:th:out}), while the true free entropy falls strictly below it.
-Consequently, for each fixed $0<\eps\le1/2$, the fixed-cutoff recursion fails with high probability to yield a relative $\eps$-approximation (\cref{cor:failure}), and the certificate search of the uniform algorithm eventually fails as well.
+We also analyze how both our counting algorithm and the solution mass behave in the condensed phase.
+For every sufficiently large fixed $k$, every fixed density $x\in(x_\dagger,\alphaSAT(k))$, every fixed positive linear cutoff $\beta$, and every fixed $0<\eps\le1/2$, the truncated log-product produced by our counting recursion still tracks the Bethe prediction on the exponential scale (\cref{bar:th:out}), while the true free entropy falls strictly below it.
+Consequently, with high probability $F_{\lfloor xn\rfloor}$ is satisfiable and the fixed-cutoff recursion fails to yield a relative $\eps$-approximation (\cref{cor:failure}), and the certificate search of the uniform algorithm eventually fails as well.
 Whether a different polynomial-time algorithm can count throughout this regime remains open.
+
+To describe the cluster-mass distribution at fixed additive offsets above $x_*=2^k\log2-\frac32\log2$, fix $0<\delta<\log 2-1/2$ and take $k$ sufficiently large depending on $\delta$.
+At density $x_*+\delta$, the formula is satisfiable with high probability, and for every $0<\eta<1$ there exists a constant $K=K(k,\delta,\eta)$ such that, with probability at least $1-\eta$ for all sufficiently large $n$, the $K$ largest Hamming clusters carry at least $1-\eta$ of the solution mass (\cref{mass:cor:cover}).
+By contrast, the close-pair criterion alone permits a positive fraction of the mass to remain spread across small clusters; whether this stronger form of mass concentration begins precisely at $\alphaCond(k)$ for every sufficiently large fixed $k$ remains open (\cref{sec:equivalence}).
 
 \subsection{Technique overview}\label{sec:overview}
 
@@ -244,7 +252,7 @@ Although the probability of an atypical overlap equals $\cE_\theta(F_i)/Z(F_i)^2
 Near $x_\dagger$, the key step counts close pairs by summing Hamming ball sizes over all solutions: just below the crossing, the gap $B(x)-\su(x)>0$ renders this sum exponentially smaller than $\exp(2nB(x))$, while just above it, the reverse inequality forces a strict loss in free entropy.
 
 \paragraph{From counting to joint moments.}
-Let $f$ be the $(i+1)$-st clause, let $\sigma$ be a uniform solution of $F_i$, and let $s_{fv}$ be the spin that falsifies the literal of $v$ in $f$.
+Let $f$ be the $(i+1)$-st clause with variable set $\partial f$, let $\sigma$ be a uniform solution of $F_i$, and let $s_{fv}$ be the spin that falsifies the literal of $v$ in $f$.
 Writing $m_{F_i}(S)=\bbE\prod_{v\in S}\sigma_v$ and expanding the clause violation indicator gives
 \begin{equation}\label{eq:intro-ratio}
     r_i=1-\bbE\prod_{v\in\partial f}\frac{1+s_{fv}\sigma_v}{2}
@@ -281,7 +289,7 @@ Because the resulting subproblem depends only on $U$, the algorithm can cache a 
 
 \paragraph{Locating the crossing and bounding exceptional pairs.}
 To avoid circularity before a lower bound on $Z(F)$ is known, we bound the \emph{number} of exceptional pairs on the scale $\exp(2nB(x))$.
-The main difficulty stems from close pairs, whose expected count can exceed this scale exponentially even below $x_\dagger$ (see \cref{sec:location}).
+The main difficulty stems from close pairs, whose expected count can exceed this scale exponentially even below $x_\dagger$ (see \cref{sec:close-second-moment}).
 
 The pivotal estimate is that for every fixed $\eps>0$, there exists $b>0$ such that, uniformly for $x=m/n\in I$ and with exponentially high probability,
 \begin{equation}\label{eq:ball}
@@ -319,20 +327,44 @@ Since the integral of this drop over densities is bounded by $\log 2$ via telesc
 
 \paragraph{Why the recursion fails above condensation.}
 Even when the true moments violate the overlap bounds used below $x_\dagger$, the vectors computed by \cref{alg:moments} still satisfy the projection constraints deterministically.
-These constraints allow us to compare the top levels of the recursion with free BP, showing that at any fixed density and fixed tolerance $0<\eps\le 1/2$, the computed log-product of the fixed-cutoff recursion continues to track the Bethe prediction $B(x)$.
+These constraints allow us to compare the top levels of the recursion with free BP, showing that at any fixed density $0<x\le 1/p$ and fixed tolerance $0<\eps\le 1/2$, the truncated log-product of the fixed-cutoff recursion continues to track the Bethe prediction $B(x)$.
 Whenever the true free entropy lies strictly below $B(x)$, the joint probability that the fixed-cutoff recursion returns a positive estimate without overestimating $Z(F_m)$ by an exponential factor therefore tends to zero.
+
+\Cref{tab:recursions} summarizes the four instances of the moment recursion used across Sections~\ref{sec:bridge}--\ref{sec:condensation} and \cref{sec:rates}.
+The comparisons in \cref{sec:bridge,sec:long} weight errors by true solution-count ratios $D_v$ (requiring denominator lower bounds), whereas those in \cref{sec:barrier,sec:condensation} weight errors by BP factors $D_v^*$ (which remain defined even on unsatisfiable parent formulas).
+In every case, we first square the update identity and drop all parent events that depend on the deleted literal signs, then average orthogonally over those signs, and finally invoke the product structure on the child formula.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{}p{2.8cm}lllp{4.4cm}@{}}
+        \hline
+        Result & Comparison & Path weight & Denom.\ factor & Step before dropping parent test \\ \hline
+        \cref{lem:single}, \cref{pr:finiteBP} & true vs.\ BP & true $D_v$ & BP product & average BP$^2$ over $T$; isolate bad layer \\
+        \cref{pr:quant} & projected vs.\ true & true $D_v$ & proj.\ radius & apply \eqref{eq:proj-var} and projection excess \\
+        \cref{bar:lem:compare} & projected vs.\ BP & BP $D_v^*$ & good-layer BP & isolate BP update error and bad layer \\
+        \cref{eqv:lem:bp-moments} & true vs.\ BP & BP $D_v^*$ & true moment & average true $m^2$ via \eqref{eqv:eq:goodlayer} \\ \hline
+    \end{tabular}
+    \caption{The four moment-recursion comparisons used in the paper.}
+    \label{tab:recursions}
+\end{table}
 
 \subsection{Organization}
 
 \Cref{sec:preliminary} introduces notation and establishes the BP estimates on Poisson trees.
-\Cref{sec:probe,sec:tree,sec:stab,sec:graph} prove the existence and uniqueness of the entropy crossing and derive the Hamming ball estimate \eqref{eq:ball}.
-\Cref{sec:conclude} establishes the free entropy deficit above $x_\dagger$ and the hereditary overlap bound \eqref{eq:goal} below $x_\dagger$.
-\Cref{sec:bridge} proves the matching free entropy limit below $x_\dagger$, completing the proof of \cref{th:structure}, and \cref{sec:location} derives the large-$k$ expansion of $x_\dagger$.
-\Cref{sec:long,sec:moments,sec:bits,sec:uniform} analyze deletion paths and establish the counting guarantee below $x_\dagger$ in \cref{pr:count-below-crossing}.
-\Cref{sec:barrier} investigates the projected recursion above $\alphaBethe(k)$ and bounds products of BP normalizing factors.
+\Cref{sec:probe,sec:tree} prove the local statistics bound, construct the marked-tree local entropy, and establish the existence and uniqueness of the entropy crossing $x_\dagger$.
+\Cref{sec:graph} derives the Hamming ball estimate (\cref{pr:ball} and \eqref{eq:ball}), the free entropy deficit above $x_\dagger$, and the hereditary overlap bound \eqref{eq:goal} below $x_\dagger$.
+\Cref{sec:bridge} proves the matching free entropy limit below $x_\dagger$, completing the proof of \cref{th:structure}, and derives the large-$k$ expansion of $x_\dagger$.
+\Cref{sec:long} analyzes deletion paths, the projected moment recursion, the counting algorithm and its bit complexity, and the uniform certificate search establishing \cref{pr:count-below-crossing}.
+\Cref{sec:barrier} investigates the projected recursion above $\alphaBethe(k)$ and establishes the BP path-weight bounds (\cref{bar:lem:weight}) also used in the following section.
 \Cref{sec:condensation} proves \cref{th:condensation} and completes the proof of \cref{th:counter}.
+\Cref{sec:geometry} establishes the canonical signed-core decomposition, strong mass concentration onto finitely many clusters at fixed additive offsets above $x_*$, and the translation of \cref{th:condensation} into cluster-mass criteria.
 
-In the appendices, \cref{sec:rates,sec:conditioning,sec:unicycle} provide finite-size rates and examples illustrating the roles of independence and label selection.
-\Cref{sec:geometry,sec:mass,mass:se:noise} establish the core structure, mass concentration, and sensitivity properties of solution clusters.
-\Cref{sec:residual,sec:recover,sec:spectrum,sec:conditional,sec:discussion} study reductions between approximate counting and recovering cluster information, together with the additional hypotheses required by these reductions.
-Finally, \cref{sec:equivalence} translates condensation into cluster-mass criteria and discusses strong concentration on finitely many clusters.
+Readers focused primarily on the condensation threshold (\cref{th:condensation}) may proceed after \cref{sec:bridge} directly to the BP path-weight estimates in \cref{sec:barrier} (Subsections~8.2--8.3) and to \cref{sec:condensation}, consulting only the without-replacement recurrence for $K_l$ at the start of the proof of \cref{lem:layers} and deferring the projected counting recursion and certificate search in \cref{sec:long}.
+Conversely, readers focused on the counting algorithm below $x_\dagger$ (\cref{pr:count-below-crossing}) need only Sections~\ref{sec:preliminary}--\ref{sec:long}.
+
+In the appendices, \cref{sec:rates} establishes finite-size convergence rates for BP and prefix counts, and \cref{sec:obstructions} collects examples illustrating conditioning caveats and unicyclic obstructions for BP.
+\Cref{sec:residual} analyzes exact residual cluster counting, the cluster size spectrum, and cluster power sums.
+\Cref{sec:recover} develops reductions between single-density counting and heavy-cluster recovery together with pair-correlation sensitivity.
+Finally, \cref{sec:conditional} studies conditional reductions for counting above the Bethe threshold, obstructions to single-variable approaches, and open problems.
