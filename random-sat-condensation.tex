@@ -174,7 +174,8 @@
     Fix $0<\delta<\log 2-\frac12$ and take $k$ sufficiently large depending on $\delta$.
     At density $2^k\log 2-\frac32\log 2+\delta$, for every $0<\eta<1$ there is a finite $K=K(k,\delta,\eta)$ such that, for all sufficiently large $n$, with probability at least $1-\eta$ the formula is satisfiable and its $K$ largest Hamming clusters carry at least $1-\eta$ of the solution mass.
 
-    For every fixed $0\le\alpha<\alphaCond(k)$, given a formula $F$ on $n$ variables with $\lfloor\alpha n\rfloor$ independent random clauses and an accuracy parameter $0<\eps\le 1/2$, our algorithm approximates the number of solutions in time $(n/\eps)^{O_{k,\alpha}(1)}$.
+    For fixed $0\le\alpha<\alphaCond(k)$, let $F$ consist of $\lfloor\alpha n\rfloor$ independent random clauses on $n$ variables.
+    Our algorithm takes $F$ and a precision index $\lceil\log_2(1/\eps)\rceil$ as input and runs in time $(n/\eps)^{O_{k,\alpha}(1)}$.
     With probability $1-O_{k,\alpha}(1/n)$ over $F$, the relative error is at most $\eps$ simultaneously for all clause prefixes of $F$ and all $0<\eps\le 1/2$.
     This extends polynomial-time approximate counting well beyond the reconstruction threshold, into a regime where no efficient algorithm is known for finding even a single solution.
 
@@ -231,7 +232,6 @@ The algorithm and proofs for approximate counting below the Bethe threshold were
 Both ChatGPT and Gemini also assisted in writing the manuscript.
 The authors take full responsibility for its contents.
 
-\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
 {\raggedright

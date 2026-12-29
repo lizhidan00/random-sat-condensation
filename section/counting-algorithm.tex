@@ -392,9 +392,9 @@ Because clipping to $[0,1]$ is nonexpansive and $p2^k=1$, the absolute error $|\
 The lower bound on $r_i$ in \cref{lem:longpaths} then converts this additive estimate into a relative error bound.
 
 \paragraph{Precision convention.}
-To avoid artificial bit-length overhead from arbitrary rational encodings of $\eps$ (such as $\eps=(2^L-1)/2^{L+1}$, which requires $\Theta(L)$ bits even though $2<1/\eps\le 4$ and $j=2$), we specify the accuracy target by a positive integer precision index $j=\lceil\log_2(1/\eps)\rceil\ge 1$ encoded in binary (using $O(\log(j+1))$ bits), targeting dyadic relative error $2^{-j}\le\eps\le 1/2$.
-Throughout, we write $\Count(F_m,\eps,\beta)$ and $\widehat Z(F_m,\eps)$ as shorthand for running the algorithm with this precision parameter $j$.
-For $m\ge1$, the precision index $j$ and recursion depth $h$ are given by
+A rational tolerance $\eps$ can require arbitrarily many bits even when $1/\eps$ is bounded.
+In $\Count(F_m,\eps,\beta)$ and $\widehat Z(F_m,\eps)$, the algorithm receives the precision index $j$ in binary and targets relative error $2^{-j}\le\eps$.
+For $m\ge1$ we set
 \begin{equation}\label{eq:depth}
     j=\lceil\log_2(1/\eps)\rceil,\qquad h=j+\lceil\log_2(16n(m+1))\rceil .
 \end{equation}
@@ -416,16 +416,12 @@ The work limits in \cref{alg:count} are enforced independently for each top-leve
     \KwRet $\widehat Z$\;
 \end{algorithm}
 
-For $m\ge1$, the cutoff in \eqref{eq:choices} determines when \cref{alg:count} can use recursion.
-Substituting $s=128$ and $q=2^{-k^2}$ gives
-\[
-    \beta<\frac{\tau_0}{128k}<\frac{J_0}{1024k}<\frac{2^{-k^2}}{16384k}.
-\]
-Thus the recursive branch $h\le\beta n$ requires $n>16384kh\,2^{k^2}$, with $h$ given by \eqref{eq:depth}.
-For smaller instances the algorithm enumerates all assignments.
-This restriction reflects our choice of parameters and gives no lower bound on the complexity of approximate counting.
+For $m\ge1$, \eqref{eq:choices} gives $\beta<\tau_0/(128k)<J_0/(1024k)<2^{-k^2}/(16384k)$.
+Thus \cref{alg:count} enumerates all assignments unless $n>16384kh\,2^{k^2}$, a necessary condition for $h\le\beta n$.
+This restriction comes from our parameter choices and gives no lower bound on the complexity of approximate counting.
 
 \paragraph{Simultaneous accuracy.}
+For each prefix, it suffices to control the error at the finitely many integer depths $h\le\beta n$, since larger depths trigger exact enumeration.
 
 \begin{proposition}\label{pr:fixed-count}
     For every sufficiently large fixed $k$, every $0\le a<x_\dagger$, all positive $g,\rho,\beta$ satisfying \eqref{eq:goal} up to $\lfloor an\rfloor$ and \eqref{eq:choices} (for some positive $J_0,\tau_0,d_0$), and every $0\le m\le\lfloor an\rfloor$, the following holds with probability $1-O_{k,a,g,\rho,\beta}(1/n)$ over $F_m$: simultaneously for every $0\le l\le m$ and every $0<\eps\le1/2$, $\Count(F_l,\eps,\beta)$ returns a number $\widehat Z$ satisfying
