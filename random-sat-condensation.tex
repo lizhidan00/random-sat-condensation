@@ -167,8 +167,9 @@
     \[
         \alphaCond(k)=\alphaBethe(k)=x_\dagger(k)=2^k\log 2-\frac32\log 2+o_k(1).
     \]
-    The overlap-deviation and averaged local weak convergence thresholds also equal $x_\dagger(k)$.
-    At every fixed density strictly between $x_\dagger(k)$ and satisfiability, the averaged close-pair probability has positive liminf, and for Lebesgue-almost every such density the expected mean squared two-point covariance has positive limsup (so the two-point correlation threshold also equals $x_\dagger(k)$).
+    The thresholds for overlap deviation, averaged local weak convergence and two-point correlations also equal $x_\dagger(k)$.
+    At every fixed density strictly between $x_\dagger(k)$ and the satisfiability threshold, the averaged close-pair probability and the mean squared deviation of the overlap from its tree prediction have positive liminf, and local convergence fails.
+    The expected mean squared two-point covariance has positive limsup for Lebesgue almost every such density.
 
     Fix $0<\delta<\log 2-\frac12$ and take $k$ sufficiently large depending on $\delta$.
     At density $2^k\log 2-\frac32\log 2+\delta$, for every $0<\eta<1$ there is a finite $K=K(k,\delta,\eta)$ such that, for all sufficiently large $n$, with probability at least $1-\eta$ the formula is satisfiable and its $K$ largest Hamming clusters carry at least $1-\eta$ of the solution mass.
@@ -180,7 +181,7 @@
     Both results rest on a recursion for joint spin moments.
     Below the entropy crossing, we bound the number of solution pairs with atypical overlap uniformly over all clause prefixes and all deletions of a small linear number of variables.
     Combined with cancellation over independent literal signs, this bound controls the error of a projected version of the recursion that estimates the fraction of solutions satisfying each successive clause.
-    Between the crossing and the satisfiability threshold, the same recursion shows that a vanishing close-pair probability would force local convergence to the marked tree, contradicting the free entropy upper bound.
+    Between the crossing and the satisfiability threshold, if the averaged close-pair probability vanished along a subsequence, the same recursion would force local convergence to the marked tree along that subsequence, contradicting the free entropy upper bound.
 \end{abstract}
 
 \thispagestyle{empty}

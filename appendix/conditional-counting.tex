@@ -71,7 +71,8 @@ Whenever \cref{th:tail} applies, it therefore supplies a uniform residual cutoff
     Each query pins $O(\log(n/e_j))$ spins, and no estimate of the unnormalized sum $Y_s$ is needed.
 \end{theorem}
 \begin{proof}
-    We construct an explicit family of small variable subsets such that every heavy cluster admits a partial assignment on one of these subsets whose extensions carry almost all of their $\nu_s$-mass inside that cluster; querying single-variable conditionals then identifies the cluster.
+    We construct an explicit family of small variable subsets such that every heavy cluster admits a partial assignment on one of these subsets whose extensions carry almost all of their $\nu_s$-mass inside that cluster.
+    Comparing joint probabilities then recovers the core spins of that cluster.
 
     \paragraph{A family of expander walks.}
     Set $N=\lceil\sqrt n\rceil^2$, padding $[n]$ with dummy labels beyond $n$, and consider the $8$-regular Margulis--Gabber--Galil expander on the discrete square torus \cite[Theorem 8.2]{HLW}.
@@ -123,7 +124,10 @@ Whenever \cref{th:tail} applies, it therefore supplies a uniform residual cutoff
 The walk argument is deterministic via exhaustive enumeration of a bounded-branching family, though the implied constants in the polynomial exponent are large.
 To obtain a guarantee holding simultaneously over $j$ (and hence over $\eps$), the oracle accuracy must hold on the corresponding common event.
 For implementable cutoffs when $s$ or $B$ is irrational, one may fix rational bounds $s'\in(s,1)$ and $B'>\max(B,0)$, define $\tau'=\bigl((e_j/2)^{s'}/n^{B'}\bigr)^{1/(1-s')}\le\tau$, and enumerate all walk lengths $2\le t'\le t_{\max}(\tau')$ (still polynomial in $n/e_j$), running every extra oracle call under the oracle's polynomial-time clock and discarding any timed-out or malformed output: the witnessing length $t$ is included, while any candidate from another length is filtered by deterministic core verification, exact residual counting, canonicalization, and deduplication.
-If the oracle interface also takes an explicit accuracy tolerance input, fixing rational constants $s,B$ in \cref{th:survey} yields a computable dyadic tolerance $2^{-r}\le\tau/32<2^{1-r}$ that can be stated directly in the query promise (without ever requesting accuracy tighter than promised).
+In \cref{th:survey}, the oracle receives $(F,j,\text{pins})$ and guarantees additive error at most $\tau/32$ without a separate tolerance input.
+If the oracle also accepts any dyadic tolerance at least $\tau/32$ within the same time bound, we may request $2^{-r}$ with $\tau/32\le 2^{-r}<\tau/16$.
+For fixed rational $s,B$, we can find $r$ in polynomial time by clearing the rational exponents in \eqref{eq:tau} and comparing integers.
+The resulting error in $2\nu_s(A,\sigma_i=+1)-\nu_s(A)$ is at most $3\cdot 2^{-r}<3\tau/16$, below the sign margin $7\tau/8$.
 Letting $s\uparrow 1$ with $n$ would require a separate complexity analysis.
 
 \subsection{Joint probabilities under the uniform solution distribution}

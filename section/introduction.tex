@@ -83,11 +83,22 @@ Given $F$ and an accuracy parameter $\eps>0$, approximate counting asks for an e
     (1-\eps)Z(F)\le \widehat Z\le (1+\eps)Z(F).
 \]
 Even an $o_n(1)$ error in the free entropy $n^{-1}\log Z(F)$ leaves a multiplicative uncertainty of $\exp(o(n))$ in $Z(F)$.
-A classical approach to relative approximation relies on self-reducibility~\cite{JVV86}: sample nearly uniform solutions of each clause prefix and estimate the fraction satisfying the next clause.
-In contrast, deterministic correlation-decay methods~\cite{BG08,MS07} approximate the normalized log-partition function without sampling, though in random $k$-SAT they were limited to the Gibbs uniqueness regime $(2+o_k(1))\log k/k$.
+One way to estimate $Z(F)$ is to sample nearly uniform solutions of each clause prefix and estimate the fraction satisfying the next clause.
+Each prefix is itself a random $k$-SAT formula.
+To sample using a counting oracle, the classical self-reduction~\cite{JVV86} pins variables one at a time, choosing each value in proportion to the number of satisfying extensions.
+Pinning can shorten clauses, so a counting guarantee for all prefixes alone does not yield a sampler or even a search algorithm.
+Deterministic correlation-decay methods~\cite{BG08,MS07} approximate the normalized log-partition function without sampling, though in random $k$-SAT they were limited to the Gibbs uniqueness regime $(2+o_k(1))\log k/k$.
 
 For worst-case bounded-degree $k$-CNF formulas, approximate counting and sampling are computationally hard once variable degrees reach $\Omega(2^{k/2})$~\cite{BGGGS19}.
-A substantial line of algorithmic work in the Lov\'asz local lemma (LLL) regime, initiated by Moitra's linear-programming method~\cite{Moi19} and developed through Markov-chain and recursive-sampling frameworks~\cite{FGYZ21,JPV21,HWY22,WY24}, recently culminated in general counting and sampling LLL algorithms up to the essentially optimal squared-dependency condition $p(D+1)^2=O(1)$~\cite{LWYZZ26,JMP26}; applied as a black box to random $k$-SAT (where $p=2^{-k}$ and $D\asymp \alpha k^2$), however, this still reaches only $\alpha\le 2^{k/2}/\poly(k)$.
+Algorithms in the Lov\'asz local lemma (LLL) regime have developed from Moitra's linear-programming approach~\cite{Moi19} through Markov chains and recursive sampling~\cite{FGYZ21,JPV21,HWY22,WY24}.
+For $k$-SAT, the symmetric counting and sampling criterion of Liu et al.~\cite{LWYZZ26} is $4ep(D+1)^2\le1$, where $p=2^{-k}$ and $D$ is the maximum degree of the graph joining clauses that share a variable.
+Substituting the expected degree $\alpha k^2+o_n(1)$ for $D$ suggests a density scale of order $2^{k/2}/k^2$.
+At fixed $k$ and $\alpha>0$, however, this graph contains a clique of any fixed size with high probability, precluding a direct application of either the symmetric criterion or the asymmetric one of Jain et al.~\cite{JMP26}.\footnote{Order the variables in each clause independently and uniformly.
+    For any fixed $r$, the fraction of variables appearing first in exactly $r$ clauses converges in probability to $e^{-\alpha}\alpha^r/r!>0$, since the counts for any two distinct variables converge jointly to independent Poisson variables of mean $\alpha$.
+    Clauses with the same first variable form a clique, so $D$ diverges in probability.
+    In an $r$-clique, the smallest LLL parameter $z$ would have to satisfy $p\le cz(1-z)^{r-1}\le c/r$ for an absolute constant $c$, since the asymmetric criterion includes all neighbors at distance one or two.
+    This fails for $r>c/p$.}
+
 Exploiting the random formula structure directly, Galanis, Goldberg, Guo, and Yang~\cite{GGGY21} adapted Moitra's method~\cite{Moi19} to count solutions at densities up to $2^{k/300}/k^3$ for sufficiently large $k$.
 Concurrently, Chen, Galanis, Goldberg, Guo, Herrera-Poyatos, Mani, and Moitra~\cite{CGGGHMM24} developed a spectral-independence sampler running in nearly linear time up to $2^{0.039k}$, while He, Wu, and Yang~\cite{HWY23} pushed sampling up to $2^{k/3}/\poly(k)$.
 Subsequently, Chen, Lonkar, Wang, Yang, and Yin~\cite{CLWYY} obtained polynomial-time algorithms for both counting and sampling at densities up to $2^k/\poly(k)$ (in the model allowing repeated variables within a clause, whose high-probability guarantees transfer to our distinct-variable model since no clause repeats a variable with limiting probability $e^{-\alpha k(k-1)/2}>0$), and in this regime He, Li, and Yang~\cite{HLY} achieved a universal polynomial degree in the sampling time independent of $k$ and $\alpha$.
@@ -173,13 +184,14 @@ With $m=\lfloor xn\rfloor$, set
 \end{theorem}
 
 Thus all five thresholds coincide for each sufficiently large fixed $k$, and their common value lies only $\log 2-1/2+o_k(1)$ below $\alphaSAT(k)$.
-Throughout this intervening interval, local convergence fails at every fixed density, whereas the two-point correlation bound in part~\textup{(iii)} allows an exceptional set of measure zero.
+At every fixed $x\in(x_\dagger,\alphaSAT(k))$, local convergence fails and the formula averages in part~\textup{(ii)} stay bounded away from zero.
+For the mean squared covariance, part~\textup{(iii)} gives a positive upper limit at almost every density.
 The behavior exactly at the threshold $x_\dagger(k)$ remains open.
 
 \paragraph{The counting guarantee.}
 Our second theorem provides a deterministic approximate counting algorithm throughout the entire regime below $\alphaCond(k)$.
 Write $F_i$ for the prefix consisting of the first $i$ clauses of $F$, viewed on the original $n$ variables.
-The high-probability success event holds simultaneously for all prefixes and all requested accuracies.
+The algorithm receives the accuracy as the binary integer $j=\lceil\log_2(1/\eps)\rceil$ and targets relative error $2^{-j}\le\eps$ (\cref{sec:bits}).
 
 \begin{theorem}[Counting below condensation]\label{th:counter}
     There exists a deterministic algorithm with the following guarantee.
@@ -188,7 +200,7 @@ The high-probability success event holds simultaneously for all prefixes and all
     \[
         (1-\eps)Z(F_m)\le\widehat Z(F_m,\eps)\le(1+\eps)Z(F_m).
     \]
-    On every input $(F_m,\eps)$ with $m\le an$ and $0<\eps\le 1/2$, the algorithm runs in time $(n/\eps)^{O_{k,a}(1)}$ (with $\eps$ encoded as in \cref{sec:bits}).
+    On every input $(F_m,\eps)$ with $m\le an$ and $0<\eps\le 1/2$, the algorithm runs in time $(n/\eps)^{O_{k,a}(1)}$.
 \end{theorem}
 
 The algorithm takes only the formula and the accuracy parameter as inputs; it requires no estimate of $\alphaCond(k)$ or of the distance to the threshold, and the running-time bound holds in the bit-complexity model (\cref{sec:implementation}).
@@ -225,7 +237,8 @@ Once \cref{th:condensation} identifies $x_\dagger$ with $\alphaCond(k)$, this gu
 \paragraph{Above condensation.}
 We also analyze how both our counting algorithm and the solution mass behave in the condensed phase.
 For every sufficiently large fixed $k$, every fixed density $x\in(x_\dagger,\alphaSAT(k))$, every fixed positive linear cutoff $\beta$, and every fixed $0<\eps\le1/2$, the truncated log-product produced by our counting recursion still tracks the Bethe prediction on the exponential scale (\cref{bar:th:out}), while the true free entropy falls strictly below it.
-Consequently, with high probability $F_{\lfloor xn\rfloor}$ is satisfiable and the fixed-cutoff recursion fails to yield a relative $\eps$-approximation (\cref{cor:failure}), and the certificate search of the uniform algorithm eventually fails as well.
+Consequently, with high probability $F_{\lfloor xn\rfloor}$ is satisfiable and the fixed-cutoff recursion either aborts, returns zero, or overestimates the solution count by an exponential factor (\cref{cor:failure}).
+The certificate search of the uniform algorithm eventually fails to find a record covering this density.
 Whether a different polynomial-time algorithm can count throughout this regime remains open.
 
 To describe the cluster-mass distribution at fixed additive offsets above $x_*=2^k\log2-\frac32\log2$, fix $0<\delta<\log 2-1/2$ and take $k$ sufficiently large depending on $\delta$.

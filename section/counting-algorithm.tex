@@ -416,6 +416,15 @@ The work limits in \cref{alg:count} are enforced independently for each top-leve
     \KwRet $\widehat Z$\;
 \end{algorithm}
 
+For $m\ge1$, the cutoff in \eqref{eq:choices} determines when \cref{alg:count} can use recursion.
+Substituting $s=128$ and $q=2^{-k^2}$ gives
+\[
+    \beta<\frac{\tau_0}{128k}<\frac{J_0}{1024k}<\frac{2^{-k^2}}{16384k}.
+\]
+Thus the recursive branch $h\le\beta n$ requires $n>16384kh\,2^{k^2}$, with $h$ given by \eqref{eq:depth}.
+For smaller instances the algorithm enumerates all assignments.
+This restriction reflects our choice of parameters and gives no lower bound on the complexity of approximate counting.
+
 \paragraph{Simultaneous accuracy.}
 
 \begin{proposition}\label{pr:fixed-count}
@@ -518,7 +527,9 @@ Under the integer precision convention, reading $j\ge 1$ takes $O(\log(j+1))=O(\
 (If instead a general rational tolerance $\eps\in(0,1/2]$ is provided in $L$ bits as a numerator and denominator, computing $j=\lceil\log_2(1/\eps)\rceil$ requires a single shifted integer comparison in $O(L)$ bit operations.)
 
 \paragraph{Running time.}
-The following worst-case bound is purely deterministic and holds for all $n\ge 1$ and $0\le m\le n/p=2^k n$ (independently of \eqref{eq:goal}), assuming $0<\eps\le1/2$ and that $\beta$ is a power of two $2^{-r}$ (or a rational of bit-length $O(1+\log(\beta^{-1}))$) satisfying $\beta<\min(1/K,\xi/(2k^2))$ (in particular, any $\beta$ from \eqref{eq:choices}).
+The following deterministic worst-case bound holds independently of \eqref{eq:goal} for all $n\ge 1$, $0\le m\le n/p=2^k n$ and $0<\eps\le1/2$.
+We assume $0<\beta<\min(1/K,\xi/(2k^2))$ and a rational encoding of $\beta$ of bit-length $O(1+\log(\beta^{-1}))$.
+The uniform algorithm in \cref{sec:uniform} satisfies both assumptions by choosing $\beta=2^{-r}$ subject to \eqref{eq:choices} and encoding it in $O(1+r)$ bits.
 When $m=0$, \cref{alg:count} returns $2^n$ in $O(n)$ bit operations.
 Assume now $m\ge1$; since $\eps\le1/2$, we have $j\ge1$, $h\ge6$, and $n/\eps\ge2$.
 In the recursive branch, all $m$ calls together take $2^{O(k^2 2^k h)}\poly(n)$ bit operations.
@@ -526,7 +537,7 @@ By \eqref{eq:depth},
 \[
     16n(m+1)2^j\le2^h\le64n(m+1)/\eps .
 \]
-In the recursive branch ($h\le\beta n$), \eqref{eq:choices} gives $\beta<1/K=2^{-k}/k^2$, which together with $h\ge6$ forces $n>2^k$ and hence $m+1<2n^2$.
+In the recursive branch ($h\le\beta n$), the bounds $\beta<1/K=2^{-k}/k^2$ and $h\ge6$ imply $n>2^k$ and hence $m+1<2n^2$.
 In the enumeration branch ($h>\beta n$), exact enumeration takes $2^n\poly(n,m,k)$ bit operations: if $n\le2^k$, this is at most $(n/\eps)^{O(2^k)}$ (as $n/\eps\ge2$), whereas if $n>2^k$, then $m+1<2n^2$ and $2^n<2^{h/\beta}\le(128n^3/\eps)^{1/\beta}$.
 Under the binary integer precision convention $j=\lceil\log_2(1/\eps)\rceil$, the total worst-case running time of \cref{alg:count} (including reading the precision input) is therefore
 \[
